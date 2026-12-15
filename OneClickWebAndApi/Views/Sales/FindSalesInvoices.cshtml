@@ -1,0 +1,1325 @@
+﻿@*@model OneClickWeb.Models.ViewModels.PagesList<OneClickWeb.Models.ViewModels.tbl_SaleBillsVM>*@
+@{
+    ViewBag.Title = " فواتير المبيعات";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{ var width = 800; }
+
+<style>
+    .count-rows-label {
+        color: #3763b7;
+        font-weight: 600;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        margin-right: 60px;
+    }
+
+    .count-rows-value {
+        background: #fff;
+        color: #3763b7;
+        font-weight: 545;
+        font-size: 1rem;
+        padding: 8px 18px;
+        border-radius: 50px;
+        min-width: 70px;
+        text-align: center;
+        margin-left: -34px;
+    }
+
+    .count-rows-container {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+        border-radius: 12px;
+        padding: 3px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-width: 220px;
+        position: relative;
+        overflow: hidden;
+    }
+    .single-line-header {
+        white-space: nowrap; 
+        overflow: hidden;
+        text-overflow: ellipsis; 
+        min-width: 150px;
+    }
+    .table-wrapper {
+        overflow-x: auto;
+        cursor: grab;
+    }
+
+    .table-wrapper:active {
+        cursor: grabbing; 
+    }
+
+    .main-container-menustrip {
+        direction: rtl;
+        margin-bottom: -37px;
+        width: 100%;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(13, 110, 253, 0.12);
+        padding: 2px;
+        overflow: hidden;
+    }
+
+    .menustrip {
+        display: flex;
+        background-color: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+        width: 100%;
+        padding: 4px;
+        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.1);
+        gap: 4px;
+        margin-bottom: 16px;
+    }
+
+    .menustrip-tab {
+        list-style: none;
+        padding: 12px 24px;
+        cursor: pointer;
+        color: #495057;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        user-select: none;
+        flex: 1;
+        text-align: center;
+        background-color: transparent;
+    }
+
+        .menustrip-tab.active {
+            background-color: #0d6efd;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(13, 110, 253, 0.25);
+        }
+
+        .menustrip-tab:hover:not(.active) {
+            background-color: rgba(13, 110, 253, 0.1);
+            color: #0d6efd;
+        }
+
+    .tab-content {
+
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        color: #333;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 0;
+    }
+    .undFilter {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        color: #333;
+        width: 100%;
+        max-width: 100%;
+        padding: 6px;
+        border-radius: 12px;
+        width: 100%;
+        margin: 1px;
+        height: 206px;
+    }
+    .form-check-label {
+        font-weight: 500;
+        color: #495057;
+    }
+
+    .fil-in.form-select, .fil-in.form-control {
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+        transition: border-color 0.2s ease;
+    }
+
+        .fil-in.form-select:focus, .fil-in.form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+            outline: none;
+        }
+
+
+
+
+    .input-box {
+        border-color: rgb(73 114 193 / 50%);
+    }
+
+        .input-box:focus {
+            border-color: dimgrey;
+        }
+
+
+
+    .margin-container {
+        width: 100%;
+        max-width: 320px;
+        margin: 40px auto;
+        padding: 15px 20px;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(13, 110, 253, 0.15);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .margin-label {
+        font-weight: 600;
+        font-size: 1rem;
+        color: #0d6efd;
+        white-space: nowrap;
+    }
+
+    .margin-value {
+        background-color: #0d6efd;
+        color: white;
+        font-weight: 600;
+        font-size: 1.2rem;
+        padding: 6px 14px;
+        border-radius: 24px;
+        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.35);
+        min-width: 70px;
+        text-align: center;
+        user-select: none;
+    }
+
+
+
+
+    .custom-table-container-789 {
+        max-width: 700px;
+        margin: 40px auto;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: #fff;
+    }
+
+    .custom-table-789 thead {
+        background-color: #347de9;
+        color: white;
+        font-weight: 600;
+        text-align: center;
+        font-size: 1.1rem;
+    }
+
+    .custom-table-789 tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+
+    .custom-table-789 tbody td {
+        font-family: Calibri;
+        text-align: center;
+        font-size: 20px;
+        color: #333;
+        font-weight: bold;
+    }
+
+
+
+
+    .btn-search {
+        background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        box-shadow: 0 2px 8px 0 rgba(55,99,183,0.1);
+        transition: background 0.3s, transform 0.2s;
+    }
+
+        .btn-search:hover, .btn-search:focus {
+            background: linear-gradient(90deg, #295090 0%, #3763b7 100%);
+            color: #fff;
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .btn-search i {
+            color: #fff;
+            font-size: 1em;
+            vertical-align: middle;
+        }
+
+
+
+
+
+
+
+
+
+    .comp-wrap {
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+        background: #fafafa;
+        box-shadow: none;
+        padding: 32px 32px 18px 32px;
+        font-family: 'Segoe UI', 'Cairo', Arial, sans-serif;
+        box-sizing: border-box;
+        direction: rtl;
+    }
+
+    .comp-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .comp-label {
+        font-size: 17px;
+        font-weight: 400;
+        color: #373737;
+        letter-spacing: 0.5px;
+        padding-right: 6px;
+    }
+
+    .comp-dropdown {
+        font-size: 16px;
+        padding: 6px 24px 6px 10px;
+        border-radius: 6px;
+        border: 1px solid #dadada;
+        background: #fff;
+        min-width: 180px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .comp-actions {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .comp-btn {
+        background: #e2e8f0;
+        color: #2d3748;
+        font-size: 15px;
+        font-weight: 500;
+        padding: 7px 22px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.18s;
+    }
+
+        .comp-btn.active-btn {
+            background: #3759ef;
+            color: #fff;
+        }
+
+        .comp-btn:hover {
+            background: #cbd5e1;
+            color: #3759ef;
+        }
+
+    .comp-details {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #f0f2f7;
+        border-radius: 7px;
+        padding: 12px 18px;
+        margin-top: 16px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .comp-details-select {
+        font-size: 15px;
+        border-radius: 5px;
+        border: 1px solid #d0d0d0;
+        background: #fff;
+        padding: 5px 16px 5px 8px;
+        min-width: 180px;
+        margin-left: 6px;
+        outline: none;
+    }
+
+    .comp-radio-label {
+        font-size: 15px;
+        color: #323232;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        padding-left: 12px;
+    }
+
+    .comp-radio-input {
+        margin-left: 5px;
+        accent-color: #3759ef;
+    }
+
+    .comp-date-nav {
+        display: none;
+        align-items: center;
+        gap: 16px;
+        margin-top: 24px;
+        background: #ededfc;
+        border-radius: 7px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+        padding: 16px 16px;
+    }
+
+    .comp-nav-label {
+        font-size: 16px;
+        color: #2f2f48;
+        margin-right: 4px;
+        display: flex;
+        align-items: center;
+    }
+
+    .comp-nav-checkbox {
+        accent-color: #3858f2;
+        width: 18px;
+        height: 18px;
+    }
+
+    .comp-date-inputs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .comp-date-input {
+        font-size: 15px;
+        border: 1px solid #b4b7d1;
+        border-radius: 5px;
+        background: #fff;
+        padding: 4px 10px;
+        min-width: 108px;
+        text-align: center;
+    }
+
+    .comp-date-separator {
+        font-size: 16px;
+        color: #464a8c;
+        font-weight: 500;
+    }
+
+
+    .dashboard-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: flex-end;
+        justify-content: center;
+        margin: 40px auto 0px;
+        max-width: 1200px;
+        font-family: Tahoma, Arial, sans-serif;
+    }
+
+    .summary-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .summary-label {
+        font-weight: bold;
+        font-size: 15px;
+        color: #222;
+        margin-bottom: 8px;
+        text-align: center;
+        letter-spacing: 0.3px;
+        line-height: 1.4;
+    }
+
+    .summary-value {
+        width: 115px;
+        height: 38px;
+        line-height: 38px;
+        font-size: 19px;
+        font-weight: bold;
+        text-align: center;
+        border: 1.5px solid #c8c8c8;
+        border-radius: 5px;
+        box-shadow: 0 2px 7px rgba(0,0,0,0.06);
+        transition: box-shadow 0.2s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .summary-value.summary-white {
+            background: #fff;
+            color: #444;
+        }
+
+        .summary-value.summary-light-green {
+            background: #dcffe1;
+            color: #222;
+        }
+
+        .summary-value.summary-green {
+            background: #22c245;
+            color: #fff;
+        }
+
+        .summary-value.summary-yellow {
+            background: #fff26e;
+            color: #222;
+        }
+
+        .summary-value.summary-red {
+            background: #f8cccc;
+            color: #a90000;
+        }
+
+
+
+
+
+
+
+    @@media (max-width: 320px) {
+        .comp-wrap {
+            padding: 8px 2px;
+        }
+
+        .comp-header, .comp-actions, .comp-details, .comp-date-nav {
+            flex-direction: row;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .comp-details-select, .comp-dropdown, .comp-date-input {
+            font-size: 13px;
+            padding: 3px 7px;
+        }
+
+        .comp-btn {
+            font-size: 13px;
+            padding: 6px 8px;
+            width: 100%;
+        }
+
+        .comp-date-inputs {
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .comp-date-input {
+            width: 100px;
+        }
+
+        .dashboard-summary {
+            flex-direction: column;
+            gap: 7px;
+            max-width: 99vw;
+        }
+
+        .summary-item {
+            min-width: 70px;
+            width: 93vw;
+            margin: 0 auto;
+        }
+
+        .summary-value {
+            width: 80vw;
+            font-size: 12px;
+            height: 27px;
+        }
+
+        .summary-label {
+            font-size: 10px;
+        }
+    }
+
+    @@media (min-width: 321px) and (max-width: 375px) {
+        .comp-wrap {
+            padding: 12px 8px;
+        }
+
+        .comp-header, .comp-actions, .comp-details, .comp-date-nav {
+            flex-direction: column;
+            justify-content: center;
+            align-items: start;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .comp-details-select, .comp-dropdown, .comp-date-input {
+            font-size: 14px;
+            padding: 5px 10px;
+        }
+
+        .comp-btn {
+            font-size: 14px;
+            padding: 7px 10px;
+            width: 100%;
+        }
+
+        .comp-date-inputs {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .comp-date-input {
+            width: 100%;
+            /*   margin-right: 30px;*/
+        }
+
+        .comp-section-2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        .dashboard-summary {
+            flex-direction: column;
+            gap: 10px;
+            max-width: 99vw;
+        }
+
+        .summary-item {
+            min-width: 85px;
+            width: 93vw;
+            margin: 0 auto;
+        }
+
+        .summary-value {
+            width: 83vw;
+            font-size: 13px;
+            height: 28px;
+        }
+
+        .summary-label {
+            font-size: 11px;
+        }
+    }
+
+    @@media (min-width: 376px) and (max-width: 425px) {
+        .comp-wrap {
+            padding: 16px 18px;
+        }
+
+        .comp-header, .comp-actions, .comp-details, .comp-date-nav {
+            gap: 13px;
+            flex-wrap: wrap;
+            justify-content: start;
+            align-items: center;
+        }
+
+        .comp-details-select, .comp-dropdown, .comp-date-input {
+            flex-direction: column;
+            justify-content: center;
+            align-items: start;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .comp-btn {
+            font-size: 15px;
+            padding: 9px 12px;
+            width: 100%;
+        }
+
+        .comp-date-inputs {
+            flex-direction: row;
+            gap: 5px;
+        }
+
+        .comp-date-input {
+            width: 100%;
+        }
+
+        .comp-date-nav {
+            justify-content: start;
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .comp-section-2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        .dashboard-summary {
+            flex-direction: column;
+            gap: 12px;
+            max-width: 99vw;
+        }
+
+        .summary-item {
+            min-width: 90px;
+            width: 90vw;
+            margin: 0 auto;
+        }
+
+        .summary-value {
+            width: 78vw;
+            font-size: 13px;
+            height: 29px;
+        }
+
+        .summary-label {
+            font-size: 12px;
+        }
+    }
+
+
+    @@media (min-width: 320px) and (max-width: 768px) {
+        .search-btn-md {
+            margin: auto;
+        }
+    }
+
+    @@media (min-width: 426px) and (max-width: 768px) {
+
+        .comp-wrap {
+            padding: 20px 28px;
+        }
+
+        .comp-header, .comp-actions {
+            flex-direction: row;
+            gap: 16px;
+        }
+
+        .comp-details, .comp-date-nav {
+            flex-wrap: wrap;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .comp-details-select, .comp-dropdown, .comp-date-input {
+            min-width: 150px;
+            font-size: 16px;
+            padding: 6px 18px;
+        }
+
+        .comp-btn {
+            font-size: 16px;
+            padding: 9px 16px;
+            width: auto;
+        }
+
+        .comp-date-inputs {
+            flex-direction: row;
+            gap: 6px;
+        }
+
+
+        .dashboard-summary {
+            flex-wrap: wrap;
+            gap: 11px;
+            justify-content: center;
+            max-width: 99vw;
+        }
+
+        .summary-item {
+            min-width: 80px;
+            width: 41vw;
+            margin: 0 4px;
+        }
+
+        .summary-value {
+            width: 93%;
+            font-size: 14px;
+            height: 30px;
+        }
+
+        .summary-label {
+            font-size: 13px;
+        }
+    }
+
+    @@media (min-width: 769px) and (max-width: 1024px) {
+        .comp-header, .comp-actions, .comp-details, .comp-date-nav {
+            flex-direction: row;
+            gap: 20px;
+        }
+
+        .comp-details-select, .comp-dropdown, .comp-date-input {
+            min-width: 170px;
+            font-size: 16px;
+            padding: 8px 22px;
+        }
+
+        .comp-btn {
+            font-size: 16px;
+            padding: 11px 22px;
+            width: auto;
+        }
+
+        .comp-date-inputs {
+            flex-direction: row;
+            gap: 8px;
+        }
+
+        .dashboard-summary {
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            max-width: 960px;
+        }
+
+        .summary-item {
+            min-width: 110px;
+            width: 24vw;
+            margin: 0 6px;
+        }
+
+        .summary-value {
+            width: 92px;
+            font-size: 15px;
+            height: 32px;
+        }
+
+        .summary-label {
+            font-size: 14px;
+        }
+
+        .comp-section-2 {
+            display: flex;
+        }
+
+        .comp-date-nav {
+            flex-direction: column;
+            align-items: self-start;
+        }
+    }
+
+    @@media (min-width: 1440px) {
+        .comp-wrap {
+            max-width: none;
+        }
+
+        .comp-header, .comp-actions {
+            gap: 32px;
+        }
+
+        .comp-details, .comp-date-nav {
+            gap: 30px;
+        }
+
+        .comp-details-select, .comp-dropdown, .comp-date-input {
+            min-width: 230px;
+            font-size: 18px;
+            padding: 12px 32px;
+        }
+
+        .comp-btn {
+            font-size: 18px;
+            padding: 13px 38px;
+            width: auto;
+        }
+
+        .comp-date-inputs {
+            gap: 18px;
+        }
+
+        .dashboard-summary {
+            gap: 18px;
+            max-width: 1200px;
+            justify-content: center;
+        }
+
+        .summary-item {
+            min-width: 130px;
+            margin: 0 10px;
+        }
+
+        .summary-value {
+            width: 110px;
+            font-size: 16px;
+            height: 34px;
+        }
+
+        .summary-label {
+            font-size: 15px;
+        }
+    }
+</style>
+
+<div class="container-fluid @(width < 700 ? "pt-1 px-1" : "pt-4 px-4")">
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class=" h-6 p-3">
+
+                <div class="head d-flex justify-content-between">
+                    <h4 class="Calibiri title-print"> فواتير المبيعات </h4>
+                    <p class="no-print">
+                        <a href="@Url.Action("FindSalesInvoices")" class="btn btn-add Calibiri">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                        <a class="btn btn-print" onclick="print()"><i class="fa-solid fa-print"></i></a>
+                        <a class="btn btn-Stoggle" onclick="totalToggle()">
+                            <span>&#8721;</span>
+                        </a>
+                    </p>
+                </div>
+
+                <form class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="page" type="text" hidden value="" />
+
+                    <div class="container-fluid pt-0" style="display:none;" id="pnlSearch">
+                        <div class="main-container-menustrip Calibiri ">
+                            <ul class="menustrip d-flex flex-column flex-md-row" id="menustrip">
+                                <li class="menustrip-tab active" data-content="content1">بحث بالرقم</li>
+                                <li class="menustrip-tab" data-content="content2">بحث بإسم الكاشير</li>
+                                <li class="menustrip-tab" data-content="content3">بحث بإسم العميل</li>
+                                <li class="menustrip-tab" data-content="content4">بحث بإسم الطيار</li>
+                                <li class="menustrip-tab" data-content="content5">بحث بإسم كابتن الصالة</li>
+                            </ul>
+
+                            <div id="content1" class="tab-content">
+                                <div class="filter-row d-flex flex-column flex-md-row flex-wrap align-items-start align-items-md-center gap-3">
+
+                                    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2">
+                                        <label for="NoFrom" class="form-check-label fw-bold" style="color: var(--secondary); min-width: 60px;">
+                                            الرقم من
+                                        </label>
+                                        <input type="number"
+                                               id="NoFrom"
+                                               class="form-control text-center input-box"
+                                               value="@Request["NoFrom"]"
+                                               min="0"
+                                               name="NoFrom"
+                                               style="max-width: 120px; width: 100%;" />
+                                    </div>
+
+                                    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2">
+                                        <label for="NoTo" class="form-check-label fw-bold" style="color: var(--secondary); min-width: 30px;">
+                                            إلى
+                                        </label>
+                                        <input type="number"
+                                               id="NoTo"
+                                               class="form-control text-center input-box"
+                                               value="@Request["NoTo"]"
+                                               min="0"
+                                               name="NoTo"
+                                               style="max-width: 120px; width: 100%;" />
+                                    </div>
+
+     
+
+                                </div>
+                            </div>
+
+                            <div id="content2" class="tab-content" style="display:none;">
+                                <div class="d-flex flex-column flex-md-row flex-wrap align-items-stretch align-items-md-center gap-3">
+
+                                    <!-- اسم الكاشير -->
+                                    <section class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2">
+                                        <label for="cashierSelect" class="form-label fw-bold mb-0" style="min-width: 90px; color: var(--secondary);">إسم الكاشير</label>
+                                        <select id="cashierSelect" name="CasherId"
+                                                class="fil-input form-control Calibiri mb-2 mb-sm-0"
+                                                style="max-width: 220px; width: 100%;">
+                                            <option value="" disabled hidden selected>اختر الكاشير</option>
+                                            @*@foreach (var item in (ViewBag.GetAllCasher as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                            {
+                                                <option value="@item.Value" @(item.Value == ViewBag.CasherId?.ToString() ? "selected" : "")>@item.Text</option>
+                                            }*@
+                                        </select>
+                                    </section>
+
+                                    <!-- الوردية -->
+                                    <section class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2">
+                                        <label for="shiftSelect" class="form-label fw-bold mb-0" style="min-width: 70px; color: var(--secondary);">الوردية</label>
+                                        <select id="shiftSelect" name="SessionId"
+                                                class="fil-input form-control Calibiri mb-2 mb-sm-0"
+                                                style="max-width: 220px; width: 100%;">
+                                            <option value="" disabled hidden selected>اختر الوردية</option>
+                                            @*@foreach (var item in (ViewBag.GetAllCasherSessions as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                            {
+                                                <option value="@item.Value" @(item.Value == ViewBag.SessionId?.ToString() ? "selected" : "")>@item.Text</option>
+                                            }*@
+                                        </select>
+                                    </section>
+
+
+
+                                </div>
+                            </div>
+
+                            <div id="content3" class="tab-content" style="display:none;">
+                                <div class="d-flex flex-column flex-md-row flex-wrap align-items-stretch align-items-md-center gap-3">
+
+                                    <!-- اسم العميل + القائمة -->
+                                    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2 w-100 w-md-auto">
+                                        <label for="clientSelect" class="form-label fw-bold mb-0" style="min-width: 90px; color: var(--secondary);">إسم العميل</label>
+                                        <select id="clientSelect" name="ClientId"
+                                                class="fil-input form-control Calibiri mb-2 mb-sm-0"
+                                                style="max-width: 220px; width: 100%;">
+                                            <option value="" disabled hidden selected>اختر العميل</option>
+                                            @*@foreach (var item in (ViewBag.GetAllClient as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                            {
+                                                <option value="@item.Value" @(item.Value == ViewBag.ClientId?.ToString() ? "selected" : "")>@item.Text</option>
+                                            }*@
+                                        </select>
+    
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div id="content4" class="tab-content" style="display:none;">
+                                <div class="d-flex flex-column flex-md-row flex-wrap align-items-stretch align-items-md-center gap-3">
+
+                                    <!-- اسم الطيار + القائمة -->
+                                    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2 w-100 w-md-auto">
+                                        <label for="deliverySelect" class="form-label fw-bold mb-0" style="min-width: 90px; color: var(--secondary);">إسم الطيار</label>
+                                        <select id="deliverySelect" name="DeliveryId"
+                                                class="fil-input form-control Calibiri mb-2 mb-sm-0"
+                                                style="max-width: 220px; width: 100%;">
+                                            <option value="" disabled hidden selected>اختر الطيار</option>
+                                            @*@foreach (var item in (ViewBag.GetAllDelivery as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                            {
+                                                <option value="@item.Value" @(item.Value == ViewBag.DeliveryId?.ToString() ? "selected" : "")>@item.Text</option>
+                                            }*@
+                                        </select>
+             
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div id="content5" class="tab-content" style="display:none;">
+                                <div class="d-flex flex-column flex-md-row flex-wrap align-items-stretch align-items-md-center gap-3">
+
+                                    <!-- اسم كابتن الصالة + القائمة -->
+                                    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2 w-100 w-md-auto">
+                                        <label for="salaCaptainSelect" class="form-label fw-bold mb-0" style="min-width: 110px; color: var(--secondary);">إسم كابتن الصالة</label>
+                                        <select id="salaCaptainSelect" name="SalaCaptainId"
+                                                class="fil-input form-control Calibiri mb-2 mb-sm-0"
+                                                style="max-width: 220px; width: 100%;">
+                                            <option value="" disabled hidden selected>اختر كابتن الصالة</option>
+                                            @*@foreach (var item in (ViewBag.GetAllSalaCaptain as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                            {
+                                                <option value="@item.Value" @(item.Value == ViewBag.SalaCaptainId?.ToString() ? "selected" : "")>@item.Text</option>
+                                            }*@
+                                        </select>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <br />
+                        <hr>
+                        
+                        <div class="undFilter row filter-cont align-items-center mb-3 Calibiri" style="backgrounf">
+
+                            <label class="col-lg-1 col-md-2 col-sm-3 col-form-label"> الفرع </label>
+                            <div class="col-lg-3 col-md-4 col-sm-9">
+                                <select id="" name="BranchId" class="fil-input form-control Calibiri mb-3 mb-lg-0  w-100">
+                                    <option value="" disabled hidden selected>اختر الفرع</option>
+                                    @*@foreach (var item in (ViewBag.GetAllBranches as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                    {
+                                        <option value="@item.Value" @(item.Value == ViewBag.BranchId?.ToString() ? "selected" : "")>@item.Text</option>
+                                    }*@
+                                </select>
+                            </div>
+
+                            <label class="col-lg-1 col-md-2 col-sm-3 col-form-label"> نوع الفاتورة </label>
+                            <div class="col-lg-3 col-md-4 col-sm-9">
+
+                                <select name="BillType" id="BillType" class="fil-input form-control Calibiri mb-3 mb-lg-0" style="width:100%">
+                                    <option value="" disabled selected hidden>اختر نوع الفاتورة</option>
+                                    <option value="BillSell">فاتورة بيع</option>
+                                    <option value="BillReturn">فاتورة مرتجع</option>
+                                </select>
+                            </div>
+
+                            <label class="col-lg-1 col-md-2 col-sm-3 col-form-label"> من تاريخ </label>
+                            <div class="col-lg-3 col-md-4 col-sm-9 mt-2">
+                                <input type="date" name="FromDate" class="fil-in form-control text-center" style="width:100%" value="@Request["FromDate"]" />
+                            </div>
+
+                            <label class="col-lg-1 col-md-2 col-sm-3 col-form-label"> نوع الأوردر </label>
+                            <div class="col-lg-3 col-md-4 col-sm-9">
+
+                                <select name="OrderType" id="cmbBranches" class="fil-input form-control Calibiri mb-3 w-100 mb-lg-0">
+                                    <option value="" disabled hidden selected>اختر نوع الأوردر</option>
+                                    <option value="تيك اواي">تيك اواي</option>
+                                    <option value="دليفري">دليفري</option>
+                                    <option value="صالة">صاله</option>
+                                </select>
+                            </div>
+                            <label class="col-lg-1 col-md-2 col-sm-3 col-form-label"> طريقة الدفع </label>
+                            <div class="col-lg-3 col-md-4 col-sm-9">
+                                <select name="PaidType" id="cmbBranches" class="fil-input form-control Calibiri mb-3 mb-lg-0  w-100" style="width:100%">
+                                    <option value="" disabled hidden selected>اختر طريقة الدفع</option>
+                                    <option value="Cash">نقديه</option>
+                                    <option value="Visa">Visa</option>
+                                </select>
+                            </div>
+
+
+                            <label class="col-lg-1 col-md-2 col-sm-3 col-form-label"> إلى تاريخ </label>
+                            <div class="col-lg-3 col-md-4 col-sm-9 mt-2">
+                                <input type="date" name="ToDate" class="fil-in form-control text-center" style="width:100%" value="@Request["ToDate"]" />
+                            </div>
+                            <label class="col-lg-1 col-md-2 col-sm-3 col-form-label"> نوع الدفع </label>
+                            <div class="col-lg-3 col-md-4 col-sm-9">
+
+                                <select name="BranchId" id="cmbBranches" class="fil-input form-control Calibiri mb-3 mb-lg-0 w-100">
+                                    <option value="" disabled hidden selected>اختر نوع الدفع</option>
+                                    <option value="2">أجل</option>
+                                    <option value="1">نقدي </option>
+                                </select>
+
+                            </div>
+
+                            <div class="col-12 mt-3 d-flex justify-content-center">
+                                <button type="submit" class="btn btn-search Calibiri px-4 py-2" id="btnOpen" style="margin-top: -39px;">
+                                    بحث <i class="fa-solid fa-magnifying-glass ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <br />
+
+                    </div>
+                    <div class="table-wrapper">
+
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col">رقم الفاتورة</th>
+                                    <th scope="col">تاريخ الفاتورة</th><!-- 1 -->
+                                    <th scope="col">هاتف العميل</th>
+
+                                    <th scope="col">إسم العميل</th>
+                                    <th scope="col">العنوان</th><!-- 2 -->
+                                    <th scope="col">إسم الكاشير</th>
+
+                                    <th scope="col">إسم الطيار</th>
+                                    <th scope="col">رقم الطاولة</th><!-- 3 -->
+                                    <th scope="col">المدة الزمنية</th>
+
+                                    <th scope="col">كابتن الصالة</th>
+                                    <th scope="col">مكان الفاتورة</th><!-- 4 -->
+                                    <th scope="col">نوع الفاتورة</th>
+
+                                    <th scope="col">الأجمالي</th>
+                                    <th scope="col">نسبة الخصم</th><!-- 5 -->
+                                    <th scope="col">قيمة الخصم</th>
+
+                                    <th scope="col">الاجمالي بعد الخصم</th>
+                                    <th scope="col">قيمة الخدمة</th><!-- 6 -->
+                                    <th scope="col">الاجمالي بعد الخدمة</th>
+
+                                    <th scope="col">نسبة الضريبة</th>
+                                    <th scope="col">قيمة الضريبة</th><!-- 7 -->
+                                    <th scope="col">الاجمالي بعد الضريبة</th>
+
+                                    <th scope="col">خدمة التوصيل</th>
+                                    <th scope="col">القيمة النهائية</th><!-- 8 -->
+                                    <th scope="col">المدفوع كاش</th>
+
+                                    <th scope="col">المدفوع فيزا</th><!-- 9 -->
+                                    <th scope="col">المتبقي</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="user-row" id="pnlTotal" style="display:none;">
+                                    <td>الأجمالي</td>
+                                    <td></td><!-- 1 -->
+                                    <td></td>
+
+                                    <td></td>
+                                    <td></td><!-- 2 -->
+                                    <td></td>
+
+                                    <td></td>
+                                    <td></td><!-- 3 -->
+                                    <td></td>
+
+                                    <td></td>
+                                    <td></td><!-- 4 -->
+                                    <td></td>
+
+                                    <td></td>
+                                    <td>الإجمالي : @ViewBag.TotalDisValue</td><!--5 -->
+                                    <td></td>
+
+                                    <td></td>
+                                    <td>الإجمالي : @ViewBag.TotalService</td><!-- 6 -->
+                                    <td></td>
+
+                                    <td></td>
+                                    <td>الإجمالي : @ViewBag.TotalVatValue</td><!-- 7 -->
+                                    <td></td>
+
+                                    <td>الإجمالي : @ViewBag.TotalChargingCost</td>
+                                    <td>الإجمالي : @ViewBag.TotalFinal</td><!-- 8 -->
+                                    <td>الإجمالي : @ViewBag.TotalPaidCash</td>
+
+                                    <td>الإجمالي : @ViewBag.TotalPaidVisa</td><!-- 9 -->
+                                    <td></td>
+                                </tr>
+                                @*@foreach (var item in Model.DataList)
+                                {
+                                    <tr class="user-row">
+                                        <td>
+                                            <div class="">
+                                                <a onclick="location.href='@Url.Action("GetDetailsBillSales", "Sales", new { BillId = item.Id })'" style="color: #0a58ca">
+                                                    <u>@item.Count</u>
+                                                </a>
+                                            </div>
+                                        </td>*@
+                                        @*<td>@item.Count</td>*@
+                                        @*<td class="single-line-header">@item.Date</td>
+                                        <td>@item.Client_Phone</td>
+                                        <td>@item.Client_Name</td>
+                                        <td class="single-line-header">@item.Client_Address</td>
+                                        <td>@item.CasherName</td>
+                                        <td>@item.DeliveryMenName</td>
+                                        <td>@item.tableNo</td>
+                                        <td>@item.TableTime</td>
+                                        <td>@item.SalaCaptainName</td>
+                                        <td>@item.type</td>
+                                        <td>@item.BillType</td>
+                                        <td>@item.Total</td>
+                                        <td>@item.DiscountPercent</td>
+                                        <td>@item.DiscountValue</td>
+                                        <td>@item.TotalAfterDiscount</td>
+                                        <td>@item.Service</td>
+                                        <td>@item.TotalAfterService</td>
+                                        <td>@item.VatPercent</td>
+                                        <td>@item.VatValue</td>
+                                        <td>@item.TotalAfterVat</td>
+                                        <td>@item.ChargingCost</td>
+                                        <td>@item.FinalValue</td>
+                                        <td>@item.CashPaid</td>
+                                        <td>@item.VisaPaid</td>
+                                        <td>@item.Rest</td>
+
+                                    </tr>
+                                }*@
+                            </tbody>
+
+                        </table>
+                    </div>
+
+
+                    @Html.Partial("_PaginationView")
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    let pageIndexElement = document.getElementById("pageIndex");
+    function search(pageindex) {
+        pageIndexElement.value = pageindex;
+        document.getElementById('btnOpen').click();
+    };
+
+    $("#cmbSearchGovernment").on("change", function () {
+        var selectedValue = $(this).val();
+        LoadSearchCities(selectedValue);
+    });
+
+    function LoadSearchCities(value) {
+        var url = '/Villages/GetCities/' + value;
+        $.ajax({
+            type: "GET",
+            url: url,
+            data: { Id: value },
+            success: function (data) {
+                PopulateValueForSearhCitiesDropdown(data);
+            }
+        });
+
+    }
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        x.style.display = (x.style.display === "none") ? "table-row" : "none";
+    }
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+    function PopulateValueForSearhCitiesDropdown(data) {
+        $('#cmbSearchCities').empty();
+        data.forEach(function (item) {
+            $('#cmbSearchCities').append('<option value="' + item.Value + '">' + item.Text + '</option>');
+        });
+    };
+
+
+
+
+
+
+
+
+    const tabs = document.querySelectorAll('.menustrip-tab');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.style.display = 'none');
+
+            tab.classList.add('active');
+            const contentId = tab.getAttribute('data-content');
+            document.getElementById(contentId).style.display = 'block';
+        });
+    });
+</script>
+<script>
+    const slider = document.querySelector('.table-wrapper');
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    slider.addEventListener('mousedown', (e) => {
+        isDown = true;
+        slider.classList.add('active');
+        startX = e.pageX - slider.offsetLeft;
+        scrollLeft = slider.scrollLeft;
+    });
+
+    slider.addEventListener('mouseleave', () => {
+        isDown = false;
+        slider.classList.remove('active');
+    });
+
+    slider.addEventListener('mouseup', () => {
+        isDown = false;
+        slider.classList.remove('active');
+    });
+
+    slider.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - slider.offsetLeft;
+        const walk = (x - startX) * 1; // السرعة *1
+        slider.scrollLeft = scrollLeft - walk;
+    });
+</script>
+
+
+
+

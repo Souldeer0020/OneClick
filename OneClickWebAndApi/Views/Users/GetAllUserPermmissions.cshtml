@@ -1,0 +1,766 @@
+﻿@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.UserPermissionsVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.UserPermissions;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var allPermissions = Model.Data ?? new List<OneClickBusiness.VM.UserPermissionsVM>();
+    var groupedPermissions = allPermissions
+        .GroupBy(p => p.PermissionGroupName)
+        .Select(g => new { GroupName = g.Key, Permissions = g.ToList() })
+        .ToList();
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary-color: #3763b7;
+        --primary-hover: #2c5295;
+        --bg-light: #f8f9fa;
+        --border-color: #e9ecef;
+        --text-main: #2d3748;
+        --text-muted: #718096;
+        --success-color: #2c7a4d;
+    }
+
+    body {
+        font-family: 'Cairo', 'Segoe UI', Arial, sans-serif;
+        background-color: #f4f6f9;
+        color: var(--text-main);
+    }
+
+    #userDropdown + .select2-container {
+        width: 100% !important;
+        flex: 1;
+    }
+
+        #userDropdown + .select2-container .select2-selection--single {
+            height: 32px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            padding: 3px 8px !important;
+            border: none !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        #userDropdown + .select2-container .select2-selection__rendered {
+            height: 26px !important;
+            padding: 0 !important;
+            line-height: 26px !important;
+            text-align: center !important;
+            color: var(--text-main) !important;
+            font-family: 'Cairo', sans-serif !important;
+            font-size: 0.9rem !important;
+            font-weight: 600 !important;
+        }
+
+        #userDropdown + .select2-container .select2-selection__arrow {
+            height: 32px !important;
+        }
+
+    .main-wrapper {
+        background: #ffffff;
+        border-radius: 6px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        padding: 16px;
+        margin-top: 0;
+    }
+
+    /* Page Header */
+    .page-header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .user-permissions-container {
+        margin-bottom: 16px;
+    }
+
+    .select-box-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff;
+        padding: 4px 10px;
+        border-radius: 5px;
+        border: 1px solid #cbd5e0;
+        min-width: 250px;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02);
+        font-size: 12px;
+    }
+
+        .select-box-wrapper i {
+            color: var(--primary-color);
+        }
+
+    .permissions-select {
+        border: none;
+        background: transparent;
+        color: var(--text-main);
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        outline: none;
+        font-family: 'Cairo', sans-serif;
+    }
+
+    .action-btn {
+        background-color: #ffffff;
+        border: 1px solid #cbd5e0;
+        color: var(--text-main);
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        min-height: 32px;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+    }
+
+        .action-btn:hover {
+            background-color: #edf2f7;
+            border-color: #a0aec0;
+            transform: translateY(-1px);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+    .tree-container {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .tree-group {
+        border: 1px solid var(--border-color);
+        border-radius: 5px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        transition: box-shadow 0.2s ease;
+    }
+
+        .tree-group:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+    .tree-group-header {
+        background-color: #ffffff;
+        padding: 9px 15px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 14px;
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .tree-group.is-open .tree-group-header {
+        background-color: #f0f4f8;
+        color: var(--primary-color);
+    }
+
+    /* Custom Checkbox */
+    .custom-checkbox {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+        accent-color: var(--primary-color);
+        margin: 0;
+    }
+
+    .toggle-icon {
+        font-size: 0.8rem;
+        width: 22px;
+        height: 22px;
+        background: #edf2f7;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .tree-group.is-open .toggle-icon {
+        transform: rotate(90deg);
+        background: var(--primary-color);
+        color: #fff;
+    }
+
+    .group-name {
+        flex: 1;
+    }
+
+    .group-badge {
+        background: #edf2f7;
+        color: var(--text-muted);
+        font-size: 11px;
+        padding: 2px 6px;
+        border-radius: 5px;
+        font-weight: 600;
+    }
+
+    .tree-group.is-open .group-badge {
+        background: rgba(55, 99, 183, 0.1);
+        color: var(--primary-color);
+    }
+
+    .tree-group-body {
+        padding: 8px;
+        background-color: #ffffff;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 8px;
+    }
+
+    .permission-item {
+        display: flex;
+        align-items: center;
+        padding: 6px 10px;
+        border: 1px solid #f0f0f0;
+        border-radius: 5px;
+        background: #fafafa;
+    }
+
+        .permission-item:hover {
+            background-color: #fff;
+            border-color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+    .permission-name {
+        flex: 1;
+        margin: 0 10px;
+        color: var(--text-main);
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .count-rows-container, .margin-container, .pagination-container {
+        display: none !important;
+    }
+
+    html[dir="rtl"] .permission-name {
+        text-align: right;
+    }
+
+    html[dir="rtl"] .tree-group.is-open .toggle-icon {
+        transform: rotate(-90deg);
+    }
+
+    @@media (max-width: 768px) {
+        .tree-group-body {
+            grid-template-columns: 1fr;
+            padding: 8px;
+        }
+
+        .select-box-wrapper {
+            min-width: 100%;
+        }
+
+        .action-btn {
+            font-size: 11px;
+            padding: 6px 4px;
+        }
+    }
+</style>
+
+<div class="container-fluid pt-4 px-4">
+    @using (Html.BeginForm())
+    {
+    @Html.AntiForgeryToken()
+    <div class="main-wrapper">
+
+        <!-- Page Title -->
+        <div class="page-header mb-3">
+            <h6 class="page-title mb-0">
+                <i class="fa-solid i-shield-user fa-shield-halved"></i> @Messages.UserPermissions
+            </h6>
+        </div>
+
+        <!-- Controls (Dropdown + Buttons) -->
+        <div class="user-permissions-container mb-3">
+            <div class="permissions-controls row g-2 align-items-center justify-content-between">
+
+                <!-- User Dropdown (100% width on mobile, auto fit on desktop) -->
+                <div class="col-12 col-lg-auto">
+                    <div class="select-box-wrapper w-100">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <select id="userDropdown" name="UserID" class="permissions-select text-center">
+                            <option value="" disabled hidden selected>@Messages.SelectUser</option>
+                            @foreach (var item in (ViewBag.Users as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                {
+                            <option value="@item.Value" @(item.Value == ViewBag.UserID?.ToString() ? "selected" : "")>@item.Text</option>
+                                }
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Buttons Group (2x2 grid on mobile, inline on desktop) -->
+                <div class="col-12 col-lg-auto">
+                    <div class="buttons-group row g-2 row-cols-2 row-cols-sm-auto justify-content-lg-end m-0 p-0">
+                        <div class="col p-1">
+                            <button type="button" id="toggleAllGroupsBtn" class="action-btn w-100 justify-content-center" data-status="collapsed">
+                                <i class="fa-solid fa-folder-open"></i> <span>@Messages.ShowAll</span>
+                            </button>
+                        </div>
+                        <div class="col p-1">
+                            <button type="button" id="checkAllBtn" class="action-btn w-100 justify-content-center">
+                                <i class="fa-solid fa-check-double"></i> @Messages.SelectAll
+                            </button>
+                        </div>
+                        <div class="col p-1">
+                            <button type="button" id="uncheckAllBtn" class="action-btn w-100 justify-content-center">
+                                <i class="fa-solid fa-square"></i> @Messages.ClearSelection
+                            </button>
+                        </div>
+                        <div class="col p-1">
+                            <button type="button" id="savePermissionsBtn" class="action-btn w-100 justify-content-center" style="background-color: var(--primary-color); color: white; border-color: var(--primary-color);">
+                                <i class="fa-solid fa-floppy-disk"></i> @Messages.SavePermmissions
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Permissions Tree List -->
+        <div class="tree-container" id="permissionsTree">
+            @if (groupedPermissions.Any())
+                {
+                    foreach (var group in groupedPermissions)
+                    {
+            <div class="tree-group" data-group="@group.GroupName">
+                <div class="tree-group-header">
+                    <input type="checkbox" class="group-checkbox custom-checkbox" />
+                    <span class="toggle-icon"><i class="fa-solid fa-chevron-left" style="font-size: 0.7rem;"></i></span>
+                    <span class="group-name">@group.GroupName</span>
+                    <span class="group-badge"><span class="checked-count">0</span> / @group.Permissions.Count</span>
+                </div>
+                <div class="tree-group-body" style="display: none;">
+                    @foreach (var perm in group.Permissions)
+                                {
+                    <div class="permission-item" data-permission-id="@perm.Id">
+                        <input type="checkbox"
+                               class="permission-checkbox custom-checkbox"
+                               data-id="@perm.Id"
+                               id="perm_@perm.Id"
+                               @(perm.HasPermission ? "checked" : "") />
+                        <label for="perm_@perm.Id" class="permission-name">@perm.PermissionName</label>
+                    </div>
+                                }
+                </div>
+            </div>
+                    }
+                }
+                else
+                {
+            <div class="alert alert-info text-center" style="border-radius: 10px; font-weight: 600;">
+                <i class="fa-solid fa-circle-info"></i> @Messages.NoData
+            </div>
+                }
+        </div>
+
+        <input type="hidden" id="current-user-id" value="@ViewBag.UserID" />
+    </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    window.currentSearch = '';
+    window.customSearchUrl = '/Users/SearchUserPermissions';
+    window.currentPage = 1;
+
+    window.searchFilters = function () {
+        window.paginationSearch(1);
+    };
+
+    window.paginationSearch = function (page, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        window.currentPage = page || 1;
+        const selectedUserId = $('#userDropdown').val();
+
+        if (!selectedUserId) return;
+
+        $.ajax({
+            url: window.customSearchUrl,
+            type: 'GET',
+            data: {
+                pageIndex: window.currentPage,
+                pageSize: 1000,
+                search: window.currentSearch,
+                userId: selectedUserId
+            },
+            beforeSend: function () {
+                $('#permissionsTree').html('<div class="text-center p-5"><i class="fa-solid fa-spinner fa-spin fa-2x" style="color: var(--primary-color);"></i><p class="mt-2">جاري البحث...</p></div>');
+            },
+            success: function (response) {
+                if (response && response.success) {
+                    window.renderPermissionsTree(response.data || []);
+                } else {
+                    window.renderPermissionsTree([]);
+                }
+            },
+            error: function () {
+                $('#permissionsTree').html('<div class="alert alert-danger text-center">حدث خطأ أثناء البحث.</div>');
+            }
+        });
+    };
+
+    window.renderPermissionsTree = function (data) {
+        if (!data || data.length === 0) {
+            $('#permissionsTree').html(`
+                <div class="alert alert-info text-center mt-4" style="border-radius: 10px; font-weight: 600;">
+                    <i class="fa-solid fa-circle-info"></i> @Messages.NoData
+                </div>
+            `);
+            return;
+        }
+
+        const groupedData = {};
+        data.forEach(perm => {
+            if (!groupedData[perm.PermissionGroupName]) {
+                groupedData[perm.PermissionGroupName] = [];
+            }
+            groupedData[perm.PermissionGroupName].push(perm);
+        });
+
+        let html = '';
+        for (const [groupName, permissions] of Object.entries(groupedData)) {
+            let permissionsHtml = '';
+
+            permissions.forEach(perm => {
+                const isChecked = perm.HasPermission ? 'checked' : '';
+                permissionsHtml += `
+                    <div class="permission-item" data-permission-id="${perm.Id}">
+                        <input type="checkbox"
+                               class="permission-checkbox custom-checkbox"
+                               data-id="${perm.Id}"
+                               id="perm_${perm.Id}"
+                               ${isChecked} />
+                        <label for="perm_${perm.Id}" class="permission-name">${perm.PermissionName}</label>
+                    </div>`;
+            });
+
+            const isOpenClass = window.currentSearch ? 'is-open' : '';
+            const displayStyle = window.currentSearch ? 'style="display: grid;"' : 'style="display: none;"';
+
+            html += `
+                <div class="tree-group ${isOpenClass}" data-group="${groupName}">
+                    <div class="tree-group-header">
+                        <input type="checkbox" class="group-checkbox custom-checkbox" />
+                        <span class="toggle-icon"><i class="fa-solid fa-chevron-left" style="font-size: 0.7rem;"></i></span>
+                        <span class="group-name">${groupName}</span>
+                        <span class="group-badge"><span class="checked-count">0</span> / ${permissions.length}</span>
+                    </div>
+                    <div class="tree-group-body" ${displayStyle}>
+                        ${permissionsHtml}
+                    </div>
+                </div>`;
+        }
+
+        $('#permissionsTree').html(html);
+
+        $('.tree-group').each(function () {
+            updateGroupState($(this));
+        });
+    };
+
+    $(document).ready(function () {
+        $('#userDropdown').off('change').on('change', function () {
+            $('#current-user-id').val($(this).val());
+            window.paginationSearch(1);
+        });
+    });
+</script>
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+    var isRtl = $('html').attr('dir') === 'rtl' || currentLang === 'ar';
+
+    var permissionsMessages = {
+        ar: {
+            selectUserFirst: 'الرجاء اختيار مستخدم أولاً',
+            errorSaving: 'حدث خطأ أثناء حفظ الصلاحيات',
+            saveSuccess: 'تم حفظ جميع الصلاحيات بنجاح',
+            ok: 'موافق',
+            saving: 'جاري الحفظ...',
+            pleaseWait: 'يرجى الانتظار لحين الانتهاء',
+            loadingPermissions: 'جاري تحميل صلاحيات المستخدم...',
+            loadError: 'حدث خطأ أثناء تحميل صلاحيات هذا المستخدم.',
+            expandAll: 'إظهار الكل',
+            collapseAll: 'إخفاء الكل'
+        },
+        en: {
+            selectUserFirst: 'Please select a user first',
+            errorSaving: 'An error occurred while saving permissions',
+            saveSuccess: 'All permissions saved successfully',
+            ok: 'OK',
+            saving: 'Saving...',
+            pleaseWait: 'Please wait while saving',
+            loadingPermissions: 'Loading user permissions...',
+            loadError: 'An error occurred while loading this user\'s permissions.',
+            expandAll: 'Show All',
+            collapseAll: 'Collapse All'
+        }
+    };
+
+    function getPermissionsMessage(key) {
+        return permissionsMessages[currentLang][key] || permissionsMessages['ar'][key];
+    }
+
+    function showError(message) {
+        Swal.fire({
+            text: message || getPermissionsMessage('errorSaving'),
+            icon: 'error',
+            iconColor: '#2c5282',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#2c5282'
+        });
+    }
+
+    function showSuccess(message) {
+        Swal.fire({
+            text: message || getPermissionsMessage('saveSuccess'),
+            icon: 'success',
+            iconColor: '#2c5282',
+            showConfirmButton: false,
+            timer: 1500
+        });
+    }
+
+    function savePermissions(userId, permissionsArray) {
+        return $.ajax({
+            url: '/Users/AssignPermissions',
+            type: 'POST',
+            data: JSON.stringify({
+                userId: userId,
+                dto: permissionsArray
+            }),
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'json'
+        });
+    }
+
+    function updateGroupState($group) {
+        const $groupCheckbox = $group.find('.group-checkbox');
+        const $checkboxes = $group.find('.permission-checkbox');
+        const total = $checkboxes.length;
+        const checkedCount = $checkboxes.filter(':checked').length;
+
+        $group.find('.checked-count').text(checkedCount);
+
+        if (checkedCount === 0) {
+            $groupCheckbox.prop('checked', false);
+            $groupCheckbox.prop('indeterminate', false);
+        } else if (checkedCount === total) {
+            $groupCheckbox.prop('checked', true);
+            $groupCheckbox.prop('indeterminate', false);
+        } else {
+            $groupCheckbox.prop('indeterminate', true);
+            $groupCheckbox.prop('checked', false);
+        }
+    }
+
+    function applyGroupSelection($group, isChecked) {
+        const $checkboxes = $group.find('.permission-checkbox');
+        $checkboxes.prop('checked', isChecked);
+        updateGroupState($group);
+    }
+
+    function toggleAllGroups() {
+        const $btn = $('#toggleAllGroupsBtn');
+        const currentStatus = $btn.attr('data-status');
+
+        if (currentStatus === 'expanded') {
+            $('.tree-group').removeClass('is-open');
+            $('.tree-group-body').slideUp(250);
+            $btn.attr('data-status', 'collapsed');
+            $btn.find('span').text(getPermissionsMessage('expandAll'));
+            $btn.find('i').attr('class', 'fa-solid fa-folder-open');
+        } else {
+            $('.tree-group').addClass('is-open');
+            $('.tree-group-body').slideDown(250);
+            $btn.attr('data-status', 'expanded');
+            $btn.find('span').text(getPermissionsMessage('collapseAll'));
+            $btn.find('i').attr('class', 'fa-solid fa-folder');
+        }
+    }
+
+    function checkAllPermissions() {
+        $('.permission-checkbox').prop('checked', true);
+        $('.tree-group').each(function() {
+            updateGroupState($(this));
+        });
+    }
+
+    function uncheckAllPermissions() {
+        $('.permission-checkbox').prop('checked', false);
+        $('.tree-group').each(function() {
+            updateGroupState($(this));
+        });
+    }
+
+    function bindSaveAllButton() {
+        $('#savePermissionsBtn').off('click').on('click', function () {
+            const userId = $('#userDropdown').val();
+
+            if (!userId) {
+                showError(getPermissionsMessage('selectUserFirst'));
+                return;
+            }
+
+            const permissionsToSave = [];
+            $('.permission-checkbox').each(function () {
+                permissionsToSave.push({
+                    PermissionId: $(this).data('id'),
+                    HasPermission: $(this).is(':checked')
+                });
+            });
+
+            const $btn = $(this);
+            const originalHtml = $btn.html();
+
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            savePermissions(userId, permissionsToSave)
+                .done(function () {
+                    loadingSwal.close();
+                    showSuccess(getPermissionsMessage('saveSuccess'));
+                })
+                .fail(function () {
+                    loadingSwal.close();
+                    showError(getPermissionsMessage('errorSaving'));
+                })
+                .always(function () {
+                    $btn.prop('disabled', false).html(originalHtml);
+                });
+        });
+    }
+
+    $(document).ready(function() {
+        $('.tree-group').each(function() {
+            updateGroupState($(this));
+        });
+
+        $(document).on('change', '.group-checkbox', function(e) {
+            e.stopPropagation();
+            const $group = $(this).closest('.tree-group');
+            const isChecked = $(this).is(':checked');
+            applyGroupSelection($group, isChecked);
+        });
+
+        $(document).on('change', '.permission-checkbox', function () {
+            const $group = $(this).closest('.tree-group');
+            updateGroupState($group);
+        });
+
+        $('#toggleAllGroupsBtn').on('click', toggleAllGroups);
+        $('#checkAllBtn').on('click', checkAllPermissions);
+        $('#uncheckAllBtn').on('click', uncheckAllPermissions);
+        bindSaveAllButton();
+
+        $(document).on('change', '#userDropdown', function () {
+            const selectedUserId = $(this).val();
+            if (!selectedUserId) return;
+
+            $('#permissionsTree').html('<div class="text-center p-5"><i class="fa-solid fa-spinner fa-spin fa-2x" style="color: var(--primary-color);"></i><p class="mt-2">' + getPermissionsMessage('loadingPermissions') + '</p></div>');
+
+            $.ajax({
+                url: '@Url.Action("GetAllUserPermmissions", "Users")',
+                type: 'GET',
+                data: {
+                    pageIndex: 1,
+                    pageSize: 1000,
+                    userId: selectedUserId
+                },
+                success: function (htmlResponse) {
+                    const newTree = $(htmlResponse).find('#permissionsTree').html();
+                    $('#permissionsTree').html(newTree);
+                    $('#current-user-id').val(selectedUserId);
+
+                    $('.tree-group').each(function () {
+                        updateGroupState($(this));
+                    });
+                },
+                error: function () {
+                    $('#permissionsTree').html('<div class="alert alert-danger text-center">' + getPermissionsMessage('loadError') + '</div>');
+                }
+            });
+        });
+    });
+
+    $(document).on('click', '.tree-group-header', function(e) {
+        if ($(e.target).is('.group-checkbox')) return;
+        const $group = $(this).closest('.tree-group');
+        const $body = $group.find('.tree-group-body');
+
+        if ($group.hasClass('is-open')) {
+            $group.removeClass('is-open');
+            $body.slideUp(250);
+        } else {
+            $group.addClass('is-open');
+            $body.slideDown(250);
+        }
+    });
+
+    $(document).ready(function () {
+    $('#userDropdown').select2({
+        placeholder: '@Messages.SelectUser',
+        width: '100%',
+        dir: $('html').attr('dir') || 'rtl',
+        allowClear: false,
+        dropdownParent: $('.select-box-wrapper')
+    });
+
+    $('#userDropdown').on('select2:open', function () {
+        setTimeout(function () {
+            $('.select2-container--open .select2-search__field')
+                .attr('placeholder', '@Messages.SearchDropdown')
+                .focus();
+        }, 0);
+    });
+});
+
+</script>

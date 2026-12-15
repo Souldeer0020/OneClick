@@ -1,0 +1,88 @@
+﻿@model OneClickBusiness.DTOS.PartnerTrxDTO
+@using OneClickBusiness.Resources;
+
+<style>
+    select, input, textarea {
+        text-align: center !important;
+        color: #334155 !important;
+        font-size: 13px !important;
+        background-color: white !important;
+        border: 1px solid #DDD !important;
+    }
+    label {
+        color: #334155;
+        font-size: 13px;
+    }
+</style>
+
+<form id="partnerTrxForm" autocomplete="off" class="needs-validation" novalidate>
+    @Html.HiddenFor(m => m.PartnerId, new { id = "trxPartnerId" })
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label for="trxType" class="form-label fw-bold mb-1">
+                @Messages.TransactionType <span class="text-danger">*</span>
+            </label>
+            <select id="trxType" name="TrxType" class="form-select" required>
+                <option value="1" @(Model.TrxType == 1 ? "selected" : "")>@Messages.CapitalDeposit</option>
+                <option value="2" @(Model.TrxType == 2 ? "selected" : "")>@Messages.PartnerWithdrawal</option>
+                <option value="3" @(Model.TrxType == 3 ? "selected" : "")>@Messages.DividendDistribution</option>
+            </select>
+        </div>
+
+        <div class="col-md-6">
+            <label for="trxDate" class="form-label fw-bold mb-1">
+                @Messages.Date <span class="text-danger">*</span>
+            </label>
+            <input type="date"
+                   id="trxDate"
+                   name="TrxDate"
+                   class="form-control text-center"
+                   required
+                   value="@(Model.TrxDate != default(DateTime) ? Model.TrxDate.ToString("yyyy-MM-dd") : DateTime.Now.ToString("yyyy-MM-dd"))" />
+        </div>
+
+        <div class="col-md-6">
+            <label for="trxAmount" class="form-label fw-bold mb-1">
+                @Messages.Amount <span class="text-danger">*</span>
+            </label>
+            <input type="number"
+                   step="0.01"
+                   min="0.01"
+                   id="trxAmount"
+                   name="Amount"
+                   class="form-control fw-bold text-center text-primary"
+                   required
+                   value="@(Model.Amount > 0 ? Model.Amount.ToString("G29") : "")"
+                   placeholder="0.00" />
+        </div>
+
+        <div class="col-md-6">
+            <label for="trxSafeId" class="form-label fw-bold mb-1">
+                @Messages.Safe
+            </label>
+            <select id="trxSafeId" name="SafeId" class="form-select">
+                <option value="">-- @Messages.NoEffectOnSafe --</option>
+                @if (ViewBag.Safes is SelectList safesList)
+                {
+                    foreach (var s in safesList)
+                    {
+                        <option value="@s.Value">@s.Text</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <!-- ملاحظات -->
+        <div class="col-12">
+            <label for="trxNotes" class="form-label fw-bold mb-1">
+                @Messages.dataNotes
+            </label>
+            <textarea id="trxNotes"
+                      name="Notes"
+                      class="form-control"
+                      rows="1"
+                      placeholder="@Messages.TransactionDescription...">@Model.Notes</textarea>
+        </div>
+    </div>
+</form>

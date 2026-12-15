@@ -1,0 +1,459 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model AdditionVM
+
+@{
+    var parentIdsList = ViewBag.ParentIds as List<string> ?? new List<string>();
+    var parentIdsStr = string.Join(",", parentIdsList);
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+}
+
+<style>
+    .swal2-container {
+        z-index: 999999 !important;
+    }
+    .table-scroll-wrapper {
+        max-height: 165px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+        .table-scroll-wrapper thead th {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            background: #3763b7;
+            color: white;
+        }
+</style>
+
+<form id="additionForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+    <input type="hidden" id="preloadedParentIds" value="@parentIdsStr" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.AdditionName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Name" value="@(Model?.Name ?? "")" placeholder="@Messages.EnterAdditionName" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.SellingPrice</label>
+        <input type="number" style="border-color: #86b7fe; text-align: center; width: 100% !important;" class="form-control w-100-important" name="Price" value="@(Model?.Price ?? 0)" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.UnitType</label>
+        <div class="d-flex gap-4 align-items-center">
+            <div class="form-check m-0">
+                <input type="radio" class="form-check-input" id="mainUnit" name="IsBasic" value="true"
+                       onclick="toggleParentFields();"
+                       @((Model == null || Model.IsBasic) ? "checked" : "") />
+                <label class="form-check-label" for="mainUnit" style="color:black;">@Messages.Basic</label>
+            </div>
+            <div class="form-check m-0">
+                <input type="radio" class="form-check-input" id="subUnit" name="IsBasic" value="false"
+                       onclick="toggleParentFields();"
+                       @((Model != null && !Model.IsBasic) ? "checked" : "") />
+                <label class="form-check-label" for="subUnit" style="color:black;">@Messages.Branch</label>
+            </div>
+        </div>
+    </div>
+
+    <div id="parentFields" style="display: @(Model != null && Model.IsBasic == true ? "none" : "block");">
+        <div class="mb-4">
+            <div class="row align-items-end g-2">
+                <div class="col-md-9">
+                    <div class="mb-3">
+                        <label class="form-label" style="color:black; font-weight: 600;">@Messages.SubAdditions</label>
+                        <select class="form-control text-center shadow-sm" id="additionsSelect"
+                                style="background: white; border-color: #ced4da; height: 34px; border-radius: 0px; " >
+                            <option value="" selected disabled hidden>@Messages.SelectAddition</option>
+                            @if (ViewBag.AllAdditions != null)
+                            {
+                                foreach (var addition in ViewBag.AllAdditions)
+                                {
+                                    <option value="@addition.Id" data-name="@addition.Name">@addition.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <button type="button" class="btn w-100 shadow-sm" onclick="addToListBox()"
+                                style="background: #3763b7; color: white; height: 34px; border-radius: 0px; ">
+                            <i class="fas fa-plus-circle me-1"></i> @Messages.Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3" style=" margin-top: -10px;">
+                <div class="border rounded shadow-sm" style="position: relative; background: white; border-color: #e9ecef !important; min-height: 100px;">
+                    <div class="table-scroll-wrapper">
+                        <table class="table table-hover table-borderless mb-0" id="additionsTable" style="border-collapse: separate; border-spacing: 0;">
+                            <thead style="background: #3763b7; color: white;">
+                                <tr>
+                                    <th style="width: 70px; text-align: center; padding: 2px;">#</th>
+                                    <th style="text-align: center; padding: 2px;">@Messages.AdditionName</th>
+                                    <th style="width: 100px; text-align: center; padding: 2px;">@Messages.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="additionsTableBody" style="border: 1px solid #e9ecef;">
+                                @{
+                                    var counter = 1;
+                                    if (ViewBag.ParentNames != null)
+                                    {
+                                        foreach (var name in (List<string>)ViewBag.ParentNames)
+                                        {
+                                            <tr data-id="@counter" style="border-bottom: 1px solid #f8f9fa; transition: all 0.2s;">
+                                                <td style="text-align: center; vertical-align: middle; padding: 2px; font-weight: 500; color: #495057; background-color: #f8f9fa;">@counter</td>
+                                                <td style="text-align: center; vertical-align: middle; padding: 2px; font-size: 15px;">
+                                                    @name
+                                                </td>
+                                                <td style="text-align: center; vertical-align: middle; padding: 2px;">
+                                                    <button type="button" class="btn btn-outline-danger btn-sm shadow-sm"
+                                                            onclick="removeListItem(@counter)"
+                                                            style="border-radius: 4px; padding: 5px 10px; border-width: 1px;">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            counter++;
+                                        }
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="emptyListMessage" class="text-center py-5"
+                         style="
+                                position: absolute;
+                                top: 31px;
+                                left: 0;
+                                right: 0;
+                                bottom: 0;
+                                z-index: 2;
+                                display: @(ViewBag.ParentNames != null && ((List<string>)ViewBag.ParentNames).Count > 0 ? "none" : "flex");
+                                align-items: center;
+                                justify-content: center;
+                                flex-direction: column;
+                                background: white;
+                                pointer-events: none;
+                             ">
+                        <div class="mb-3">
+                            <i class="fas fa-clipboard-list fa-3x text-light" style="color: #e9ecef !important;"></i>
+                        </div>
+                        <h6 class="text-muted mb-2" style="font-weight: 500;">@Messages.NoAdditionsAdded</h6>
+                    </div>
+                </div>
+
+                <input type="hidden" id="addtionIdsHidden" name="AddtionIds" />
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+    var additionFormMessages = {
+        ar: {
+            alreadyAdded: 'هذه الإضافة مضاف بالفعل!',
+            selectFirst: 'يرجى اختيار إضافة أولاً',
+            noItems: 'لا توجد أقسام مضافة للمسح',
+            additionAdded: 'تمت الإضافة بنجاح',
+            listCleared: 'تم مسح القائمة بنجاح'
+        },
+        en: {
+            alreadyAdded: 'This Addition is already added!',
+            selectFirst: 'Please select an Addition first',
+            noItems: 'No items to clear',
+            additionAdded: 'Item added successfully',
+            listCleared: 'List cleared successfully'
+        }
+    };
+
+    function getAdditionFormMessage(key) {
+        return additionFormMessages[currentLang][key] || additionFormMessages['ar'][key];
+    }
+
+    function toggleParentFields() {
+        const checkedRadio = document.querySelector('input[name="IsBasic"]:checked');
+        const isMainUnit = checkedRadio?.value === 'true';
+        const parentFields = document.getElementById('parentFields');
+
+        if (parentFields) {
+            parentFields.style.display = isMainUnit ? 'none' : 'block';
+        }
+
+        if (isMainUnit) {
+            window.selectedIds = [];
+            window.selectedNames = [];
+            window.counter = 1;
+
+            const tableBody = document.getElementById('additionsTableBody');
+            const hiddenInput = document.getElementById('addtionIdsHidden');
+            const emptyMessage = document.getElementById('emptyListMessage');
+
+            if (tableBody) tableBody.innerHTML = '';
+            if (hiddenInput) hiddenInput.value = '[]';
+            if (emptyMessage) emptyMessage.style.display = 'flex';
+        }
+    }
+    window.refreshAdditionsDropdown = function () {
+    const currentId = $('input[name="Id"]').val() || '';
+    const $select = $('#additionsSelect');
+
+    $.get('/Additions/GetAdditionsDropdown', { excludeId: currentId })
+        .done(function (data) {
+            $select.empty();
+            $select.append('<option value="" selected disabled hidden>' + ('@Messages.SelectAddition' || 'اختر إضافة') + '</option>');
+
+            if (data && data.length > 0) {
+                data.forEach(function (item) {
+                    // إذا لم تكن مضافة مسبقاً في القائمة المحددة
+                    $select.append(`<option value="${item.Id}" data-name="${item.Name}">${item.Name}</option>`);
+                });
+            }
+        })
+        .fail(function (xhr) {
+            console.error('Error refreshing additions dropdown:', xhr);
+        });
+};
+    document.addEventListener('DOMContentLoaded', function () {
+
+        document.querySelectorAll('input[name="IsBasic"]').forEach(function (radio) {
+            radio.addEventListener('change', toggleParentFields);
+        });
+
+        setTimeout(function () {
+            toggleParentFields();
+        }, 150);
+    });
+</script>
+
+<script>
+    window.selectedNames = [];
+    window.selectedIds = [];
+    window.counter = 1;
+
+    window.initializeListBox = function () {
+
+        window.selectedNames = [];
+        window.selectedIds = [];
+        window.counter = 1;
+
+        const preloadedInput = document.getElementById('preloadedParentIds');
+
+        if (preloadedInput && preloadedInput.value) {
+            const preloadedIds = preloadedInput.value.split(',').map(id => id.trim()).filter(id => id);
+            if (preloadedIds.length > 0) {
+                window.selectedIds = preloadedIds;
+            }
+        }
+
+        const tableBody = document.getElementById('additionsTableBody');
+        if (tableBody && tableBody.children.length > 0) {
+            const rows = tableBody.querySelectorAll('tr');
+            rows.forEach((row, index) => {
+                const deleteButton = row.querySelector('button');
+                if (deleteButton) {
+                    deleteButton.setAttribute('onclick', `removeListItem(${index + 1})`);
+                }
+            });
+            window.counter = rows.length + 1;
+        }
+
+        const hiddenInput = document.getElementById('addtionIdsHidden');
+        if (hiddenInput) {
+            hiddenInput.value = JSON.stringify(window.selectedIds);
+        }
+    };
+
+    function generateId() {
+        return 'ps_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+    }
+
+    function addToListBox() {
+        const select = document.getElementById('additionsSelect');
+        const tableBody = document.getElementById('additionsTableBody');
+        const emptyMessage = document.getElementById('emptyListMessage');
+        const hiddenInput = document.getElementById('addtionIdsHidden');
+
+        if (select && select.value && select.selectedIndex > 0) {
+            const selectedOption = select.options[select.selectedIndex];
+            const id = selectedOption.value;
+            const name = selectedOption.getAttribute('data-name') || selectedOption.text;
+
+            if (window.selectedIds.includes(id)) {
+                Swal.fire({
+                    text: getAdditionFormMessage('alreadyAdded'),
+                    icon: 'warning',
+                    iconColor: '#2c5282',
+                    timer: 1000,
+                    showConfirmButton: false,
+                    customClass: {
+                        popup: 'swal-on-top'
+                    }
+                });
+                return;
+            }
+
+            window.selectedIds.push(id);
+            window.selectedNames.push(name);
+
+            emptyMessage.style.display = 'none';
+
+            const newRow = document.createElement('tr');
+            newRow.setAttribute('data-id', window.counter);
+            newRow.style.cssText = 'border-bottom: 1px solid #f8f9fa; transition: all 0.2s;';
+            newRow.innerHTML = `
+                <td style="text-align: center; vertical-align: middle; padding: 12px; font-weight: 500; color: #495057; background-color: #f8f9fa;">${window.counter}</td>
+                <td style="vertical-align: middle; padding: 12px; font-size: 15px;">
+                   ${escapeHtml(name)}
+                </td>
+                <td style="text-align: center; vertical-align: middle; padding: 12px;">
+                    <button type="button" class="btn btn-outline-danger btn-sm shadow-sm"
+                            onclick="removeListItem(${window.counter})">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </td>
+            `;
+
+            newRow.style.opacity = '0';
+            newRow.style.transform = 'translateY(-10px)';
+            tableBody.appendChild(newRow);
+
+            setTimeout(() => {
+                newRow.style.transition = 'all 0.3s ease';
+                newRow.style.opacity = '1';
+                newRow.style.transform = 'translateY(0)';
+            }, 10);
+
+            window.counter++;
+
+            hiddenInput.value = JSON.stringify(window.selectedIds);
+
+
+            select.selectedIndex = 0;
+        } else {
+            Swal.fire({
+                text: getAdditionFormMessage('selectFirst'),
+                icon: 'warning',
+                iconColor: '#2c5282',
+                timer: 1000,
+                showConfirmButton: false,
+                customClass: {
+                    popup: 'swal-on-top'
+                }
+            });
+        }
+    }
+
+    function removeListItem(itemIndex) {
+        const row = document.querySelector(`tr[data-id="${itemIndex}"]`);
+        if (row) {
+            const rowIndex = parseInt(itemIndex) - 1;
+
+            if (rowIndex < 0 || rowIndex >= window.selectedIds.length) return;
+
+            row.style.transition = 'all 0.3s ease';
+            row.style.opacity = '0';
+            row.style.transform = 'translateX(-20px)';
+
+            setTimeout(() => {
+                window.selectedIds.splice(rowIndex, 1);
+                window.selectedNames.splice(rowIndex, 1);
+
+                row.remove();
+
+                updateRowNumbers();
+
+                const hiddenInput = document.getElementById('addtionIdsHidden');
+                if (hiddenInput) {
+                    hiddenInput.value = JSON.stringify(window.selectedIds);
+                    console.log('🔄 Updated hidden input:', hiddenInput.value);
+                }
+
+
+                if (window.selectedIds.length === 0) {
+                    document.getElementById('emptyListMessage').style.display = 'flex';
+                }
+            }, 300);
+        }
+    }
+
+    function updateRowNumbers() {
+        const rows = document.querySelectorAll('#additionsTableBody tr');
+        window.counter = 1;
+
+        rows.forEach((row) => {
+            row.setAttribute('data-id', window.counter);
+
+            const numberCell = row.querySelector('td:first-child');
+            if (numberCell) {
+                numberCell.textContent = window.counter;
+                numberCell.style.backgroundColor = window.counter % 2 === 0 ? '#f8f9fa' : '#ffffff';
+            }
+
+            const deleteButton = row.querySelector('button');
+            if (deleteButton) {
+                deleteButton.setAttribute('onclick', `removeListItem(${window.counter})`);
+            }
+
+            window.counter++;
+        });
+    }
+
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/[&<>]/g, function (m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        setTimeout(() => {
+            window.initializeListBox();
+        }, 100);
+
+        const tableBody = document.getElementById('additionsTableBody');
+        if (tableBody) {
+            tableBody.addEventListener('mouseover', function (e) {
+                if (e.target.closest('tr')) {
+                    const row = e.target.closest('tr');
+                    if (!row.classList.contains('table-active')) {
+                        row.style.backgroundColor = '#f8fdf9';
+                        row.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+                    }
+                }
+            });
+
+            tableBody.addEventListener('mouseout', function (e) {
+                if (e.target.closest('tr')) {
+                    const row = e.target.closest('tr');
+                    if (!row.classList.contains('table-active')) {
+                        row.style.backgroundColor = '';
+                        row.style.boxShadow = '';
+                    }
+                }
+            });
+        }
+
+        const selectElement = document.getElementById('additionsSelect');
+        if (selectElement) {
+            selectElement.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addToListBox();
+                }
+            });
+        }
+    });
+</script>

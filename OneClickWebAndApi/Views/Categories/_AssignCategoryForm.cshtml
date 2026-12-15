@@ -1,0 +1,21 @@
+﻿@using OneClickBusiness.VM
+@model CategoryVM
+
+<form id="unitForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">الأقسام</label>
+        @Html.DropDownListFor(
+            m => m.MenuId,
+            new SelectList((List<DropDownVM<string>>)ViewBag.ParentCategory, "Id", "Name", Model?.MenuId),
+            "-- اختر القائمة --",
+            new { @class = "form-control", style = "border-color: #86b7fe;" }
+        )
+    </div>
+</form>
+
+<div class="modal-footer">
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+    <button type="submit" form="unitForm" class="btn btn-primary">حفظ</button>
+</div>

@@ -1,0 +1,523 @@
+@using OneClickBusiness.Resources;
+@{
+    ViewBag.Title = Messages.TechnicalSupportCenter + " | " + Messages.CompanyShortName;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentLang = Request.Cookies["lang"]?.Value == "en" ? "en" : "ar";
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+}
+
+<style>
+    .contact-us-page {
+        width: 100%;
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 12px 10px 24px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        font-family: 'Calibri', 'Cairo';
+        box-sizing: border-box;
+    }
+
+    /* Hero Section */
+    .contact-hero {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #1e40af 100%);
+        border-radius: 5px;
+        padding: 15px 24px;
+        text-align: center;
+        color: #ffffff;
+        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.22);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .contact-hero h1 {
+        font-size: 20px;
+        margin: 0 0 12px 0;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+        color: #ffffff;
+    }
+
+    .contact-hero p {
+        font-size: 16px;
+        max-width: 650px;
+        margin: 0 auto;
+        line-height: 1.6;
+        opacity: 0.92;
+        color: #f1f5f9;
+    }
+
+    /* Cards Grid */
+    .contact-cards-wrapper {
+        width: 100%;
+    }
+
+    .contact-info-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+        align-items: stretch;
+    }
+
+    .info-card {
+        background: #ffffff;
+        border-radius: 5px;
+        padding: 10px 25px;
+        display: flex;
+        align-items: center;
+    }
+
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1);
+        border-color: #93c5fd;
+    }
+
+    .info-icon {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: #ffffff;
+        margin-bottom: 18px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+        flex-shrink: 0;
+    }
+
+    .icon-phone {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    .icon-email {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+
+    .icon-time {
+        background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    }
+
+    .info-text {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        justify-content: space-between;
+    }
+
+    .info-text h3 {
+        font-size: 19px;
+        color: #1e293b;
+        margin: 0 0 12px 0;
+        font-weight: 700;
+    }
+
+    .info-badge {
+        color: #1e293b;
+        font-size: 16px;
+        font-weight: 600;
+        background: #f1f5f9;
+        padding: 8px 16px;
+        border-radius: 5px;
+        display: inline-flex;
+        align-items: center;
+        gap:5px;
+    }
+
+    a.info-badge-link {
+        cursor: pointer;
+        border: 1px solid transparent;
+    }
+
+    a.info-badge-link:hover {
+        background: #e0f2fe;
+        color: #0284c7;
+        border-color: #bae6fd;
+        transform: scale(1.02);
+    }
+
+    /* Footer Styles */
+        .dashboard-footer {
+        background: #ffffff;
+        border-radius: 5px;
+        padding: 13px 18px;
+        display: flex;
+        align-items: center;
+    }
+
+    .footer-company-info {
+        flex: 1;
+        min-width: 220px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .company-title {
+        margin: 0;
+        color: #334155;
+        font-weight: 700;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .company-phone {
+        color: #64748b;
+        font-size: 13.5px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .footer-copyright {
+        flex: 1;
+        min-width: 220px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .copyright-text {
+        margin: 0;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #64748b;
+    }
+
+    .system-version {
+        font-size: 12px;
+        color: #94a3b8;
+    }
+
+    .footer-social-links {
+        flex: 1;
+        min-width: 200px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .social-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        transition: all 0.25s ease;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    .social-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+        color: #ffffff;
+    }
+
+    .btn-facebook { background: linear-gradient(135deg, #1877F2, #0d5cbf); }
+    .btn-whatsapp { background: linear-gradient(135deg, #25D366, #1da851); }
+    .btn-youtube  { background: linear-gradient(135deg, #FF0000, #cc0000); }
+    .btn-tiktok   { background: #000000; }
+
+    @@media (min-width: 769px) and (max-width: 1024.98px), screen and (max-device-width: 1024px) {
+        .contact-us-page {
+            padding: 10px 8px 20px 8px;
+            gap: 18px;
+        }
+
+        .contact-hero {
+            padding: 24px 20px;
+        }
+
+        .contact-hero h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .contact-hero p {
+            font-size: 14.5px;
+            max-width: 580px;
+        }
+
+        .contact-info-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .info-card {
+            padding: 20px 12px;
+        }
+
+        .info-icon {
+            width: 56px;
+            height: 56px;
+            font-size: 24px;
+            margin-bottom: 14px;
+        }
+
+        .info-text h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .info-badge {
+            font-size: 13.5px;
+            padding: 6px 10px;
+        }
+
+        .dashboard-footer {
+            padding: 16px 20px;
+            gap: 14px;
+        }
+
+        .company-title {
+            font-size: 14px;
+        }
+
+        .copyright-text {
+            font-size: 13px;
+        }
+
+        .social-btn {
+            width: 36px;
+            height: 36px;
+            font-size: 15px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .contact-us-page {
+            width: 90%;
+            padding: 8px 4px 18px 4px;
+            gap: 16px;
+        }
+
+        .contact-hero {
+            padding: 22px 16px;
+        }
+
+        .contact-hero h1 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .contact-hero p {
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .contact-info-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .info-card {
+            padding: 18px 16px;
+            flex-direction: row;
+            gap: 16px;
+        }
+
+        .info-icon {
+            width: 54px;
+            height: 54px;
+            font-size: 22px;
+            margin-bottom: 0;
+            flex-shrink: 0;
+        }
+
+        .info-text {
+            align-items: flex-start;
+            text-align: start;
+        }
+
+        .info-text h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .info-badge {
+            font-size: 14px;
+            padding: 6px 14px;
+        }
+
+        .dashboard-footer {
+            flex-direction: column;
+            text-align: center;
+            padding: 18px 14px;
+            gap: 14px;
+            border-radius: 16px;
+        }
+
+        .footer-company-info {
+            align-items: center;
+            text-align: center;
+            width: 100%;
+        }
+
+        .company-title {
+            justify-content: center;
+            font-size: 14.5px;
+        }
+
+        .company-phone {
+            justify-content: center;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            width: 100%;
+        }
+
+        .footer-social-links {
+            justify-content: center;
+            width: 100%;
+            gap: 10px;
+        }
+
+        .social-btn {
+            width: 42px;
+            height: 42px;
+            font-size: 18px;
+            border-radius: 12px;
+        }
+    }
+
+        @@media (max-width: 420px) {
+            .contact-hero {
+                padding: 18px 12px;
+            }
+
+                .contact-hero h1 {
+                    font-size: 19px;
+                }
+
+                .contact-hero p {
+                    font-size: 13px;
+                }
+
+            .info-card {
+                padding: 14px 12px;
+                gap: 12px;
+            }
+
+            .info-icon {
+                width: 46px;
+                height: 46px;
+                font-size: 19px;
+            }
+
+            .info-text h3 {
+                font-size: 15px;
+            }
+
+            .info-badge {
+                font-size: 13px;
+                padding: 5px 10px;
+                gap: 5px;
+            }
+
+            .social-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+        }
+</style>
+
+<div class="contact-us-page">
+    <div class="contact-hero">
+        <h1>@Messages.TechnicalSupportCenter</h1>
+        <p>@Messages.SupportHeroText</p>
+    </div>
+
+    <div class="contact-cards-wrapper">
+        <div class="contact-info-grid">
+            <div class="info-card">
+                <div class="info-icon icon-phone">
+                    <i class="fa fa-headset" aria-hidden="true"></i>
+                </div>
+                <div class="info-text">
+                    <h3>@Messages.SupportPhoneNumber</h3>
+                    <a href="tel:@Messages.CompanyPhone" class="info-badge info-badge-link" title="اتصال بالدعم الفني">
+                        <i class="fa fa-phone-alt" aria-hidden="true"></i>
+                        <span>@Messages.CompanyPhone</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon icon-email">
+                    <i class="fa fa-envelope" aria-hidden="true"></i>
+                </div>
+                <div class="info-text">
+                    <h3>@Messages.EmailAddress</h3>
+                    <a href="mailto:@Messages.SupportEmail" class="info-badge info-badge-link" title="إرسال بريد إلكتروني">
+                        <i class="fa fa-envelope" aria-hidden="true"></i>
+                        <span>@Messages.SupportEmail</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon icon-time">
+                    <i class="fa fa-clock" aria-hidden="true"></i>
+                </div>
+                <div class="info-text">
+                    <h3>@Messages.WorkingHours</h3>
+                    <div class="info-badge" title="مواعيد العمل">
+                        <i class="fa fa-business-time" aria-hidden="true"></i>
+                        <span>@Messages.WorkingHoursDetails</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="dashboard-footer">
+        <div class="footer-company-info">
+            <h6 class="company-title">
+                <i class="fa fa-user-edit" aria-hidden="true"></i>
+                <span>@Messages.CompanyNameFull</span>
+            </h6>
+            <div class="company-phone">
+                <i class="fa fa-phone-alt" aria-hidden="true"></i>
+                <span dir="ltr">@Messages.CompanyPhone</span>
+            </div>
+        </div>
+
+        <div class="footer-copyright">
+            <p class="copyright-text">
+                © @DateTime.Now.Year @Messages.AllRightsReserved | @Messages.CompanyShortName
+            </p>
+            <span class="system-version">@Messages.SystemVersion</span>
+        </div>
+
+        <div class="footer-social-links">
+            <a href="https://www.facebook.com/Zahran4it?locale=ar_AR" class="social-btn btn-facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
+                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="@("https://youtube.com/@zahran4ti?si=X5vEqXmjpEu61-0X")" class="social-btn btn-youtube" target="_blank" rel="noopener noreferrer" title="YouTube">
+                <i class="fab fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a href="https://wa.me/201063917687" class="social-btn btn-whatsapp" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            </a>
+            <a href="@("https://www.tiktok.com/@zahran4itsolutions?is_from_webapp=1&sender_device=pc")" class="social-btn btn-tiktok" target="_blank" rel="noopener noreferrer" title="TikTok">
+                <i class="fab fa-tiktok" aria-hidden="true"></i>
+            </a>
+        </div>
+    </footer>
+
+</div>

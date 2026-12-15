@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="1137f193f1b94d72a632bfa07cccf90a" Name="Diagram1">
+        <EntityTypeShape EntityType="OldModel.Addition" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OldModel.BankCheck" Width="1.5" PointX="18.75" PointY="175.25" />
+        <EntityTypeShape EntityType="OldModel.BankTrx" Width="1.5" PointX="15.75" PointY="179.125" />
+        <EntityTypeShape EntityType="OldModel.ClientAddress" Width="1.5" PointX="7.5" PointY="214.375" />
+        <EntityTypeShape EntityType="OldModel.ClientPhone" Width="1.5" PointX="7.5" PointY="202.25" />
+        <EntityTypeShape EntityType="OldModel.ClientsDiscount" Width="1.5" PointX="18.75" PointY="182.625" />
+        <EntityTypeShape EntityType="OldModel.Deleted_Rows" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OldModel.DeliveryAreaCost" Width="1.5" PointX="4.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OldModel.DeliveryManSession" Width="1.5" PointX="8.25" PointY="143.25" />
+        <EntityTypeShape EntityType="OldModel.EmailList" Width="1.5" PointX="0.75" PointY="5.75" />
+        <EntityTypeShape EntityType="OldModel.Get" Width="1.5" PointX="2.75" PointY="5.75" />
+        <EntityTypeShape EntityType="OldModel.ItemsMenu" Width="1.5" PointX="4.75" PointY="5.75" />
+        <EntityTypeShape EntityType="OldModel.Logo" Width="1.5" PointX="6.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OldModel.MortalDetail" Width="1.5" PointX="18" PointY="166.5" />
+        <EntityTypeShape EntityType="OldModel.Mortal" Width="1.5" PointX="10.5" PointY="173" />
+        <EntityTypeShape EntityType="OldModel.PermissionGroup" Width="1.5" PointX="5.25" PointY="133.5" />
+        <EntityTypeShape EntityType="OldModel.Permission" Width="1.5" PointX="7.5" PointY="133.5" />
+        <EntityTypeShape EntityType="OldModel.ProductAddition" Width="1.5" PointX="15" PointY="199.75" />
+        <EntityTypeShape EntityType="OldModel.ProductType" Width="1.5" PointX="6.75" PointY="4.75" />
+        <EntityTypeShape EntityType="OldModel.RoomDevice" Width="1.5" PointX="19.5" PointY="210.625" />
+        <EntityTypeShape EntityType="OldModel.Room" Width="1.5" PointX="17.25" PointY="210.875" />
+        <EntityTypeShape EntityType="OldModel.SendReport" Width="1.5" PointX="8.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OldModel.TablesCategory" Width="1.5" PointX="5.25" PointY="137.625" />
+        <EntityTypeShape EntityType="OldModel.tbl_admin" Width="1.5" PointX="8.75" PointY="5.75" />
+        <EntityTypeShape EntityType="OldModel.tbl_attendance" Width="1.5" PointX="10.5" PointY="184" />
+        <EntityTypeShape EntityType="OldModel.tbl_box_inout" Width="1.5" PointX="15.75" PointY="215.875" />
+        <EntityTypeShape EntityType="OldModel.tbl_branches" Width="1.5" PointX="3" PointY="136.625" />
+        <EntityTypeShape EntityType="OldModel.tbl_casher_sessions" Width="1.5" PointX="13.5" PointY="184.25" />
+        <EntityTypeShape EntityType="OldModel.tbl_cashier_machines" Width="1.5" PointX="5.25" PointY="205.125" />
+        <EntityTypeShape EntityType="OldModel.tbl_categories" Width="1.5" PointX="5.25" PointY="154.125" />
+        <EntityTypeShape EntityType="OldModel.tbl_CategoriesGroup" Width="1.5" PointX="5.25" PointY="161.25" />
+        <EntityTypeShape EntityType="OldModel.tbl_CategoriesGroupItem" Width="1.5" PointX="7.5" PointY="155.25" />
+        <EntityTypeShape EntityType="OldModel.tbl_CategoryPrinter" Width="1.5" PointX="7.5" PointY="169.125" />
+        <EntityTypeShape EntityType="OldModel.tbl_client_payments" Width="1.5" PointX="15.75" PointY="204.375" />
+        <EntityTypeShape EntityType="OldModel.tbl_clients" Width="1.5" PointX="5.25" PointY="196.625" />
+        <EntityTypeShape EntityType="OldModel.tbl_Company" Width="1.5" PointX="0.75" PointY="142.5" />
+        <EntityTypeShape EntityType="OldModel.tbl_component" Width="1.5" PointX="26.75" PointY="154.875" />
+        <EntityTypeShape EntityType="OldModel.tbl_ComponentCategories" Width="1.5" PointX="24.5" PointY="159.875" />
+        <EntityTypeShape EntityType="OldModel.tbl_constraint_types" Width="1.5" PointX="4.75" PointY="9.75" />
+        <EntityTypeShape EntityType="OldModel.tbl_deliverymen" Width="1.5" PointX="19.5" PointY="195.5" />
+        <EntityTypeShape EntityType="OldModel.tbl_employee_advences" Width="1.5" PointX="18.75" PointY="188.875" />
+        <EntityTypeShape EntityType="OldModel.tbl_employees" Width="1.5" PointX="5.25" PointY="142" />
+        <EntityTypeShape EntityType="OldModel.tbl_employees_consumption_details" Width="1.5" PointX="32" PointY="171.5" />
+        <EntityTypeShape EntityType="OldModel.tbl_employees_consumptions" Width="1.5" PointX="24.75" PointY="184.875" />
+        <EntityTypeShape EntityType="OldModel.tbl_employees_payments" Width="1.5" PointX="24.75" PointY="178.75" />
+        <EntityTypeShape EntityType="OldModel.tbl_expences" Width="1.5" PointX="18.75" PointY="203.75" />
+        <EntityTypeShape EntityType="OldModel.tbl_expences_sides" Width="1.5" PointX="16.5" PointY="195.625" />
+        <EntityTypeShape EntityType="OldModel.tbl_given_salaries" Width="1.5" PointX="26.75" PointY="171.5" />
+        <EntityTypeShape EntityType="OldModel.tbl_Inventory_adjustment" Width="1.5" PointX="13.5" PointY="170" />
+        <EntityTypeShape EntityType="OldModel.tbl_inventory_details" Width="1.5" PointX="18.75" PointY="161.125" />
+        <EntityTypeShape EntityType="OldModel.tbl_Log" Width="1.5" PointX="7.5" PointY="225.25" />
+        <EntityTypeShape EntityType="OldModel.tbl_manufactoring" Width="1.5" PointX="7.5" PointY="179.875" />
+        <EntityTypeShape EntityType="OldModel.tbl_manufactoring_produced_components" Width="1.5" PointX="15.75" PointY="173" />
+        <EntityTypeShape EntityType="OldModel.tbl_manufactoring_used_components" Width="1.5" PointX="12.75" PointY="178" />
+        <EntityTypeShape EntityType="OldModel.tbl_MoneySafeConstraints" Width="1.5" PointX="18.5" PointY="151.875" />
+        <EntityTypeShape EntityType="OldModel.tbl_MoneySafes" Width="1.5" PointX="5.25" PointY="112.625" />
+        <EntityTypeShape EntityType="OldModel.tbl_MoneySafeTrxs" Width="1.5" PointX="20.75" PointY="166.625" />
+        <EntityTypeShape EntityType="OldModel.tbl_permissions" Width="1.5" PointX="5.25" PointY="228.875" />
+        <EntityTypeShape EntityType="OldModel.tbl_prizes_punishments" Width="1.5" PointX="24.75" PointY="190.75" />
+        <EntityTypeShape EntityType="OldModel.tbl_product" Width="1.5" PointX="12.75" PointY="157.75" />
+        <EntityTypeShape EntityType="OldModel.tbl_product_components" Width="1.5" PointX="15" PointY="160.375" />
+        <EntityTypeShape EntityType="OldModel.tbl_products_parents" Width="1.5" PointX="7.5" PointY="173" />
+        <EntityTypeShape EntityType="OldModel.tbl_productsPriceSegment" Width="1.5" PointX="18" PointY="156.375" />
+        <EntityTypeShape EntityType="OldModel.tbl_Purchase_Bill_Transactions" Width="1.5" PointX="26" PointY="164.5" />
+        <EntityTypeShape EntityType="OldModel.tbl_purchase_bills" Width="1.5" PointX="23.75" PointY="169.75" />
+        <EntityTypeShape EntityType="OldModel.tbl_Reservations" Width="1.5" PointX="7.5" PointY="163.125" />
+        <EntityTypeShape EntityType="OldModel.tbl_SalaCaptain" Width="1.5" PointX="19.5" PointY="215.25" />
+        <EntityTypeShape EntityType="OldModel.tbl_salary" Width="1.5" PointX="27.75" PointY="178.125" />
+        <EntityTypeShape EntityType="OldModel.tbl_sale_bill_transactions" Width="1.5" PointX="29" PointY="169.375" />
+        <EntityTypeShape EntityType="OldModel.tbl_SaleBills" Width="1.5" PointX="21.75" PointY="180.375" />
+        <EntityTypeShape EntityType="OldModel.tbl_session_info" Width="1.5" PointX="15.75" PointY="240.5" />
+        <EntityTypeShape EntityType="OldModel.tbl_sizes" Width="1.5" PointX="10.5" PointY="161.75" />
+        <EntityTypeShape EntityType="OldModel.tbl_stock_open_balance" Width="1.5" PointX="15" PointY="140.625" />
+        <EntityTypeShape EntityType="OldModel.tbl_stock_permissions" Width="1.5" PointX="10.5" PointY="131.125" />
+        <EntityTypeShape EntityType="OldModel.tbl_stock_permissions_info" Width="1.5" PointX="15" PointY="147.5" />
+        <EntityTypeShape EntityType="OldModel.tbl_stores" Width="1.5" PointX="5.25" PointY="117" />
+        <EntityTypeShape EntityType="OldModel.tbl_Tables" Width="1.5" PointX="10.5" PointY="141.125" />
+        <EntityTypeShape EntityType="OldModel.tbl_TablesReservations" Width="1.5" PointX="15.75" PointY="165.25" />
+        <EntityTypeShape EntityType="OldModel.tbl_units" Width="1.5" PointX="24.5" PointY="153.25" />
+        <EntityTypeShape EntityType="OldModel.tbl_user_permissions" Width="1.5" PointX="7.5" PointY="220.875" />
+        <EntityTypeShape EntityType="OldModel.tbl_users" Width="1.5" PointX="5.25" PointY="219" />
+        <EntityTypeShape EntityType="OldModel.tble_stock_transfers" Width="1.5" PointX="10.5" PointY="166.875" />
+        <EntityTypeShape EntityType="OldModel.TempSaleBill" Width="1.5" PointX="10.5" PointY="208.625" />
+        <EntityTypeShape EntityType="OldModel.TempTransaction" Width="1.5" PointX="16" PointY="186.75" />
+        <EntityTypeShape EntityType="OldModel.UsersPermission" Width="1.5" PointX="9.75" PointY="179.125" />
+        <EntityTypeShape EntityType="OldModel.ViewSoldItemsCache" Width="1.5" PointX="6.75" PointY="9.75" />
+        <EntityTypeShape EntityType="OldModel.transactionsView" Width="1.5" PointX="8.75" PointY="9.75" />
+        <EntityTypeShape EntityType="OldModel.View_PurchasedComponets" Width="1.5" PointX="10.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OldModel.View_PurchaseItems" Width="1.5" PointX="0.75" PointY="10.75" />
+        <EntityTypeShape EntityType="OldModel.View_SoldItems" Width="1.5" PointX="10.75" PointY="7.75" />
+        <AssociationConnector Association="OldModel.FK_Additions_Additions" />
+        <AssociationConnector Association="OldModel.FK_BankChecks_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_BankChecks_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_BankChecks_tbl_client_payments" />
+        <AssociationConnector Association="OldModel.FK_BankChecks_tbl_clients" />
+        <AssociationConnector Association="OldModel.FK_BankChecks_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_BankTrxs_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_BankTrxs_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_BankTrxs_tbl_client_payments" />
+        <AssociationConnector Association="OldModel.FK_BankTrxs_tbl_clients" />
+        <AssociationConnector Association="OldModel.FK_BankTrxs_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_ClientAddresses_tbl_clients" />
+        <AssociationConnector Association="OldModel.FK_ClientPhones_ClientPhones" />
+        <AssociationConnector Association="OldModel.FK_ClientsDiscounts_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_ClientsDiscounts_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_ClientsDiscounts_tbl_client_payments" />
+        <AssociationConnector Association="OldModel.FK_ClientsDiscounts_tbl_clients" />
+        <AssociationConnector Association="OldModel.FK_ClientsDiscounts_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_DeliveryManSessions_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_DeliveryManSessions_tbl_deliverymen" />
+        <AssociationConnector Association="OldModel.FK_MortalDetails_Mortals" />
+        <AssociationConnector Association="OldModel.FK_MortalDetails_tbl_component" />
+        <AssociationConnector Association="OldModel.FK_MortalDetails_tbl_product" />
+        <AssociationConnector Association="OldModel.FK_Mortals_tbl_stores" />
+        <AssociationConnector Association="OldModel.FK_Mortals_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_PermissionGroups_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_Permissions_PermissionGroups" />
+        <AssociationConnector Association="OldModel.FK_UsersPermissions_Permissions" />
+        <AssociationConnector Association="OldModel.FK_ProductAdditions_Additions1" />
+        <AssociationConnector Association="OldModel.FK_ProductAdditions_tbl_product" />
+        <AssociationConnector Association="OldModel.FK_ProductAdditions_tbl_productAddition" />
+        <AssociationConnector Association="OldModel.FK_RoomDevices_Rooms" />
+        <AssociationConnector Association="OldModel.FK_tbl_SaleBills_RoomDevices" />
+        <AssociationConnector Association="OldModel.FK_TablesCategories_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_Tables_TablesCategories" />
+        <AssociationConnector Association="OldModel.FK_tbl_attendance_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_attendance_tbl_employees" />
+        <AssociationConnector Association="OldModel.FK_tbl_attendance_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_box_inout_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_tbl_branches_tbl_Company" />
+        <AssociationConnector Association="OldModel.FK_tbl_casher_sessions_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_cashier_machines_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_categories_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_clients_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_employee_advences_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_consumptions_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_payments_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_given_salaries_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_manufactoring_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_MoneySafes_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_prizes_punishments_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_purchase_bills_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_Reservations_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_salary_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_stock_permissions_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_stores_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_Tables_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_TablesReservations_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_users_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tble_stock_transfers_tbl_branches" />
+        <AssociationConnector Association="OldModel.FK_tbl_casher_sessions_tbl_cashier_machines" />
+        <AssociationConnector Association="OldModel.FK_tbl_casher_sessions_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_client_payments_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_tbl_employee_advences_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_consumptions_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_payments_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_tbl_expences_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_tbl_given_salaries_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_tbl_MoneySafeTrxs_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_tbl_prizes_punishments_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_tbl_purchase_bills_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_tbl_salary_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_tbl_SaleBills_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_tbl_session_info_tbl_casher_sessions" />
+        <AssociationConnector Association="OldModel.FK_tbl_MoneySafeTrxs_tbl_cashier_machines" />
+        <AssociationConnector Association="OldModel.FK_tbl_CategoriesGroupItem_tbl_categories" />
+        <AssociationConnector Association="OldModel.FK_tbl_CategoryPrinter_tbl_categories" />
+        <AssociationConnector Association="OldModel.FK_tbl_product_tbl_categories" />
+        <AssociationConnector Association="OldModel.FK_tbl_products_parents_tbl_categories" />
+        <AssociationConnector Association="OldModel.FK_tbl_CategoriesGroupItem_tbl_CategoriesGroup" />
+        <AssociationConnector Association="OldModel.FK_tbl_client_payments_tbl_clients" />
+        <AssociationConnector Association="OldModel.FK_tbl_client_payments_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_purchase_bills_tbl_clients" />
+        <AssociationConnector Association="OldModel.FK_tbl_Reservations_tbl_clients" />
+        <AssociationConnector Association="OldModel.FK_tbl_SaleBills_tbl_clients" />
+        <AssociationConnector Association="OldModel.FK_tbl_TablesReservations_tbl_clients" />
+        <AssociationConnector Association="OldModel.FK_TempSaleBills_tbl_clients" />
+        <AssociationConnector Association="OldModel.FK_tbl_component_tbl_ComponentCategories" />
+        <AssociationConnector Association="OldModel.FK_tbl_component_tbl_units" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_consumption_details_tbl_component" />
+        <AssociationConnector Association="OldModel.FK_tbl_inventory_details_tbl_component" />
+        <AssociationConnector Association="OldModel.FK_tbl_manufactoring_produced_components_tbl_component" />
+        <AssociationConnector Association="OldModel.FK_tbl_manufactoring_used_components_tbl_component" />
+        <AssociationConnector Association="OldModel.FK_tbl_product_components_tbl_component" />
+        <AssociationConnector Association="OldModel.FK_tbl_Purchase_Bill_Transactions_tbl_component" />
+        <AssociationConnector Association="OldModel.FK_tbl_sale_bill_transactions_tbl_component1" />
+        <AssociationConnector Association="OldModel.FK_tbl_stock_open_balance_tbl_component" />
+        <AssociationConnector Association="OldModel.FK_tbl_stock_permissions_info_tbl_component" />
+        <AssociationConnector Association="OldModel.FK_TempTransactions_tbl_component" />
+        <AssociationConnector Association="OldModel.FK_tbl_SaleBills_tbl_deliverymen" />
+        <AssociationConnector Association="OldModel.FK_tbl_employee_advences_tbl_employees" />
+        <AssociationConnector Association="OldModel.FK_tbl_employee_advences_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_consumptions_tbl_employees" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_payments_tbl_employees" />
+        <AssociationConnector Association="OldModel.FK_tbl_given_salaries_tbl_employees" />
+        <AssociationConnector Association="OldModel.FK_tbl_manufactoring_tbl_employees" />
+        <AssociationConnector Association="OldModel.FK_tbl_prizes_punishments_tbl_employees" />
+        <AssociationConnector Association="OldModel.FK_tbl_salary_tbl_expences" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_consumption_details_tbl_employees_consumptions" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_consumption_details_tbl_product" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_consumption_details_tbl_units" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_consumptions_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_payments_tbl_given_salaries" />
+        <AssociationConnector Association="OldModel.FK_tbl_employees_payments_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_expences_tbl_expences_sides" />
+        <AssociationConnector Association="OldModel.FK_tbl_expences_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_given_salaries_tbl_salary" />
+        <AssociationConnector Association="OldModel.FK_tbl_given_salaries_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_Inventory_adjustment_tbl_stores" />
+        <AssociationConnector Association="OldModel.FK_tbl_Inventory_adjustment_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_inventory_details_tbl_Inventory_adjustment" />
+        <AssociationConnector Association="OldModel.FK_tbl_inventory_details_tbl_product" />
+        <AssociationConnector Association="OldModel.FK_tbl_Log_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_manufactoring_produced_components_tbl_manufactoring" />
+        <AssociationConnector Association="OldModel.FK_tbl_manufactoring_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_manufactoring_used_components_tbl_manufactoring" />
+        <AssociationConnector Association="OldModel.FK_tbl_manufactoring_produced_components_tbl_units" />
+        <AssociationConnector Association="OldModel.FK_tbl_manufactoring_used_components_tbl_units" />
+        <AssociationConnector Association="OldModel.FK_tbl_MoneySafeTrxs_tbl_MoneySafeConstraints" />
+        <AssociationConnector Association="OldModel.FK_tbl_MoneySafeTrxs_tbl_MoneySafes" />
+        <AssociationConnector Association="OldModel.FK_tbl_user_permissions_tbl_permissions" />
+        <AssociationConnector Association="OldModel.FK_tbl_prizes_punishments_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_product_components_tbl_product" />
+        <AssociationConnector Association="OldModel.FK_tbl_product_tbl_products_parents" />
+        <AssociationConnector Association="OldModel.FK_tbl_product_tbl_sizes" />
+        <AssociationConnector Association="OldModel.FK_tbl_product_tbl_units" />
+        <AssociationConnector Association="OldModel.FK_tbl_productsPriceSegment_tbl_product" />
+        <AssociationConnector Association="OldModel.FK_tbl_Purchase_Bill_Transactions_tbl_product" />
+        <AssociationConnector Association="OldModel.FK_tbl_sale_bill_transactions_tbl_product" />
+        <AssociationConnector Association="OldModel.FK_tbl_stock_open_balance_tbl_product" />
+        <AssociationConnector Association="OldModel.FK_tbl_stock_permissions_info_tbl_product" />
+        <AssociationConnector Association="OldModel.FK_TempTransactions_tbl_product" />
+        <AssociationConnector Association="OldModel.FK_tbl_product_components_tbl_units" />
+        <AssociationConnector Association="OldModel.FK_tbl_productsPriceSegment_tbl_units" />
+        <AssociationConnector Association="OldModel.FK_tbl_Purchase_Bill_Transactions_tbl_purchase_bills" />
+        <AssociationConnector Association="OldModel.FK_tbl_Purchase_Bill_Transactions_tbl_units" />
+        <AssociationConnector Association="OldModel.FK_tbl_purchase_bills_tbl_stores" />
+        <AssociationConnector Association="OldModel.FK_tbl_purchase_bills_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_SaleBills_tbl_SalaCaptain" />
+        <AssociationConnector Association="OldModel.FK_tbl_salary_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_sale_bill_transactions_tbl_component" />
+        <AssociationConnector Association="OldModel.FK_tbl_sale_bill_transactions_tbl_SaleBills" />
+        <AssociationConnector Association="OldModel.FK_tbl_SaleBills_tbl_Tables" />
+        <AssociationConnector Association="OldModel.FK_tbl_SaleBills_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tbl_stock_open_balance_tbl_stores" />
+        <AssociationConnector Association="OldModel.FK_tbl_stock_open_balance_tbl_units" />
+        <AssociationConnector Association="OldModel.FK_tbl_stock_permissions_info_tbl_stock_permissions" />
+        <AssociationConnector Association="OldModel.FK_tbl_stock_permissions_tbl_stores" />
+        <AssociationConnector Association="OldModel.FK_tbl_stock_permissions_info_tbl_units" />
+        <AssociationConnector Association="OldModel.FK_tble_stock_transfers_tbl_stores" />
+        <AssociationConnector Association="OldModel.FK_tble_stock_transfers_tbl_stores1" />
+        <AssociationConnector Association="OldModel.FK_tbl_TablesReservations_tbl_Tables" />
+        <AssociationConnector Association="OldModel.FK_TempTransactions_tbl_units" />
+        <AssociationConnector Association="OldModel.FK_tbl_user_permissions_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tble_stock_transfers_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_TempSaleBills_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_UsersPermissions_tbl_users" />
+        <AssociationConnector Association="OldModel.FK_tble_stock_transfers_tble_stock_transfers" />
+        <AssociationConnector Association="OldModel.FK_TempTransactions_TempSaleBills" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

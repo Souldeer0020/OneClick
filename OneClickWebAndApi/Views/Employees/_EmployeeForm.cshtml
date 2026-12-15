@@ -1,0 +1,227 @@
+﻿@model OneClickBusiness.DTOS.EmployeeDto
+@using OneClickBusiness.Resources
+
+<style>
+    .MainCategory {
+        background-color: #e9ecef;
+    }
+    .HeaderMainCategory {
+        color: #eeeeee;
+        border-bottom: 2px solid #f0f0f0;
+        background-color: #3763b7 !important;
+    }
+    .form-control, .form-select-sm {
+        background-color: #f8f9fa !important;
+        border: 2px solid #DDD;
+        color: black;
+    }
+    .MainCart {
+        padding: 2px 4px;
+    }
+</style>
+
+<div class="employee-form-container">
+    <form id="employeeForm" class="employee-form">
+        <input type="hidden" name="Id" value="@(Model?.ID ?? "")" />
+
+        <div class="row">
+            <!-- القسم الأول: البيانات الأساسية -->
+            <div class="col-lg-6 mb-1 MainCart">
+                <div class="card h-100 shadow-sm border-0 MainCategory">
+                    <div class="card-header bg-white fw-bold py-2 HeaderMainCategory">
+                        <i class="fas fa-id-card me-1"></i> @Messages.BasicData
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <label class="form-label small fw-bold text-secondary">@Messages.FullName</label>
+                            <input type="text" class="form-control form-control-sm text-center" name="Name" value="@(Model?.EmpName ?? "")" placeholder="@Messages.EnterName" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-bold text-secondary">@Messages.NationalID</label>
+                            <input type="number" class="form-control form-control-sm text-center" name="IDNumber" value="@(Model?.IDNumber ?? "")" placeholder="@Messages.EnterNationalID" />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-bold text-secondary">@Messages.BirthDate</label>
+                            <input type="date" class="form-control form-control-sm text-center" name="BirthDate"
+                                   value="@((Model != null && Model.BirthDate != default(DateTime) ? Model.BirthDate : DateTime.Today).ToString("yyyy-MM-dd"))" required />
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label small fw-bold text-secondary">@Messages.BranchName</label>
+                            <select name="BranchId" id="modalBranchDropdown" class="form-select form-select-sm" style="text-align:center" required>
+                                <option value="" disabled hidden selected>@Messages.SelectBranch</option>
+                                @foreach (var item in (ViewBag.Branches as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                {
+                                    <option value="@item.Value" @(Model != null && item.Value == Model.BranchId.ToString() ? "selected" : "")>
+                                        @item.Text
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- القسم الثاني: معلومات الاتصال والشخصية -->
+            <div class="col-lg-6 mb-1 MainCart">
+                <div class="card h-100 shadow-sm border-0 MainCategory">
+                    <div class="card-header bg-white fw-bold py-2 HeaderMainCategory">
+                        <i class="fas fa-address-book me-1"></i> @Messages.ContactAndPersonalInformation
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.BirthPlace</label>
+                                <input type="text" class="form-control form-control-sm text-center" name="BirthPlace" value="@(Model?.BirthPlace ?? "")" placeholder="@Messages.EnterBirthPlace" />
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.LandlinePhone</label>
+                                <input type="number" class="form-control form-control-sm text-center" name="Phone" value="@(Model?.Phone ?? "")" placeholder="@Messages.EnterPhoneNumber" required />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.MobileNumber</label>
+                                <input type="number" class="form-control form-control-sm text-center" name="Mobile" value="@(Model?.Mobile ?? "")" placeholder="@Messages.EnterMobileNumber" />
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.Religion</label>
+                                <select name="Religion" id="religionDropDown" class="form-select form-select-sm text-center">
+                                    <option value="" disabled hidden selected>@Messages.SelectReligion</option>
+                                    <option value="مسلم" @(Model?.Religion == "مسلم" ? "selected" : "")>@Messages.Muslim</option>
+                                    <option value="مسيحي" @(Model?.Religion == "مسيحي" ? "selected" : "")>@Messages.Christian</option>
+                                    <option value="يهودي" @(Model?.Religion == "يهودي" ? "selected" : "")>@Messages.Jewish</option>
+                                    <option value="غير ذلك" @(Model?.Religion == "غير ذلك" ? "selected" : "")>@Messages.Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-bold text-secondary">@Messages.SocialStatus</label>
+                            <select name="SocialState" id="socialStateDropdown" class="form-select form-select-sm text-center">
+                                <option value="" disabled hidden selected>@Messages.SelectSocialStatus</option>
+                                <option value="أعزب" @(Model?.SocialState == "أعزب" ? "selected" : "")>@Messages.Single</option>
+                                <option value="متزوج" @(Model?.SocialState == "متزوج" ? "selected" : "")>@Messages.Married</option>
+                                <option value="غير ذلك" @(Model?.SocialState == "غير ذلك" ? "selected" : "")>@Messages.Other</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.Address</label>
+                                <textarea name="Address" class="form-control form-control-sm text-center" rows="1" placeholder="@Messages.EnterAddress">@(Model?.Address ?? "")</textarea>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.Notes</label>
+                                <textarea name="Notes" class="form-control form-control-sm text-center" rows="1" placeholder="@Messages.EnterNotes">@(Model?.Notes ?? "")</textarea>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- القسم الثالث: الرواتب والدوام -->
+            <div class="col-lg-6 mb-1 MainCart">
+                <div class="card h-100 shadow-sm border-0 MainCategory" >
+                    <div class="card-header bg-white fw-bold py-2 HeaderMainCategory">
+                        <i class="fas fa-money-bill-wave me-1"></i> @Messages.SalariesAndAttendance
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.SalaryType</label>
+                                <select name="Salary_Type_id" id="salaryTypeDropdown" class="form-select form-select-sm text-center">
+                                    <option value="" disabled hidden selected>@Messages.SelectSalaryType</option>
+                                    <option value="0" @(Model?.Salary_Type_id == 0 ? "selected" : "")>@Messages.Daily</option>
+                                    <option value="1" @(Model?.Salary_Type_id == 1 ? "selected" : "")>@Messages.Weekly</option>
+                                    <option value="2" @(Model?.Salary_Type_id == 2 ? "selected" : "")>@Messages.Monthly</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.WeeklySalaryDay</label>
+                                <select name="WeeklySalaryDay" id="weeklySalaryDay" class="form-select form-select-sm text-center">
+                                    <option value="" disabled hidden selected>@Messages.SelectDay</option>
+                                    <option value="0" @(Model?.SalaryDayInWeek == 0 ? "selected" : "")>@Messages.Saturday</option>
+                                    <option value="1" @(Model?.SalaryDayInWeek == 1 ? "selected" : "")>@Messages.Sunday</option>
+                                    <option value="2" @(Model?.SalaryDayInWeek == 2 ? "selected" : "")>@Messages.Monday</option>
+                                    <option value="3" @(Model?.SalaryDayInWeek == 3 ? "selected" : "")>@Messages.Tuesday</option>
+                                    <option value="4" @(Model?.SalaryDayInWeek == 4 ? "selected" : "")>@Messages.Wednesday</option>
+                                    <option value="5" @(Model?.SalaryDayInWeek == 5 ? "selected" : "")>@Messages.Thursday</option>
+                                    <option value="6" @(Model?.SalaryDayInWeek == 6 ? "selected" : "")>@Messages.Friday</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.MonthlySalaryDay</label>
+                                <select name="MonthlySalaryDay" id="monthlySalaryDay" class="form-select form-select-sm text-center">
+                                    <option value="" disabled hidden selected>@Messages.SelectDay</option>
+                                    @for (int i = 1; i <= 30; i++)
+                                    {
+                                        <option value="@(i - 1)" @(Model?.SalaryDayInMonth == (i - 1) ? "selected" : "")>@i</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.SalaryValue</label>
+                                <input type="number" class="form-control form-control-sm text-center" name="Salary_Value" value="@(Model?.Salary_Value ?? 0)" required />
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.AbsenceDayPrice</label>
+                                <input type="number" class="form-control form-control-sm text-center" name="UnAttendDayPrice" value="@(Model?.UnAttendDayPrice ?? 0)" required />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- القسم الرابع: تفاصيل العمل الإضافي، العنوان، والملاحظات -->
+            <div class="col-lg-6 mb-1 MainCart" >
+                <div class="card h-100 shadow-sm border-0 MainCategory">
+                    <div class="card-header bg-white fw-bold py-2 HeaderMainCategory">
+                        <i class="fas fa-info-circle me-1"></i>@Messages.OvertimeDetails
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.DailyWorkHours</label>
+                                <input type="number" class="form-control form-control-sm text-center" name="WorkHoursPerDay" value="@(Model?.WorkHoursPerDay ?? 0)" required />
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.OvertimeHourPrice</label>
+                                <input type="number" class="form-control form-control-sm text-center" name="HourOverPrice" value="@(Model?.HourOverPrice ?? 0)" required />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.DelayHourPrice</label>
+                                <input type="number" class="form-control form-control-sm text-center" name="UnAttendHourPrice" value="@(Model?.UnAttendHourPrice ?? 0)" required />
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label small fw-bold text-secondary">@Messages.OfficialHolidaysCount</label>
+                                <input type="number" class="form-control form-control-sm text-center" name="WeeklyVacationCount" value="@(Model?.WeeklyVacationCount ?? 0)" required />
+                            </div>
+                        </div>
+
+                        <div class="mt-2 d-flex align-items-center">
+                            <div class="form-check form-switch m-0 d-flex align-items-center gap-2 ps-0">
+                                <label class="form-check-label fw-bold small order-1 ms-2" for="employeeIsActive" style="cursor: pointer; color: #191C24 !important;">
+                                    @Messages.Active
+                                </label>
+                                <input type="hidden" name="IsActive" value="false" />
+                                <input class="form-check-input order-2 ms-0"
+                                       type="checkbox"
+                                       name="IsActive"
+                                       id="employeeIsActive"
+                                       value="true"
+                                       style="cursor: pointer; width: 2.2em; height: 1.2em; float: none;"
+                                       @(Model == null || (Model.NotActive ?? false) == false ? "checked" : "") />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

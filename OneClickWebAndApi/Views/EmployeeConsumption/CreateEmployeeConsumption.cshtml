@@ -1,0 +1,1990 @@
+﻿@using OneClickBusiness.Resources;
+@{
+    Layout = null;
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+    var borderSide = dir == "rtl" ? "left" : "right";
+    var paddingSide = dir == "rtl" ? "left" : "right";
+}
+
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>@Messages.EmployeeConsumption</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="@Url.Content("~/Images/logo.ico")" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Calibri';
+        }
+
+        body {
+            background-color: white;
+            color: #333;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        .swal2-popup { font-family: Calibri, sans-serif; }
+        .swal2-container { z-index: 999999 !important; }
+
+        /* ===== الهيدر العلوي ===== */
+        .header-bar {
+            background: #8eaedc;
+            height: auto;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0px 6px;
+            border-bottom: 2px solid #4a6fa5;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-field-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+            .header-field-group span {
+                font-size: 13px;
+                font-weight: 600;
+            }
+
+            .header-field-group select,
+            .header-field-group input {
+                width: 140px;
+            }
+
+        .header-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .header-right {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .order-number-input {
+            background: #e8f0fe;
+            border: 2px solid #ced4da;
+            border-radius: 8px;
+            padding: 1px 1px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c5282;
+            text-align: center;
+            width: 84px;
+        }
+
+        .custom-select {
+            min-width: 100px;
+            padding: 3px 6px;
+            border-radius: 6px;
+            border: 1px solid #ced4da;
+            font-size: 12px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .date-input {
+            text-align: center;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            padding: 3px 6px;
+            width: 110px;
+            font-size: 11px;
+        }
+
+        .select-row {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        /* ===== شريط الموظف والملاحظات ===== */
+        .employee-notes-bar {
+            background: linear-gradient(to left, #f8fafc, #e6f0fa);
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 20px;
+            border-bottom: 3px solid #4a6fa5;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            flex-shrink: 0;
+        }
+
+        .employee-section {
+            flex: 2;
+            display: flex;
+            align-items: center;
+        }
+
+        .notes-section {
+            flex: 3;
+            display: flex;
+            align-items: center;
+        }
+
+        .employee-select {
+            background: white;
+            padding: 6px 15px;
+            font-size: 15px;
+            font-weight: 500;
+            color: black !important;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .employee-select:hover,
+        .employee-select:focus {
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+            outline: none;
+        }
+
+        .notes-input-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 2px solid #cbd5e0;
+            border-radius: 3px;
+            padding: 0 15px;
+            transition: all 0.3s ease;
+        }
+
+        .notes-input-wrapper:hover,
+        .notes-input-wrapper:focus-within {
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+        }
+
+        .notes-input-wrapper i {
+            color: #94a3b8;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+
+        .notes-input {
+            flex: 1;
+            border: none;
+            padding: 10px 0;
+            font-size: 15px;
+            background: transparent;
+            outline: none;
+            direction: rtl;
+            text-align: center;
+        }
+
+        .notes-input::placeholder {
+            color: #a0aec0;
+            font-size: 14px;
+        }
+
+        /* ===== الحاوية المقسومة (النصفين) ===== */
+        .split-container {
+            flex: 1;
+            display: flex;
+            gap: 6px;
+            padding: 6px;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        /* النصف الأيمن: الأقسام والمنتجات */
+        .split-right {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-@borderSide: 2px solid #d1d5db;
+            padding-@paddingSide: 6px;
+            min-width: 0;
+        }
+
+        /* شريط الأقسام */
+        .categories-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 6px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            overflow-y: auto;
+            max-height: 100px;
+            flex-shrink: 0;
+        }
+
+        .category-chip {
+            padding: 7px 16px;
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #2d3748;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .category-chip i {
+            font-size: 14px;
+            color: #4a6fa5;
+        }
+
+        .category-chip:hover {
+            border-color: #4a6fa5;
+            background: #e8f0fe;
+            transform: translateY(-1px);
+        }
+
+        .category-chip.active {
+            background: #4a6fa5;
+            color: white;
+            border-color: #4a6fa5;
+        }
+
+        .category-chip.active i {
+            color: white;
+        }
+
+        /* شبكة المنتجات */
+        .items-panel {
+            flex: 1;
+            overflow-y: auto;
+            padding: 4px;
+            min-height: 0;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 8px;
+            padding: 2px;
+        }
+
+        .item-card {
+            background: white;
+            border-radius: 10px;
+            padding: 12px 6px;
+            text-align: center;
+            cursor: pointer;
+            border: 1.5px solid #e2e8f0;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .item-card i {
+            font-size: 28px;
+            color: #38a169;
+        }
+
+        .item-card .item-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: #2d3748;
+            line-height: 1.3;
+        }
+
+        .item-card .item-price {
+            font-size: 14px;
+            font-weight: bold;
+            background: #f0fff4;
+            color: #38a169;
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .item-card:hover {
+            border-color: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(56, 161, 105, 0.2);
+        }
+
+        /* النصف الأيسر: البحث والجدول والأزرار */
+        .split-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        /* منطقة البحث */
+        .search-area {
+            flex-shrink: 0;
+            margin-bottom: 6px;
+        }
+
+        .add-product-area {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .barcode-input-wrapper {
+            flex: 2;
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 2px solid #cbd5e0;
+            padding: 0 10px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+
+        .barcode-input-wrapper:hover,
+        .barcode-input-wrapper:focus-within {
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+        }
+
+        .barcode-input-wrapper i {
+            color: #718096;
+            font-size: 16px;
+            margin-left: 8px;
+        }
+
+        .barcode-input-wrapper input {
+            flex: 1;
+            border: none;
+            padding: 8px 0;
+            font-size: 13px;
+            background: transparent;
+            outline: none;
+            direction: rtl;
+            text-align: center;
+        }
+
+        .barcode-input-wrapper input::placeholder {
+            color: #a0aec0;
+        }
+
+        .product-select-wrapper {
+            flex: 3;
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 2px solid #cbd5e0;
+            padding: 0 10px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            min-width: 180px;
+        }
+
+        .product-select-wrapper:hover,
+        .product-select-wrapper:focus-within {
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+        }
+
+        .product-select-wrapper i {
+            color: #718096;
+            font-size: 16px;
+            margin-left: 8px;
+        }
+
+        .product-dropdown {
+            flex: 1;
+            border: none;
+            padding: 8px 0;
+            font-size: 13px;
+            background: transparent;
+            outline: none;
+            cursor: pointer;
+            color: #2d3748;
+            text-align: center;
+        }
+
+        .product-dropdown option {
+            padding: 8px;
+        }
+
+        .add-product-btn {
+            min-width: 100px;
+            background: #4299e1;
+            border: none;
+            padding: 8px 12px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .add-product-btn:hover {
+            background: #3182ce;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.4);
+        }
+
+        .add-product-btn:active {
+            transform: translateY(0);
+        }
+
+        .add-product-btn i {
+            font-size: 18px;
+        }
+
+        /* منطقة الجدول */
+        .table-area {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+            border-radius: 3px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .order-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .order-table th {
+            padding: 8px 4px;
+            background: linear-gradient(to left, #4a6fa5, #6b8cbf);
+            font-size: 13px;
+            white-space: nowrap;
+            text-align: center;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .order-table td {
+            padding: 6px 3px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .order-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        /* حقول الإدخال داخل الجدول */
+        .unit-select {
+            width: 100px;
+            min-width: 80px;
+            padding: 4px 6px;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            background: white;
+            color: #2d3748;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .unit-select:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.2);
+        }
+
+        .price-input {
+            width: 75px;
+            padding: 4px;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .price-input:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.2);
+        }
+
+        .qty-input {
+            width: 60px;
+            text-align: center;
+            padding: 4px;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .delete-row-btn {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 4px 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+
+        .delete-row-btn:hover {
+            background: #c53030;
+            transform: scale(1.05);
+        }
+
+        .product-price,
+        .row-total {
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        /* منطقة الإجمالي */
+        .total-area {
+            flex-shrink: 0;
+            padding: 8px 10px;
+            font-size: 16px;
+            font-weight: bold;
+            background: linear-gradient(to left, #f1f5f9, #e2e8f0);
+            border-radius: 3px;
+            margin-top: 6px;
+            text-align: center;
+            color: #2c5282;
+            border: 1px solid #d1d5db;
+        }
+
+        /* منطقة الأزرار */
+        .buttons-area {
+            flex-shrink: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 8px 10px 0 0;
+        }
+
+        .action-btn-square {
+            width: 100%;
+            padding: 5px 5px;
+            border: none;
+            border-radius: 3px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: white;
+            transition: all 0.3s ease;
+            display: inline;
+        }
+
+        .action-btn-square:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .action-btn-square:active {
+            transform: translateY(0);
+        }
+
+        .action-btn-square i {
+            font-size: 15px;
+        }
+
+            .action-btn-square span {
+                font-size: 17px;
+                font-weight: 600;
+                padding: 6px;
+            }
+
+        .btn-save-2 {
+            background: #4299e1;
+        }
+        .btn-save-2:hover { background: #3182ce; }
+
+        .btn-new-2 { background: #9f7aea; }
+        .btn-new-2:hover { background: #805ad5; }
+
+        .btn-categories-square { background: #ed8936; }
+        .btn-categories-square:hover { background: #dd6b20; }
+
+        .btn-add-square { background: #38a169; }
+        .btn-add-square:hover { background: #2f855a; }
+
+        /* سكرولبار مخصص */
+        .items-panel::-webkit-scrollbar,
+        .table-area::-webkit-scrollbar,
+        .categories-bar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .items-panel::-webkit-scrollbar-track,
+        .table-area::-webkit-scrollbar-track,
+        .categories-bar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .items-panel::-webkit-scrollbar-thumb,
+        .table-area::-webkit-scrollbar-thumb,
+        .categories-bar::-webkit-scrollbar-thumb {
+            background: #4a6fa5;
+            border-radius: 10px;
+        }
+
+        .items-panel::-webkit-scrollbar-thumb:hover,
+        .table-area::-webkit-scrollbar-thumb:hover,
+        .categories-bar::-webkit-scrollbar-thumb:hover {
+            background: #2c5282;
+        }
+
+        /* ===== الرسبونسف ===== */
+        /* ===== الرسبونسف للأجهزة المحمولة فقط ===== */
+        /* ===== الرسبونسف للأجهزة المحمولة مع محاذاة الحقول واللابل في سطر واحد ===== */
+        @@media (max-width: 768px) {
+            /* إتاحة التمرير الرأسي للصفحة */
+            html, body {
+                height: auto !important;
+                min-height: 100vh !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+            }
+
+            /* ===== 1. الشريط العلوي ===== */
+            .header-bar {
+                flex-direction: column !important;
+                height: auto !important;
+                min-height: auto !important;
+                padding: 10px 8px !important;
+                gap: 10px !important;
+            }
+
+            .header-left,
+            .header-center,
+            .header-right {
+                width: 100% !important;
+                flex: none !important;
+            }
+
+                /* جعل المتجر والتاريخ كل منهما في سطر أفقي واحد */
+            .header-left {
+                gap: 6px;
+            }
+
+            .header-field-group span {
+                font-size: 11.5px;
+            }
+
+            .header-field-group select,
+            .header-field-group input {
+                width: 140px;
+                font-size: 11px;
+            }
+                .header-center span {
+                    font-size: 19px !important;
+                }
+
+                /* رقم الطلب في سطر واحد */
+                .header-right > div {
+                    flex-direction: row !important;
+                    justify-content: center !important;
+                    align-items: center !important;
+                    gap: 8px !important;
+                    width: 100% !important;
+                }
+
+                .header-right span {
+                    white-space: nowrap !important;
+                }
+
+            /* ===== 2. شريط الموظف والملاحظات (كل حقل مع العنوان في سطر واحد) ===== */
+            .employee-notes-bar {
+                flex-direction: column !important;
+                height: auto !important;
+                padding: 10px 8px !important;
+                gap: 10px !important;
+            }
+
+            .employee-section,
+            .notes-section {
+                width: 100% !important;
+                flex: none !important;
+            }
+
+                /* تثبيت الاتجاه الأفقي للحاوية */
+                .employee-section > div,
+                .notes-section > div {
+                    display: flex !important;
+                    flex-direction: row !important;
+                    align-items: center !important;
+                    gap: 8px !important;
+                    width: 100% !important;
+                }
+
+                .employee-section span,
+                .notes-section span {
+                    font-size: 13.5px !important;
+                    white-space: nowrap !important;
+                    flex-shrink: 0 !important;
+                    min-width: 75px !important;
+                    text-align: start !important;
+                }
+
+            /* حقل الموظف يمتد لملء السطر */
+            .employee-select {
+                flex: 1 !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                height: 36px !important;
+                padding: 4px 8px !important;
+            }
+
+            .employee-section .select2-container {
+                flex: 1 !important;
+                width: 1% !important; /* يجبر Select2 على استخدام flex: 1 */
+                min-width: 0 !important;
+            }
+
+            /* حقل الملاحظات يمتد لملء السطر */
+            .notes-input-wrapper {
+                flex: 1 !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                height: 36px !important;
+                padding: 0 10px !important;
+            }
+
+            .notes-input {
+                padding: 4px 0 !important;
+                height: 100% !important;
+            }
+
+            /* ===== 3. الحاوية المقسومة ===== */
+            .split-container {
+                flex-direction: column !important;
+                height: auto !important;
+                overflow: visible !important;
+                padding: 6px !important;
+                gap: 12px !important;
+            }
+
+            .split-right {
+                border: none !important;
+                border-bottom: 2px solid #d1d5db !important;
+                padding: 0 0 10px 0 !important;
+                max-height: 360px !important;
+                flex: none !important;
+                width: 100% !important;
+            }
+
+            .categories-bar {
+                max-height: 80px !important;
+            }
+
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)) !important;
+                gap: 6px !important;
+            }
+
+            .item-card {
+                padding: 8px 4px !important;
+            }
+
+            /* ===== 4. قسم البحث السريع (الباركود والصنف) في سطر واحد ===== */
+            .split-left {
+                min-height: auto !important;
+                overflow: visible !important;
+                flex: none !important;
+                width: 100% !important;
+            }
+
+            /* يجمع الباركود وقائمة المنتجات جنباً إلى جنب وزر الإضافة ممتد تحتهما */
+            .add-product-area {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: wrap !important;
+                align-items: center !important;
+                gap: 6px !important;
+            }
+
+            .barcode-input-wrapper {
+                flex: 1 1 35% !important;
+                min-width: 110px !important;
+                height: 36px !important;
+            }
+
+            .product-select-wrapper {
+                flex: 1 1 55% !important;
+                min-width: 140px !important;
+                height: 36px !important;
+            }
+
+                .product-select-wrapper .select2-container {
+                    flex: 1 !important;
+                    width: 100% !important;
+                    min-width: 0 !important;
+                }
+
+            .add-product-btn {
+                flex: 1 1 100% !important;
+                width: 100% !important;
+                height: 36px !important;
+                margin-top: 2px !important;
+            }
+
+            /* ===== 5. جدول الأصناف والإجمالي والأزرار ===== */
+            .table-area {
+                max-height: 300px !important;
+                overflow-x: auto !important;
+                overflow-y: auto !important;
+                -webkit-overflow-scrolling: touch;
+                border: 1px solid #cbd5e0 !important;
+            }
+
+            .order-table table {
+                min-width: 560px !important; /* يحافظ على حجم خانات الجدول داخل السكرول الأفقي */
+            }
+
+            .total-area {
+                font-size: 15px !important;
+                padding: 6px !important;
+            }
+
+            .buttons-area {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 6px !important;
+                padding-top: 8px !important;
+            }
+
+            .action-btn-square {
+                padding: 8px 15px !important;
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 6px !important;
+            }
+
+                .action-btn-square span {
+                    font-size: 14px !important;
+                    padding: 0 !important;
+                }
+        }
+        .select2-container[dir="rtl"] .select2-selection--single .select2-selection__rendered {
+            text-align: center;
+        }
+
+        .select2-search--dropdown .select2-search__field {
+            color: #333333 !important;
+            background-color: #ffffff !important;
+            height: 23px !important;
+            padding: 2px 8px !important;
+            font-size: 12px !important;
+        }
+
+        .select2-container--default .select2-search--dropdown .select2-search__field::placeholder {
+            color: #6c757d !important;
+            opacity: 1 !important;
+        }
+
+        .select2-container--bootstrap-5 .select2-selection, .select2-container .select2-selection--single {
+            border: none;
+        }
+
+        .select2-results__option--selectable {
+            text-align: center;
+            color: black !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== الشريط العلوي ===== -->
+    <div class="header-bar">
+        <div class="header-left">
+            <div class="header-field-group">
+                <span>@Messages.Store:</span>
+                <div class="select-row">
+                    <select class="custom-select enhanced text-center" name="StoreLisId">
+                        @if (ViewBag.AllStores != null)
+                {
+                    var firstItem = true;
+                    foreach (var item in ViewBag.AllStores)
+                    {
+                        if (firstItem)
+                        {
+                        <option value="@item.Id" selected>@item.Name</option>
+                            firstItem = false;
+                        }
+                        else
+                        {
+                        <option value="@item.Id">@item.Name</option>
+                        }
+                    }
+                }
+                    </select>
+                </div>
+            </div>
+
+            <div class="header-field-group">
+                <span>@Messages.Date:</span>
+                <input type="date" class="date-input" id="todayDate" value="" disabled>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div style="display: flex; flex-direction: column; gap: 5px; min-width: 200px; text-align: center;">
+                <span style="font-size: 25px; font-weight: bold;">@Messages.EmployeeConsumption</span>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div style="display: flex; flex-direction: column; gap: 5px; min-width: 150px; align-items: center;">
+                <span style="font-size: 17px; font-weight: bold;">@Messages.OrderNumber</span>
+                <input type="text" class="order-number-input" id="currentOrderNumber" value="@(ViewBag.CurrentNo)" readonly>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== شريط الموظف والملاحظات ===== -->
+    <div class="employee-notes-bar">
+        <div class="employee-section">
+            <div style="display: flex; align-items: center; gap: 15px; width: 100%;">
+                <span style="font-size: 16px; font-weight: 600; min-width: 80px; color: #2c5282;">@Messages.EmployeeName:</span>
+                <select class="custom-select employee-select text-center" id="employeeSelect" style="width: 280px;">
+                    <option value="" disabled hidden selected class="text-center">@Messages.SelectEmployee</option>
+                    @if (ViewBag.AllEmployee != null)
+                    {
+                        foreach (var item in ViewBag.AllEmployee)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+
+        <div class="notes-section">
+            <div style="display: flex; align-items: center; gap: 15px; width: 100%;">
+                <span style="font-size: 16px; font-weight: 600; min-width: 80px; color: #2c5282;">@Messages.Notes:</span>
+                <div class="notes-input-wrapper">
+                    <input type="text" class="notes-input text-center" id="orderNotes" placeholder="@Messages.EnterNotes">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== الحاوية المقسومة: نصفين ===== -->
+    <div class="split-container">
+
+        <!-- النصف الأيمن: الأقسام والمنتجات -->
+        <div class="split-right">
+            <div class="categories-bar" id="categoriesPanel"></div>
+            <div class="items-panel">
+                <div class="items-grid" id="itemsGrid"></div>
+            </div>
+        </div>
+
+        <!-- النصف الأيسر: جدول الأصناف والأزرار -->
+        <div class="split-left">
+            <!-- منطقة البحث والإضافة -->
+            <div class="search-area">
+                <div class="add-product-area">
+                    <div class="barcode-input-wrapper">
+                        <i class="fas fa-barcode"></i>
+                        <input type="text" id="barcodeInput" class="text-center" placeholder="@Messages.EnterBarcode">
+                    </div>
+
+                    <div class="product-select-wrapper">
+                        <i class="fas fa-box"></i>
+                        <select class="product-dropdown text-center" id="productDropdown">
+                            <option value="" disabled selected hidden>@Messages.SelectProduct</option>
+                            @if (ViewBag.AllProduct != null)
+                            {
+                                foreach (var item in ViewBag.AllProduct)
+                                {
+                                    <option value="@item.Id">@item.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <button class="add-product-btn" id="addProductBtn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>@Messages.Add</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- جدول الأصناف المضافة -->
+            <div class="table-area">
+                <div class="order-table">
+                    <table id="orderDetailsTable">
+                        <thead>
+                            <tr>
+                                <th>@Messages.ItemName</th>
+                                <th>@Messages.Quantity</th>
+                                <th>@Messages.Unit</th>
+                                <th>@Messages.UnitPrice</th>
+                                <th>@Messages.Total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderDetailsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- الإجمالي -->
+            <div id="orderTotal" class="total-area">@Messages.TotalAmount: 0.00</div>
+
+            <!-- الأزرار -->
+            <div class="buttons-area">
+                <button class="action-btn-square btn-save-2" id="saveOrderBtn">
+                    <i class="fas fa-save"></i>
+                    <span>@Messages.Save</span>
+                </button>
+
+                <button type="button" class="action-btn-square btn-new-2" id="saveAndPrintBtn">
+                    <i class="fas fa-print"></i>
+                    <span>@Messages.SaveAndPrint</span>
+                </button>
+
+                <button class="action-btn-square btn-categories-square" id="showCategoriesBtn">
+                    <i class="fas fa-th-large"></i>
+                    <span>@Messages.Categories</span>
+                </button>
+
+                <button class="action-btn-square btn-add-square btn-materials" id="addItemBtn">
+                    <i class="fas fa-cubes"></i>
+                    <span>@Messages.Components</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        var currentLang = document.documentElement.getAttribute('lang') || 'ar';
+
+        var messages = {
+            ar: {
+                selectEmployeeFirst: 'يجب اختيار موظف أولاً',
+                noProducts: 'لا توجد منتجات في الطلب',
+                saveSuccess: 'تم الحفظ بنجاح',
+                saveError: 'حدث خطأ أثناء الحفظ',
+                serverError: 'فشل الاتصال بالخادم',
+                loadingProductsError: 'فشل تحميل الأقسام',
+                loadingCategoriesError: 'فشل تحميل الأقسام',
+                loadingComponentsError: 'فشل تحميل الخامات',
+                invalidBarcode: 'لم يتم العثور على منتج بهذا الباركود',
+                productAdded: 'تم إضافة المنتج بنجاح',
+                componentAdded: 'تم إضافة الخامة بنجاح',
+                quantityIncreased: 'تم زيادة كمية ',
+                itemAdded: 'تم إضافة ',
+                itemDeleted: 'تم حذف العنصر',
+                enterBarcodeOrSelect: 'الرجاء إدخال باركود أو اختيار منتج',
+                ok: 'Ok',
+                delete: 'حذف'
+            },
+            en: {
+                selectEmployeeFirst: 'Please select an employee first',
+                noProducts: 'No products in the order',
+                saveSuccess: 'Saved successfully',
+                saveError: 'An error occurred while saving',
+                serverError: 'Server connection failed',
+                loadingProductsError: 'Failed to load products',
+                loadingCategoriesError: 'Failed to load categories',
+                loadingComponentsError: 'Failed to load components',
+                invalidBarcode: 'No product found with this barcode',
+                productAdded: 'Product added successfully',
+                componentAdded: 'Component added successfully',
+                quantityIncreased: 'Quantity increased for ',
+                itemAdded: 'Added ',
+                itemDeleted: 'Item deleted',
+                enterBarcodeOrSelect: 'Please enter a barcode or select a product',
+                ok: 'Ok',
+                delete: 'Delete'
+            }
+        };
+
+        function getMessage(key) {
+            return messages[currentLang][key] || messages['ar'][key];
+        }
+
+        function showError(message) {
+            Swal.fire({
+                text: message || getMessage('serverError'),
+                icon: 'error',
+                iconColor: '#2c5282',
+                showConfirmButton: false,
+                timer: 1500
+            });
+        }
+
+        function showWarning(message) {
+            Swal.fire({
+                text: message || getMessage("serverError"),
+                icon: "warning",
+                iconColor: "#2c5282",
+                confirmButtonText: "OK",
+                confirmButtonColor: "#2c5282",
+            });
+        }
+
+        function showSuccess(message) {
+            Swal.fire({
+                text: message || getMessage('saveSuccess'),
+                icon: 'success',
+                iconColor: '#2c5282',
+                showConfirmButton: false,
+                timer: 1500
+            });
+        }
+
+        function getUnitsWithPrice(detail) {
+            const itemId = detail.isItem ? detail.itemId : detail.componentId;
+            const url = detail.isItem
+                ? '@Url.Action("GetItemUnitsWithPrice", "StoreTransfers")'
+                : '@Url.Action("GetComponentUnitsWithPrice", "StoreTransfers")';
+            return $.get(url, { id: itemId });
+        }
+
+        $(document).ready(function () {
+            let currentOrder = {
+                id: $('#currentOrderNumber').val() || '',
+                employeeId: null,
+                no: parseInt($('#currentOrderNumber').val()) || 0,
+                notes: '',
+                storeId: $('[name="StoreLisId"]').val(),
+                details: []
+            };
+
+            $('#productDropdown').on('change', function () {
+                var productId = $(this).val();
+                if (productId) {
+                    showLoading(true);
+                    $.ajax({
+                        url: '/EmployeeConsumption/GetProductById',
+                        type: 'GET',
+                        data: { productId: productId },
+                        dataType: 'json',
+                        success: function (response) {
+                            showLoading(false);
+                            if (response.success && response.data) {
+                                $('#barcodeInput').val(response.data.Barcode || '');
+                            }
+                        },
+                        error: function () {
+                            showLoading(false);
+                            $('#barcodeInput').val('');
+                        }
+                    });
+                } else {
+                    $('#barcodeInput').val('');
+                }
+            });
+
+            function getProductById(productId) {
+                showLoading(true);
+                $.ajax({
+                    url: '/EmployeeConsumption/GetProductById',
+                    type: 'GET',
+                    data: { productId: productId },
+                    dataType: 'json',
+                    success: function (response) {
+                        showLoading(false);
+                        if (response.success) {
+                            addProductToOrder(response.data, 'product');
+                        } else {
+                            showWarning(response.message || getMessage('loadingProductsError'));
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        showLoading(false);
+                        showError(getMessage('serverError'));
+                    }
+                });
+            }
+
+            function getProductByBarcode(barcode) {
+                if (!barcode) return;
+                showLoading(true);
+                $.ajax({
+                    url: '/EmployeeConsumption/GetProductById',
+                    type: 'GET',
+                    data: { Barcode: barcode },
+                    dataType: 'json',
+                    success: function (response) {
+                        showLoading(false);
+                        if (response.success) {
+                            addProductToOrder(response.data, 'product');
+                            $('#barcodeInput').val('');
+                        } else {
+                            showWarning(response.message || getMessage('invalidBarcode'));
+                            $('#barcodeInput').focus();
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        showLoading(false);
+                        showError(getMessage('serverError'));
+                    }
+                });
+            }
+
+            window.addComponentById = function (componentId) {
+                showLoading(true);
+                $.ajax({
+                    url: '/EmployeeConsumption/GetComponentById',
+                    type: 'GET',
+                    data: { id: componentId },
+                    dataType: 'json',
+                    success: function (response) {
+                        showLoading(false);
+                        if (response.success) {
+                            addProductToOrder(response.data, 'component');
+                        } else {
+                            showWarning(getMessage('loadingComponentsError'));
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        showLoading(false);
+                        showError(getMessage('serverError'));
+                    }
+                });
+            };
+
+            function addProductToOrder(item, type) {
+                if (!item) return;
+                const isItem = type === 'product';
+                const itemId = isItem ? (item.id || item.Id) : null;
+                const componentId = !isItem ? (item.Id || item.id) : null;
+                const itemName = item.Name || item.name || '';
+                const defaultPrice = Number(item.Price || item.price || 0);
+
+                const existingDetail = currentOrder.details.find(detail => {
+                    if (isItem) return detail.isItem === true && String(detail.itemId) === String(itemId);
+                    return detail.isItem === false && String(detail.componentId) === String(componentId);
+                });
+
+                if (existingDetail) {
+                    existingDetail.quantity += 1;
+                    updateRowInTable(existingDetail);
+                    updateOrderTotals();
+                    return;
+                }
+
+                const newDetail = {
+                    id: '', name: itemName, quantity: 1,
+                    unitId: item.UnitId || '', unitName: item.unitName || item.UnitName || '',
+                    price: defaultPrice, units: [],
+                    rowNo: currentOrder.details.length + 1,
+                    isItem: isItem, itemId: itemId, componentId: componentId
+                };
+
+                currentOrder.details.push(newDetail);
+
+                window.getUnitsWithPrice(newDetail)
+                    .done(function (response) {
+                        if (response.success && response.data) {
+                            newDetail.units = response.data;
+                            const firstUnit = newDetail.units[0];
+                            if (firstUnit) {
+                                newDetail.unitId = firstUnit.Id || firstUnit.id || firstUnit.UnitId;
+                                newDetail.unitName = firstUnit.Name || firstUnit.name || firstUnit.UnitName || '';
+                                newDetail.price = Number(firstUnit.Price ?? firstUnit.price ?? firstUnit.UnitPrice ?? 0);
+                            }
+                            addRowToTable(newDetail);
+                            updateOrderTotals();
+                        } else {
+                            addRowToTable(newDetail);
+                            updateOrderTotals();
+                        }
+                    })
+                    .fail(function (xhr, status, error) {
+                        addRowToTable(newDetail);
+                        updateOrderTotals();
+                        let message = getMessage('serverError');
+                        if (xhr.responseJSON && xhr.responseJSON.message) message = xhr.responseJSON.message;
+                        showError(message);
+                    });
+            }
+
+            function addRowToTable(detail) {
+                const uniqueId = detail.isItem ? detail.itemId : detail.componentId;
+                const rowId = `row_${detail.isItem ? 'item' : 'comp'}_${uniqueId}`;
+                $(`#${rowId}`).remove();
+
+                const units = detail.units || [];
+                let unitOptions = '';
+                if (units.length > 0) {
+                    unitOptions = units.map(unit => {
+                        const unitId = unit.Id || unit.id || unit.UnitId;
+                        const unitName = unit.Name || unit.name || unit.UnitName || '';
+                        const unitPrice = Number(unit.Price ?? unit.price ?? unit.UnitPrice ?? 0);
+                        const selected =
+                            String(unitId) === String(detail.unitId)
+                                ? 'selected'
+                                : '';
+                        return `
+        <option
+            value="${unitId}"
+            data-price="${unitPrice}"
+            data-name="${escapeHtml(unitName)}"
+            ${selected}>
+            ${escapeHtml(unitName)}
+        </option>
+    `;
+                    }).join('');
+                } else {
+                    const unitName = detail.unitName || 'قطعة';
+
+                    unitOptions = `
+            <option value="${detail.unitId || ''}" selected>
+                ${escapeHtml(unitName)}
+            </option>
+        `;
+                }
+                const rowHtml = `
+        <tr
+            id="${rowId}"
+            data-is-item="${detail.isItem}"
+            data-item-id="${detail.itemId || ''}"
+            data-component-id="${detail.componentId || ''}">
+
+            <td>
+                ${escapeHtml(detail.name)}
+            </td>
+
+            <td class="product-qty">
+                <input
+                    type="number"
+                    class="qty-input"
+                    value="${detail.quantity}"
+                    min="0.01"
+                    step="0.01">
+            </td>
+
+            <td>
+                <select class="unit-select">
+                    ${unitOptions}
+                </select>
+            </td>
+
+            <td class="product-price">
+                <input
+                    type="number"
+                    class="price-input"
+                    value="${detail.price}"
+                    min="0"
+                    step="any">
+            </td>
+
+            <td class="row-total">
+                ${(detail.quantity * detail.price).toFixed(2)}
+            </td>
+
+            <td>
+                <button
+                    type="button"
+                    class="delete-row-btn"
+                    data-row-id="${rowId}">
+                    ✖
+                </button>
+            </td>
+        </tr>
+    `;
+
+                $('#orderDetailsBody').append(rowHtml);
+
+                const row = $(`#${rowId}`);
+
+                row.find('.qty-input')
+                    .off('change')
+                    .on('change', function () {
+                        let newQty = parseFloat($(this).val());
+
+                        if (isNaN(newQty) || newQty <= 0) {
+                            newQty = 0.01;
+                            $(this).val(newQty);
+                        }
+
+                        detail.quantity = newQty;
+
+                        updateRowInTable(detail);
+                        updateOrderTotals();
+                    });
+
+                row.find('.unit-select')
+                    .off('change')
+                    .on('change', function () {
+                        const selectedOption = $(this).find('option:selected');
+
+                        detail.unitId = selectedOption.val();
+
+                        detail.unitName =
+                            selectedOption.data('name') ||
+                            selectedOption.text().trim();
+
+                        detail.price = Number(
+                            selectedOption.data('price') || 0
+                        );
+
+                        updateRowInTable(detail);
+                        updateOrderTotals();
+                    });
+
+                row.find('.price-input')
+                    .off('change')
+                    .on('change', function () {
+                        const value = $(this).val();
+                        if (value === '') {
+                            detail.price = 0;
+                            updateOrderTotals();
+                            return;
+                        }
+
+                        const newPrice = parseFloat(value);
+
+                        if (isNaN(newPrice) || newPrice < 0) {
+                            return;
+                        }
+
+                        detail.price = newPrice;
+
+                        updateRowInTable(detail);
+                        updateOrderTotals();
+                    });
+
+                row.find('.delete-row-btn')
+                    .off('click')
+                    .on('click', function () {
+                        const index = currentOrder.details.findIndex(d => {
+                            if (detail.isItem) {
+                                return d.isItem === true &&
+                                    String(d.itemId) === String(detail.itemId);
+                            }
+
+                            return d.isItem === false &&
+                                String(d.componentId) === String(detail.componentId);
+                        });
+
+                        if (index !== -1) {
+                            currentOrder.details.splice(index, 1);
+                            row.remove();
+                            updateOrderTotals();
+
+                        }
+                    });
+            }
+            function updateRowInTable(detail) {
+            const uniqueId = detail.isItem
+                ? detail.itemId
+                : detail.componentId;
+
+            const rowId =
+                `row_${detail.isItem ? 'item' : 'comp'}_${uniqueId}`;
+
+            const row = $(`#${rowId}`);
+
+            if (!row.length) return;
+
+            row.find('.qty-input')
+                .val(detail.quantity);
+
+            row.find('.price-input')
+                .val(Number(detail.price || 0).toFixed(2));
+
+            row.find('.row-total')
+                .text(
+                    (Number(detail.quantity || 0) *
+                        Number(detail.price || 0))
+                        .toFixed(2)
+                );
+
+            row.find('.unit-select')
+                .val(detail.unitId);
+        }
+
+        function updateOrderTotals() {
+            const total = (currentOrder.details || [])
+                .reduce(function (sum, detail) {
+                    const quantity = Number(detail.quantity || 0);
+                    const price = Number(detail.price || 0);
+
+                    return sum + (quantity * price);
+                }, 0);
+
+            $('#orderTotal').text(
+                `@Messages.TotalAmount: ${total.toFixed(2)}`
+            );
+        }
+
+        function saveOrder(isPrint) {
+            const employeeId = $('#employeeSelect').val();
+            if (!employeeId) {
+                showWarning(getMessage('selectEmployeeFirst'));
+                $('#employeeSelect').focus();
+                return;
+            }
+
+            const orderDTO = {
+                employeeId: employeeId,
+                no: parseInt($('#currentOrderNumber').val()) || 0,
+                notes: $('#orderNotes').val(),
+                storeId: $('[name="StoreLisId"]').val(),
+                details: (currentOrder.details || []).map(function (detail, index) {
+                    return {
+                        id: detail.isItem
+                            ? detail.itemId
+                            : detail.componentId,
+
+                        name: detail.name,
+
+                        quantity: Number(detail.quantity),
+
+                        unitId: detail.unitId,
+
+                        price: Number(detail.price),
+
+                        rowNo: index + 1,
+
+                        isItem: detail.isItem
+                    };
+                })
+            };
+
+            if (orderDTO.details.length === 0) {
+                showWarning(getMessage('noProducts'));
+                return;
+            }
+
+            showLoading(true);
+
+            $.ajax({
+                url: '/EmployeeConsumption/CreateEmployeeConsumption?IsPrint=' + isPrint,
+                type: 'POST',
+                data: JSON.stringify(orderDTO),
+                contentType: 'application/json',
+                dataType: 'json',
+                success: function (response) {
+                    showLoading(false);
+                    if (response.success) {
+                        if (isPrint) {
+                            window.open('/EmployeeConsumption/PrintOrder?id=' + response.orderId);
+                            window.location.href = '/EmployeeConsumption';
+                        } else {
+                            showSuccess(getMessage('saveSuccess'));
+
+                            setTimeout(function () {
+                                window.location.href = '/EmployeeConsumption';
+                            }, 1500);
+                        }
+
+                    } else {
+                        showWarning(response.message || getMessage('saveError'));
+                    }
+                },
+                error: function (xhr, status, error) {
+                    showLoading(false);
+                    showError(getMessage('serverError'));
+                }
+            });
+        }
+
+        function resetOrder() {
+            currentOrder = {
+                id: $('#currentOrderNumber').val() || '',
+                employeeId: null,
+                no: parseInt($('#currentOrderNumber').val()) || 0,
+                notes: '',
+                storeId: $('[name="StoreLisId"]').val(),
+                details: []
+            };
+            $('#orderDetailsBody').empty();
+            $('#employeeSelect').val('');
+            $('#orderNotes').val('');
+            $('#barcodeInput').val('');
+            $('#productDropdown').val('');
+            updateOrderTotals();
+        }
+
+        function loadCategories() {
+            showLoading(true);
+            $.ajax({
+                url: '/EmployeeConsumption/GetAllCategory',
+                type: 'GET',
+                dataType: 'json',
+                success: function (response) {
+                    showLoading(false);
+                    if (response.success) {
+                        window.categoryOptions = response.data;
+                        displayCategoriesInGrid();
+                    } else {
+                        showWarning(response.message || getMessage('loadingCategoriesError'));
+                    }
+                },
+                error: function (xhr, status, error) {
+                    showLoading(false);
+                    showError(getMessage('loadingCategoriesError'));
+                }
+            });
+        }
+
+        function displayCategoriesInGrid() {
+            var categories = window.categoryOptions || [];
+            if (!categories || categories.length === 0) {
+                $('#itemsGrid').html('<div class="no-data" style="grid-column: 1/-1; text-align: center;">@Messages.NoData</div>');
+                return;
+            }
+
+            let html = '';
+            categories.forEach(function (cat) {
+                var iconClass = getCategoryIcon(cat.Name);
+                html += `<div class="category-card item-card" data-category-id="${cat.Id}" data-category-name="${cat.Name}">
+                            <div class="item-image">
+                                <i class="fas ${iconClass}" style="font-size: 32px; margin-bottom: 8px; color: #f6ad55;"></i>
+                                <div>${escapeHtml(cat.Name)}</div>
+                            </div>
+                        </div>`;
+            });
+
+            $('#itemsGrid').html(html);
+
+            $('.category-card').off('click').on('click', function () {
+                var categoryId = $(this).data('category-id');
+                loadItemsForCategory(categoryId);
+            });
+        }
+
+        function getCategoryIcon(categoryName) {
+            if (!categoryName) return 'fa-table-list';
+            var name = categoryName.toLowerCase();
+
+            if (name.includes('عرض') || name.includes('خاص') || name.includes('تخفيض') ||
+                name.includes('خصم') || name.includes('أوفير') || name.includes('سعر خاص')) {
+                return 'fa-tags';
+            }
+            else if (name.includes('مشروبات') || name.includes('عصائر') || name.includes('مياه') ||
+                name.includes('مشروبات ساخنة') || name.includes('مشروبات باردة')) {
+                return 'fa-mug-saucer';
+            }
+            else if (name.includes('مقبلات') || name.includes('أطباق جانبية')) {
+                return 'fa-bowl-food';
+            }
+            else if (name.includes('رئيسي') || name.includes('أطباق') || name.includes('وجبات') ||
+                name.includes('ماين') || name.includes('main')) {
+                return 'fa-utensils';
+            }
+            else if (name.includes('سلطات') || name.includes('سالاد')) {
+                return 'fa-leaf';
+            }
+            else if (name.includes('حلويات') || name.includes('سكريات') || name.includes('ديزرت')) {
+                return 'fa-cake-candles';
+            }
+            else if (name.includes('فطار') || name.includes('افطار') || name.includes('سحور')) {
+                return 'fa-egg';
+            }
+            return 'fa-table-list';
+        }
+
+        function getItemIcon(itemName) {
+            if (!itemName) return 'fa-utensils';
+            var name = itemName.toLowerCase();
+
+            if (name.includes('برجر') || name.includes('burger') || name.includes('شاورما') ||
+                name.includes('ساندويتش') || name.includes('هوت دوج') || name.includes('تورتيلا') ||
+                name.includes('كباب') || name.includes('حواوشي') || name.includes('فاهيتا')) {
+                return 'fa-burger';
+            }
+            else if (name.includes('بيتزا') || name.includes('pizza') || name.includes('كالزون')) {
+                return 'fa-pizza-slice';
+            }
+            else if (name.includes('بيبسي') || name.includes('كولا') || name.includes('سفن') ||
+                name.includes('عصير') || name.includes('فيمتو') || name.includes('ميرندا') ||
+                name.includes('شاي') || name.includes('قهوة') || name.includes('لاتيه') ||
+                name.includes('كابتشينو') || name.includes('نسكافيه') || name.includes('موكا') ||
+                name.includes('مياه') || name.includes('ماي') || name.includes('ماء')) {
+                return 'fa-mug-saucer';
+            }
+            else if (name.includes('بطاطس') || name.includes('فرينش') || name.includes('فرايز') ||
+                name.includes('حلقات') || name.includes('بصل') || name.includes('مقبلات') ||
+                name.includes('جبنة') || name.includes('مقرمشات') || name.includes('تشيز')) {
+                return 'fa-bowl-food';
+            }
+            else if (name.includes('دجاج') || name.includes('شيش') || name.includes('بروست') ||
+                name.includes('بانيه') || name.includes('كريسبي') || name.includes('لحم') ||
+                name.includes('ستيك') || name.includes('تكا') || name.includes('اورينتال')) {
+                return 'fa-drumstick-bite';
+            }
+            else if (name.includes('سمك') || name.includes('جمبري') || name.includes('كابوريا') ||
+                name.includes('فيش') || name.includes('سالمون') || name.includes('تونة') ||
+                name.includes('كلماري') || name.includes('سبيط')) {
+                return 'fa-fish';
+            }
+            else if (name.includes('سلطة') || name.includes('تبولة') || name.includes('فتوش') ||
+                name.includes('جريك') || name.includes('سيزر') || name.includes('خضار')) {
+                return 'fa-leaf';
+            }
+            else if (name.includes('كيك') || name.includes('جاتوه') || name.includes('تورتة') ||
+                name.includes('بسبوسة') || name.includes('أم علي') || name.includes('كنافة') ||
+                name.includes('آيس كريم') || name.includes('جلاتي') || name.includes('حلوى') ||
+                name.includes('مهلبية') || name.includes('كريم')) {
+                return 'fa-cake-candles';
+            }
+            else if (name.includes('بيض') || name.includes('فول') || name.includes('فلافل') ||
+                name.includes('طعمية') || name.includes('حمص') || name.includes('فطار') ||
+                name.includes('سحور')) {
+                return 'fa-egg';
+            }
+            else if (name.includes('خبز') || name.includes('عيش') || name.includes('كرواسون') ||
+                name.includes('فينو') || name.includes('توست') || name.includes('باتيه') ||
+                name.includes('بيت فور') || name.includes('بسكويت')) {
+                return 'fa-bread-slice';
+            }
+            return 'fa-utensils';
+        }
+
+        function loadMaterials() {
+            showLoading(true);
+            $.ajax({
+                url: '/EmployeeConsumption/GetAllComponent',
+                type: 'GET',
+                dataType: 'json',
+                success: function (response) {
+                    showLoading(false);
+                    if (response.success) {
+                        window.componentsOptions = response.data;
+                        displayMaterials(response.data);
+                    } else {
+                        showWarning(response.message || getMessage('loadingComponentsError'));
+                    }
+                },
+                error: function (xhr, status, error) {
+                    showLoading(false);
+                    showError(getMessage('serverError'));
+                }
+            });
+        }
+
+        function loadItemsForCategory(categoryId) {
+            $('#itemsGrid').html('<div class="no-data" style="grid-column: 1/-1; text-align: center;">@Messages.Loading</div>');
+
+            $.ajax({
+                url: '/EmployeeConsumption/GetProductByCategoryId',
+                type: 'GET',
+                data: { CategoryId: categoryId },
+                dataType: 'json',
+                success: function (response) {
+                    if (response.success && response.data && response.data.length > 0) {
+                        displayProducts(response.data);
+                    } else {
+                        $('#itemsGrid').html('<div class="no-data" style="grid-column: 1/-1; text-align: center;">@Messages.NoData</div>');
+                    }
+                },
+                error: function (xhr, status, error) {
+                    $('#itemsGrid').html('<div class="no-data error" style="grid-column: 1/-1; text-align: center;">@Messages.LoadError</div>');
+                }
+            });
+        }
+
+        function displayProducts(products) {
+            let html = '';
+
+            products.forEach(function (item) {
+                var iconClass = getItemIcon(item.Name);
+                var price = item.Price || 0;
+
+                html += `<div class="item-card"
+                             data-product-id="${item.Id}"
+                             onclick="addProductById('${item.Id}')">
+                            <div class="item-image">
+                                <i class="fas ${iconClass}" style="font-size: 32px; margin-bottom: 8px; color: #4299e1;"></i>
+                                <div>${escapeHtml(item.Name)}</div>
+                            </div>
+                            <div class="item-price">${price.toFixed(2)}</div>
+                        </div>`;
+            });
+
+            $('#itemsGrid').html(html);
+            updateItemsCount(products.length);
+        }
+
+        function displayMaterials(components) {
+            let html = '';
+
+            components.forEach(function (item) {
+                var price = item.Price || 0;
+                html += `<div class="item-card material-card"
+                             onclick="addComponentById('${item.Id}')"
+                             data-component-id="${item.Id}">
+                            <div class="item-image">
+                                <i class="fas fa-cubes" style="font-size: 32px; margin-bottom: 8px; color: #2b6cb0;"></i>
+                                <div>${escapeHtml(item.Name)}</div>
+                            </div>
+                            <div class="item-price">${price.toFixed(2)}</div>
+                        </div>`;
+            });
+            $('#itemsGrid').html(html);
+            updateItemsCount(components.length);
+        }
+
+        window.addProductById = function (productId) {
+            getProductById(productId);
+        };
+
+        function updateItemsCount(count) {
+            $('#itemsCount').text('@Messages.ItemsCount: ' + count);
+        }
+
+        function showLoading(show) {
+            if (show) {
+                $('body').append('<div id="loading-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; display:flex; justify-content:center; align-items:center;"><i class="fas fa-spinner fa-spin" style="font-size:50px; color:white;"></i></div>');
+            } else {
+                $('#loading-overlay').remove();
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text).replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        $('#addProductBtn').on('click', function () {
+            const barcode = $('#barcodeInput').val().trim();
+            const productId = $('#productDropdown').val();
+            if (barcode) {
+                getProductByBarcode(barcode);
+                $('#barcodeInput').val(null);
+                $('#productDropdown').val('').trigger('change');
+                productId = null;
+            } else if (productId) {
+                getProductById(productId);
+                $('#barcodeInput').val(null);
+                $('#productDropdown').val('').trigger('change');
+            } else {
+                showWarning(getMessage('enterBarcodeOrSelect'));
+            }
+        });
+
+        $('#barcodeInput').on('keypress', function (e) {
+            if (e.which === 13) {
+                e.preventDefault();
+                $('#addProductBtn').click();
+            }
+        });
+
+        $('#employeeSelect').on('change', function () {
+            currentOrder.employeeId = $(this).val();
+        });
+
+        $('#orderNotes').on('input', function () {
+            currentOrder.notes = $(this).val();
+        });
+
+        $('#saveOrderBtn').on('click', function () {
+            saveOrder(false);
+        });
+
+        const saveAndPrintBtn =
+            document.getElementById('saveAndPrintBtn');
+
+
+        saveAndPrintBtn.onclick = function (e) {
+            e.preventDefault();
+            saveOrder(true);
+        };
+        $('#showCategoriesBtn').off('click').on('click', function () {
+            displayCategoriesInGrid();
+        });
+
+        $('.btn-materials').off('click').on('click', function () {
+            loadMaterials();
+        });
+
+        loadCategories();
+        $('#todayDate').val(new Date().toISOString().split('T')[0]);
+
+        window.displayCategoriesInGrid = displayCategoriesInGrid;
+        window.loadItemsForCategory = loadItemsForCategory;
+        });
+    </script>
+    <script>
+    $(document).ready(function() {
+        $('#employeeSelect').select2({
+        placeholder: "@Messages.SelectEmployee",
+        width: '100%'
+    });
+
+        $('#employeeSelect').on('select2:open', function () {
+        setTimeout(function () {
+            $('input.select2-search__field').attr('placeholder', '@Messages.SearchDropdown');
+        }, 50);
+        });
+
+        $('#productDropdown').select2({
+        placeholder: "@Messages.SelectProduct",
+        width: '100%'
+    });
+
+        $('#productDropdown').on('select2:open', function () {
+        setTimeout(function () {
+            $('input.select2-search__field').attr('placeholder', '@Messages.SearchDropdown');
+        }, 50);
+    });
+});
+
+    </script>
+</body>
+</html>

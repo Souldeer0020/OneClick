@@ -1,0 +1,197 @@
+﻿@using OneClickBusiness.Resources;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var isAr = currentLang.StartsWith("ar");
+    var pageTitle = isAr ? "طباعة تقرير سجل الأصول الثابتة" : "Print Fixed Assets Register Report";
+    ViewData["Title"] = pageTitle;
+
+    var branches = ViewBag.Branches as SelectList;
+    var categories = ViewBag.Categories as SelectList;
+}
+
+<style>
+    .report-wrapper {
+        font-family: Calibri, sans-serif;
+        min-height: calc(100vh - 120px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .report-wrapper .form-check-input {
+            background-color: white;
+        }
+
+            .report-wrapper .form-check-input:checked {
+                background-color: #0d6efd;
+                border-color: #0d6efd;
+            }
+
+        .report-wrapper .form-control:focus,
+        .report-wrapper .form-select:focus {
+            border-color: #ffb347 !important;
+            box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.2) !important;
+        }
+
+        .report-wrapper .btn {
+            background-color: var(--secondary);
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+            .report-wrapper .btn:hover {
+                background-color: #2f559f;
+                color: white;
+            }
+
+            .report-wrapper .btn:disabled {
+                opacity: 0.8;
+                cursor: not-allowed;
+            }
+
+        .report-wrapper .card-header h1 {
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 700;
+        }
+</style>
+
+<div class="container report-wrapper">
+    <div class="card shadow-sm w-100" style="max-width: 680px;">
+        <div class="card-header text-center bg-white">
+            <h1 class="h4 mb-0 Calibiri">@pageTitle</h1>
+        </div>
+
+        <div class="card-body p-4">
+            <input type="hidden" id="sortColumn" value="@ViewBag.SortColumn" />
+            <input type="hidden" id="sortDir" value="@(ViewBag.SortDir.ToString().ToLower())" />
+
+            <!-- Report Language -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-center gap-5 align-items-center">
+                    <label class="form-label fw-bold text-dark mb-0">@Messages.ReportLanguage</label>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="form-check mb-0">
+                            <input class="form-check-input" type="radio" name="reportLang" id="langAr" value="ar" checked>
+                            <label class="form-check-label text-dark" for="langAr">@Messages.Arabic</label>
+                        </div>
+                        <div class="form-check mb-0">
+                            <input class="form-check-input" type="radio" name="reportLang" id="langEn" value="en">
+                            <label class="form-check-label text-dark" for="langEn">@Messages.English</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Branch & Category -->
+            <div class="mb-4">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="branchId" class="form-label fw-bold text-start d-block text-dark">@Messages.BranchLabel</label>
+                        <select id="branchId" class="form-select text-center bg-white" style="border-color: var(--secondary);">
+                            <option value="">@Messages.All</option>
+                            @if (branches != null)
+                            {
+                                foreach (var item in branches)
+                                {
+                                    <option value="@item.Value" @(item.Selected ? "selected" : "")>@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="categoryId" class="form-label fw-bold text-start d-block text-dark">@Messages.classification</label>
+                        <select id="categoryId" class="form-select text-center bg-white" style="border-color: var(--secondary);">
+                            <option value="">@Messages.All</option>
+                            @if (categories != null)
+                            {
+                                foreach (var item in categories)
+                                {
+                                    <option value="@item.Value" @(item.Selected ? "selected" : "")>@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- From & To Purchase Date -->
+            <div class="mb-4">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="fromPurchaseDate" class="form-label fw-bold text-start d-block text-dark">@Messages.purchaseDateFrom</label>
+                        <input type="date" id="fromPurchaseDate" value="@ViewBag.FromPurchaseDate" class="form-control text-center bg-white" style="border-color: var(--secondary);">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="toPurchaseDate" class="form-label fw-bold text-start d-block text-dark">@Messages.purchaseDateTo</label>
+                        <input type="date" id="toPurchaseDate" value="@ViewBag.ToPurchaseDate" class="form-control text-center bg-white" style="border-color: var(--secondary);">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search -->
+            <div class="mb-4">
+                <label for="searchText" class="form-label fw-bold text-start d-block text-dark">@Messages.Search</label>
+                <input type="text" id="searchText" value="@ViewBag.Search" placeholder="@(isAr ? "كود أو اسم الأصل..." : "Asset code or name...")" class="form-control text-center bg-white" style="border-color: var(--secondary);">
+            </div>
+
+            <!-- Print Button -->
+            <div class="d-grid">
+                <button type="button" class="btn d-flex justify-content-center align-items-center gap-2 text-center" id="printBtn">
+                    <span class="btn-text">@Messages.Print</span>
+                    <div class="spinner-border spinner-border-sm d-none" id="printSpinner" role="status" aria-hidden="true"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#printBtn').on('click', function () {
+                let $btn = $(this);
+                let $spinner = $('#printSpinner');
+                let langIndex = $('input[name="reportLang"]:checked').val() === 'ar' ? 0 : 1;
+
+                $btn.prop('disabled', true);
+                $spinner.removeClass('d-none');
+
+                $.ajax({
+                    url: '@Url.Action("AssetsReport_Print", "AssetsManager")',
+                    type: 'GET',
+                    data: {
+                        BranchId: $('#branchId').val() || null,
+                        CategoryId: $('#categoryId').val() || null,
+                        FromPurchaseDate: $('#fromPurchaseDate').val() || null,
+                        ToPurchaseDate: $('#toPurchaseDate').val() || null,
+                        search: $('#searchText').val() || null,
+                        "sortingDto.ColumnName": $('#sortColumn').val() || null,
+                        "sortingDto.Dir": $('#sortDir').val() || 'true',
+                        langIndex: langIndex
+                    },
+                    success: function (res) {
+                        if (res && res.url) {
+                            window.open(res.url, '_blank');
+                        } else {
+                            Swal.fire({ text: '@Messages.PrintFailed', icon: "error", confirmButtonColor: "#2c5282" });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire({ text: '@Messages.ServerError', icon: "error", confirmButtonColor: "#2c5282" });
+                    },
+                    complete: function () {
+                        $btn.prop('disabled', false);
+                        $spinner.addClass('d-none');
+                    }
+                });
+            });
+        });
+    </script>
+}

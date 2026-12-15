@@ -1,0 +1,1240 @@
+﻿@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.LogVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.PriceSegments;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+}
+
+<style>
+
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .custom-container {
+        background-color: #f8f9fa;
+        padding: 13px;
+        border-radius: 10px;
+    }
+
+    /* العناوين */
+    .section-title {
+        color: #3b5998;
+        font-weight: bold;
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    html[dir="ltr"] .section-title {
+        flex-direction: row-reverse;
+        text-align: left;
+    }
+
+    html[dir="rtl"] .section-title {
+        flex-direction: row;
+        text-align: right;
+    }
+
+    .form-control, .form-select {
+        background-color: #ffffff !important;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        padding: 4px 8px !important;
+        font-size: 0.85rem !important;
+        height: 32px !important;
+        line-height: 1.4;
+        transition: all 0.3s ease;
+        box-shadow: none !important;
+    }
+
+        /* جعل الفئات الكبيرة (form-control-lg / form-select-lg) بنفس حجم باقي الحقول */
+        .form-control.form-control-lg,
+        .form-select.form-select-lg {
+            padding: 4px 8px !important;
+            font-size: 0.85rem !important;
+            height: 32px !important;
+            border-radius: 6px !important;
+            line-height: 1.4 !important;
+        }
+
+    /* توحيد ارتفاع عناصر الإدخال الرقمية داخل input-group */
+    .input-group .form-control {
+        height: 32px !important;
+        padding: 4px 8px !important;
+        font-size: 0.85rem !important;
+    }
+
+    html[dir="rtl"] .form-control, html[dir="rtl"] .form-select {
+        text-align: right;
+    }
+
+    html[dir="ltr"] .form-control, html[dir="ltr"] .form-select {
+        text-align: left;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #3b5998;
+        background-color: #fff !important;
+    }
+
+    .form-label {
+        color: #555;
+        font-weight: 600;
+        margin-bottom: 4px;
+        font-size: 0.85rem;
+    }
+
+    html[dir="rtl"] .form-label {
+        text-align: right;
+        display: block;
+    }
+
+    html[dir="ltr"] .form-label {
+        text-align: left;
+        display: block;
+
+    }
+
+    /* الأزرار لتطابق التصميم المرفق */
+    .btn-add-segment {
+        font-size: 16px;
+        background-color: #4a6eb0;
+        color: white;
+        border-radius: 5px;
+        font-weight: bold;
+        border: none;
+        padding: 4px 20px !important;
+    }
+
+        .btn-add-segment:hover {
+            background-color: #3b5998;
+            color: white;
+        }
+
+    .btn-cancel-segment {
+        background-color: #ffebee;
+        color: #d32f2f;
+        border-radius: 5px;
+        font-weight: bold;
+        border: none;
+        padding: 4px 20px !important;
+        font-size: 16px;
+    }
+
+        .btn-cancel-segment:hover {
+            background-color: #ffcdd2;
+            color: #d32f2f;
+        }
+
+    .btn-warning-custom {
+        background-color: #fff3cd;
+        color: #856404;
+        border-radius: 8px;
+        font-weight: 600;
+        border: none;
+    }
+
+    /* تصميم الجدول الجديد */
+    .custom-table-wrapper {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        overflow: hidden;
+    }
+
+    .table thead th {
+        background-color: #f8f9fa;
+        color: #444 !important;
+        border-bottom: 2px solid #eaeaea;
+        font-weight: bold;
+        padding: 15px;
+    }
+
+    html[dir="rtl"] .table thead th {
+        text-align: right;
+    }
+
+    html[dir="ltr"] .table thead th {
+        text-align: left;
+    }
+
+    .table tbody td {
+        vertical-align: middle;
+        padding: 12px 15px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    html[dir="rtl"] .table tbody td {
+        text-align: right;
+    }
+
+    html[dir="ltr"] .table tbody td {
+        text-align: left;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #fdfdfd;
+    }
+
+    /* تخصيص الـ Input Group للسعر */
+    .input-group-text.currency-label {
+        background-color: #f8f9fa;
+        border: 1px solid #e0e0e0;
+        color: #666;
+    }
+
+    html[dir="rtl"] .input-group-text.currency-label {
+        border-right: none;
+        border-radius: 8px 0 0 8px !important;
+    }
+
+    html[dir="ltr"] .input-group-text.currency-label {
+        border-left: none;
+        border-radius: 0 8px 8px 0 !important;
+    }
+
+
+    html[dir="ltr"] #price {
+        border-radius: 6px 0 0 6px !important;
+    }
+
+    /* ضبط اتجاه الـ d-flex للـ buttons */
+    html[dir="rtl"] .d-flex.justify-content-start {
+        justify-content: flex-start !important;
+    }
+
+    html[dir="ltr"] .d-flex.justify-content-start {
+        justify-content: flex-end !important;
+    }
+
+    /* ضبط أزرار الجدول في LTR */
+    html[dir="ltr"] .text-center button {
+        margin-left: 5px;
+        margin-right: 0;
+    }
+
+    html[dir="rtl"] .text-center button {
+        margin-right: 5px;
+        margin-left: 0;
+    }
+
+
+    html[dir="rtl"] .justify-content-between {
+        flex-direction: row;
+    }
+
+    .fixed-form {
+        display: none;
+    }
+
+    #productName + .select2-container {
+        width: 100% !important;
+    }
+
+        #productName + .select2-container .select2-selection--single {
+            height: 32px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            padding: 4px 8px !important;
+            border: 1px solid #e0e0e0 !important;
+            border-radius: 6px !important;
+            background-color: #fff !important;
+            box-shadow: none !important;
+        }
+
+
+        #productName + .select2-container .select2-selection__rendered {
+            height: 22px !important;
+            padding: 0 !important;
+            line-height: 22px !important;
+            text-align: center !important;
+            color: #555 !important;
+            font-family: Calibri, sans-serif !important;
+            font-weight: 400 !important;
+            font-size: 0.85rem !important;
+        }
+
+        #productName + .select2-container .select2-selection__arrow {
+            height: 30px !important;
+        }
+
+        #productName + .select2-container.select2-container--open .select2-selection--single,
+        #productName + .select2-container.select2-container--focus .select2-selection--single {
+            border-color: #3b5998 !important;
+            background-color: #fff !important;
+            box-shadow: 0 0 0 0.2rem rgba(59, 89, 152, 0.2) !important;
+        }
+
+    #productName:disabled + .select2-container .select2-selection--single {
+        background-color: #e9ecef !important;
+        cursor: not-allowed !important;
+        opacity: 0.75 !important;
+    }
+
+    .custom-num-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100% !important;
+        height: 32px;
+        max-width: 100%;
+    }
+
+        .custom-num-wrapper input[type="number"] {
+            width: 100% !important;
+            height: 32px !important;
+            min-width: 0;
+            padding: 4px 22px 4px 6px !important;
+            text-align: center !important;
+            box-sizing: border-box;
+            font-size: 0.85rem !important;
+        }
+
+            .custom-num-wrapper input[type="number"]::-webkit-inner-spin-button,
+            .custom-num-wrapper input[type="number"]::-webkit-outer-spin-button {
+                -webkit-appearance: none !important;
+                appearance: none !important;
+                margin: 0 !important;
+            }
+
+        .custom-num-wrapper input[type="number"] {
+            -moz-appearance: textfield !important;
+            appearance: textfield !important;
+        }
+
+    .custom-num-spins {
+        position: absolute;
+        inset-inline-end: 1px;
+        top: 1px;
+        bottom: 1px;
+        width: 18px;
+        display: flex;
+        flex-direction: column;
+        border-inline-start: 1px solid #ced4da;
+        background: #f8f9fa;
+        border-start-end-radius: 7px;
+        border-end-end-radius: 7px;
+        overflow: hidden;
+        z-index: 2;
+    }
+
+        .custom-num-spins button {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 0;
+            margin: 0 !important;
+            font-size: 7px;
+            line-height: 1;
+            color: #3763b7;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+            .custom-num-spins button:first-child {
+                border-bottom: 1px solid #dee2e6;
+            }
+
+            .custom-num-spins button:hover {
+                background-color: #e0edff;
+                color: #1e3a8a;
+            }
+
+            .custom-num-spins button:active {
+                background-color: #bfd9ff;
+            }
+
+@@media (max-width: 568px) {
+    html, body {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+    }
+
+    .container,
+    .container-fluid,
+    .container.mt-4 {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        margin-top: 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        max-width: 100% !important;
+    }
+
+    h3.mb-4 {
+        font-size: 18px !important;
+        margin-bottom: 12px !important;
+        text-align: center !important;
+    }
+
+    .custom-container {
+        padding: 10px 8px !important;
+        border-radius: 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+    .custom-container .row.g-4 {
+        --bs-gutter-x: 0 !important;
+        --bs-gutter-y: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* 1. Item 1: Product Name - 100% Full Width */
+    .custom-container .row.g-4 > div:nth-child(1) {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        margin-bottom: 8px !important;
+        padding: 0 3px !important;
+    }
+
+    .custom-container .row.g-4 > div:nth-child(1) .form-label {
+        width: 100% !important;
+        font-size: 12.5px !important;
+        font-weight: 600 !important;
+        margin-bottom: 4px !important;
+        text-align: start !important;
+        display: block !important;
+    }
+
+    .custom-container .row.g-4 > div:nth-child(1) select,
+    .custom-container .row.g-4 > div:nth-child(1) .select2-container {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* 2. Items 2 & 3: Min & Max Quantity - 50% Each with Label on top */
+    .custom-container .row.g-4 > div:nth-child(2),
+    .custom-container .row.g-4 > div:nth-child(3) {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+        width: 50% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        margin-bottom: 8px !important;
+        padding: 0 3px !important;
+        box-sizing: border-box !important;
+    }
+
+    .custom-container .row.g-4 > div:nth-child(2) .form-label,
+    .custom-container .row.g-4 > div:nth-child(3) .form-label {
+        width: 100% !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        margin-bottom: 4px !important;
+        white-space: nowrap !important;
+        text-align: start !important;
+        display: block !important;
+    }
+
+    .custom-container .row.g-4 > div:nth-child(2) .custom-num-wrapper,
+    .custom-container .row.g-4 > div:nth-child(3) .custom-num-wrapper {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* 3. Items 4 & 5: Unit & Price - 50% Each with Label on top */
+    .custom-container .row.g-4 > div:nth-child(4),
+    .custom-container .row.g-4 > div:nth-child(5) {
+        flex: 0 0 50% !important;
+        max-width: 50% !important;
+        width: 50% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        margin-bottom: 8px !important;
+        padding: 0 3px !important;
+        box-sizing: border-box !important;
+    }
+
+    .custom-container .row.g-4 > div:nth-child(4) .form-label,
+    .custom-container .row.g-4 > div:nth-child(5) .form-label {
+        width: 100% !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        margin-bottom: 4px !important;
+        white-space: nowrap !important;
+        text-align: start !important;
+        display: block !important;
+    }
+
+    .custom-container .row.g-4 > div:nth-child(4) select,
+    .custom-container .row.g-4 > div:nth-child(5) .input-group,
+    .custom-container .row.g-4 > div:nth-child(5) input {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Unified Field Heights & Font */
+    .custom-container .form-control,
+    .custom-container .form-select,
+    .custom-container .custom-num-wrapper,
+    .custom-container .custom-num-wrapper input[type="number"],
+    .custom-container .select2-container .select2-selection--single {
+        height: 33px !important;
+        font-size: 12.5px !important;
+    }
+
+    .custom-container .select2-container .select2-selection__rendered {
+        line-height: 25px !important;
+        font-size: 12.5px !important;
+    }
+
+    /* 4. Item 6: Action Buttons */
+    .custom-container .row.g-4 > div:nth-child(6) {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin-top: 6px !important;
+        padding: 0 3px !important;
+    }
+
+    .custom-container .row.g-4 > div:nth-child(6) .d-flex {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: stretch !important;
+        gap: 6px !important;
+    }
+
+    .custom-container .row.g-4 > div:nth-child(6) .btn {
+        flex: 1 1 50% !important;
+        font-size: 13px !important;
+        height: 35px !important;
+        padding: 5px 10px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+    }
+
+    /* Responsive Table */
+    .custom-table-wrapper {
+        margin-top: 14px !important;
+        border-radius: 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .table-responsive {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        border-radius: 8px !important;
+        display: block !important;
+        box-sizing: border-box !important;
+    }
+
+    #priceSegmentsTable {
+        min-width: 520px !important;
+    }
+
+    .table thead th {
+        padding: 8px 6px !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+    }
+
+    .table tbody td {
+        padding: 8px 6px !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+    }
+
+    /* Save All Button */
+    .row.mt-4.mb-5 {
+        margin-top: 14px !important;
+        margin-bottom: 24px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .row.mt-4.mb-5 > div {
+        width: 100% !important;
+        padding: 0 !important;
+    }
+
+    #btnSaveAll {
+        width: 100% !important;
+        height: 38px !important;
+        font-size: 14px !important;
+        font-weight: bold !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+}
+</style>
+
+
+<div class="container mt-4 Calibiri" dir="@dir" style="max-width: 100%; overflow-x: hidden;">
+
+    <h3 class="mb-4" style="color: #4a6eb0;">@Messages.PriceSegments</h3>
+
+    <div class="custom-container shadow-sm">
+        <div class="card-body p-0">
+            <div class="row g-4" style="direction: @(currentLang == "ar" ? "rtl" : "ltr");">
+
+                <div class="col-md-6">
+                    <label for="productName" class="form-label">@Messages.ProductName</label>
+                    <select class="text-center form-control form-select-lg" id="productName">
+                        <option value="" disabled selected hidden>@Messages.SelectItemFromList</option>
+                        @if (ViewBag.AllProduct != null)
+                        {
+                            foreach (var addition in ViewBag.AllProduct)
+                            {
+                                <option value="@addition.Id">@addition.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="minQuantity" class="form-label">@Messages.MinQuantity</label>
+                    <div class="custom-num-wrapper">
+                        <input type="number"
+                               id="minQuantity"
+                               class="text-center form-control form-control-lg"
+                               placeholder="0"
+                               min="0" />
+                        <div class="custom-num-spins">
+                            <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepUp(); $(input).trigger('input').trigger('change');">▲</button>
+                            <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepDown(); $(input).trigger('input').trigger('change');">▼</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="maxQuantity" class="form-label">@Messages.MaxQuantity</label>
+                    <div class="custom-num-wrapper">
+                        <input type="number"
+                               id="maxQuantity"
+                               class="text-center form-control form-control-lg"
+                               placeholder="0"
+                               min="0" />
+                        <div class="custom-num-spins">
+                            <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepUp(); $(input).trigger('input').trigger('change');">▲</button>
+                            <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepDown(); $(input).trigger('input').trigger('change');">▼</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="unitSelect" class="form-label">@Messages.Unit</label>
+                    <select class="text-center form-control form-select-lg" id="unitSelect" disabled>
+                        <option value="" disabled selected hidden>@Messages.SelectUnit</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="price" class="form-label">@Messages.Price</label>
+                    <div class="input-group" dir="ltr">
+                        <input type="number" id="price" class="text-center form-control form-control-lg" placeholder="0.00" />
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4 " style=" justify-content: center !important;">
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" id="btnAdd" class="btn btn-add-segment">
+                            <i class="fas fa-plus me-2"></i> @Messages.AddSegment
+                        </button>
+                        <button type="button" id="btnEdit" class="btn btn-warning-custom px-4 py-2" style="display: none;">
+                            <i class="fas fa-edit me-2"></i> @Messages.Edit
+                        </button>
+                        <button type="button" id="btnCancel" class="btn btn-cancel-segment px-4 py-2">
+                            <i class="fas fa-times me-2"></i> @Messages.Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top:20px">
+        <div class="d-flex justify-content-between align-items-center" style=" margin-bottom: 4px;">
+            <h5 class="mb-0 fw-bold" style="color: #444; font-size:16px;">@Messages.CurrentPriceSegmentsList</h5>
+        </div>
+
+        <div class="custom-table-wrapper">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="priceSegmentsTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%">#</th>
+                            <th class="text-center">@Messages.ProductName</th>
+                            <th class="text-center">@Messages.Unit</th>
+                            <th class="text-center">@Messages.MinQuantity</th>
+                            <th class="text-center">@Messages.MaxQuantity</th>
+                            <th class="text-center">@Messages.Price</th>
+                            <th class="text-center">@Messages.Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="priceSegmentsBody">
+                        <tr id="noDataRow">
+                            <td colspan="7" class="text-center text-muted py-5">
+                                <i class="fas fa-inbox fa-2x mb-3 text-light"></i>
+                                <br>
+                                @Messages.NoData
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4 mb-5">
+        <div class="d-flex justify-content-center gap-2">
+            <button type="button" id="btnSaveAll" class="btn btn-add-segment" style="border-radius: 5px;">
+                <i class="fas fa-save me-2"></i>@Messages.SaveAll
+            </button>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script>
+            var currentLang = $('html').attr('lang') || 'ar';
+            var priceSegmentMessages = {
+                ar: {
+                    selectProduct: 'يرجى اختيار اسم المنتج',
+                    fillAllFields: 'يرجى ملء جميع الحقول المطلوبة',
+                    minLessThanMax: 'أقل كمية يجب أن تكون أصغر من أعلى كمية',
+                    priceGreaterThanZero: 'السعر يجب أن يكون أكبر من صفر',
+                    addSuccess: 'تمت الإضافة بنجاح',
+                    editSuccess: 'تم التعديل بنجاح',
+                    deleteConfirm: 'هل أنت متأكد من حذف هذا السعر؟',
+                    deleteSuccess: 'تم الحذف بنجاح',
+                    cancelConfirm: 'تم إلغاء العملية الحالية',
+                    noDataToSave: 'لا توجد بيانات للحفظ',
+                    noData: 'لا توجد بيانات',
+                    selectProductFirst: 'يرجى اختيار منتج أولاً',
+                    saveSuccess: 'تم حفظ جميع الشرائح بنجاح',
+                    saveError: 'حدث خطأ أثناء الحفظ',
+                    serverError: 'حدث خطأ في الاتصال بالخادم',
+                    changeProductWarning: 'لديك شرائح مضافة للمنتج الحالي. إذا قمت بتغيير المنتج سيتم حذف جميع الشرائح. هل تريد المتابعة؟',
+                    ok: 'Ok',
+                    confirmDelete: 'نعم، احذف',
+                    cancel: 'إلغاء',
+                    continue: 'نعم، متابعة',
+                    errorLoadingSavedData: 'حدث خطأ أثناء تحميل البيانات المحفوظة',
+
+                    loadingData: 'جاري تحميل البيانات...'
+                },
+                en: {
+                    selectProduct: 'Please select a product',
+                    fillAllFields: 'Please fill in all required fields',
+                    minLessThanMax: 'Minimum quantity must be less than maximum quantity',
+                    priceGreaterThanZero: 'Price must be greater than zero',
+                    addSuccess: 'Added successfully',
+                    editSuccess: 'Updated successfully',
+                    deleteConfirm: 'Are you sure you want to delete this price?',
+                    deleteSuccess: 'Deleted successfully',
+                    cancelConfirm: 'Operation cancelled',
+                    noDataToSave: 'No data to save',
+                    noData: 'No Data',
+                    selectProductFirst: 'Please select a product first',
+                    saveSuccess: 'All segments saved successfully',
+                    saveError: 'An error occurred while saving',
+                    serverError: 'Server connection error',
+                    changeProductWarning: 'You have added segments for the current product. Changing the product will delete all segments. Do you want to continue?',
+                    ok: 'Ok',
+                    confirmDelete: 'Yes, delete',
+                    cancel: 'Cancel',
+                    continue: 'Yes, continue',
+                    errorLoadingSavedData: 'An error occurred while loading the saved data',
+                    loadingData: 'Loading data...'
+                }
+            };
+
+            function loadUnits(productId) {
+                const unitSelect = $('#unitSelect');
+                if (!productId) {
+                    unitSelect.empty().append('<option value="" disabled selected hidden>@Messages.SelectUnit</option>');
+                    unitSelect.prop('disabled', true);
+                    return;
+                }
+                unitSelect.empty().append('<option value="" disabled selected hidden>جاري التحميل...</option>');
+                unitSelect.prop('disabled', true);
+                $.ajax({
+                    url: '@Url.Action("GetProductUnits", "PriceSegment")',
+                    type: 'GET',
+                    data: { productId: productId },
+                    success: function (data) {
+                        unitSelect.empty().append('<option value="" disabled selected hidden>@Messages.SelectUnit</option>');
+                        if (data.error) {
+                            console.error(data.error);
+                            return;
+                        }
+                        $.each(data, function (index, item) {
+                            let val = item.Id !== undefined ? item.Id : item.id;
+                            let text = item.Name !== undefined ? item.Name : item.name;
+                            unitSelect.append($('<option></option>').val(val).text(text));
+                        });
+                        unitSelect.prop('disabled', false);
+                    },
+                    error: function () {
+                        unitSelect.empty().append('<option value="" disabled selected hidden>حدث خطأ</option>');
+                    }
+                });
+            }
+
+            function getPriceSegmentMessage(key) {
+                return priceSegmentMessages[currentLang][key] || priceSegmentMessages['ar'][key];
+            }
+
+            let priceSegments = [];
+            let editingId = null;
+            let selectedProductId = null;
+            let selectedProductName = null;
+
+            function updateProductDisplay() {
+                const productSelect = $('#productName');
+                selectedProductId = productSelect.val();
+                selectedProductName = productSelect.find('option:selected').text();
+                if (selectedProductId) {
+                    $('#productNameDisplay').text(selectedProductName);
+                    $('#selectedProductInfo').show();
+                } else {
+                    $('#productNameDisplay').text(getPriceSegmentMessage('selectProduct'));
+                    $('#selectedProductInfo').show();
+                }
+            }
+
+            function clearFields() {
+                $('#unitSelect').val('');
+                $('#price').val('');
+                $('#minQuantity').val('');
+                $('#maxQuantity').val('');
+
+                editingId = null;
+
+                $('#productName').prop('disabled', false);
+                $('#productName').trigger('change.select2');
+                $('#btnEdit').hide();
+                $('#btnAdd').show();
+            }
+
+
+            function loadExistingSegments(productId) {
+                if (!productId) {
+                    priceSegments = [];
+
+                    updateTable();
+                    return;
+                }
+
+                const tbody = $('#priceSegmentsBody');
+                tbody.html(`
+                    <tr id="loadingRow">
+                        <td colspan="7" class="text-center text-muted py-5">
+                            <i class="fas fa-spinner fa-spin fa-2x mb-3"></i>
+                            <br>
+                            ${getPriceSegmentMessage('loadingData')}
+                        </td>
+                    </tr>
+                `);
+
+                $.ajax({
+                    url: '@Url.Action("GetPriceSegmentById", "PriceSegment")',
+                    type: 'GET',
+                    data: { _ProductId: productId },
+                    success: function (response) {
+                        if (response.success && response.result && response.result.length > 0) {
+                            priceSegments = response.result.map(function (item) {
+                                return {
+                                    Id: item.Id,
+                                    UnitId: item.UnitId,
+                                    MinQ: item.MinQ,
+                                    MaxQ: item.MaxQ,
+                                    Price: item.Price,
+                                    productName: item.ProductName,
+                                    unitName: item.UnitName,
+                                    timestamp: new Date().toLocaleString(currentLang === 'ar' ? 'ar-EG' : 'en-US'),
+                                    isSaved: true
+                                };
+                            });
+                        } else {
+                            priceSegments = [];
+                        }
+                        updateTable();
+                    },
+                    error: function (xhr, status, error) {
+                        priceSegments = [];
+                        updateTable();
+                        Swal.fire({
+                            text: getPriceSegmentMessage('errorLoadingSavedData'),
+                            icon: 'error',
+                            iconColor: '#2c5282',
+                            confirmButtonText: getPriceSegmentMessage('ok'),
+                            confirmButtonColor: '#2c5282'
+                        });
+                    }
+                });
+            }
+
+            function validateFields() {
+                const productName = $('#productName').val();
+                const unitSelect = $('#unitSelect').val();
+                const price = $('#price').val();
+                const minQuantity = $('#minQuantity').val();
+                const maxQuantity = $('#maxQuantity').val();
+                if (!productName) {
+                    Swal.fire({
+                        text: getPriceSegmentMessage('selectProduct'),
+                        icon: 'warning',
+                        iconColor: '#2c5282',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    });
+                    return false;
+                }
+                if (!unitSelect || !price || !minQuantity || !maxQuantity) {
+                    Swal.fire({
+                        text: getPriceSegmentMessage('fillAllFields'),
+                        icon: 'warning',
+                        iconColor: '#2c5282',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    });
+                    return false;
+                }
+                if (parseFloat(minQuantity) >= parseFloat(maxQuantity)) {
+                    Swal.fire({
+                        text: getPriceSegmentMessage('minLessThanMax'),
+                        icon: 'warning',
+                        iconColor: '#2c5282',
+                        confirmButtonText: getPriceSegmentMessage('ok'),
+                        confirmButtonColor: '#2c5282'
+                    });
+                    return false;
+                }
+                if (parseFloat(price) <= 0) {
+                    Swal.fire({
+                        text: getPriceSegmentMessage('priceGreaterThanZero'),
+                        icon: 'warning',
+                        iconColor: '#2c5282',
+                        confirmButtonText: getPriceSegmentMessage('ok'),
+                        confirmButtonColor: '#2c5282'
+                    });
+                    return false;
+                }
+                return true;
+            }
+
+            $('#btnAdd').click(function() {
+                if (!validateFields()) return;
+                const newSegment = {
+                    Id: 'tmp_' + Date.now(),
+                    UnitId: $('#unitSelect').val(),
+                    MinQ: parseFloat($('#minQuantity').val()),
+                    MaxQ: parseFloat($('#maxQuantity').val()),
+                    Price: parseFloat($('#price').val()),
+                    productName: $('#productName option:selected').text(),
+                    unitName: $('#unitSelect option:selected').text(),
+                    timestamp: new Date().toLocaleString(currentLang === 'ar' ? 'ar-EG' : 'en-US'),
+                    isSaved: false
+                };
+                priceSegments.push(newSegment);
+                updateTable();
+                clearFields();
+                Swal.fire({
+                    text: getPriceSegmentMessage('addSuccess'),
+                    icon: 'success',
+                    showConfirmButton: false,
+                    timer: 1000,
+                    iconColor: '#2c5282'
+                });
+            });
+
+            function updateTable() {
+                const tbody = $('#priceSegmentsBody');
+                tbody.empty();
+
+                if (priceSegments.length === 0) {
+                    tbody.append(`
+            <tr id="noDataRow">
+                <td colspan="7" class="text-center text-muted py-5">
+                    <i class="fas fa-inbox fa-2x mb-3 text-light"></i>
+                    <br>
+                    ${getPriceSegmentMessage('noData')}
+                </td>
+             </tr>
+        `);
+                    return;
+                }
+
+                priceSegments.forEach((segment, index) => {
+                    tbody.append(`
+            <tr id="row_${segment.Id}">
+                <td>${index + 1}</td>
+                <td>${escapeHtml(segment.productName)}</td>
+                <td>${escapeHtml(segment.unitName)}</td>
+                <td>${segment.MinQ.toFixed(0)}</td>
+                <td>${segment.MaxQ.toFixed(0)}</td>
+                <td>${segment.Price.toFixed(2)}</td>
+                <td class="text-center" style="display: flex; justify-content: center; align-items: center; flex-direction: row;">
+                    ${segment.isSaved ? `
+                        <button class="btn btn-sm btn-outline-warning ms-1" onclick="editSegment('${segment.Id}')" style="border: none;">
+                            <i class="fas fa-edit fs-5" style="color:#3b5998;"></i>
+                        </button>
+                    ` : ''}
+                    <button class="btn btn-sm btn-outline-danger" onclick="deleteSegment('${segment.Id}')" style="border: none;">
+                        <i class="fas fa-trash fs-5"></i>
+                    </button>
+                </td>
+            </tr>
+        `);
+                });
+            }
+
+            window.editSegment = function (id) {
+                const segment = priceSegments.find(s => s.Id === id);
+                if (!segment || !segment.isSaved) return;
+
+                $('#unitSelect').val(segment.UnitId).trigger('change.select2');
+                $('#price').val(segment.Price);
+                $('#minQuantity').val(segment.MinQ);
+                $('#maxQuantity').val(segment.MaxQ);
+                $('#productName').prop('disabled', true).trigger('change.select2');
+                editingId = id;
+                $('#btnEdit').show();
+                $('#btnAdd').hide();
+
+                $('html, body').animate({
+                    scrollTop: $('.custom-container').offset().top - 50
+                }, 500);
+            }
+
+            $('#btnEdit').click(function() {
+                if (!validateFields() || !editingId) return;
+                const index = priceSegments.findIndex(s => s.Id === editingId);
+                if (index === -1) return;
+                priceSegments[index] = {
+                    ...priceSegments[index],
+                    UnitId: $('#unitSelect').val(),
+                    MinQ: parseFloat($('#minQuantity').val()),
+                    MaxQ: parseFloat($('#maxQuantity').val()),
+                    Price: parseFloat($('#price').val()),
+
+                    unitName: $('#unitSelect option:selected').text(),
+                    timestamp: new Date().toLocaleString(currentLang === 'ar' ? 'ar-EG' : 'en-US'),
+                };
+                updateTable();
+                clearFields();
+                Swal.fire({
+                    text: getPriceSegmentMessage('editSuccess'),
+                    icon: 'success',
+                    showConfirmButton: false,
+                    timer: 1000,
+                    iconColor: '#2c5282'
+                });
+            });
+
+            window.deleteSegment = function(id) {
+                Swal.fire({
+                    text: getPriceSegmentMessage('deleteConfirm'),
+                    icon: 'warning',
+                    iconColor: '#2c5282',
+                    showCancelButton: true,
+                    confirmButtonColor: '#2c5282',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: getPriceSegmentMessage('confirmDelete'),
+                    cancelButtonText: getPriceSegmentMessage('cancel'),
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        priceSegments = priceSegments.filter(s => s.Id !== id);
+                        updateTable();
+                        Swal.fire({
+                            text: getPriceSegmentMessage('deleteSuccess'),
+                            icon: 'success',
+                            iconColor: '#2c5282',
+                            confirmButtonColor: '#2c5282',
+                            showConfirmButton: false,
+                            timer: 1000
+                        });
+                    }
+                });
+            }
+
+            $('#btnCancel').click(function() {
+                clearFields();
+                Swal.fire({
+                    text: getPriceSegmentMessage('cancelConfirm'),
+                    icon: 'info',
+                    iconColor: '#2c5282',
+                    confirmButtonText: getPriceSegmentMessage('ok'),
+                    confirmButtonColor: '#2c5282'
+                });
+            });
+
+            $('#btnSaveAll').click(function() {
+                if (priceSegments.length === 0) {
+                    Swal.fire({
+                        text: getPriceSegmentMessage('noDataToSave'),
+                        icon: 'warning',
+                        iconColor: '#2c5282',
+                        showConfirmButton: false,
+                        timer: 1000,
+                    });
+                    return;
+                }
+                const productId = $('#productName').val();
+                if (!productId) {
+                    Swal.fire({
+                        text: getPriceSegmentMessage('selectProductFirst'),
+                        icon: 'warning',
+                        iconColor: '#2c5282',
+                        confirmButtonText: getPriceSegmentMessage('ok'),
+                        confirmButtonColor: '#2c5282'
+                    });
+                    return;
+                }
+                const dataToSend = priceSegments.map(segment => ({
+                    Id: segment.Id,
+                    UnitId: segment.UnitId,
+                    MinQ: segment.MinQ,
+                    MaxQ: segment.MaxQ,
+                    Price: segment.Price
+                }));
+                $('#btnSaveAll').prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i> @Messages.Saving...');
+                $.ajax({
+                    url: '@Url.Action("Create", "PriceSegment")',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        ProductId: productId,
+                        dto: dataToSend
+                    }),
+                    success: function(response) {
+                        $('#btnSaveAll').prop('disabled', false).html('<i class="fas fa-save me-2"></i> @Messages.SaveAll');
+                        if (response.success) {
+                            Swal.fire({
+                                text: getPriceSegmentMessage('saveSuccess'),
+                                icon: 'success',
+                                iconColor: '#2c5282',
+                                showConfirmButton: false,
+                                timer: 1000,
+                            }).then(() => {
+                                priceSegments = [];
+                                $('#productName').val('').trigger('change.select2');
+                                updateTable();
+                                if (response.redirectUrl) {
+                                    window.location.href = response.redirectUrl;
+                                }
+                            });
+                        } else {
+                            Swal.fire({
+                                text: response.message || getPriceSegmentMessage('saveError'),
+                                icon: 'error',
+                                iconColor: '#2c5282',
+                                confirmButtonText: getPriceSegmentMessage('ok'),
+                                confirmButtonColor: '#2c5282'
+                            });
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        $('#btnSaveAll').prop('disabled', false).html('<i class="fas fa-save me-2"></i> @Messages.SaveAll');
+                        let errorMessage = getPriceSegmentMessage('serverError');
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+                        Swal.fire({
+                            text: errorMessage,
+                            icon: 'error',
+                            iconColor: '#2c5282',
+                            confirmButtonText: getPriceSegmentMessage('ok'),
+                            confirmButtonColor: '#2c5282'
+                        });
+                    }
+                });
+            });
+
+            let previousProductId = $('#productName').val();
+
+            $('#productName').change(function () {
+                const newProductId = $(this).val();
+
+                if (priceSegments.length > 0 && previousProductId && previousProductId !== newProductId) {
+                    previousProductId = newProductId;
+                    updateProductDisplay();
+                    loadUnits(newProductId);
+                    loadExistingSegments(newProductId);
+                } else {
+                    previousProductId = newProductId;
+                    updateProductDisplay();
+                    loadUnits(newProductId);
+                    loadExistingSegments(newProductId);
+                }
+            });
+
+            function escapeHtml(text) {
+                if (!text) return '';
+                return String(text).replace(/[&<>]/g, function(m) {
+                    if (m === '&') return '&amp;';
+                    if (m === '<') return '&lt;';
+                    if (m === '>') return '&gt;';
+                    return m;
+                });
+            }
+
+            $(document).ready(function () {
+                $('#productName').select2({
+                    placeholder: '@Messages.SelectItemFromList',
+                    width: '100%',
+                    dir: $('html').attr('dir') || 'rtl',
+                    allowClear: false
+                });
+                $('#productName').on('select2:open', function () {
+        setTimeout(function () {
+            $('.select2-container--open .select2-search__field')
+                .attr('placeholder', '@Messages.SearchDropdown')
+                .focus();
+        }, 0);
+    });
+                clearFields();
+                updateProductDisplay();
+
+                var initialProductId = $('#productName').val();
+                if (initialProductId) {
+                    loadExistingSegments(initialProductId);
+                    loadUnits(initialProductId);
+                }
+            });
+        </script>
+    }
+</div>

@@ -1,0 +1,612 @@
+﻿@model OneClickBusiness.VM.EmployeeConsumptionInfoVM
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.EmployeeConsumptionStatement + " - " + Model.EmployeeName;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .scrollable-table {
+        max-height: 400px;
+        overflow-y: auto;
+        direction: ltr;
+    }
+
+        .scrollable-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+
+    .input-border-color {
+        border-color: rgb(73 114 193 / 50%);
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .btn-search {
+        background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        box-shadow: 0 2px 8px 0 rgba(55,99,183,0.1);
+        transition: background 0.3s, transform 0.2s;
+    }
+
+        .btn-search:hover, .btn-search:focus {
+            background: linear-gradient(90deg, #295090 0%, #3763b7 100%);
+            color: #fff;
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .btn-search i {
+            color: #fff;
+            font-size: 1em;
+            vertical-align: middle;
+        }
+
+    .main-container-menustrip {
+        direction: rtl;
+    }
+
+    .menustrip {
+        display: flex;
+        background-color: #f8f9fa;
+        border: 1px solid #0d6efd;
+        border-radius: 5px;
+        width: fit-content;
+        padding: 0;
+        box-shadow: 0 2px 5px rgba(13, 110, 253, 0.2);
+        flex-wrap: wrap;
+        margin-bottom: 0;
+    }
+
+    .menustrip-tab {
+        list-style: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        color: #0d6efd;
+        border-right: 1px solid #0d6efd;
+        user-select: none;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+        .menustrip-tab:last-child {
+            border-right: none;
+        }
+
+        .menustrip-tab.active {
+            background-color: #0d6efd;
+            color: white;
+            font-weight: bold;
+        }
+
+        .menustrip-tab:hover:not(.active) {
+            background-color: rgba(13, 110, 253, 0.1);
+        }
+
+    .tab-content {
+        border-top: none;
+        padding: 15px;
+        margin-top: 0;
+        max-width: 100%;
+        border-radius: 0 0 5px 5px;
+        color: #333;
+    }
+
+    /* أنماط الطباعة */
+    @@media print {
+        .no-print, .btn, .btn-add, .btn-add-new, .btn-print, .btn-Stoggle, .filter-cont, #pnlSearch, .margin-container, .pagination-container, button, .swal2-container, .modal {
+            display: none !important;
+        }
+
+        .table-responsive {
+            overflow: visible !important;
+        }
+
+        table {
+            width: 100% !important;
+            border-collapse: collapse !important;
+        }
+
+        th, td {
+            border: 1px solid #000 !important;
+            padding: 10px !important;
+            text-align: center !important;
+            vertical-align: middle !important;
+        }
+
+        body {
+            margin: 1cm;
+            padding: 0;
+        }
+
+        .title-print {
+            font-size: 18pt !important;
+            margin-bottom: 20px !important;
+            text-align: center !important;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        @@page {
+            size: A4;
+            margin: 1.5cm;
+        }
+    }
+
+    .table th, .table td {
+        text-align: center !important;
+        vertical-align: middle !important;
+    }
+</style>
+
+<div class="container-fluid pt-4 px-4">
+    @using (Html.BeginForm("Index", "ItemCycle", FormMethod.Get, new { id = "searchForm" }))
+    {
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="h-6 p-3">
+                <div class="head d-flex justify-content-between">
+                    <h4 class="Calibiri title-print">@Messages.EmployeeConsumptionStatement (@Model.EmployeeName)</h4>
+                    <a href="@Url.Action("EmployeeConsumptionReport_View", "EmployeeConsumption", new { id = Request.QueryString["id"] })"
+                       class="btn btn-sm no-print d-inline-flex align-items-center gap-1"
+                       style="background-color: #3763b7; border-color: #3763b7; color: #fff; font-weight: 600; padding: 5px 14px; border-radius: 5px;">
+                        <i class="fa fa-print"></i> 
+                    </a>
+                </div>
+
+                <form class="Calibiri text-center">
+                    <input id="pageIndex" name="page" type="hidden" value="" />
+                    <div class="row g-4 mt-3">
+                        <div class="col-12 col-md-5 Calibiri" style="width:100%">
+                            <div class="card shadow-sm p-3 mb-4">
+                                <div class="card-body">
+                                    <div class="row gx-3 gy-2">
+                                        <div class="col-md-6">
+                                            <div class="d-flex align-items-center">
+                                                <label class="form-label fw-bold text-dark mb-0" style="min-width: 80px;">@Messages.Number</label>
+                                                <input type="text" class="form-control form-control-sm input-border-color bg-light" id="No" value="@(Model.No)" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="d-flex align-items-center">
+                                                <label class="form-label fw-bold text-dark mb-0" style="min-width: 80px;">@Messages.EmployeeName</label>
+                                                <input type="text" class="form-control form-control-sm input-border-color bg-light" id="EmployeeName" value="@(Model.EmployeeName)" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="d-flex align-items-center">
+                                                <label class="form-label fw-bold text-dark mb-0" style="min-width: 80px;">@Messages.Date</label>
+                                                <input type="text" class="form-control form-control-sm input-border-color bg-light" id="Date" value="@(Model.Date)" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="d-flex align-items-center">
+                                                <label class="form-label fw-bold text-dark mb-0" style="min-width: 80px;">@Messages.Time</label>
+                                                <input type="text" class="form-control form-control-sm input-border-color bg-light" id="Time" value="@(Model.Time)" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="d-flex align-items-center">
+                                                <label class="form-label fw-bold text-dark mb-0" style="min-width: 80px;">@Messages.Notes</label>
+                                                <input type="text" class="form-control form-control-sm input-border-color bg-light" id="Notes" value="@(Model.Notes)" readonly />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="d-flex align-items-center">
+                                                <label class="form-label fw-bold text-dark mb-0" style="min-width: 80px;">@Messages.CashierName</label>
+                                                <input type="text" class="form-control form-control-sm input-border-color bg-light" id="CasherName" value="@(Model.CasherName)" readonly />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="units">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col">@Messages.Number</th>
+                                    <th scope="col">@Messages.ItemName</th>
+                                    <th scope="col">@Messages.Quantity</th>
+                                    <th scope="col">@Messages.Unit</th>
+                                    <th scope="col">@Messages.UnitPrice</th>
+                                    <th scope="col">@Messages.TotalPrice</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Details != null && Model.Details.Any())
+                                {
+                                    foreach (var item in Model.Details.ToList())
+                                    {
+                                        <tr class="user-row">
+                                            <td style="min-width:160px;">@item.RowNo</td>
+                                            <td style="min-width:160px;">@item.ItemName</td>
+                                            <td style="min-width:160px;">@item.Quantity</td>
+                                            <td style="min-width:160px;">@item.UnitName</td>
+                                            <td style="min-width:160px;">@item.Price</td>
+                                            <td style="min-width:160px;">@item.TotalPrice</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="6">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    // تحديد اللغة الحالية
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    // رسائل الترجمة للـ JavaScript (للطباعة)
+    var consumptionDetailsMessages = {
+        ar: {
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            total: 'الإجمالي'
+        },
+        en: {
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            total: 'Total'
+        }
+    };
+
+    function getConsumptionDetailsMessage(key) {
+        return consumptionDetailsMessages[currentLang][key] || consumptionDetailsMessages['ar'][key];
+    }
+
+    let pageIndexElement = document.getElementById("pageIndex");
+    function search(pageindex) {
+        pageIndexElement.value = pageindex;
+        document.getElementById('btnOpen').click();
+    };
+
+    window.totalToggle = function () {
+        const x1 = document.getElementById("pnlTotal1");
+        const x2 = document.getElementById("pnlTotal2");
+        x1.style.display = (x1.style.display === "none") ? "table-row" : "none";
+        x2.style.display = (x2.style.display === "none") ? "table-row" : "none";
+    }
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
+    const tabs = document.querySelectorAll('.menustrip-tab');
+    const contents = document.querySelectorAll('.tab-content');
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.style.display = 'none');
+
+            tab.classList.add('active');
+            const contentId = tab.getAttribute('data-content');
+            document.getElementById(contentId).style.display = 'block';
+        });
+    });
+</script>
+
+<script>
+    let barcodeTimer;
+    $('#SearchBarcodeInput').on('input', function () {
+        clearTimeout(barcodeTimer);
+        let term = $(this).val().trim();
+
+        if (term.length >= 1) {
+            barcodeTimer = setTimeout(function () {
+                $.get('/ItemCycle/GetBarcodeProductsSuggestions', { term: term }, function (data) {
+                    let datalist = $('#barcodeSuggestions');
+                    datalist.empty();
+                    data.forEach(function (item) {
+                        datalist.append('<option value="' + escapeHtml(item.Name) + '">');
+                    });
+                });
+            }, 300);
+        }
+    });
+    $('#SearchBarcodeInput').on('change', function () {
+        let barcodeVal = $(this).val().trim();
+
+        if (barcodeVal !== "") {
+            $.get('/ItemCycle/GetProductIdByBarcode', { barcode: barcodeVal }, function (res) {
+                if (res.success) {
+                    $('#productsDropdown').val(res.itemId);
+                } else {
+                    $('#productsDropdown').val('');
+                }
+            });
+        } else {
+            $('#productsDropdown').val('');
+        }
+    });
+    $('#productsDropdown').on('change', function () {
+        let itemId = $(this).val();
+
+        if (itemId) {
+            $.get('/ItemCycle/GetBarcodeByProductId', { itemId: itemId }, function (res) {
+                if (res.success) {
+                    $('#SearchBarcodeInput').val(res.barcode);
+                } else {
+                    $('#SearchBarcodeInput').val('');
+                }
+            });
+        } else {
+            $('#SearchBarcodeInput').val('');
+        }
+    });
+
+    $('#searchForm').on('submit', function () {
+        $(this).find('input, select').each(function () {
+            if (!$(this).val()) {
+                $(this).prop('disabled', true);
+            }
+        });
+    });
+
+    $(document).ready(function () {
+        $('.tab-content table').each(function () {
+            var $table = $(this);
+            var rowCount = $table.find('tbody tr').length;
+            if (rowCount > 10) {
+                $table.closest('.table-responsive').addClass('scrollable-table');
+            }
+        });
+
+        $('.btn-view-store').on('click', function (e) {
+            e.preventDefault();
+            var selectedStoreId = $(this).attr('data-store');
+            $('#storesDropdown').val(selectedStoreId);
+            if ($('#storesDropdown').val() !== selectedStoreId) {
+                $('#searchForm').append('<input type="hidden" name="StoreId" value="' + selectedStoreId + '" />');
+            }
+            $('#searchForm').submit();
+        });
+    });
+
+    // ========== دوال الطباعة ==========
+    function printEmployeeConsumptionDetails() {
+        const printWindow = window.open('', '_blank', 'width=900,height=700,toolbar=yes,scrollbars=yes,resizable=yes');
+        const printDate = new Date().toLocaleString(currentLang === 'ar' ? 'ar-EG' : 'en-US');
+
+        // جمع البيانات من الجدول
+        let tableRows = '';
+        $('#table-responsive table tbody tr').each(function () {
+            const cells = $(this).find('td');
+            if (cells.length >= 6) {
+                tableRows += `
+                    <tr>
+                        <td style="text-align: center; vertical-align: middle; padding: 8px; border: 1px solid #ddd;">${escapeHtml($(cells[0]).text())}</td>
+                        <td style="text-align: center; vertical-align: middle; padding: 8px; border: 1px solid #ddd;">${escapeHtml($(cells[1]).text())}</td>
+                        <td style="text-align: center; vertical-align: middle; padding: 8px; border: 1px solid #ddd;">${escapeHtml($(cells[2]).text())}</td>
+                        <td style="text-align: center; vertical-align: middle; padding: 8px; border: 1px solid #ddd;">${escapeHtml($(cells[3]).text())}</td>
+                        <td style="text-align: center; vertical-align: middle; padding: 8px; border: 1px solid #ddd;">${escapeHtml($(cells[4]).text())}</td>
+                        <td style="text-align: center; vertical-align: middle; padding: 8px; border: 1px solid #ddd;">${escapeHtml($(cells[5]).text())}</td>
+                    </tr>
+                `;
+            }
+        });
+
+        // معلومات الرأس
+        const number = $('#No').val();
+        const employeeName = $('#EmployeeName').val();
+        const date = $('#Date').val();
+        const time = $('#Time').val();
+        const notes = $('#Notes').val();
+        const cashierName = $('#CasherName').val();
+
+        const pageTitle = '@Messages.EmployeeConsumptionStatement';
+
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html dir="${currentLang === 'ar' ? 'rtl' : 'ltr'}" lang="${currentLang}">
+            <head>
+                <meta charset="UTF-8">
+                <title>${pageTitle}</title>
+                <style>
+                    * {
+                        font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+                        margin: 0;
+                        padding: 0;
+                        box-sizing: border-box;
+                    }
+                    body {
+                        margin: 1.5cm;
+                        padding: 0;
+                        background: white;
+                    }
+                    .print-header {
+                        text-align: center;
+                        margin-bottom: 30px;
+                        border-bottom: 2px solid #3763b7;
+                        padding-bottom: 15px;
+                    }
+                    .print-header h1 {
+                        color: #3763b7;
+                        font-size: 24pt;
+                        margin-bottom: 10px;
+                    }
+                    .print-header .print-date-info {
+                        color: #666;
+                        font-size: 10pt;
+                        margin-top: 5px;
+                    }
+                    .info-card {
+                        background: #f8f9fa;
+                        border: 1px solid #dee2e6;
+                        border-radius: 8px;
+                        padding: 15px;
+                        margin-bottom: 20px;
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 15px;
+                        justify-content: space-between;
+                    }
+                    .info-item {
+                        flex: 1;
+                        min-width: 150px;
+                    }
+                    .info-label {
+                        font-weight: bold;
+                        color: #3763b7;
+                        margin-bottom: 5px;
+                    }
+                    .info-value {
+                        font-size: 14px;
+                        color: #333;
+                    }
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin: 20px 0;
+                        font-size: 11pt;
+                    }
+                    th, td {
+                        text-align: center !important;
+                        vertical-align: middle !important;
+                        padding: 10px !important;
+                    }
+                    th {
+                        background-color: #3763b7;
+                        color: white;
+                        padding: 12px;
+                        border: 1px solid #2a4a8f;
+                        font-weight: bold;
+                    }
+                    td {
+                        border: 1px solid #ddd;
+                    }
+                    tr:nth-child(even) {
+                        background-color: #f9f9f9;
+                    }
+                    tr {
+                        page-break-inside: avoid;
+                        page-break-after: auto;
+                    }
+                    thead {
+                        display: table-header-group;
+                    }
+                    .print-footer {
+                        margin-top: 30px;
+                        text-align: center;
+                        font-size: 9pt;
+                        color: #999;
+                        border-top: 1px solid #ddd;
+                        padding-top: 10px;
+                        position: fixed;
+                        bottom: 0;
+                        left: 0;
+                        right: 0;
+                        background: white;
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="print-header">
+                    <h1>${pageTitle}</h1>
+                    <div class="print-date-info">${getConsumptionDetailsMessage('printDate')}: ${printDate}</div>
+                    <div class="company-name">${document.title || '@Messages.AppName'}</div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-item">
+                        <div class="info-label">@Messages.Number</div>
+                        <div class="info-value">${escapeHtml(number)}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">@Messages.EmployeeName</div>
+                        <div class="info-value">${escapeHtml(employeeName)}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">@Messages.Date</div>
+                        <div class="info-value">${escapeHtml(date)}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">@Messages.Time</div>
+                        <div class="info-value">${escapeHtml(time)}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">@Messages.Notes</div>
+                        <div class="info-value">${escapeHtml(notes)}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">@Messages.CashierName</div>
+                        <div class="info-value">${escapeHtml(cashierName)}</div>
+                    </div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>@Messages.Number</th>
+                            <th>@Messages.ItemName</th>
+                            <th>@Messages.Quantity</th>
+                            <th>@Messages.Unit</th>
+                            <th>@Messages.UnitPrice</th>
+                            <th>@Messages.TotalPrice</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tableRows}
+                    </tbody>
+                </table>
+
+                <div class="print-footer">
+                    ${getConsumptionDetailsMessage('printedBy')}: ${localStorage.getItem('userName') || '@Messages.User'}
+                </div>
+                <script>
+                    window.onload = function() {
+                        setTimeout(function() {
+                            window.print();
+                            setTimeout(function() {
+                                window.close();
+                            }, 1000);
+                        }, 500);
+                    };
+                <\/script>
+            </body>
+            </html>
+        `);
+
+        printWindow.document.close();
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+</script>

@@ -1,0 +1,94 @@
+@model OneClickBusiness.DTOS.AssetCategoryDTO
+@using OneClickBusiness.Resources;
+
+<style>
+    @@media (max-width: 568px) {
+        .form-label {
+            font-size: 11.5px !important;
+            margin-bottom: 2px !important;
+        }
+        .form-control {
+            font-size: 12px !important;
+            padding: 4px 6px !important;
+            height: auto !important;
+            min-height: 32px !important;
+        }
+        .mb-3 {
+            margin-bottom: 6px !important;
+        }
+        .row.g-2 {
+            --bs-gutter-x: 4px !important;
+            --bs-gutter-y: 4px !important;
+        }
+    }
+</style>
+
+<form id="assetCategoryForm" autocomplete="off">
+    <input type="hidden" id="categoryId" name="Id" value="@(Model?.Id ?? "")" />
+    <input type="hidden" name="CategoryCode" value="@(Model?.CategoryCode ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;"> @Messages.classificationCode</label>
+        <div class="input-group">
+            <input type="text" class="form-control text-center fw-bold" id="categoryCode" value="@(Model?.CategoryCode ?? "")" readonly disabled style="background-color: #f1f5f9; border-color: #cbd5e1; color: #475569; cursor: not-allowed;"/>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+            @Messages.classificationName <span class="text-danger">*</span>
+        </label>
+        <div class="input-group">
+            <input type="text" class="form-control text-center" id="categoryName" name="CategoryName" value="@(Model?.CategoryName ?? "")" required style="border-color: #86b7fe;" />
+        </div>
+    </div>
+
+    <div class="row g-2 mb-3">
+        <div class="col-6">
+            <label class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+               @Messages.annualDepreciationRate (%) <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+                <input type="number" step="0.01" min="0" max="100" class="form-control text-center" id="defaultDepreciationRate" name="DefaultDepreciationRate" placeholder="0" value="@(Model != null && Model.DefaultDepreciationRate > 0 ? Model.DefaultDepreciationRate.ToString() : "")" required style="border-color: #86b7fe;" />
+            </div>
+        </div>
+
+        <div class="col-6">
+            <label class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                @Messages.ageMonth <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+                <input type="number" step="1" min="0" class="form-control text-center" id="defaultLifeMonths" name="DefaultLifeMonths" placeholder="0" value="@(Model != null && Model.DefaultLifeMonths > 0 ? Model.DefaultLifeMonths.ToString() : "")" required style="border-color: #86b7fe;" />
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-2">
+        <label class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">@Messages.Notes</label>
+        <textarea class="form-control" id="categoryNotes" name="Notes" rows="1" placeholder="@Messages.AdditionalNotes..." style="border-color: #86b7fe; background-color: #fff; resize: vertical;text-align:center">@(Model?.Notes ?? "")</textarea>
+    </div>
+</form>
+
+<script>
+    $('#defaultLifeMonths').off('input').on('input', function () {
+        var m = parseFloat($(this).val());
+        if (!isNaN(m) && m > 0) {
+            var annualRate = (12.0 / m) * 100.0;
+            var rounded = Math.round(annualRate * 100) / 100;
+            $('#defaultDepreciationRate').val(rounded);
+        } else {
+            $('#defaultDepreciationRate').val('');
+        }
+    });
+
+    $('#defaultDepreciationRate').off('input').on('input', function () {
+        var r = parseFloat($(this).val());
+        if (!isNaN(r) && r > 0) {
+            var months = (12.0 / r) * 100.0;
+            var roundedMonths = Math.round(months);
+            $('#defaultLifeMonths').val(roundedMonths);
+        } else {
+            $('#defaultLifeMonths').val('');
+        }
+    });
+</script>

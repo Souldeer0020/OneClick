@@ -1,0 +1,1130 @@
+@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.MoneySafesTrxsVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.SafeTransactions;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["search"] ?? Request["Search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+    var currentSafeId = Request["sm.SafeId"] ?? Request["SafeId"] ?? (ViewBag.SafeId?.ToString() ?? "");
+    var currentOperationId = Request["sm.OperationId"] ?? Request["OperationId"] ?? (ViewBag.OperationType?.ToString() ?? "");
+    var currentFromDate = Request["sm.FromDate"] ?? Request["FromDate"] ?? (ViewBag.DateFrom != null ? ((DateTime)ViewBag.DateFrom).ToString("yyyy-MM-ddTHH:mm") : "");
+    var currentToDate = Request["sm.ToDate"] ?? Request["ToDate"] ?? (ViewBag.DateTo != null ? ((DateTime)ViewBag.DateTo).ToString("yyyy-MM-ddTHH:mm") : "");
+}
+@{ var width = 800; }
+
+<style>
+    .swal2-popup {
+        font-family: Calibri, sans-serif;
+    }
+
+    .swal2-container {
+        z-index: 999999 !important;
+    }
+
+    .btn-secondary {
+        color: #fff;
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+
+        .btn-secondary:hover {
+            color: #fff;
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+
+    .table td,
+    .table th {
+        white-space: nowrap;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        cursor: grab;
+    }
+
+        .table-wrapper:active {
+            cursor: grabbing;
+        }
+
+    .count-rows-label {
+        color: #3763b7;
+        font-weight: 600;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        margin-right: 60px;
+    }
+
+    .count-rows-value {
+        background: #fff;
+        color: #3763b7;
+        font-weight: 545;
+        font-size: 1rem;
+        padding: 8px 18px;
+        border-radius: 50px;
+        min-width: 70px;
+        text-align: center;
+        margin-left: -34px;
+    }
+
+    .count-rows-container {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+        border-radius: 12px;
+        padding: 3px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+
+    label {
+        width: 70px !important;
+    }
+
+    #pnlSearch input, #pnlSearch select {
+        width: 200px !important;
+    }
+    .btn-search {
+        background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        box-shadow: 0 2px 8px 0 rgba(55,99,183,0.1);
+        transition: background 0.3s, transform 0.2s;
+    }
+
+        .btn-search:hover, .btn-search:focus {
+            background: linear-gradient(90deg, #295090 0%, #3763b7 100%);
+            color: #fff;
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .btn-search i {
+            color: #fff;
+            font-size: 1em;
+            vertical-align: middle;
+        }
+
+    .table th,
+    .table td {
+        text-align: center !important;
+        vertical-align: middle !important;
+    }
+
+    @@media (max-width: 568px) {
+        #pnlSearch .filter-cont {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            padding: 7px 12px 0px 0px !important;
+        }
+
+            #pnlSearch .filter-cont > .col-12 {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 0 6px 0 !important;
+                flex: 0 0 100% !important;
+            }
+
+            #pnlSearch .filter-cont .row.flex-nowrap {
+                display: grid !important;
+                grid-template-columns: 54px calc(100% - 57px) !important;
+                    align-items: center !important;
+                width: 100% !important;
+                margin: 0 !important;
+                gap: 4px !important;
+            }
+
+                #pnlSearch .filter-cont .row.flex-nowrap > label {
+                    width: 100% !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    white-space: nowrap !important;
+                    text-align: right !important;
+                    font-size: 12px !important;
+                    line-height: 1.2 !important;
+                }
+
+                #pnlSearch .filter-cont .row.flex-nowrap > div {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                }
+
+            #pnlSearch .filter-cont select,
+            #pnlSearch .filter-cont input {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 100% !important;
+                box-sizing: border-box !important;
+                height: 28px !important;
+                padding: 1px 4px !important;
+                font-size: 12px !important;
+                margin: 0 !important;
+                border: 1px solid #ccc !important;
+                border-radius: 4px !important;
+                -webkit-appearance: none !important;
+                -moz-appearance: none !important;
+                appearance: none !important;
+            }
+
+                #pnlSearch .filter-cont input[type="date"]::-webkit-calendar-picker-indicator,
+                #pnlSearch .filter-cont input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+                    cursor: pointer;
+                    padding: 0;
+                    margin: 0;
+                }
+    }
+
+    @@media (max-width: 768px) {
+        #unitModal.modal {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        #unitModal .modal-dialog {
+            margin: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-height: 100% !important;
+            height: 100% !important;
+            display: flex !important;
+            align-items: flex-end !important;
+        }
+
+        #unitModal .modal-content {
+            width: 100% !important;
+            max-height: 90vh !important;
+            height: auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            border-radius: 16px 16px 0 0 !important;
+            border: none !important;
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18) !important;
+            overflow: hidden !important;
+            background-color: #ffffff !important;
+        }
+
+        #unitModal .modal-header {
+            flex-shrink: 0 !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 1055 !important;
+            background: #f8fafc !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            padding: 12px 16px !important;
+        }
+
+        #unitModal .modal-header .modal-title {
+            font-size: 16px !important;
+            font-weight: 700 !important;
+        }
+
+        #unitModal .modal-body {
+            flex: 1 1 auto !important;
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            padding: 16px 16px 20px 16px !important;
+            overscroll-behavior: contain !important;
+        }
+
+        #unitModal .modal-footer {
+            flex-shrink: 0 !important;
+            position: sticky !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            background: #ffffff !important;
+            border-top: 1px solid #e2e8f0 !important;
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08) !important;
+            padding: 10px 12px !important;
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            gap: 10px !important;
+            z-index: 1055 !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        #unitModal .modal-footer > *,
+        #unitModal .modal-footer .btn {
+            flex: 1 1 0 !important;
+            width: calc(50% - 5px) !important;
+            max-width: calc(50% - 5px) !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            min-height: 44px !important;
+            height: 44px !important;
+            font-size: 15px !important;
+            font-weight: 700 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border-radius: 8px !important;
+            white-space: nowrap !important;
+            box-sizing: border-box !important;
+        }
+
+        #unitModal .modal-footer .btn-secondary {
+            background-color: #f1f5f9 !important;
+            color: #475569 !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+
+        #unitModal .modal-footer .btn-secondary:hover,
+        #unitModal .modal-footer .btn-secondary:active {
+            background-color: #e2e8f0 !important;
+            color: #1e293b !important;
+        }
+
+        #unitModal .modal-footer .btn-primary {
+            background-color: #3763b7 !important;
+            border-color: #3763b7 !important;
+            color: #ffffff !important;
+        }
+
+        #unitModal .modal-footer .btn-primary:hover,
+        #unitModal .modal-footer .btn-primary:active {
+            background-color: #2b5099 !important;
+            border-color: #2b5099 !important;
+        }
+    }
+</style>
+
+<!-- Safe Transactions Modal (AddUpdate) -->
+<div class="modal fade Calibiri" id="unitModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle" style="color:black;"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="submit" form="unitForm"
+                        class="btn btn-primary"
+                        style="background-color: #3763b7; border-color: #3763b7; color: white;"
+                        onmouseover="this.style.backgroundColor='#4a7bd9'; this.style.borderColor='#4a7bd9';"
+                        onmouseout="this.style.backgroundColor='#3763b7'; this.style.borderColor='#3763b7';">
+                    @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "SafeTransactions", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class="PaddingFprmate">
+
+                <div class="head d-flex justify-content-between">
+                    <h4 class="Calibiri title-print">@Messages.SafeTransactions</h4>
+                    <p class="no-print mb-0">
+                        <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-add-new" onclick="addNew()"><i class="fa fa-plus"></i></a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                    <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                    <div class="container-fluid pt-0" style="display: none; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); box-shadow: 0 2px 10px rgba(0,0,0,0.05); color: #333; width: 100%; max-width: 100%; border-radius: 5px;" id="pnlSearch">
+                        <div class="row filter-cont Calibiri mb-0 gy-2 gx-2 flex-wrap justify-content-start align-items-center">
+
+                            <div class="col-12 col-sm-auto mt-0">
+                                <div class="row align-items-center g-1 h-100 flex-nowrap">
+
+                                    <label class="col-auto col-form-label mb-0 px-2 py-1 fw-medium fs-14 text-nowrap">@Messages.SafeName</label>
+                                    <div class="col-auto mb-0 px-2 py-1">
+                                        <select id="safesDropdown" name="SafeId" class="text-center fil-input form-select form-select-sm Calibiri" style="width: 150px;">
+                                            <option value="">@Messages.All</option>
+                                            @foreach (var item in ViewBag.AllSafes ?? new List<dynamic>())
+                                            {
+                                                <option value="@item.Id" @(item.Id.ToString() == currentSafeId ? "selected" : "")>@item.Name</option>
+                                            }
+                                        </select>
+                                    </div>
+
+                                    <label class="col-auto col-form-label mb-0 px-2 py-1 fw-medium fs-14 text-nowrap">@Messages.OperationType</label>
+                                    <div class="col-auto mb-0 px-2 py-1">
+                                        <select id="operationsTypesDropdown" name="OperationId" class="text-center fil-input form-select form-select-sm Calibiri" style="width: 150px;">
+                                            <option value="">@Messages.All</option>
+                                            @foreach (var item in ViewBag.OperationsTypes ?? new List<dynamic>())
+                                            {
+                                                <option value="@item.Id" @(item.Id.ToString() == currentOperationId ? "selected" : "")>@item.Name</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-auto mt-0">
+                                <div class="row align-items-center g-1 h-100 flex-nowrap">
+                                    <label class="col-auto col-form-label mb-0 px-2 py-1 fw-medium fs-14 text-nowrap">@Messages.FromDate</label>
+                                    <div class="col-auto mb-0 px-2 py-1">
+                                        <input type="datetime-local"
+                                               class="fil-in form-control form-control-sm text-center"
+                                               style="width: 160px;"
+                                               id="DateFromInput"
+                                               name="FromDate"
+                                               value="@currentFromDate" />
+                                    </div>
+
+                                    <label class="col-auto col-form-label mb-0 px-2 py-1 fw-medium fs-14 text-nowrap">@Messages.ToDate</label>
+                                    <div class="col-auto mb-0 px-2 py-1">
+                                        <input type="datetime-local"
+                                               class="fil-in form-control form-control-sm text-center"
+                                               style="width: 160px;"
+                                               id="DateToInput"
+                                               name="ToDate"
+                                               value="@currentToDate" />
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper table-responsive mt-0">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="safesTr">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col" class="sortable-header" data-column="No" style="cursor: pointer; user-select: none;">
+                                        #
+                                        @if (string.Equals(currentSortCol, "No", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="Date" style="cursor: pointer; user-select: none;">
+                                        @Messages.Date
+                                        @if (string.Equals(currentSortCol, "Date", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col">@Messages.Time</th>
+                                    <th scope="col" class="sortable-header" data-column="SafeName" style="cursor: pointer; user-select: none;">
+                                        @Messages.MainSafe
+                                        @if (string.Equals(currentSortCol, "SafeName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="MoneyIn" style="cursor: pointer; user-select: none;">
+                                        @Messages.DepositToMainSafe
+                                        @if (string.Equals(currentSortCol, "MoneyIn", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="MoneyOut" style="cursor: pointer; user-select: none;">
+                                        @Messages.WithdrawFromMainSafe
+                                        @if (string.Equals(currentSortCol, "MoneyOut", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="ConstraintName" style="cursor: pointer; user-select: none;">
+                                        @Messages.TransactionType
+                                        @if (string.Equals(currentSortCol, "ConstraintName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col">@Messages.SessionNumber</th>
+                                    <th scope="col">@Messages.Notes</th>
+                                    <th scope="col">@Messages.OperationNotes</th>
+                                    <th scope="col">@Messages.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data)
+                                    {
+                                        <tr class="user-row" data-id="@item.Id">
+                                            <th scope="row" style="min-width:50px;">@item.No</th>
+                                            <th scope="row" style="min-width:50px;">
+                                                @{
+                                                    if (item.Date != null)
+                                                    {
+                                                        @Convert.ToDateTime(item.Date).ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture)
+                                                    }
+                                                }
+                                            </th>
+                                            <td style="min-width:160px;">@item.Time</td>
+                                            <td style="min-width:160px;">@item.SafeName</td>
+                                            <td style="min-width:160px;">@item.MoneyIn</td>
+                                            <td style="min-width:160px;">@item.MoneyOut</td>
+                                            <td style="min-width:160px;">@item.ConstraintName</td>
+                                            <td style="min-width:160px;">@item.Session</td>
+                                            <td style="min-width:160px;">@item.Notes</td>
+                                            <td style="min-width:160px;">@item.SafeNotes</td>
+                                            @Html.Partial("_ActionsColumn", item)
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="11">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                @Html.Partial("_PaginationView")
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var safeTrxMessages = {
+        ar: {
+            addTitle: 'إضافة حركة خزينة جديدة',
+            editTitle: 'تعديل حركة خزينة',
+            deleteConfirm: 'هل أنت متأكد من حذف هذه الحركة؟',
+            deleteSuccess: 'تم حذف الحركة بنجاح',
+            deleteError: 'حدث خطأ أثناء الحذف',
+            saveSuccess: 'تم الحفظ بنجاح',
+            saveError: 'حدث خطأ أثناء الحفظ',
+            serverError: 'حدث خطأ في الاتصال بالسيرفر',
+            loadError: 'فشل في تحميل نموذج الإضافة',
+            unexpectedError: 'حدث خطأ غير متوقع',
+            confirmDelete: 'نعم، احذفها',
+            cancel: 'إلغاء',
+            ok: 'Ok',
+            noData: 'لا توجد بيانات',
+            printError: 'حدث خطأ في جلب البيانات',
+            safeTransactions: 'عمليات على الخزينة الرئيسية',
+            date: 'تاريخ',
+            time: 'وقت',
+            mainSafe: 'الخزينة الرئيسية',
+            depositToMainSafe: 'إيداع للخزينة الرئيسية',
+            withdrawFromMainSafe: 'سحب من الخزينة الرئيسية',
+            subSafe: 'الخزينة الفرعية',
+            transactionType: 'نوع العملية',
+            sessionNumber: 'رقم اليومية',
+            notes: 'ملاحظات',
+            actions: 'العمليات',
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            totalTransactions: 'إجمالي الحركات',
+            transaction: 'حركة'
+        },
+        en: {
+            addTitle: 'Add New Safe Transaction',
+            editTitle: 'Edit Safe Transaction',
+            deleteConfirm: 'Are you sure you want to delete this transaction?',
+            deleteSuccess: 'Transaction deleted successfully',
+            deleteError: 'An error occurred while deleting',
+            saveSuccess: 'Saved successfully',
+            saveError: 'An error occurred while saving',
+            serverError: 'Server connection error',
+            loadError: 'Failed to load add form',
+            unexpectedError: 'An unexpected error occurred',
+            confirmDelete: 'Yes, delete it!',
+            cancel: 'Cancel',
+            ok: 'Ok',
+            noData: 'No data to print',
+            printError: 'Error fetching data',
+            safeTransactions: 'Main Safe Transactions',
+            date: 'Date',
+            time: 'Time',
+            mainSafe: 'Main Safe',
+            depositToMainSafe: 'Deposit to Main Safe',
+            withdrawFromMainSafe: 'Withdraw from Main Safe',
+            subSafe: 'Sub Safe',
+            transactionType: 'Transaction Type',
+            sessionNumber: 'Session Number',
+            notes: 'Notes',
+            actions: 'Actions',
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            totalTransactions: 'Total Transactions',
+            transaction: 'Transaction'
+        }
+    };
+
+    function getSafeTrxMessage(key) {
+        return safeTrxMessages[currentLang][key] || safeTrxMessages['ar'][key];
+    }
+
+    function showError(message) {
+        Swal.fire({
+            text: message || getSafeTrxMessage('serverError'),
+            icon: 'error',
+            iconColor: '#2c5282',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#2c5282'
+        });
+    }
+
+    function showWarning(message) {
+        Swal.fire({
+            text: message || getSafeTrxMessage("serverError"),
+            icon: "warning",
+            iconColor: "#2c5282",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#2c5282",
+        });
+    }
+
+    function showConfirmDelete(message, onConfirm) {
+        Swal.fire({
+            text: message,
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: getSafeTrxMessage('confirmDelete'),
+            cancelButtonText: getSafeTrxMessage('cancel'),
+        }).then((result) => {
+            if (result.isConfirmed && onConfirm) {
+                onConfirm();
+            }
+        });
+    }
+
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+        $('#safesDropdown').val('');
+        $('#operationsTypesDropdown').val('');
+        $('#DateFromInput').val('');
+        $('#DateToInput').val('');
+        $('#pageIndex').val('1');
+
+        var $search = $('#txtSearch, #searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+        $search.val('');
+        window.currentSearch = '';
+
+        window.location.href = '@Url.Action("Index", "SafeTransactions")';
+    }
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x) {
+            x.style.display = (x.style.display === "none") ? "block" : "none";
+        }
+    }
+
+    function emptyData(formSelector) {
+        const $form = $(formSelector);
+        $form[0].reset();
+        $form.find('input[type="hidden"]').val('');
+
+        if ($form.find('select').data('select2')) {
+            $form.find('select').val('').trigger('change');
+        }
+    }
+
+    function attachFormHandler() {
+        $('#unitForm').off('submit').on('submit', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const $form = $(this);
+            const formData = {
+                Id: $form.find('input[name="Id"]').val(),
+                BoxSessionId: $form.find('select[name="Sessions"]').val(),
+                BoxId: $form.find('select[name="BoxId"]').val() || '',
+                MoneySafeOperationId: $form.find('select[name="OperationId"]').val(),
+                Money: $form.find('input[name="Price"]').val(),
+                Date: $form.find('input[name="Date"]').val(),
+                SafeId: $form.find('select[name="SafeId"]').val(),
+                SecondarySafeId: $('#targetSafeSelect').val(),
+                Notes: $form.find('textarea[name="Notes"]').val(),
+            };
+
+            const isEdit = formData.Id && formData.Id !== '0' && formData.Id !== '00000000-0000-0000-0000-000000000000';
+
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            $.post('@Url.Action("SaveSafeTransaction", "SafeTransactions")', formData)
+                .done(function (response) {
+                    loadingSwal.close();
+
+                    if (response.success) {
+                        showToast(response.message || getSafeTrxMessage('saveSuccess'), "success");
+                        window.paginationSearch(1);
+
+                        if (isEdit) {
+                            $('#unitModal').modal('hide');
+                        } else {
+                            addNew();
+                        }
+                    } else {
+                        showWarning(response.message || getSafeTrxMessage('saveError'));
+                    }
+                })
+                .fail(function (xhr) {
+                    loadingSwal.close();
+                    showError(xhr.responseJSON?.message || getSafeTrxMessage('serverError'));
+                });
+        });
+    }
+
+    function addNew() {
+        try {
+            $('#modalTitle').text(getSafeTrxMessage('addTitle'));
+
+            var safeId = '@Html.Raw(ViewBag.SafeId)';
+            var url = '@Url.Action("SafeTransactionForm", "SafeTransactions")';
+
+            if (safeId && safeId.trim() !== '' && safeId !== 'null') {
+                url += '?SafeId=' + encodeURIComponent(safeId.trim());
+            }
+
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            if (activeSafeTrxXHR && activeSafeTrxXHR.readyState !== 4) activeSafeTrxXHR.abort();
+        activeSafeTrxXHR = $.ajax({
+                url: url,
+                type: 'GET',
+                success: function (data) {
+                    loadingSwal.close();
+                    $('#modalBody').html(data);
+                    $('#unitModal').modal('show');
+                    attachFormHandler();
+                },
+                error: function () {
+                    loadingSwal.close();
+                    showError(getSafeTrxMessage('loadError'));
+                }
+            });
+
+        } catch (error) {
+            showError(getSafeTrxMessage('unexpectedError'));
+        }
+    }
+
+    function editUnit(id) {
+        $('#modalTitle').text(getSafeTrxMessage('editTitle'));
+
+        var url = '@Url.Action("SafeTransactionForm", "SafeTransactions")?id=' + encodeURIComponent(id);
+
+        @if (!string.IsNullOrEmpty(ViewBag.SafeId?.ToString()))
+        {
+            <text>url += '&SafeId=@ViewBag.SafeId';</text>
+        }
+
+        const loadingSwal = Swal.fire({
+            allowOutsideClick: false,
+            showConfirmButton: false,
+            didOpen: function () {
+                Swal.showLoading();
+            }
+        });
+
+        $.get(url)
+            .done(function (data) {
+                loadingSwal.close();
+                $('#modalBody').html(data);
+                $('#unitModal').modal('show');
+                attachFormHandler();
+            })
+            .fail(function () {
+                loadingSwal.close();
+                showError(getSafeTrxMessage('loadError'));
+            });
+    }
+
+    function deleteUnit(id) {
+        showConfirmDelete(getSafeTrxMessage('deleteConfirm'), function () {
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            if (activeSafeTrxXHR && activeSafeTrxXHR.readyState !== 4) activeSafeTrxXHR.abort();
+        activeSafeTrxXHR = $.ajax({
+                url: '@Url.Action("Delete", "SafeTransactions")',
+                type: 'POST',
+                data: { id: id },
+                dataType: 'json'
+            })
+            .done(function (response) {
+                loadingSwal.close();
+
+                if (response.success) {
+                    showToast(response.message || getSafeTrxMessage('deleteSuccess'), "success");
+                    window.paginationSearch(1);
+                } else {
+                    showWarning(response.message || getSafeTrxMessage('deleteError'));
+                }
+            })
+            .fail(function (xhr) {
+                loadingSwal.close();
+                showError(xhr.responseJSON?.message || getSafeTrxMessage('serverError'));
+            });
+        });
+    }
+
+    var safeTrxPaginationTimer = null;
+    var activeSafeTrxXHR = null;
+
+    function executeSafeTrxPaginationSearch(page) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        const pageNum = page || $('#pageIndex').val() || 1;
+        $('#pageIndex').val(pageNum);
+
+        const $search = $('#txtSearch, #searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+        const searchVal = $search.length ? ($search.val() || '') : (window.currentSearch || '');
+        const safeIdVal = $('#safesDropdown').val() || '';
+        const operationIdVal = $('#operationsTypesDropdown').val() || '';
+        const dateFromVal = $('#DateFromInput').val() || '';
+        const dateToVal = $('#DateToInput').val() || '';
+        const sortColumnVal = $('#sortColumn').val() || '';
+        const sortDirVal = $('#sortDir').val() || 'true';
+
+        const requestParams = {
+            pageIndex: pageNum,
+            search: searchVal,
+            "sm.SafeId": safeIdVal,
+            "sm.OperationId": operationIdVal,
+            "sm.FromDate": dateFromVal,
+            "sm.ToDate": dateToVal
+        };
+
+        if (sortColumnVal && sortColumnVal.trim() !== '') {
+            requestParams["sortingDto.ColumnName"] = sortColumnVal;
+            requestParams["sortingDto.Dir"] = sortDirVal;
+        }
+
+        const queryParams = new URLSearchParams();
+        if (pageNum && parseInt(pageNum, 10) !== 1) queryParams.set("pageIndex", pageNum);
+        if (searchVal) queryParams.set("search", searchVal);
+        if (safeIdVal) queryParams.set("sm.SafeId", safeIdVal);
+        if (operationIdVal) queryParams.set("sm.OperationId", operationIdVal);
+        if (dateFromVal) queryParams.set("sm.FromDate", dateFromVal);
+        if (dateToVal) queryParams.set("sm.ToDate", dateToVal);
+
+        if (sortColumnVal && sortColumnVal.trim() !== '') {
+            queryParams.set("sortingDto.ColumnName", sortColumnVal);
+            queryParams.set("sortingDto.Dir", sortDirVal);
+        }
+
+        const queryString = queryParams.toString();
+        const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState({ path: newUrl }, '', newUrl);
+        }
+
+        if (activeSafeTrxXHR && activeSafeTrxXHR.readyState !== 4) activeSafeTrxXHR.abort();
+        activeSafeTrxXHR = $.ajax({
+            url: window.location.pathname,
+            type: 'GET',
+            data: requestParams,
+            beforeSend: function () {
+                $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+            },
+            success: function (response) {
+                const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+
+                if (Array.isArray(items)) {
+                    window.updateTable(items);
+                }
+
+                const totalPages = response.totalPages || response.TotalPages || 1;
+                const currentPage = response.page || response.Page || pageNum;
+
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(currentPage, totalPages);
+                }
+
+                const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                $('.count-rows-value b').text(totalCount);
+            },
+            error: function () {
+                showError(getSafeTrxMessage('serverError'));
+            },
+            complete: function () {
+                $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+            }
+        });
+    };
+
+    window.renderSafesTrRows = function (data) {
+        let html = '';
+
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                let formattedDate = '';
+                if (item.Date) {
+                    const d = new Date(item.Date);
+                    if (!isNaN(d.getTime())) {
+                        const day = String(d.getDate()).padStart(2, '0');
+                        const month = String(d.getMonth() + 1).padStart(2, '0');
+                        const year = d.getFullYear();
+                        formattedDate = `${day}/${month}/${year}`;
+                    } else {
+                        formattedDate = item.Date;
+                    }
+                }
+
+                html += `
+                    <tr class="user-row" data-id="${item.Id}">
+                        <th scope="row" style="min-width:50px;">${item.No ?? ''}</th>
+                        <th scope="row" style="min-width:50px;">${formattedDate}</th>
+                        <td style="min-width:160px;">${item.Time ?? ''}</td>
+                        <td style="min-width:160px;">${item.SafeName ?? ''}</td>
+                        <td style="min-width:160px;">${item.MoneyIn ?? 0}</td>
+                        <td style="min-width:160px;">${item.MoneyOut ?? 0}</td>
+                        <td style="min-width:160px;">${item.ConstraintName ?? ''}</td>
+                        <td style="min-width:160px;">${item.Session ?? ''}</td>
+                        <td style="min-width:160px;">${item.Notes ?? ''}</td>
+                        <td style="min-width:160px;">${item.SafeNotes ?? ''}</td>
+                        <td>
+                            <a href="javascript:void(0);" onclick="editUnit('${item.Id}');"
+                               class="btn btn-secondary btn-sm me-1" title="تعديل">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a href="javascript:void(0);"
+                               onclick="deleteUnit('${item.Id}')"
+                               class="btn btn-danger btn-sm" title="حذف">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>`;
+            });
+        } else {
+            html = `
+                <tr>
+                    <td colspan="11">${getSafeTrxMessage('noData')}</td>
+                </tr>`;
+        }
+
+        return html;
+    };
+
+    window.updateTable = function (data) {
+        const $table = $('table[data-table-type="safesTr"]');
+        const tbody = $table.find('tbody');
+        let html = '';
+
+        if (typeof window.renderSafesTrRows === 'function') {
+            html = window.renderSafesTrRows(data);
+        } else {
+            html = `
+                <tr>
+                    <td colspan="11">${getSafeTrxMessage('noData')}</td>
+                </tr>`;
+        }
+
+        tbody.html(html);
+    };
+
+    window.searchWithKeyword = function (keyword) {
+        window.currentSearch = keyword ? keyword.trim() : '';
+        window.paginationSearch(1);
+    };
+
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+
+        var savedSearch = urlParams.get('search') || urlParams.get('Search') || '@Html.Raw(HttpUtility.JavaScriptStringEncode(currentSearch))';
+        if (savedSearch) {
+            $('#txtSearch, #searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control').val(savedSearch);
+            window.currentSearch = savedSearch;
+        }
+
+        var safeVal = urlParams.get('sm.SafeId') || urlParams.get('SafeId');
+        if (safeVal) {
+            $('#safesDropdown').val(safeVal);
+        }
+
+        var opVal = urlParams.get('sm.OperationId') || urlParams.get('OperationId');
+        if (opVal) {
+            $('#operationsTypesDropdown').val(opVal);
+        }
+
+        var fromDateVal = urlParams.get('sm.FromDate') || urlParams.get('FromDate');
+        if (fromDateVal) {
+            $('#DateFromInput').val(fromDateVal);
+        }
+
+        var toDateVal = urlParams.get('sm.ToDate') || urlParams.get('ToDate');
+        if (toDateVal) {
+            $('#DateToInput').val(toDateVal);
+        }
+
+        // فتح البانل فقط لو وُجد فلتر داخلي حقيقي من فلاتر البانل وليس مجرد search
+        var hasInnerPanelFilter = (safeVal && safeVal !== '') ||
+                                  (opVal && opVal !== '') ||
+                                  (fromDateVal && fromDateVal !== '') ||
+                                  (toDateVal && toDateVal !== '');
+
+        if (hasInnerPanelFilter) {
+            $('#pnlSearch').show();
+        } else {
+            $('#pnlSearch').hide();
+        }
+
+        $('#DateFromInput, #DateToInput').on('change', function () {
+            window.paginationSearch(1);
+        });
+
+        window.currentPage = parseInt(urlParams.get('pageIndex'), 10) || window.initialPage || 1;
+        window.totalPages = window.initialTotalPages || 1;
+
+        if (typeof renderPaginationLikeRazor === 'function') {
+            renderPaginationLikeRazor(window.currentPage, window.totalPages);
+        }
+
+        $(document).on('shown.bs.modal', '#unitModal', function () {
+            setTimeout(attachFormHandler, 100);
+        });
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+
+        const slider = document.querySelector('.table-wrapper');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        if (slider) {
+            slider.addEventListener('mousedown', function (e) {
+                isDown = true;
+                slider.classList.add('active');
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+
+            slider.addEventListener('mouseleave', function () {
+                isDown = false;
+                slider.classList.remove('active');
+            });
+
+            slider.addEventListener('mouseup', function () {
+                isDown = false;
+                slider.classList.remove('active');
+            });
+
+            slider.addEventListener('mousemove', function (e) {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 1;
+                slider.scrollLeft = scrollLeft - walk;
+            });
+        }
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        if (x) {
+            x.style.display = (x.style.display === "none") ? "table-row" : "none";
+        }
+    };
+</script>

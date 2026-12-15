@@ -1,0 +1,421 @@
+﻿html[lang="en"] .en-dir-ltr {
+    direction: ltr;
+}
+
+.form-check-input {
+    background-color: white;
+}
+
+.form-check-input:checked {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+    background-color: #dddddd !important;
+}
+
+.select2-container[dir="rtl"] .select2-selection--single .select2-selection__rendered {
+    text-align: center;
+}
+
+.select2-search--dropdown .select2-search__field {
+    color: #333333 !important;
+    background-color: #ffffff !important;
+    height: 25px !important;
+    padding: 2px 8px !important;
+    font-size: 12px !important;
+}
+
+    .select2-search--dropdown .select2-search__field:focus {
+        border: 1px solid rgb(73 114 193 / 50%);
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+.select2-container--default .select2-search--dropdown .select2-search__field::placeholder {
+    color: #6c757d !important;
+    opacity: 1 !important;
+}
+
+.select2-container--bootstrap-5 .select2-selection, .select2-container .select2-selection--single {
+    min-width: 250px;
+    border: 1px solid rgb(73 114 193 / 50%);
+}
+
+.select2-results__option--selectable {
+    text-align: center;
+    color: black !important;
+}
+
+.modal-title {
+    font-family: Calibri, sans-serif, Tahoma, Geneva, Verdana,;
+}
+
+html[dir="rtl"] .sidebar .navbar-nav .dropdown-menu .dropdown-item {
+    position: relative;
+    padding-right: 40px !important;
+}
+
+    html[dir="rtl"] .sidebar .navbar-nav .dropdown-menu .dropdown-item::before {
+        content: "";
+        position: absolute;
+        right: 17px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 8px;
+        height: 8px;
+        background-color: #6a8cd2;
+        border-radius: 50%;
+        z-index: 2;
+    }
+
+    html[dir="rtl"] .sidebar .navbar-nav .dropdown-menu .dropdown-item::after {
+        content: "";
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        width: 2px;
+        height: calc(100% + 5px);
+        background-color: rgba(13, 110, 253, 0.3);
+        z-index: 1;
+    }
+
+    html[dir="rtl"] .sidebar .navbar-nav .dropdown-menu .dropdown-item:last-child::after {
+        display: none;
+    }
+
+
+/* ------- LTR --------- */
+html[dir="ltr"] .sidebar .navbar-nav .dropdown-menu .dropdown-item {
+    position: relative;
+    padding-left: 40px !important;
+}
+
+    html[dir="ltr"] .sidebar .navbar-nav .dropdown-menu .dropdown-item::before {
+        content: "";
+        position: absolute;
+        left: 17px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 8px;
+        height: 8px;
+        background-color: #6a8cd2;
+        border-radius: 50%;
+        z-index: 2;
+    }
+
+    html[dir="ltr"] .sidebar .navbar-nav .dropdown-menu .dropdown-item::after {
+        content: "";
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        width: 2px;
+        height: calc(100% + 5px);
+        background-color: rgba(13, 110, 253, 0.3);
+        z-index: 1;
+    }
+
+    html[dir="ltr"] .sidebar .navbar-nav .dropdown-menu .dropdown-item:last-child::after {
+        display: none;
+    }
+
+.sidebar .navbar-nav .dropdown-menu .dropdown-item:hover {
+    transform: none !important;
+}
+
+
+/* #spinner {
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+            #spinner .spinner-border {
+                color: #0d6efd !important;
+                width: 4rem !important;
+                height: 4rem !important;
+            }*/
+
+
+.modal-content {
+    background-color: whitesmoke;
+}
+
+.modal-footer {
+    justify-content: center;
+}
+
+.swal2-popup {
+    font-family: Calibri, sans-serif;
+}
+
+.lang-btn {
+    background: linear-gradient(135deg, #084298, #0d6efd);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    color: white;
+    font-weight: 600;
+    margin-right: 16px;
+}
+
+.lang-icon {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.lang-btn:hover .lang-icon {
+    transform: rotate(-15deg) scale(1.1);
+    color: white;
+}
+
+.lang-full {
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    color: white;
+}
+
+.lang-short {
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+.lang-chevron {
+    font-size: 0.7rem;
+    opacity: 0.8;
+    transition: transform 0.2s ease;
+    color: white;
+}
+
+.lang-btn[aria-expanded="true"] .lang-chevron {
+    transform: rotate(180deg);
+}
+
+
+@media (max-width: 576px) {
+    .lang-btn {
+        margin-right: 4px;
+        padding: 4px 10px !important;
+    }
+
+    .lang-chevron {
+        display: none;
+    }
+}
+
+.dropdown-menu .dropdown-item:hover {
+    background: linear-gradient(135deg, #e8efff, #dbeafe) !important;
+    color: #084298 !important;
+    transform: translateX(-2px);
+}
+
+@media (max-width: 576px) {
+    /* الـ Navbar نفسها */
+    .navbar {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+    /* الـ Search Input */
+    .fixed-form {
+        max-width: 120px !important;
+        font-size: 0.75rem !important;
+        padding: 3px 6px !important;
+    }
+    /* الـ form container */
+    .ms-4 {
+        margin-left: 6px !important;
+    }
+    /* زر اللغة - نصغر الـ padding */
+    .navbar .btn.rounded-pill {
+        padding: 3px 7px !important;
+        margin-right: 4px !important;
+    }
+    /* إخفاء سهم الـ chevron */
+    .navbar .bi-chevron-down {
+        display: none !important;
+    }
+    /* صورة المستخدم */
+    .navbar img.rounded-circle {
+        width: 30px !important;
+        height: 30px !important;
+    }
+}
+
+/* ========================================= */
+/* ===== تظبيط الإنجليزي (LTR) فقط ===== */
+/* ========================================= */
+
+/* 1. تثبيت السايد بار على الشمال وتجاهل هوامش القالب */
+html[dir="ltr"] .sidebar {
+    right: auto !important;
+    left: 0 !important;
+    margin: 0 !important;
+    transition: left 0.4s ease !important;
+}
+
+    /* 2. إخفاء السايد بار للشمال (مربوطة بكلاس القالب وكلاس الجافاسكريبت بتاعك) */
+    html[dir="ltr"] .sidebar.collapsed,
+    html[dir="ltr"] .sidebar.open {
+        left: -260px !important; /* بتختفي بره الشاشة تماماً من الشمال */
+    }
+
+/* 3. تظبيط مساحة المحتوى عشان السايد بار متغطيش عليه */
+@media (min-width: 992px) {
+    html[dir="ltr"] .content {
+        margin-right: 0 !important;
+        margin-left: 250px !important;
+        width: calc(100% - 250px) !important;
+        transition: margin-left 0.4s ease, width 0.4s ease !important;
+    }
+        /* تمدد المحتوى لما السايد بار تقفل */
+        html[dir="ltr"] .sidebar.collapsed ~ .content,
+        html[dir="ltr"] .content.open {
+            margin-left: 0 !important;
+            width: 100% !important;
+        }
+}
+/* الإنجليزي - LTR */
+[dir="ltr"] .sidebar .navbar .dropdown-toggle::after {
+    left: auto;
+    right: 15px;
+}
+
+/* 4. تظبيط اتجاه القوائم المنسدلة (Dropdown) في الإنجليزي */
+html[dir="ltr"] .sidebar .navbar-nav .dropdown-menu {
+    text-align: left !important;
+    left: 0 !important;
+    right: 0 !important;
+}
+
+html[dir="ltr"] .sidebar .navbar-nav .dropdown-item {
+    text-align: left !important;
+}
+
+
+/* 3. تظبيط اتجاه القوائم المنسدلة (Dropdown) في الإنجليزي */
+html[dir="ltr"] .sidebar .navbar-nav .dropdown-menu {
+    text-align: left !important;
+    left: 0 !important;
+    right: auto !important;
+}
+
+html[dir="ltr"] .sidebar .navbar-nav .dropdown-item {
+    text-align: left !important;
+}
+
+/* 3. تظبيط اتجاه القوائم المنسدلة (Dropdown) في الإنجليزي */
+html[dir="ltr"] .sidebar .navbar-nav .dropdown-menu {
+    text-align: left !important;
+    left: 0 !important;
+    right: auto !important;
+}
+
+html[dir="ltr"] .sidebar .navbar-nav .dropdown-item {
+    text-align: left !important;
+}
+
+
+
+/* ===== Sidebar Nav Links ===== */
+html[dir="rtl"] .sidebar .navbar-nav .nav-link,
+html[dir="rtl"] .sidebar .navbar-nav .dropdown-item {
+    text-align: right !important;
+    display: flex;
+    align-items: center;
+}
+
+    html[dir="rtl"] .sidebar .navbar-nav .nav-link i {
+        margin-left: 10px !important;
+        margin-right: 0 !important;
+    }
+
+html[dir="ltr"] .sidebar .navbar-nav .nav-link,
+html[dir="ltr"] .sidebar .navbar-nav .dropdown-item {
+    text-align: left !important;
+    display: flex;
+    align-items: center;
+}
+
+    html[dir="ltr"] .sidebar .navbar-nav .nav-link i {
+        margin-right: 10px !important;
+        margin-left: 0 !important;
+    }
+
+/* ===== Table ===== */
+.content .navbar .dropdown-item:hover {
+    background: #cccccc;
+}
+
+.table tbody tr:nth-child(odd) {
+    background-color: #f5f5f5;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+.table tbody tr td {
+    color: #333333;
+}
+
+.table tbody tr:hover {
+    background-color: #e6f7ff !important;
+}
+
+
+.modal {
+    z-index: 99999 !important;
+}
+
+.modal-backdrop {
+    opacity: 0.8 !important;
+    background-color: #000 !important;
+    z-index: 99998 !important;
+}
+
+.modal-lg-custom {
+    max-width: 90% !important;
+}
+
+.modal-sm-custom {
+    max-width: 400px !important;
+}
+
+.modal-dialog-centered {
+    min-height: calc(100% - 1rem);
+}
+
+/*  #spinner {
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+            #spinner .spinner-border {
+                color: #0d6efd !important;
+                width: 4rem !important;
+                height: 4rem !important;
+            }*/
+
+.sidebar .navbar .dropdown-item {
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    max-width: 100% !important;
+    width: auto !important;
+    display: block !important;
+    line-height: 1.5 !important;
+    min-height: 40px !important;
+    text-align: right !important;
+}
+
+.sidebar .navbar .dropdown-menu {
+    min-width: 250px !important;
+    max-width: 300px !important;
+    width: max-content !important;
+}

@@ -1,0 +1,414 @@
+﻿@model OneClickBusiness.DTOS.ClientDTO
+@using OneClickBusiness.Resources;
+
+<style>
+    .btn-plus {
+        background-color: rgb(55, 99, 183);
+        border-color: rgb(55, 99, 183);
+        color: white;
+    }
+
+        .btn-plus:hover {
+            color: #fff;
+            background-color: #0b5ed7cc;
+            border-color: #0a58ca;
+        }
+
+    #phoneNumbersList option:checked, #addressesList option:checked {
+        background: linear-gradient(145deg, #0d6efd, #0b5ed7);
+        color: white;
+    }
+
+    #phoneNumbersList option:hover, #addressesList option:hover {
+        background-color: #f8f9fa;
+    }
+
+    .numbers-container::-webkit-scrollbar, .addresses-container::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .numbers-container::-webkit-scrollbar-track, .addresses-container::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 5px;
+    }
+
+    .numbers-container::-webkit-scrollbar-thumb, .addresses-container::-webkit-scrollbar-thumb {
+        background: #c0a68b;
+        border-radius: 5px;
+    }
+
+        .numbers-container::-webkit-scrollbar-thumb:hover, .addresses-container::-webkit-scrollbar-thumb:hover {
+            background: #a8896b;
+        }
+
+    .card {
+        transition: all 0.3s ease;
+    }
+
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+
+<form id="unitForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    <div class="container-fluid p-0">
+        <!-- البيانات الأساسية في صفوف -->
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label class="form-label fw-bold" style="color:black;">@Messages.ClientName</label>
+                <input type="text" class="form-control text-center" name="ClientName" value="@(Model?.Name ?? "")" required
+                       style="border-color: #e0d6c9 !important; background-color: #faf7f2 !important; border-width: 1.5px;" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold" style="color:black;">@Messages.PrimaryPhone</label>
+                <input type="number" class="form-control text-center" name="ClientPhone" value="@(Model?.Phone ?? "")"
+                       style="border-color: #e0d6c9 !important; background-color: #faf7f2 !important; border-width: 1.5px; direction:rtl" required />
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label class="form-label fw-bold" style="color:black;">@Messages.OpeningBalance</label>
+                <input type="number" class="form-control" name="OpenBalance" value="@(Model?.OpenBalance ?? 0)" data-non-negative-only
+                       style="border-color: #e0d6c9 !important; background-color: #faf7f2 !important; border-width: 1.5px; text-align:center; direction:rtl" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold" style="color:black;">@Messages.PrimaryAddress</label>
+                <input type="text" class="form-control text-center" name="Address" value="@(Model?.Address ?? "")"
+                       style="border-color: #e0d6c9 !important; background-color: #faf7f2 !important; border-width: 1.5px;" required />
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-12">
+                <label class="form-label fw-bold" style="color:black;">@Messages.Notes</label>
+                <textarea class="text-center form-control" name="Notes" rows="1"
+                          style="background-color: #faf7f2; border-color: #e0d6c9 !important; border-width: 1.5px;">@(Model?.Notes ?? "")</textarea>
+            </div>
+        </div>
+
+        <hr style=" margin-bottom: -32px; margin-top: 38px;" />
+
+        <div class="row g-4 mb-3" style="margin-top:10px;">
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 5px; background: linear-gradient(145deg, #ffffff, #fdfbf9);">
+                    <div class="card-body">
+                        <div class="input-group mb-1">
+                            <input type="text" id="newPhoneNumber" class="form-control text-center"
+                                   placeholder="@Messages.EnterAdditionalPhone"
+                                   style="border-color: #e0d6c9; background-color: #faf7f2 !important; border-left: none;">
+                            <button type="button" id="btnAddPhone" class="btn btn-plus">
+                                <i class="fa fa-plus me-1"></i>
+                            </button>
+                        </div>
+
+                        <div class="numbers-container" style="max-height: 200px; overflow-y: auto; border: 1.5px solid #e0d6c9; border-radius: 5px; background-color: #fff;">
+                            <select id="phoneNumbersList" class="form-select border-0" size="4"
+                                    style="height: auto; min-height: 120px; background-color: transparent;" multiple>
+                            </select>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="badge" style="background-color: #e9ecef; color: #495057; padding: 0.5rem 1rem; border-radius: 5px;">
+                                <i class="fa fa-list me-1"></i> @Messages.Count: <span id="phoneCount">0</span>
+                            </span>
+                            <button type="button" id="btnRemoveSelectedPhones" class="btn btn-outline-danger btn-sm"
+                                    style="border-radius: 5px; padding: 0.4rem 1.2rem;">
+                                <i class="fa fa-trash me-1"></i> @Messages.RemoveSelected
+                            </button>
+                        </div>
+
+                        <input type="hidden" id="additionalPhones" name="AdditionalPhones" value="" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100" style="border-radius: 5px; background: linear-gradient(145deg, #ffffff, #fdfbf9);">
+                    <div class="card-body">
+                        <div class="input-group mb-1">
+                            <input type="text" id="newAddress" class="form-control text-center"
+                                   placeholder="@Messages.EnterAdditionalAddress"
+                                   style="border-color: #e0d6c9; background-color: #faf7f2 !important; border-left: none;">
+                            <button type="button" id="btnAddAddress" class="btn btn-plus">
+                                <i class="fa fa-plus me-1"></i>
+                            </button>
+                        </div>
+
+                        <!-- قائمة العناوين المحسنة -->
+                        <div class="addresses-container" style="max-height: 200px; overflow-y: auto; border: 1.5px solid #e0d6c9; border-radius: 5px; background-color: #fff;">
+                            <select id="addressesList" class="form-select border-0" size="4"
+                                    style="height: auto; min-height: 120px; background-color: transparent;" multiple>
+                            </select>
+                        </div>
+
+                        <!-- شريط الأدوات -->
+                        <div class="d-flex justify-content-between align-items-center mt-3" style="justify-content: center;">
+                            <span class="badge" style="background-color: #e9ecef; color: #495057; padding: 0.5rem 1rem; border-radius: 5px;">
+                                <i class="fa fa-list me-1"></i> @Messages.Count: <span id="addressCount">0</span>
+                            </span>
+                            <button type="button" id="btnRemoveSelectedAddresses" class="btn btn-outline-danger btn-sm"
+                                    style="border-radius: 5px; padding: 0.4rem 1.2rem;">
+                                <i class="fa fa-trash me-1"></i> @Messages.RemoveSelected
+                            </button>
+                        </div>
+
+                        <input type="hidden" id="additionalAddresses" name="AdditionalAddresses" value="" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    // تحديد اللغة الحالية
+    var currentLang = $('html').attr('lang') || 'ar';
+    var clientFormMessages = {
+        ar: {
+            enterPhone: 'الرجاء إدخال رقم الهاتف',
+            alreadyExists: 'هذا الرقم مضاف بالفعل',
+            selectToDelete: 'الرجاء تحديد الأرقام المراد حذفها',
+            noPhones: '📞 لا توجد أرقام مضافة',
+            enterAddress: 'الرجاء إدخال العنوان',
+            addressExists: 'هذا العنوان مضاف بالفعل',
+            selectAddressToDelete: 'الرجاء تحديد العناوين المراد حذفها',
+            noAddresses: '📍 لا توجد عناوين مضافة'
+        },
+        en: {
+            enterPhone: 'Please enter phone number',
+            alreadyExists: 'This number already exists',
+            selectToDelete: 'Please select numbers to delete',
+            noPhones: '📞 No phone numbers added',
+            enterAddress: 'Please enter address',
+            addressExists: 'This address already exists',
+            selectAddressToDelete: 'Please select addresses to delete',
+            noAddresses: '📍 No addresses added'
+        }
+    };
+    function getClientFormMessage(key) {
+        return clientFormMessages[currentLang][key] || clientFormMessages['ar'][key];
+    }
+
+    $(document).ready(function() {
+        let phoneNumbers = [];
+        let addresses = [];
+
+        @if (Model?.Phones != null && Model.Phones.Any())
+        {
+            <text>
+            // تحويل البيانات من الخادم إلى مصفوفة JavaScript
+            phoneNumbers = [
+                @foreach (var phone in Model.Phones)
+                {
+                    @: "@phone.PhoneNo",
+                }
+            ];
+            console.log('Phones loaded:', phoneNumbers);
+            updatePhoneList();
+            $('#additionalPhones').val(JSON.stringify(phoneNumbers));
+            </text>
+        }
+
+        @if (Model?.Addresses != null && Model.Addresses.Any())
+        {
+            <text>
+            addresses = [
+                @foreach (var address in Model.Addresses)
+                {
+                    @: "@address.Address",
+                }
+            ];
+            console.log('Addresses loaded:', addresses);
+            updateAddressesList();
+            $('#additionalAddresses').val(JSON.stringify(addresses));
+            </text>
+        }
+
+        // تحديث عداد الأرقام
+        function updatePhoneCount() {
+            $('#phoneCount').text(phoneNumbers.length);
+        }
+
+        // تحديث عداد العناوين
+        function updateAddressCount() {
+            $('#addressCount').text(addresses.length);
+        }
+
+        // ========== دوال أرقام الهاتف ==========
+        $('#btnAddPhone').click(function() {
+            const newPhone = $('#newPhoneNumber').val().trim();
+
+            if (!newPhone) {
+                Swal.fire({
+                    icon: 'warning',
+                    iconColor: '#2c5282',
+                    text: getClientFormMessage('enterPhone'),
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                return;
+            }
+
+            if (phoneNumbers.includes(newPhone)) {
+                Swal.fire({
+                    icon: 'warning',
+                    iconColor: '#2c5282',
+                    text: getClientFormMessage('alreadyExists'),
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                return;
+            }
+
+            phoneNumbers.push(newPhone);
+            updatePhoneList();
+            $('#newPhoneNumber').val('');
+            $('#additionalPhones').val(JSON.stringify(phoneNumbers));
+        });
+
+        $('#btnRemoveSelectedPhones').click(function() {
+            const selectedOptions = $('#phoneNumbersList option:selected');
+
+            if (selectedOptions.length === 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    iconColor: '#2c5282',
+                    text: getClientFormMessage('selectToDelete'),
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                return;
+            }
+
+            selectedOptions.each(function () {
+                const value = $(this).val();
+                const index = phoneNumbers.indexOf(value);
+                if (index > -1) {
+                    phoneNumbers.splice(index, 1);
+                }
+            });
+
+            updatePhoneList();
+            $('#additionalPhones').val(JSON.stringify(phoneNumbers));
+        });
+
+        $('#newPhoneNumber').keypress(function(e) {
+            if (e.which === 13) {
+                e.preventDefault();
+                $('#btnAddPhone').click();
+            }
+        });
+
+        function updatePhoneList() {
+            const $list = $('#phoneNumbersList');
+            $list.empty();
+
+            if (phoneNumbers.length === 0) {
+                $list.append('<option disabled style="padding: 10px; text-align: center;">' + getClientFormMessage('noPhones') + '</option>');
+            } else {
+                phoneNumbers.forEach((phone, index) => {
+                    $list.append(`<option value="${phone}" style="padding: 10px; border-bottom: 1px solid #f0f0f0; text-align: center;">${phone}</option>`);
+                });
+            }
+            updatePhoneCount();
+        }
+
+        // ========== دوال العناوين الإضافية ==========
+        $('#btnAddAddress').click(function() {
+            const newAddress = $('#newAddress').val().trim();
+
+            if (!newAddress) {
+                Swal.fire({
+                    icon: 'warning',
+                    iconColor: '#2c5282',
+                    text: getClientFormMessage('enterAddress'),
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                return;
+            }
+
+            if (addresses.includes(newAddress)) {
+                Swal.fire({
+                    icon: 'warning',
+                    iconColor: '#2c5282',
+                    text: getClientFormMessage('addressExists'),
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                return;
+            }
+
+            addresses.push(newAddress);
+            updateAddressesList();
+            $('#newAddress').val('');
+            $('#additionalAddresses').val(JSON.stringify(addresses));
+        });
+
+        $('#btnRemoveSelectedAddresses').click(function() {
+            const selectedOptions = $('#addressesList option:selected');
+
+            if (selectedOptions.length === 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    iconColor: '#2c5282',
+                    text: getClientFormMessage('selectAddressToDelete'),
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                return;
+            }
+
+            selectedOptions.each(function () {
+                const value = $(this).val();
+                const index = addresses.indexOf(value);
+                if (index > -1) {
+                    addresses.splice(index, 1);
+                }
+            });
+
+            updateAddressesList();
+            $('#additionalAddresses').val(JSON.stringify(addresses));
+        });
+
+        $('#newAddress').keypress(function(e) {
+            if (e.which === 13) {
+                e.preventDefault();
+                $('#btnAddAddress').click();
+            }
+        });
+
+        function updateAddressesList() {
+            const $list = $('#addressesList');
+            $list.empty();
+
+            if (addresses.length === 0) {
+                $list.append('<option disabled style="padding: 10px; text-align: center;">' + getClientFormMessage('noAddresses') + '</option>');
+            } else {
+                addresses.forEach((address, index) => {
+                    $list.append(`<option value="${address}" style="padding: 10px; border-bottom: 1px solid #f0f0f0; text-align: center;">${address}</option>`);
+                });
+            }
+            updateAddressCount();
+        }
+
+        // التحقق من أن البيانات قد تم تحميلها بشكل صحيح
+        console.log('Form initialized with phones:', phoneNumbers);
+        console.log('Form initialized with addresses:', addresses);
+    });
+</script>

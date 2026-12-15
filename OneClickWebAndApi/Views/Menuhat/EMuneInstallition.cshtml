@@ -1,0 +1,1372 @@
+﻿@using OneClickBusiness.Resources;
+@{
+    ViewBag.Title = "تحديث المنيو الإلكتروني";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var isArabic = string.IsNullOrEmpty(currentLang) || currentLang.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<style>
+    .emenu-modern-shell {
+        background-color: #f8fafc;
+        min-height: calc(100vh - 70px);
+        padding: 80px 24px 40px 24px;
+        direction: rtl;
+    }
+
+    .emenu-container {
+        max-width: 1360px;
+        margin: 0 auto;
+    }
+
+    .emenu-top-bar {
+        background: linear-gradient(120deg, #ffffff 0%, #fff7ed 100%);
+        border: 1px solid #fed7aa;
+        border-radius: 10px;
+        padding: 12px 18px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .emenu-brand-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .emenu-brand-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #E86320 0%, #f97316 100%);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        flex-shrink: 0;
+        box-shadow: 0 2px 6px rgba(232, 99, 32, 0.25);
+    }
+
+    .emenu-brand-text h1 {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    /* مؤشر خطوات الويزارد */
+    .wizard-steps-track {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 6px;
+        margin-bottom: 16px;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .wizard-step-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #94a3b8;
+        white-space: nowrap;
+    }
+
+    .wizard-step-item.active {
+        color: #E86320;
+    }
+
+    .wizard-step-item.completed {
+        color: #166534;
+    }
+
+    .wizard-step-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.82rem;
+        border: 2px solid #cbd5e1;
+        background: #ffffff;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+    }
+
+    .wizard-step-item.active .wizard-step-num {
+        background: #E86320;
+        color: #ffffff;
+        border-color: #E86320;
+        box-shadow: 0 0 0 3px rgba(232, 99, 32, 0.18);
+    }
+
+    .wizard-step-item.completed .wizard-step-num {
+        background: #dcfce7;
+        color: #166534;
+        border-color: #22c55e;
+    }
+
+    .wizard-step-line {
+        width: 44px;
+        height: 2px;
+        background: #e2e8f0;
+        flex-shrink: 0;
+    }
+
+    .wizard-step-line.completed {
+        background: #22c55e;
+    }
+
+    .emenu-workspace {
+        display: grid;
+        grid-template-columns: minmax(360px, 440px) 1fr;
+        gap: 16px;
+        align-items: stretch;
+    }
+
+    /* لوحة النموذج */
+    .emenu-panel {
+        background: #ffffff;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        padding: 18px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .field-block {
+        margin-bottom: 16px;
+    }
+
+    .field-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 6px;
+    }
+
+    .modern-input,
+    .modern-select {
+        width: 100%;
+        background-color: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 0.95rem;
+        color: #0f172a;
+        text-align: right;
+        transition: all 0.2s ease;
+        text-align: center;
+    }
+
+        .modern-input:focus,
+        .modern-select:focus {
+            background-color: #ffffff;
+            border-color: #E86320;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(232, 99, 32, 0.12);
+        }
+
+        .modern-select:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+    textarea.modern-input {
+        resize: vertical;
+        min-height: 44px;
+        height: auto;
+        font-family: inherit;
+    }
+
+    input[type="time"].modern-input {
+        direction: ltr;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    /* شريط حالة الموقع */
+    .location-pill-status {
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 6px;
+        margin-bottom: 18px;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.2s ease;
+    }
+
+        .location-pill-status:active {
+            transform: scale(0.99);
+        }
+
+        .location-pill-status.alert-warning {
+            background: #fefce8;
+            color: #854d0e;
+            border: 1px solid #fef08a;
+        }
+
+        .location-pill-status.alert-success {
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+    /* أزرار الحفظ */
+    .panel-footer-actions {
+        margin-top: auto;
+        display: flex;
+        gap: 10px;
+        padding-top: 16px;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .btn-submit-primary {
+        flex: 1;
+        background: #E86320;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 20px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 12px rgba(232, 99, 32, 0.25);
+        text-decoration: none;
+    }
+
+        .btn-submit-primary:hover {
+            background: #c2410c;
+            color: #ffffff;
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+
+    .btn-cancel-ghost {
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px 20px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+        .btn-cancel-ghost:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+            text-decoration: none;
+        }
+
+    /* لوحة الخريطة التفاعلية */
+    .map-stage-card {
+        background: #ffffff;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .map-toolbar-top {
+        padding: 10px 14px;
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .search-box-group {
+        display: flex;
+        flex: 1;
+        min-width: 240px;
+        background: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: all 0.2s ease;
+    }
+
+        .search-box-group:focus-within {
+            border-color: #E86320;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(232, 99, 32, 0.12);
+        }
+
+        .search-box-group input {
+            border: none;
+            background: transparent;
+            padding: 9px 14px;
+            font-size: 0.92rem;
+            flex: 1;
+            text-align: right;
+            color: #0f172a;
+        }
+
+            .search-box-group input:focus {
+                outline: none;
+            }
+
+        .search-box-group button {
+            background: #E86320;
+            color: #ffffff;
+            border: none;
+            padding: 0 16px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+
+            .search-box-group button:hover {
+                background: #c2410c;
+            }
+
+    .map-quick-tools {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .tool-chip-btn {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        color: #1e293b;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s ease;
+    }
+
+        .tool-chip-btn:hover {
+            border-color: #E86320;
+            color: #E86320;
+            background: #fff7ed;
+        }
+
+    .map-canvas-wrapper {
+        position: relative;
+        flex: 1;
+        min-height: 460px;
+    }
+
+    #emenuMap {
+        width: 100%;
+        height: 100%;
+        min-height: 460px;
+        z-index: 1;
+    }
+
+    .floating-coords-bar {
+        background: linear-gradient(120deg, #fff7ed 0%, #f8fafc 100%);
+        border-top: 1px solid #fed7aa;
+        padding: 8px 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .coords-inputs-pair {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .coord-chip {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: #ffffff;
+        padding: 5px 12px;
+        border-radius: 8px;
+        border: 1px solid #fed7aa;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+        .coord-chip label {
+            margin: 0;
+            font-size: 0.78rem;
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        .coord-chip input {
+            background: transparent;
+            border: none;
+            color: #c2410c;
+            font-family: monospace;
+            font-weight: 700;
+            font-size: 0.88rem;
+            width: 100px;
+            text-align: center;
+            direction: ltr;
+            padding: 0;
+        }
+
+            .coord-chip input::placeholder {
+                color: #94a3b8;
+                font-family: inherit;
+                font-size: 0.78rem;
+            }
+
+    .map-tip-text {
+        font-size: 0.8rem;
+        color: #64748b;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .map-tip-text span {
+            color: #334155;
+            font-weight: 600;
+        }
+
+    .swal2-styled.swal2-confirm {
+        background-color: #E86320 !important;
+    }
+
+    .mobile-fixed-bottom-bar {
+        display: none;
+    }
+
+    /* =========================================================
+       تحسينات التجاوب مع شاشات الموبايل والتابلت (Responsive Design)
+       ========================================================= */
+    @@media (max-width: 991px) {
+        .emenu-modern-shell {
+            padding: 68px 14px 28px 14px;
+        }
+
+        .emenu-workspace {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .map-canvas-wrapper,
+        #emenuMap {
+            min-height: 350px;
+            height: 350px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .emenu-modern-shell {
+            padding: 62px 8px calc(85px + env(safe-area-inset-bottom, 0px)) 8px !important;
+        }
+
+        .emenu-top-bar {
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .emenu-brand-text h1 {
+            font-size: 1.05rem;
+        }
+
+        .emenu-brand-icon {
+            width: 30px;
+            height: 30px;
+            font-size: 14px;
+            border-radius: 6px;
+        }
+
+        /* مؤشر الخطوات على الموبايل */
+        .wizard-steps-track {
+            gap: 6px;
+            margin-top: 4px;
+            margin-bottom: 12px;
+        }
+
+        .wizard-step-item {
+            font-size: 0.76rem;
+            gap: 4px;
+        }
+
+        .wizard-step-num {
+            width: 24px;
+            height: 24px;
+            font-size: 0.72rem;
+        }
+
+        .wizard-step-line {
+            width: 22px;
+        }
+
+        /* لوحة النموذج */
+        .emenu-panel {
+            padding: 14px 12px;
+            border-radius: 8px;
+        }
+
+        .field-block {
+            margin-bottom: 12px;
+        }
+
+        .field-label {
+            font-size: 0.82rem;
+            margin-bottom: 4px;
+        }
+
+        .modern-input,
+        .modern-select {
+            padding: 9px 12px;
+            font-size: 16px !important; /* يمنع التكبير التلقائي في متصفحات الآيفون */
+            min-height: 44px;
+            border-radius: 8px;
+        }
+
+        .location-pill-status {
+            padding: 10px 12px;
+            font-size: 0.82rem;
+            margin-top: 4px;
+            margin-bottom: 14px;
+            border-radius: 8px;
+        }
+
+        /* لوحة وأدوات الخريطة */
+        .map-stage-card {
+            border-radius: 8px;
+        }
+
+        .map-toolbar-top {
+            flex-direction: column;
+            gap: 8px;
+            padding: 8px;
+        }
+
+        .search-box-group {
+            width: 100%;
+            min-width: 100%;
+            border-radius: 8px;
+        }
+
+        .search-box-group input {
+            font-size: 16px !important; /* يمنع التكبير التلقائي */
+            padding: 8px 12px;
+        }
+
+        .search-box-group button {
+            padding: 0 16px;
+            font-size: 0.88rem;
+            min-height: 42px;
+        }
+
+        .map-quick-tools {
+            width: 100%;
+            display: flex;
+            gap: 6px;
+        }
+
+        .tool-chip-btn {
+            flex: 1;
+            justify-content: center;
+            height: 42px;
+            padding: 6px 10px;
+            font-size: 0.82rem;
+            border-radius: 8px;
+        }
+
+        .map-canvas-wrapper,
+        #emenuMap {
+            min-height: 310px;
+            height: 310px;
+        }
+
+        /* شريط الإحداثيات أسفل الخريطة */
+        .floating-coords-bar {
+            padding: 8px 10px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+        }
+
+        .coords-inputs-pair {
+            width: 100%;
+            display: flex;
+            gap: 8px;
+            justify-content: space-between;
+        }
+
+        .coord-chip {
+            flex: 1;
+            padding: 6px 8px;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .coord-chip label {
+            font-size: 0.72rem;
+        }
+
+        .coord-chip input {
+            width: 78px;
+            font-size: 0.82rem;
+        }
+
+        .map-tip-text {
+            font-size: 0.74rem;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* إخفاء الأزرار الداخلية في النموذج لأنها مثبتة بأسفل الشاشة */
+        .panel-footer-actions {
+            display: none !important;
+        }
+
+        /* شريط الأزرار الثابت في أسفل شاشة الموبايل */
+        .mobile-fixed-bottom-bar {
+            display: block !important;
+            position: fixed !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            background: #ffffff !important;
+            border-top: 1px solid #fed7aa !important;
+            box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.1) !important;
+            z-index: 9999 !important;
+            padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)) 14px !important;
+        }
+
+        .mobile-fixed-bottom-inner {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 10px !important;
+            max-width: 600px !important;
+            margin: 0 auto !important;
+            width: 100% !important;
+        }
+
+        .mobile-fixed-bottom-inner .btn-submit-primary {
+            flex: 1.8 !important;
+            min-height: 46px !important;
+            padding: 10px 16px !important;
+            font-size: 0.95rem !important;
+            font-weight: 700 !important;
+            border-radius: 8px !important;
+            box-shadow: 0 4px 12px rgba(232, 99, 32, 0.28) !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            margin: 0 !important;
+        }
+
+        .mobile-fixed-bottom-inner .btn-cancel-ghost {
+            flex: 1 !important;
+            min-height: 46px !important;
+            padding: 10px 14px !important;
+            font-size: 0.92rem !important;
+            font-weight: 600 !important;
+            border-radius: 8px !important;
+            border: 1px solid #cbd5e1 !important;
+            background: #f1f5f9 !important;
+            color: #475569 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 6px !important;
+            margin: 0 !important;
+        }
+
+        .mobile-fixed-bottom-inner .btn-cancel-ghost:hover,
+        .mobile-fixed-bottom-inner .btn-cancel-ghost:active {
+            background: #e2e8f0 !important;
+            color: #0f172a !important;
+        }
+
+        .mobile-scroll-tip {
+            display: inline-flex !important;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .emenu-modern-shell {
+            padding: 58px 6px calc(85px + env(safe-area-inset-bottom, 0px)) 6px !important;
+        }
+
+        .wizard-steps-track {
+            gap: 4px;
+            margin-top: 2px;
+            margin-bottom: 10px;
+        }
+
+        .wizard-step-item {
+            font-size: 0.7rem;
+            gap: 3px;
+        }
+
+        .wizard-step-num {
+            width: 20px;
+            height: 20px;
+            font-size: 0.65rem;
+        }
+
+        .wizard-step-line {
+            width: 14px;
+        }
+
+        .emenu-panel {
+            padding: 12px 10px;
+        }
+
+        .tool-chip-btn {
+            font-size: 0.78rem;
+            padding: 6px 8px;
+            height: 40px;
+        }
+
+        .coord-chip label {
+            font-size: 0.7rem;
+        }
+
+        .coord-chip input {
+            width: 72px;
+            font-size: 0.78rem;
+        }
+
+        .map-tip-text {
+            font-size: 0.7rem;
+        }
+    }
+
+    @@media (min-width: 769px) {
+        .mobile-fixed-bottom-bar {
+            display: none !important;
+        }
+
+        .mobile-scroll-tip {
+            display: none !important;
+        }
+    }
+</style>
+
+<div class="emenu-modern-shell">
+    <div class="emenu-container">
+        <div class="emenu-top-bar">
+            <div class="emenu-brand-group">
+                <div class="emenu-brand-icon">
+                    <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+                </div>
+                <div class="emenu-brand-text">
+                    <h1>إعدادات المنيو الإلكتروني</h1>
+                </div>
+            </div>
+        </div>
+
+        <!-- مؤشر خطوات الويزارد -->
+        <div class="wizard-steps-track">
+            <div class="wizard-step-item completed">
+                <div class="wizard-step-num"><i class="fa-solid fa-check"></i></div>
+                <span>الترحيب</span>
+            </div>
+            <div class="wizard-step-line completed"></div>
+            <div class="wizard-step-item completed">
+                <div class="wizard-step-num"><i class="fa-solid fa-check"></i></div>
+                <span>بيانات العميل</span>
+            </div>
+            <div class="wizard-step-line completed"></div>
+            <div class="wizard-step-item active">
+                <div class="wizard-step-num">3</div>
+                <span>إعدادات المنيو</span>
+            </div>
+        </div>
+
+        <div class="emenu-workspace">
+            <div class="emenu-panel">
+                <form id="emenuForm" onsubmit="return false;" style="display: flex; flex-direction: column; flex: 1;">
+
+                    <div class="field-block">
+                        <label class="field-label" for="txtActivityName">
+                            <span>اسم النشاط</span>
+                        </label>
+                        <input type="text" id="txtActivityName" name="ActivityName" class="modern-input" required />
+                    </div>
+
+                    <div class="row g-2 field-block">
+                        <div class="col-12 col-sm-6">
+                            <label class="field-label" for="cmbGovernments">
+                                <span>المحافظة</span>
+                            </label>
+                            <select id="cmbGovernments" name="GovernorateId" class="modern-select" required>
+                                <option value="" selected>-- اختر المحافظة --</option>
+                                @if (ViewBag.AllGovernments != null)
+                                {
+                                    foreach (var item in ViewBag.AllGovernments)
+                                    {
+                                        <option value="@item.id">@item.name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <label class="field-label" for="cmbCities">
+                                <span>المدينة</span>
+                            </label>
+                            <select id="cmbCities" name="CityId" class="modern-select" disabled required>
+                                <option value="" selected>-- اختر المدينة --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field-block">
+                        <label class="field-label" for="txtAddress">
+                            <span>العنوان التفصيلي</span>
+                        </label>
+                        <textarea id="txtAddress" name="Address" class="modern-input" rows="1" placeholder="يتم تعبئته تلقائياً من الخريطة أو اكتبه يدوياً..."></textarea>
+                    </div>
+
+                    <div class="row g-2 field-block">
+                        <div class="col-6">
+                            <label class="field-label" for="txtFromTime">
+                                <span>يفتح من الساعة</span>
+                            </label>
+                            <input type="time" id="txtFromTime" name="FromTime" class="modern-input" />
+                        </div>
+
+                        <div class="col-6">
+                            <label class="field-label" for="txtToTime">
+                                <span>يغلق في الساعة</span>
+                            </label>
+                            <input type="time" id="txtToTime" name="ToTime" class="modern-input" />
+                        </div>
+                    </div>
+
+                    <div id="coordStatusBox" class="location-pill-status alert-warning" title="اضغط للانتقال للخريطة">
+                        <div class="d-flex align-items-center gap-2 flex-grow-1">
+                            <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
+                            <span id="coordStatusText">لم يتم تحديد الموقع بعد. اضغط على الخريطة لتحديد الموقع تلقائياً.</span>
+                        </div>
+                        <span class="mobile-scroll-tip badge" style="background: rgba(232, 99, 32, 0.15); color: #E86320; font-size: 0.72rem; padding: 4px 8px; border-radius: 4px; white-space: nowrap;">
+                            الخريطة <i class="fa-solid fa-arrow-down"></i>
+                        </span>
+                    </div>
+
+                    <div class="panel-footer-actions">
+                        <button type="button" id="btnSaveEMenu" class="btn-submit-primary">
+                            <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
+                            حفظ البيانات
+                        </button>
+                        <a href="@Url.Action("Index", "Home")" class="btn-cancel-ghost">
+                            إلغاء
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- العمود الأيسر: الخريطة التفاعلية -->
+            <div class="map-stage-card">
+                <div class="map-toolbar-top">
+                    <div class="search-box-group">
+                        <input type="text" id="txtMapSearch" placeholder="ابحث باسم الشارع، الحي، أو المنطقة..." />
+                        <button type="button" id="btnSearchLocation">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            بحث
+                        </button>
+                    </div>
+
+                    <div class="map-quick-tools">
+                        <button type="button" id="btnCurrentLocation" class="tool-chip-btn" title="تحديد موقعي الحالي عبر GPS">
+                            <i class="fa-solid fa-crosshairs" style="color: #E86320;" aria-hidden="true"></i>
+                            <span>موقعي الحالي</span>
+                        </button>
+                        <button type="button" id="btnResetMap" class="tool-chip-btn" title="إعادة ضبط الخريطة">
+                            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                            <span>إعادة ضبط</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="map-canvas-wrapper">
+                    <div id="emenuMap"></div>
+                </div>
+
+                <!-- شريط الإحداثيات الداكن أسفل الخريطة -->
+                <div class="floating-coords-bar">
+                    <div class="coords-inputs-pair">
+                        <div class="coord-chip">
+                            <label for="txtLatitude">Latitude:</label>
+                            <input type="text" id="txtLatitude" name="Latitude" placeholder="غير محدد" readonly disabled />
+                        </div>
+                        <div class="coord-chip">
+                            <label for="txtLongitude">Longitude:</label>
+                            <input type="text" id="txtLongitude" name="Longitude" placeholder="غير محدد" readonly disabled />
+                        </div>
+                    </div>
+
+                    <div class="map-tip-text">
+                        <i class="fa-solid fa-hand-pointer" style="color: #fb923c;"></i>
+                        <span>انقر أو اسحب العلامة لتحديث الإحداثيات</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- شريط الأزرار الثابت في أسفل شاشة الموبايل (Fixed Bottom Action Bar) -->
+<div class="mobile-fixed-bottom-bar">
+    <div class="mobile-fixed-bottom-inner">
+        <button type="button" class="btn-submit-primary" id="btnSaveEMenuMobile">
+            <i class="fa-solid fa-check-circle" aria-hidden="true"></i>
+            <span>حفظ البيانات</span>
+        </button>
+        <a href="@Url.Action("Index", "Home")" class="btn-cancel-ghost">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            <span>إلغاء</span>
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var map, marker;
+        var defaultLat = 30.0444;
+        var defaultLng = 31.2357;
+        var defaultZoom = 11;
+
+        $(document).ready(function () {
+
+            $('#cmbGovernments').on('change', function () {
+                var selectedGovId = $(this).val();
+                var govName = $('#cmbGovernments option:selected').text().trim();
+                var $citySelect = $('#cmbCities');
+
+                $citySelect.empty().append($('<option>', { value: '', text: '-- اختر المدينة --' })).prop('disabled', true);
+
+                if (selectedGovId) {
+                    $citySelect.empty().append($('<option>', { value: '', text: 'جاري التحميل...' }));
+
+                    $.ajax({
+                        url: '@Url.Action("LoadCities", "Menuhat")',
+                        type: 'GET',
+                        data: { id: selectedGovId },
+                        dataType: 'json',
+                        success: function (res) {
+                            $citySelect.empty().append($('<option>', { value: '', text: '-- اختر المدينة --' }));
+
+                            if (res && res.success && res.data && res.data.length > 0) {
+                                res.data.forEach(function (city) {
+                                    $citySelect.append($('<option>', {
+                                        value: city.id,
+                                        text: city.name
+                                    }));
+                                });
+                                $citySelect.prop('disabled', false);
+                            } else {
+                                $citySelect.empty().append($('<option>', { value: '', text: '-- لا توجد مدن متاحة --' }));
+                            }
+                        },
+                        error: function () {
+                            $citySelect.empty().append($('<option>', { value: '', text: '-- تعذر تحميل المدن --' }));
+                        }
+                    });
+
+                    if (govName && govName.indexOf('--') === -1) {
+                        geocodeQuery(govName + ', مصر', 11);
+                    }
+                }
+            });
+
+            $('#cmbCities').on('change', function () {
+                var cityName = $('#cmbCities option:selected').text().trim();
+                var govName = $('#cmbGovernments option:selected').text().trim();
+
+                if (cityName && cityName.indexOf('--') === -1) {
+                    var query = cityName + (govName && govName.indexOf('--') === -1 ? ', ' + govName : '') + ', مصر';
+                    geocodeQuery(query, 14);
+                }
+            });
+
+            initMap();
+
+            $('#btnSearchLocation').on('click', function () {
+                var query = $('#txtMapSearch').val().trim();
+                if (query) {
+                    geocodeQuery(query, 14);
+                }
+            });
+
+            $('#txtMapSearch').on('keypress', function (e) {
+                if (e.which === 13) {
+                    e.preventDefault();
+                    $('#btnSearchLocation').click();
+                }
+            });
+
+            $('#btnCurrentLocation').on('click', function () {
+                if ("geolocation" in navigator) {
+                    var $btn = $(this);
+                    var originalHtml = $btn.html();
+                    $btn.prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin"></i> جاري التحديد...');
+
+                    navigator.geolocation.getCurrentPosition(function (position) {
+                        var lat = position.coords.latitude;
+                        var lng = position.coords.longitude;
+                        setMarkerLocation(lat, lng, 16);
+                        $btn.prop('disabled', false).html(originalHtml);
+                    }, function (err) {
+                        $btn.prop('disabled', false).html(originalHtml);
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'تنبيه',
+                            text: 'تعذر تحديد الموقع الجغرافي تلقائياً. يمكنك الضغط مباشرة على الخريطة لتحديد الموقع.',
+                            confirmButtonText: 'حسناً'
+                        });
+                    }, { enableHighAccuracy: true, timeout: 8000 });
+                } else {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'تنبيه',
+                        text: 'المتصفح لا يدعم ميزة تحديد الموقع الجغرافي. يرجى التحديد على الخريطة مباشرة.'
+                    });
+                }
+            });
+
+            $('#btnResetMap').on('click', function () {
+                if (map) {
+                    map.flyTo([defaultLat, defaultLng], defaultZoom);
+                }
+            });
+
+            // التمرير السلس للخريطة عند النقر على شريط حالة الإحداثيات في الموبايل
+            $('#coordStatusBox').on('click', function () {
+                var $target = $('#emenuMap');
+                if ($target.length) {
+                    $('html, body').animate({
+                        scrollTop: $target.offset().top - 75
+                    }, 400);
+                }
+            });
+
+            // ضبط وتحديث أبعاد الخريطة عند تغيير حجم الشاشة أو تدوير الهاتف
+            $(window).on('resize orientationchange', function () {
+                if (map) {
+                    setTimeout(function () {
+                        map.invalidateSize();
+                    }, 200);
+                }
+            });
+
+            $('#btnSaveEMenu, #btnSaveEMenuMobile').on('click', saveEMenuData);
+        });
+
+        function initMap() {
+            try {
+                map = L.map('emenuMap', {
+                    center: [defaultLat, defaultLng],
+                    zoom: defaultZoom,
+                    zoomControl: true
+                });
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors',
+                    maxZoom: 19
+                }).addTo(map);
+
+                map.on('click', function (e) {
+                    setMarkerLocation(e.latlng.lat, e.latlng.lng);
+                });
+
+                setTimeout(function () {
+                    map.invalidateSize();
+                }, 300);
+
+            } catch (err) {
+                console.error("Leaflet initialization error:", err);
+            }
+        }
+
+        function setMarkerLocation(lat, lng, zoomLevel) {
+            if (!map) return;
+
+            var latFixed = parseFloat(lat).toFixed(6);
+            var lngFixed = parseFloat(lng).toFixed(6);
+
+            if (marker) {
+                marker.setLatLng([lat, lng]);
+            } else {
+                marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+
+                marker.on('dragend', function (e) {
+                    var pos = marker.getLatLng();
+                    updateCoordinates(pos.lat, pos.lng);
+                    marker.bindPopup("<b>الموقع المختار</b><br>" + pos.lat.toFixed(6) + ", " + pos.lng.toFixed(6)).openPopup();
+                });
+            }
+
+            if (zoomLevel) {
+                map.flyTo([lat, lng], zoomLevel);
+            } else {
+                map.panTo([lat, lng]);
+            }
+
+            marker.bindPopup("<b>موقع النشاط</b><br>خط العرض: " + latFixed + "<br>خط الطول: " + lngFixed).openPopup();
+
+            updateCoordinates(lat, lng);
+            reverseGeocode(lat, lng);
+        }
+
+        function updateCoordinates(lat, lng) {
+            var latStr = parseFloat(lat).toFixed(6);
+            var lngStr = parseFloat(lng).toFixed(6);
+
+            $('#txtLatitude').val(latStr);
+            $('#txtLongitude').val(lngStr);
+
+            $('#coordStatusBox')
+                .removeClass('alert-warning')
+                .addClass('alert-success');
+            $('#coordStatusText').text('تم تحديد الموقع بنجاح: ' + latStr + ' , ' + lngStr);
+        }
+
+        function geocodeQuery(query, zoom) {
+            var $btn = $('#btnSearchLocation');
+            var originalText = $btn.html();
+            $btn.prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin"></i>');
+
+            var url = 'https://nominatim.openstreetmap.org/search?format=json&countrycodes=eg&q=' + encodeURIComponent(query);
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                timeout: 7000
+            }).done(function (data) {
+                if (data && data.length > 0) {
+                    var item = data[0];
+                    var lat = parseFloat(item.lat);
+                    var lng = parseFloat(item.lon);
+                    setMarkerLocation(lat, lng, zoom || 15);
+                } else {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'بحث الخريطة',
+                        text: 'لم يتم العثور على مكان مطابق بدقة. يمكنك الضغط مباشرة على المكان المطلوب بالخريطة.',
+                        confirmButtonText: 'حسناً'
+                    });
+                }
+            }).fail(function () {
+            }).always(function () {
+                $btn.prop('disabled', false).html(originalText);
+            });
+        }
+
+        function reverseGeocode(lat, lng) {
+            var currentAddress = $('#txtAddress').val().trim();
+            if (currentAddress.length > 0) return;
+
+            var url = 'https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng + '&accept-language=ar';
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                timeout: 5000
+            }).done(function (data) {
+                if (data && data.display_name && $('#txtAddress').val().trim().length === 0) {
+                    $('#txtAddress').val(data.display_name);
+                }
+            }).fail(function () {
+            });
+        }
+
+        function saveEMenuData() {
+            var activityName = $('#txtActivityName').val().trim();
+            var govId = $('#cmbGovernments').val();
+            var govName = $('#cmbGovernments option:selected').text().trim();
+            var cityId = $('#cmbCities').val();
+            var cityName = $('#cmbCities option:selected').text().trim();
+            var address = $('#txtAddress').val().trim();
+            var fromTime = $('#txtFromTime').val();
+            var toTime = $('#txtToTime').val();
+
+            // تحويل صيغة الوقت إلى HH:mm:ss لكي يقبلها C# كـ TimeSpan بدقة
+            if (fromTime && fromTime.length === 5) {
+                fromTime = fromTime + ':00';
+            }
+            if (toTime && toTime.length === 5) {
+                toTime = toTime + ':00';
+            }
+            var latitude = $('#txtLatitude').val().trim();
+            var longitude = $('#txtLongitude').val().trim();
+
+            if (!activityName) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'بيانات مطلوبة',
+                    text: 'يرجى إدخال اسم النشاط',
+                    confirmButtonText: 'حسناً'
+                });
+                $('#txtActivityName').focus();
+                $('html, body').animate({ scrollTop: $('#txtActivityName').offset().top - 80 }, 300);
+                return;
+            }
+
+            if (!govId) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'بيانات مطلوبة',
+                    text: 'يرجى اختيار المحافظة',
+                    confirmButtonText: 'حسناً'
+                });
+                $('#cmbGovernments').focus();
+                $('html, body').animate({ scrollTop: $('#cmbGovernments').offset().top - 80 }, 300);
+                return;
+            }
+
+            if (!cityId) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'بيانات مطلوبة',
+                    text: 'يرجى اختيار المدينة / المركز',
+                    confirmButtonText: 'حسناً'
+                });
+                $('#cmbCities').focus();
+                $('html, body').animate({ scrollTop: $('#cmbCities').offset().top - 80 }, 300);
+                return;
+            }
+
+            if (!latitude || !longitude) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'الموقع الجغرافي مطلوب',
+                    text: 'يرجى تحديد موقع النشاط على الخريطة أولاً بالنقر على الموقع المناسب.',
+                    confirmButtonText: 'حسناً'
+                });
+                $('html, body').animate({ scrollTop: $('#emenuMap').offset().top - 80 }, 400);
+                return;
+            }
+
+            if (govName.indexOf('--') !== -1) govName = '';
+            if (cityName.indexOf('--') !== -1) cityName = '';
+
+            var $btnSave = $('#btnSaveEMenu, #btnSaveEMenuMobile');
+            var originalBtnHtml = $('#btnSaveEMenu').html();
+            var originalMobileHtml = $('#btnSaveEMenuMobile').html();
+            $btnSave.prop('disabled', true);
+            $('#btnSaveEMenu').html('<i class="fa-solid fa-spinner fa-spin"></i> جاري تهيئة المنيو...');
+            $('#btnSaveEMenuMobile').html('<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...');
+
+            if (window.showSpinner) {
+                window.showSpinner(true, 'جاري تهيئة المنيو وإعداد الأقسام');
+            } else {
+                Swal.fire({
+                    title: 'جاري تهيئة المنيو...',
+                    text: 'يرجى الانتظار، جاري حفظ وإعداد بيانات وأقسام المنيو على السيرفر...',
+                    allowOutsideClick: false,
+                    didOpen: function () {
+                        Swal.showLoading();
+                    }
+                });
+            }
+
+            var dto = {
+                ActivityName: activityName,
+                GovernorateId: govId ? parseInt(govId) : null,
+                GovernorateName: govName,
+                CityId: cityId ? parseInt(cityId) : null,
+                CityName: cityName,
+                Address: address,
+                FromTime: fromTime,
+                ToTime: toTime,
+                Latitude: latitude ? parseFloat(latitude) : null,
+                Longitude: longitude ? parseFloat(longitude) : null
+            };
+
+            $.ajax({
+                url: '@Url.Action("EMuneInstallition", "Menuhat")',
+                type: 'POST',
+                data: JSON.stringify(dto),
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                success: function (res) {
+                    if (window.hideSpinner) { window.hideSpinner(); }
+                    if (res && res.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'تم إنشاء المنيو بنجاح',
+                            text: res.message || 'تم إنشاء المنيو بنجاح',
+                            timer: 2500,
+                            showConfirmButton: false
+                        }).then(function () {
+                            window.location.href = '@Url.Action("Index", "Home")';
+                        });
+                    } else {
+                        $btnSave.prop('disabled', false);
+                        $('#btnSaveEMenu').html(originalBtnHtml);
+                        $('#btnSaveEMenuMobile').html(originalMobileHtml);
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'خطأ',
+                            text: (res && res.message) ? res.message : 'حدث خطأ أثناء حفظ البيانات',
+                            confirmButtonText: 'حسناً'
+                        });
+                    }
+                },
+                error: function (xhr) {
+                    if (window.hideSpinner) { window.hideSpinner(); }
+                    $btnSave.prop('disabled', false);
+                    $('#btnSaveEMenu').html(originalBtnHtml);
+                    $('#btnSaveEMenuMobile').html(originalMobileHtml);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'خطأ في الاتصال',
+                        text: 'تعذر الاتصال بالخادم لحفظ البيانات.',
+                        confirmButtonText: 'حسناً'
+                    });
+                }
+            });
+        }
+    </script>
+}

@@ -1,0 +1,26 @@
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickData\bin\Debug\OneClickData.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickData\bin\Debug\OneClickData.pdb
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickData\obj\Debug\OneClickData.csprojAssemblyReference.cache
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickData\obj\Debug\OneClickData.csproj.CoreCompileInputs.cache
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickData\obj\Debug\OneClickData.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickData\obj\Debug\OneClickData.pdb
+D:\Solutions\TFS\OneClickFullVersion\OneClickFullVersion\OneClickData\bin\Debug\OneClickData.dll.config
+D:\Solutions\TFS\OneClickFullVersion\OneClickFullVersion\OneClickData\bin\Debug\OneClickData.dll
+D:\Solutions\TFS\OneClickFullVersion\OneClickFullVersion\OneClickData\bin\Debug\OneClickData.pdb
+D:\Solutions\TFS\OneClickFullVersion\OneClickFullVersion\OneClickData\bin\Debug\EntityFramework.dll
+D:\Solutions\TFS\OneClickFullVersion\OneClickFullVersion\OneClickData\bin\Debug\EntityFramework.SqlServer.dll
+D:\Solutions\TFS\OneClickFullVersion\OneClickFullVersion\OneClickData\bin\Debug\EntityFramework.xml
+D:\Solutions\TFS\OneClickFullVersion\OneClickFullVersion\OneClickData\bin\Debug\EntityFramework.SqlServer.xml
+D:\Solutions\TFS\OneClickFullVersion\OneClickFullVersion\OneClickData\obj\Debug\OneClickData.csprojAssemblyReference.cache
+D:\Solutions\TFS\OneClickFullVersion\OneClickFullVersion\OneClickData\obj\Debug\OneClickData.csproj.CoreCompileInputs.cache
+D:\Solutions\TFS\OneClickFullVersion\OneClickFullVersion\OneClickData\obj\Debug\OneClickData.csproj.CopyComplete
+D:\Solutions\TFS\OneClickFullVersion\OneClickFullVersion\OneClickData\obj\Debug\OneClickData.dll
+D:\Solutions\TFS\OneClickFullVersion\OneClickFullVersion\OneClickData\obj\Debug\OneClickData.pdb
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickPOS\bin\OneClickFullSsytem\OneClickData.dll.config
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickPOS\bin\OneClickFullSsytem\OneClickData.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickPOS\bin\OneClickFullSsytem\OneClickData.pdb
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickData\obj\Debug\OneClickData.csproj.AssemblyReference.cache
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickData\obj\Debug\OneClickData.csproj.CoreCompileInputs.cache
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickData\obj\Debug\OneClick.963A493F.Up2Date
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickData\obj\Debug\OneClickData.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickData\obj\Debug\OneClickData.pdb

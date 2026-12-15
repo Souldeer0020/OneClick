@@ -1,0 +1,1513 @@
+﻿@using OneClickBusiness.Resources;
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = Messages.ViewDevices;
+}
+@{ var width = 800; }
+<style>
+    /* الحالة المشغولة - برتقالي */
+    .table-card.occupied {
+        border: 1px solid #ff9800;
+        box-shadow: 0 4px 12px rgba(255, 152, 0, 0.2);
+    }
+
+        .table-card.occupied .table-card-header {
+            background: linear-gradient(90deg, #e65100 0%, #ff9800 100%);
+        }
+
+    /* الحالة المتاحة - أزرق */
+    .table-card.available {
+        border: 1px solid #2196f3;
+        box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+    }
+
+        .table-card.available .table-card-header {
+            background: linear-gradient(90deg, #1976d2 0%, #2196f3 100%);
+        }
+    /* ================= وقت التشغيل ================= */
+    .device-time-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 2px 12px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-top: 4px;
+    }
+
+        .device-time-badge i {
+            margin-left: 4px;
+        }
+
+    /* ================= حالة الجهاز ================= */
+    .device-status-badge {
+        display: inline-block;
+        padding: 2px 12px;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-top: 4px;
+    }
+
+        .device-status-badge.available-badge {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .device-status-badge.occupied-badge {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .device-status-badge.reserved-badge {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    /* ================= إعدادات عامة ================= */
+    .swal2-popup-custom {
+        z-index: 1000000 !important;
+    }
+
+    .swal2-container {
+        z-index: 1000000 !important;
+    }
+
+    .tables-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px 0;
+        justify-content: center;
+        direction: rtl;
+    }
+
+    .table-card {
+        width: 260px;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        background: #fff;
+        overflow: hidden;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .table-card-header {
+        background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%);
+        color: #fff;
+        padding: 12px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 1.2rem;
+        font-family: Calibri, sans-serif;
+    }
+
+    .table-card-body {
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f8f9fa;
+        min-height: 150px;
+    }
+
+        .table-card-body img {
+            width: 180px;
+            height: 120px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+            .table-card-body img:hover {
+                transform: scale(1.05);
+            }
+
+    .table-card-footer {
+        padding: 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        background: #fff;
+        border-top: 1px solid #f1f1f1;
+    }
+
+    /* ================= حالة متاحة (Available) ================= */
+    .table-card.available {
+        border: 1px solid #2196f3;
+        box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+    }
+
+        .table-card.available .table-card-header {
+            background: linear-gradient(90deg, #1976d2 0%, #2196f3 100%);
+        }
+
+        .table-card.available .btn-order {
+            background-color: #2196f3;
+        }
+
+            .table-card.available .btn-order:hover {
+                background-color: #1976d2;
+            }
+
+    /* ================= حالة مشغول (Occupied) ================= */
+    .table-card.occupied {
+        border: 1px solid #ff9800;
+        box-shadow: 0 4px 12px rgba(255, 152, 0, 0.2);
+    }
+
+        .table-card.occupied .table-card-header {
+            background: linear-gradient(90deg, #e65100 0%, #ff9800 100%);
+        }
+
+        .table-card.occupied .btn-order {
+            background-color: #ff9800;
+        }
+
+            .table-card.occupied .btn-order:hover {
+                background-color: #f57c00;
+            }
+
+    /* ================= حالة محجوز (Reserved) ================= */
+    .table-card.reserved {
+        border: 1px solid #e53935;
+        box-shadow: 0 4px 12px rgba(229, 57, 53, 0.2);
+    }
+
+        .table-card.reserved .table-card-header {
+            background: linear-gradient(90deg, #c62828 0%, #e53935 100%);
+        }
+
+        .table-card.reserved .btn-order {
+            background-color: #e53935;
+        }
+
+            .table-card.reserved .btn-order:hover {
+                background-color: #c62828;
+            }
+
+    /* ================= أزرار ================= */
+    .btn-order {
+        flex: 1;
+        color: white;
+        font-weight: bold;
+        border: none;
+        border-radius: 6px;
+        padding: 8px;
+        transition: all 0.2s ease;
+    }
+
+        .btn-order:hover {
+            color: white;
+        }
+
+    .btn-refresh {
+        background-color: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 15px;
+        transition: all 0.2s ease;
+    }
+
+        .btn-refresh:hover {
+            background-color: #5a6268;
+            color: white;
+        }
+
+    /* ================= أزرار المودال ================= */
+    .btn-modal-action {
+        transition: all 0.2s ease;
+    }
+
+        .btn-modal-action:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        .btn-modal-action:active {
+            transform: translateY(0);
+        }
+
+    /* ================= المودال ================= */
+    .modal-content {
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /* ================= إحصائيات ================= */
+    .simple-stats-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin: 15px auto 30px auto;
+        font-family: Calibri, sans-serif;
+        font-size: 1.15rem;
+        color: #444;
+        direction: rtl;
+    }
+
+    .stat-text-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .stat-text-item.available i,
+        .stat-text-item.available .stat-num {
+            color: #28a745;
+            font-weight: 700;
+        }
+
+        .stat-text-item.occupied i,
+        .stat-text-item.occupied .stat-num {
+            color: #ff9800;
+            font-weight: 700;
+        }
+
+        .stat-text-item i {
+            font-size: 0.7rem;
+        }
+
+    .stat-divider {
+        color: #ccc;
+        font-size: 1.2rem;
+        font-weight: 300;
+    }
+
+    /* ================= Device Status Badge ================= */
+    .device-status-badge {
+        display: inline-block;
+        padding: 2px 12px;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-top: 4px;
+    }
+
+        .device-status-badge.available-badge {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .device-status-badge.occupied-badge {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .device-status-badge.reserved-badge {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    /* ================= مودال تغيير الطاولة ================= */
+    #changeTableModal .modal-content {
+        animation: slideDown 0.3s ease;
+    }
+
+    @@keyframes slideDown {
+        from {
+            transform: translateY(-50px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    #changeTableModal .form-control:focus {
+        border-color: #3763b7;
+        box-shadow: 0 0 0 3px rgba(55, 99, 183, 0.1);
+        outline: none;
+    }
+
+    #changeTableModal select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%233763b7' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: left 12px center;
+        padding-left: 35px;
+    }
+
+        #changeTableModal select option {
+            padding: 8px;
+            font-weight: 500;
+        }
+
+            #changeTableModal select option:checked {
+                background: #3763b7;
+                color: white;
+            }
+
+    #changeTableModal .btn-modal-action:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    #changeTableModal .btn-modal-action:active {
+        transform: translateY(0);
+    }
+</style>
+
+<!-- ================= مودال تسجيل عدد الأفراد ================= -->
+<div id="registerPersonsModal" class="modal fade" tabindex="-1" role="dialog" style="display: none; direction: rtl;">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 400px;">
+        <div class="modal-content" style="border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <div class="modal-header" style="background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%); color: white; border-radius: 15px 15px 0 0; padding: 15px 20px;">
+                <h5 class="modal-title" style="font-weight: 700;">
+                    <i class="fa fa-users" style="margin-left: 10px;"></i>
+                    @Messages.RegisterPersonsCount
+                </h5>
+                <button type="button" class="close" id="closeRegisterPersonsModal" style="color: white; background: none; border: none; font-size: 28px; opacity: 0.8;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 25px; background: #f8f9fa;">
+                <!-- اسم الجهاز -->
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 700; color: #2d3748; font-size: 0.95rem;">
+                        <i class="fa fa-gamepad" style="margin-left: 8px; color: #2c5282;"></i>
+                        @Messages.CurrentDevice:
+                    </label>
+                    <input type="text" id="currentDeviceNameForPersons"
+                           class="form-control"
+                           readonly
+                           style="background: #edf2f7; padding: 12px; width: 100%; border: 2px solid #e2e8f0; border-radius: 10px; font-weight: 600; color: #2d3748; cursor: not-allowed;">
+                    <input type="hidden" id="currentDeviceIdForPersons" value="">
+                </div>
+
+                <!-- عدد الأفراد -->
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 700; color: #2d3748; font-size: 0.95rem;">
+                        <i class="fa fa-user" style="margin-left: 8px; color: #2f855a;"></i>
+                        @Messages.PersonsCount:
+                    </label>
+                    <input type="number" id="personCountInput"
+                           class="form-control"
+                           min="1"
+                           max="20"
+                           value="1"
+                           style="padding: 12px; width: 100%; border: 2px solid #e2e8f0; border-radius: 10px; font-weight: 600; text-align: center; font-size: 18px;"
+                           placeholder="@Messages.EnterPersonsCount">
+
+                </div>
+
+                <!-- رسالة الخطأ -->
+                <div id="registerPersonsError" style="display: none; color: #dc2626; font-weight: 600; text-align: center; padding: 8px; background: #fee2e2; border-radius: 8px; margin-top: 10px;">
+                    <i class="fa fa-exclamation-circle"></i>
+                    <span id="registerPersonsErrorMessage">@Messages.EnterValidPersonsCount</span>
+                </div>
+            </div>
+            <div class="modal-footer" style="border-top: 1px solid #e0e0e0; padding: 15px 20px; display: flex; gap: 10px; justify-content: center; background: white; border-radius: 0 0 15px 15px;">
+                <button id="cancelRegisterPersonsBtn" class="btn-modal-action"
+                        style="background: #6c757d; color: white; border: none; border-radius: 8px; padding: 10px 30px; cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                    <i class="fa fa-times"></i> @Messages.Cancel
+                </button>
+                <button id="saveRegisterPersonsBtn" class="btn-modal-action"
+                        style="background: linear-gradient(90deg, #2c5282 0%, #3763b7 100%); color: white; border: none; border-radius: 8px; padding: 10px 30px; cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                    <i class="fa fa-save"></i> @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="changeTableModal" class="modal fade" tabindex="-1" role="dialog" style="display: none; direction: rtl;">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 450px;">
+        <div class="modal-content" style="border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <div class="modal-header" style="background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%); color: white; border-radius: 15px 15px 0 0; padding: 15px 20px;">
+                <h5 class="modal-title" style="font-weight: 700;">
+                    <i class="fa fa-exchange-alt" style="margin-left: 10px;"></i>
+                    @Messages.ChangeTable
+                </h5>
+            </div>
+            <div class="modal-body" style="padding: 25px; background: #f8f9fa;">
+                <!-- الطاولة الحالية -->
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 700; color: #2d3748; font-size: 0.95rem;">
+                        <i class="fa fa-chair" style="margin-left: 8px; color: #2c5282;"></i>
+                        @Messages.CurrentTable:
+                    </label>
+                    <input type="text" id="currentDeviceName"
+                           class="form-control"
+                           readonly
+                           style="background: #edf2f7; padding: 12px; width: 100%; border: 2px solid #e2e8f0; border-radius: 10px; font-weight: 600; color: #2d3748; cursor: not-allowed;">
+                    <input type="hidden" id="currentDeviceId" value="">
+                </div>
+
+                <!-- الطاولة الجديدة -->
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 700; color: #2d3748; font-size: 0.95rem;">
+                        <i class="fa fa-chair" style="margin-left: 8px; color: #2f855a;"></i>
+                        @Messages.NewTable:
+                    </label>
+                    <select id="newDeviceSelect" class="form-control"
+                            style="padding: 12px; width: 100%; border: 2px solid #e2e8f0; border-radius: 10px; background: white; font-weight: 600; text-align:center">
+                    </select>
+                </div>
+
+                <!-- رسالة الخطأ -->
+                <div id="changeTableError" style="display: none; color: #dc2626; font-weight: 600; text-align: center; padding: 8px; background: #fee2e2; border-radius: 8px; margin-top: 10px;">
+                    <i class="fa fa-exclamation-circle"></i>
+                    <span id="changeTableErrorMessage">@Messages.PleaseSelectNewTable</span>
+                </div>
+            </div>
+            <div class="modal-footer" style="border-top: 1px solid #e0e0e0; padding: 15px 20px; display: flex; gap: 10px; justify-content: center; background: white; border-radius: 0 0 15px 15px;">
+                <button id="cancelChangeTableBtn" class="btn-modal-action"
+                        style="background: #6c757d; color: white; border: none; border-radius: 8px; padding: 10px 30px; cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                    <i class="fa fa-times"></i> @Messages.Cancel
+                </button>
+                <button id="saveChangeTableBtn" class="btn-modal-action"
+                        style="background: linear-gradient(90deg, #2c5282 0%, #3763b7 100%); color: white; border: none; border-radius: 8px; padding: 10px 30px; cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                    <i class="fa fa-save"></i> @Messages.SaveChange
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="tableActionsModal" class="modal fade" tabindex="-1" role="dialog" style="display: none; direction: rtl;">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 450px;">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%); color: white; padding: 6px; justify-content: center; ">
+                <h5 class="modal-title" id="modalTableName"></h5>
+            </div>
+            <div class="modal-body" style="padding: 20px; background: whitesmoke;">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                    <button id="btnChangeTable" class="btn-modal-action" style="background: #3763b7; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; ">
+                        <i class="fa fa-exchange-alt" style="font-size: 24px;"></i>
+                        <span>@Messages.ChangeTable</span>
+                    </button>
+                    <button id="btnPrintWithoutClose" class="btn-modal-action" style="background: #3763b7; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; ">
+                        <i class="fa fa-print" style="font-size: 24px;"></i>
+                        <span>@Messages.PrintReceiptWithoutClose</span>
+                    </button>
+                    <button id="btnRegisterPersons" class="btn-modal-action" style="background: #3763b7; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; ">
+                        <i class="fa fa-person" style="font-size: 24px;"></i>
+                        <span>@Messages.RegisterPersonsOnTable</span>
+                    </button>
+                </div>
+
+            </div>
+            <div class="modal-footer" style="border-top: 1px solid #e0e0e0; padding: 15px 20px; display: flex; gap: 10px; justify-content: center; background: white; border-radius: 0 0 15px 15px;">
+                <button id="closrtableActionsModal" class="btn-modal-action"
+                        style="width:100%; background: #3763b7; color: white; border: none; border-radius: 8px; padding: 10px 30px; cursor: pointer; font-weight: 600; transition: all 0.2s; ">
+                    <i class="fa fa-times"></i> @Messages.Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="cashVisaModal" style="display: none; position: fixed; z-index: 100000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); overflow: auto;">
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 10% auto; padding: 0; border-radius: 20px; width: 90%; max-width: 450px; direction: rtl; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+        <div style="background: linear-gradient(135deg, #2c5282 0%, #1a365d 100%); padding: 15px 20px; border-radius: 20px 20px 0 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <i class="fas fa-hand-holding-usd" style="color: #ffd700; font-size: 24px; margin-left: 10px;"></i>
+                    <span style="color: white; font-size: 20px; font-weight: bold;">@Messages.DistributeCashVisa</span>
+                </div>
+                <button id="cashVisaModalClose" style="background: rgba(255,255,255,0.2); border: none; color: white; font-size: 24px; cursor: pointer; width: 32px; height: 32px; border-radius: 50%;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div style="background: white; padding: 25px;">
+            <div style="background: #edf2f7; padding: 12px; border-radius: 10px; margin-bottom: 20px; text-align: center;">
+                <span style="color: #2d3748; font-size: 14px;">@Messages.TotalNetInvoice:</span>
+                <span id="modalFinalNet" style="color: #2c5282; font-size: 24px; font-weight: bold; display: block;">0.00</span>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px;">
+                    <i class="fas fa-money-bill-wave" style="margin-left: 8px; color: #38a169;"></i>
+                    @Messages.CashPaidAmount:
+                </label>
+                <input type="number" id="cashPaidAmount" step="0.01" min="0" value="0"
+                       style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 16px; text-align: center; font-weight: bold;">
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px;">
+                    <i class="fas fa-credit-card" style="margin-left: 8px; color: #4299e1;"></i>
+                    @Messages.VisaPaidAmount:
+                </label>
+                <input type="number" id="visaPaidAmount" step="0.01" min="0" value="0"
+                       style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 16px; text-align: center; font-weight: bold;">
+            </div>
+        </div>
+        <div style="background: #f8f9fa; padding: 15px 20px; border-radius: 0 0 20px 20px; display: flex; gap: 10px; justify-content: center; border-top: 1px solid #e0d6c9;">
+            <button id="confirmCashVisaBtn" style="background: linear-gradient(135deg, #2c5282 0%, #1a365d 100%); color: white; border: none; padding: 10px 25px; border-radius: 8px; cursor: pointer;">
+                <i class="fas fa-check"></i> @Messages.ConfirmAndSave
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="transferBillModal" class="modal fade" tabindex="-1" role="dialog" style="display: none; direction: rtl;">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 1000px;">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%); color: white;">
+                <h5 class="modal-title">@Messages.TransferTableBill</h5>
+                <button type="button" class="close" id="closeTransferBillModal" style="color: white; background: none; border: none; font-size: 28px;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 20px; background: #f8f9fa;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <div style="background: #2c5282; color: white; padding: 10px; margin-bottom: 5px; text-align: center; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                            <h4 style="margin: 0; white-space: nowrap;">@Messages.FromTable</h4>
+                            <select id="fromTableSelect" disabled style="flex: 1; padding: 8px; text-align: center; background: #e2e8f0; cursor: not-allowed;">
+                                <option value="">-- @Messages.SelectTable --</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 10px; padding: 10px; background: #edf2f7; border-radius: 8px; color: black;">
+                            <div><strong>@Messages.BillNumber:</strong> <span id="fromBillNo">---</span></div>
+                            <div><strong>@Messages.BillTotal:</strong> <span id="fromTotal" style="color: #2c5282; font-weight: bold;">0.00</span></div>
+                            <div><strong>@Messages.Date:</strong> <span id="fromBillDate">---</span></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="background: #2f855a; color: white; padding: 10px; margin-bottom: 5px; text-align: center; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                            <h4 style="margin: 0; white-space: nowrap;">@Messages.ToTable</h4>
+                            <select id="toTableSelect" style="flex: 1; padding: 8px; text-align: center;">
+                                <option value="" disabled selected hidden>-- @Messages.SelectTable --</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 10px; padding: 10px; background: #edf2f7; border-radius: 8px; color: black;">
+                            <div><strong>@Messages.BillNumber:</strong> <span id="toBillNo">---</span></div>
+                            <div><strong>@Messages.BillTotal:</strong> <span id="toTotal" style="color: #2f855a; font-weight: bold;">0.00</span></div>
+                            <div><strong>@Messages.Date:</strong> <span id="toBillDate">---</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="border-top: 1px solid #e0e0e0; padding: 15px; display: flex; gap: 10px; justify-content: center;">
+                <button id="confirmTransferBillBtn" class="btn-modal-action" style="background: #3763b7; color: white; border: none; padding: 10px 25px; cursor: pointer;">
+                    <i class="fas fa-exchange-alt"></i> @Messages.TransferBill
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid @(width < 700 ? "pt-1 px-1" : "pt-4 px-4")">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class="h-6 p-3">
+                <div class="head d-flex flex-wrap align-items-center justify-content-between flex-column flex-md-row text-center">
+
+                    <div class="text-md-right text-md-start" style="flex: 1; min-width: 150px;">
+                        <h4 class="Calibiri title-print mb-2 mb-md-0">@Messages.ViewDevices</h4>
+                    </div>
+
+                    <div class="no-print d-flex justify-content-center align-items-center my-2 my-md-0" style="gap: 15px; flex: 1; min-width: 250px; font-family: Calibri, sans-serif; font-size: 1.1rem;">
+                        <div class="d-flex align-items-center" style="gap: 6px;">
+                            <i class="fa fa-circle" style="color: #28a745; font-size: 0.7rem;"></i>
+                            <span style="color: #444;">@Messages.AvailableDevices :</span>
+                            <span id="availableCount" style="color: #28a745; font-weight: bold;">0</span>
+                        </div>
+                        <span style="color: #ccc; font-weight: 300;">|</span>
+                        <div class="d-flex align-items-center" style="gap: 6px;">
+                            <i class="fa fa-circle" style="color: #ff9800; font-size: 0.7rem;"></i>
+                            <span style="color: #444;">@Messages.OccupiedDevices :</span>
+                            <span id="occupiedCount" style="color: #ff9800; font-weight: bold;">0</span>
+                        </div>
+                    </div>
+
+                    <div class="no-print d-flex justify-content-center justify-content-md-end" style="gap: 4px; flex: 1; min-width: 150px;">
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="page" type="text" hidden value="" />
+                    <div class="container-fluid pt-0" style="display: none; background-color: rgb(233, 236, 239); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); color: #333; width: 100%; border-radius: 12px; max-width: 100%; margin-bottom: 15px !important;" id="pnlSearch">
+                        <div class="row filter-cont align-items-center mb-3 Calibiri" style="padding:3px">
+
+                            <!-- Removed flex-lg-row, flex-column, and mb-lg-0/mb-2. Kept it permanently as a row -->
+                            <div class="col-lg-6 col-md-8 col-sm-12 px-1 d-flex align-items-center gap-2">
+                                <label class="mb-0 me-2" style="min-width: 75px; text-align:center; color: var(--secondary); font-weight: 700; white-space: nowrap;">@Messages.Hall</label>
+                                <select id="hallDropdown" name="TableCategoryId" class="bg-white fil-input text-center form-control form-control-sm Calibiri">
+                                    <option value="" disabled hidden>@Messages.SelectHall</option>
+                                    @if (ViewBag.Rooms != null && ViewBag.Rooms.Count > 0)
+                {
+                    var firstRoom = ViewBag.Rooms[0];
+                    foreach (dynamic item in ViewBag.Rooms)
+                    {
+                                    <option value="@item.Id" @(item.Id == firstRoom.Id ? "selected" : "")>@item.Name</option>
+                    }
+                }
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div id="tablesContainer" class="tables-container">
+                        <div class="text-center p-5">@Messages.PleaseSelectHallToViewDevices</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    // ================= متغيرات عامة =================
+    var timerIntervals = {};
+    var currentDeviceIdForChange = null;
+    var currentDeviceNameForChange = '';
+
+    // ================= رسائل الترجمة للـ JavaScript =================
+    var psMessages = {
+        ar: {
+            pleaseSelectHall: 'يرجى اختيار القاعة لعرض الأجهزة',
+            loadingDevices: 'جاري تحميل الأجهزة...',
+            noDevicesInHall: 'لا توجد أجهزة في هذه القاعة',
+            errorLoadingDevices: 'حدث خطأ أثناء تحميل الأجهزة',
+            device: 'جهاز',
+            start: 'بدء',
+            update: 'تحديث',
+            refresh: 'تحديث',
+            error: 'حدث خطأ: لم يتم تحديد الجهاز',
+            errorLoadingTables: 'حدث خطأ أثناء تحميل الطاولات',
+            selectNewTable: '-- اختر الطاولة الجديدة --',
+            noAvailableTables: '-- لا توجد طاولات متاحة --',
+            loadingTables: '-- جاري تحميل الطاولات --',
+            noHallSelected: '-- لا توجد قاعة محددة --',
+            selectNewTableError: 'يرجى اختيار طاولة جديدة',
+            cannotTransferToSame: 'لا يمكن النقل إلى نفس الطاولة',
+            transferring: 'جاري النقل...',
+            transferSuccess: 'تم نقل الطاولة بنجاح',
+            transferError: 'حدث خطأ أثناء نقل الطاولة',
+            serverError: 'حدث خطأ في الاتصال بالخادم',
+            save: 'حفظ',
+            saveChange: 'حفظ التغيير',
+            cancel: 'إلغاء',
+            registerPersons: 'تسجيل عدد الأفراد على الجهاز',
+            enterCountBetween: 'يرجى إدخال عدد صحيح بين 1 و 20',
+            saving: 'جاري الحفظ...',
+            personsSaved: function(count) { return 'تم تسجيل ' + count + ' أفراد على الجهاز بنجاح'; },
+            saveError: 'حدث خطأ أثناء تسجيل عدد الأفراد',
+            printConfirmation: 'تأكيد الطباعة',
+            printConfirmText: function(name) { return 'هل تريد طباعة الشيك للجهاز: ' + name + '؟'; },
+            print: 'نعم، اطبع',
+            cancel: 'إلغاء',
+            printing: 'جاري الطباعة...',
+            pleaseWait: 'يرجى الانتظار',
+            printError: 'حدث خطأ أثناء الطباعة',
+            noActiveBill: 'لا توجد فاتورة نشطة لهذا الجهاز'
+        },
+        en: {
+            pleaseSelectHall: 'Please select hall to view devices',
+            loadingDevices: 'Loading devices...',
+            noDevicesInHall: 'No devices in this hall',
+            errorLoadingDevices: 'Error loading devices',
+            device: 'Device',
+            start: 'Start',
+            update: 'Update',
+            refresh: 'Refresh',
+            error: 'Error: Device not specified',
+            errorLoadingTables: 'Error loading tables',
+            selectNewTable: '-- Select new table --',
+            noAvailableTables: '-- No available tables --',
+            loadingTables: '-- Loading tables --',
+            noHallSelected: '-- No hall selected --',
+            selectNewTableError: 'Please select a new table',
+            cannotTransferToSame: 'Cannot transfer to the same table',
+            transferring: 'Transferring...',
+            transferSuccess: 'Table transferred successfully',
+            transferError: 'Error transferring table',
+            serverError: 'Server connection error',
+            save: 'Save',
+            saveChange: 'Save Change',
+            cancel: 'Cancel',
+            registerPersons: 'Register persons on device',
+            enterCountBetween: 'Please enter a number between 1 and 20',
+            saving: 'Saving...',
+            personsSaved: function(count) { return count + ' persons registered on device successfully'; },
+            saveError: 'Error saving persons count',
+            printConfirmation: 'Print Confirmation',
+            printConfirmText: function(name) { return 'Print receipt for device: ' + name + '?'; },
+            print: 'Yes, print',
+            cancel: 'Cancel',
+            printing: 'Printing...',
+            pleaseWait: 'Please wait',
+            printError: 'Error printing',
+            noActiveBill: 'No active bill for this device'
+        }
+    };
+
+    // ================= دالة الحصول على الرسائل حسب اللغة =================
+    function getPsMessage(key, param) {
+        var lang = $('html').attr('lang') || 'ar';
+        var msg = psMessages[lang] ? psMessages[lang][key] : psMessages['ar'][key];
+        if (typeof msg === 'function') {
+            return msg(param);
+        }
+        return msg || key;
+    }
+
+    // ================= دوال مساعدة =================
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return text.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function updateStatistics(available, occupied) {
+        $('#availableCount').text(available || 0);
+        $('#occupiedCount').text(occupied || 0);
+    }
+
+    // ================= دالة تنسيق الوقت =================
+    function formatTime(hours, minutes, seconds) {
+        if (seconds !== undefined && seconds !== null) {
+            if (hours > 0) {
+                return seconds + 'ث -- ' + minutes + 'د -- ' + hours + 'س';
+            } else if (minutes > 0) {
+                return seconds + ' ث -- ' + minutes + 'د';
+            } else {
+                return seconds + 'ث';
+            }
+        }
+        if (hours > 0) {
+            return hours + 'س ' + minutes + 'د';
+        } else {
+            return minutes + 'د';
+        }
+    }
+
+    // ================= إدارة التيمايرات =================
+    function startTimerForDevice(deviceId) {
+    if (timerIntervals[deviceId]) {
+        clearInterval(timerIntervals[deviceId]);
+        delete timerIntervals[deviceId];
+    }
+
+    // Fetch exact starting time ONCE (silently, without triggering global loader)
+    $.ajax({
+        url: '@Url.Action("CalcTimer", "PlayStation")',
+        type: 'POST',
+        global: false,
+        data: { DeviceId: deviceId },
+        dataType: 'json',
+        success: function (response) {
+            if (!response.success) return;
+
+            var totalSeconds = ((response.hours || 0) * 3600) +
+                               ((response.minutes || 0) * 60) +
+                               (response.seconds || 0);
+
+            timerIntervals[deviceId] = setInterval(function () {
+                var card = $('.table-card[data-device-id="' + deviceId + '"]');
+                if (card.length === 0 || !card.hasClass('occupied')) {
+                    stopTimerForDevice(deviceId);
+                    return;
+                }
+
+                totalSeconds++;
+
+                var hours = Math.floor(totalSeconds / 3600);
+                var minutes = Math.floor((totalSeconds % 3600) / 60);
+                var seconds = totalSeconds % 60;
+
+                var timeBadge = card.find('.device-time-badge');
+                if (timeBadge.length > 0) {
+                    timeBadge.html('<i class="fa fa-clock-o"></i> ' + formatTime(hours, minutes, seconds));
+                }
+            }, 1000);
+        }
+    });
+}
+
+    function stopTimerForDevice(deviceId) {
+        if (timerIntervals[deviceId]) {
+            clearInterval(timerIntervals[deviceId]);
+            delete timerIntervals[deviceId];
+        }
+    }
+
+    function stopAllTimers() {
+        for (var deviceId in timerIntervals) {
+            if (timerIntervals.hasOwnProperty(deviceId)) {
+                clearInterval(timerIntervals[deviceId]);
+                delete timerIntervals[deviceId];
+            }
+        }
+    }
+
+    function startTimersForOccupiedDevices() {
+        stopAllTimers();
+
+        $('.table-card.occupied').each(function() {
+            var deviceId = $(this).data('device-id');
+            if (deviceId) {
+                startTimerForDevice(deviceId);
+            }
+        });
+    }
+
+    // ================= تحميل الأجهزة حسب القاعة =================
+    function loadDevicesByRoomId(roomId) {
+        if (!roomId || roomId === '') {
+            $('#tablesContainer').html('<div class="text-center p-5">' + getPsMessage('pleaseSelectHall') + '</div>');
+            return;
+        }
+
+        $('#tablesContainer').html(`
+            <div class="text-center p-5">
+                <i class="fa fa-spinner fa-spin fa-2x" style="color: #3763b7;"></i>
+                <div style="margin-top: 10px; color: #64748b;">${getPsMessage('loadingDevices')}</div>
+            </div>
+        `);
+
+        $.ajax({
+            url: '@Url.Action("GetDevicesByRoomId", "PlayStation")',
+            type: 'POST',
+            data: { RoomId: roomId },
+            success: function (response) {
+                if (response.success && response.data) {
+                    displayDevices(response.data);
+                } else {
+                    $('#tablesContainer').html(`
+                        <div class="text-center p-5" style="color: #64748b;">
+                            <i class="fa fa-info-circle" style="font-size: 2rem; color: #94a3b8;"></i>
+                            <div style="margin-top: 10px;">${getPsMessage('noDevicesInHall')}</div>
+                        </div>
+                    `);
+                    updateStatistics(0, 0);
+                    stopAllTimers();
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error:', error);
+                $('#tablesContainer').html(`
+                    <div class="text-center p-5" style="color: #dc2626;">
+                        <i class="fa fa-exclamation-circle" style="font-size: 2rem;"></i>
+                        <div style="margin-top: 10px;">${getPsMessage('errorLoadingDevices')}</div>
+                    </div>
+                `);
+                stopAllTimers();
+            }
+        });
+    }
+
+    // ================= عرض الأجهزة ==================
+    function displayDevices(devices) {
+        if (!devices || devices.length === 0) {
+            $('#tablesContainer').html(`
+                <div class="text-center p-5" style="color: #64748b;">
+                    <i class="fa fa-info-circle" style="font-size: 2rem; color: #94a3b8;"></i>
+                    <div style="margin-top: 10px;">${getPsMessage('noDevicesInHall')}</div>
+                </div>
+            `);
+            updateStatistics(0, 0);
+            stopAllTimers();
+            return;
+        }
+
+        var html = '';
+        var availableCount = 0;
+        var occupiedCount = 0;
+
+        devices.sort(function (a, b) {
+            return (a.DeviceNo || 0) - (b.DeviceNo || 0);
+        });
+
+        for (var i = 0; i < devices.length; i++) {
+            var device = devices[i];
+            var deviceName = device.DeviceName || getPsMessage('device');
+            var deviceId = device.DeviceId;
+            var deviceNo = device.DeviceNo || 0;
+            var hasActiveBill = device.HasActiveBill || false;
+            var hours = device.Hours || 0;
+            var minutes = device.Minutes || 0;
+
+            var cardClass = '';
+            var isDisabled = false;
+
+            if (hasActiveBill) {
+                cardClass = 'occupied';
+                occupiedCount++;
+            } else {
+                cardClass = 'available';
+                availableCount++;
+                isDisabled = true;
+            }
+
+            var timeText = '';
+            if (hasActiveBill) {
+                timeText = formatTime(hours, minutes);
+            }
+
+            var disabledAttr = isDisabled ? 'disabled style="opacity: 0.6; cursor: not-allowed;"' : '';
+            var btnIcon = hasActiveBill ? 'fa-edit' : 'fa-plus-circle';
+            var btnText = hasActiveBill ? getPsMessage('update') : getPsMessage('start');
+
+            html += `
+                <div class="table-card ${cardClass}" data-device-id="${deviceId}" data-bill-id="${device.BillId || ''}">
+                    <div class="table-card-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 5px;">
+                            <span>${escapeHtml(deviceName)}</span>
+                            <span style="font-size: 0.8rem; opacity: 0.8;">#${deviceNo}</span>
+                        </div>
+                        ${hasActiveBill ? `
+                            <div class="device-time-badge" style="background: rgba(255,255,255,0.2); padding: 2px 10px; border-radius: 12px; margin-top: 4px;">
+                                <i class="fa fa-clock-o"></i> ${timeText}
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="table-card-body">
+                        <img src="/Images/icons8-playstation.png" alt="${getPsMessage('device')}" style="width: 120px; height: 120px; object-fit: contain;" />
+                    </div>
+                    <div class="table-card-footer">
+                        <button class="btn-order" type="button" style="flex: 3;" onclick="handleDeviceAction('${deviceId}', ${hasActiveBill}, '${device.BillId || ''}')">
+                            <i class="fa ${btnIcon}"></i> ${btnText}
+                        </button>
+                   <button type="button" class="btn-refresh" ${disabledAttr}
+        title="${getPsMessage('refresh')}"
+        data-device-id="${deviceId}"
+        data-device-name="${escapeHtml(deviceName)}"
+        style="flex: 1;">
+    <i class="fa fa-sync-alt"></i>
+</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        $('#tablesContainer').html(html);
+        updateStatistics(availableCount, occupiedCount);
+
+        startTimersForOccupiedDevices();
+    }
+
+    // ================= التعامل مع أزرار الأجهزة =================
+    function handleDeviceAction(deviceId, hasActiveBill, billId) {
+        if (hasActiveBill) {
+            stopTimerForDevice(deviceId);
+            window.location.href = '@Url.Action("StartEndDevices", "PlayStation")?deviceId=' + deviceId + '&IsEdit=true';
+        } else {
+            window.location.href = '@Url.Action("StartEndDevices", "PlayStation")?deviceId=' + deviceId + '&IsEdit=false';
+        }
+    }
+
+    // ================= زر التحديث =================
+    $(document).on('click', '.btn-refresh', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var deviceId = $(this).data('device-id');
+        var deviceName = $(this).data('device-name') || getPsMessage('device');
+
+        if (deviceId) {
+            $('#modalTableName').text(deviceName).css('text-align:center');
+
+            $('#tableActionsModal').data('device-id', deviceId);
+            $('#tableActionsModal').data('device-name', deviceName);
+            $('#tableActionsModal').modal('show');
+        }
+    });
+
+    // ================= زر تغيير الطاولة في مودال الإجراءات =================
+    $('#btnChangeTable').on('click', function () {
+        $('#tableActionsModal').modal('hide');
+
+        var deviceId = $('#tableActionsModal').data('device-id');
+        var deviceName = $('#tableActionsModal').data('device-name') || getPsMessage('device');
+
+        if (deviceId) {
+            openChangeTableModal(deviceId, deviceName);
+        } else {
+            showToast(getPsMessage('error'), true);
+        }
+    });
+
+    // ================= أزرار إغلاق مودال تغيير الطاولة =================
+    $('#closeChangeTableModal, #cancelChangeTableBtn').on('click', function () {
+        $('#changeTableModal').modal('hide');
+    });
+
+    // ================= زر حفظ تغيير الطاولة =================
+    $('#saveChangeTableBtn').on('click', function () {
+        saveChangeTable();
+    });
+
+    // ================= إعادة تعيين المودال عند الإغلاق =================
+    $('#changeTableModal').on('hidden.bs.modal', function () {
+        $('#saveChangeTableBtn').prop('disabled', false)
+            .html('<i class="fa fa-save"></i> ' + getPsMessage('saveChange'));
+        $('#cancelChangeTableBtn').prop('disabled', false);
+
+        $('#changeTableError').hide();
+
+        currentDeviceIdForChange = null;
+        currentDeviceNameForChange = '';
+    });
+
+    // ================= تهيئة الصفحة =================
+    // ================= دوال تحديث واسترجاع الـ URL للقاعة =================
+    function updateBrowserUrl(roomId) {
+        if (!window.history || !window.history.replaceState) return;
+        var searchParams = new URLSearchParams(window.location.search);
+
+        if (roomId) {
+            searchParams.set('TableCategoryId', roomId);
+        } else {
+            searchParams.delete('TableCategoryId');
+        }
+
+        var queryString = searchParams.toString();
+        var newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+        window.history.replaceState({ path: newUrl }, '', newUrl);
+    }
+
+    function restoreFiltersFromUrl() {
+        var urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('TableCategoryId')) {
+            var roomId = urlParams.get('TableCategoryId');
+            $('#hallDropdown').val(roomId);
+            $('#pnlSearch').show();
+            return roomId;
+        }
+        return null;
+    }
+
+    // ================= تهيئة الصفحة =================
+    $(document).ready(function () {
+        // 1. استرجاع القاعة من الـ URL
+        var urlRoomId = restoreFiltersFromUrl();
+
+        // 2. تحديد القاعة
+        var selectedHallId = urlRoomId || $('#hallDropdown').val();
+
+        if (selectedHallId && selectedHallId !== '') {
+            loadDevicesByRoomId(selectedHallId);
+        }
+
+        // 3. حدث تغيير القاعة
+        $('#hallDropdown').change(function () {
+            var roomId = $(this).val();
+            updateBrowserUrl(roomId); // تحديث الـ URL
+
+            if (roomId && roomId !== '') {
+                stopAllTimers();
+                loadDevicesByRoomId(roomId);
+            } else {
+                $('#tablesContainer').html('<div class="text-center p-5">' + getPsMessage('pleaseSelectHall') + '</div>');
+                updateStatistics(0, 0);
+                stopAllTimers();
+            }
+        });
+
+        // 4. كود فتح الأجهزة (كان موجود عندك ولازم يفضل موجود)
+        $(document).on('click', '.btn-order:not([disabled])', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            var card = $(this).closest('.table-card');
+            var deviceId = card.data('device-id');
+            var hasActiveBill = card.hasClass('occupied');
+            handleDeviceAction(deviceId, hasActiveBill, '');
+        });
+    });
+
+    // ================= إيقاف التيمايرات عند مغادرة الصفحة =================
+    $(window).on('beforeunload', function() {
+        stopAllTimers();
+    });
+
+    // ================= فتح مودال تغيير الطاولة =================
+    function openChangeTableModal(deviceId, deviceName) {
+        currentDeviceIdForChange = deviceId;
+        currentDeviceNameForChange = deviceName;
+
+        $('#currentDeviceName').val(deviceName);
+        $('#currentDeviceId').val(deviceId);
+
+        $('#newDeviceSelect').empty();
+        $('#newDeviceSelect').append('<option value="" disabled selected hidden>-- ' + getPsMessage('loadingTables') + ' --</option>');
+        $('#newDeviceSelect').prop('disabled', true);
+
+        $('#changeTableError').hide();
+
+        $('#changeTableModal').modal('show');
+
+        loadAvailableDevices(deviceId);
+    }
+
+    // ================= تحميل الطاولات المتاحة =================
+    function loadAvailableDevices(currentDeviceId) {
+        var roomId = $('#hallDropdown').val();
+
+        if (!roomId || roomId === '') {
+            $('#newDeviceSelect').empty();
+            $('#newDeviceSelect').append('<option value="" disabled selected hidden>-- ' + getPsMessage('noHallSelected') + ' --</option>');
+            $('#newDeviceSelect').prop('disabled', true);
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("GetAllDevices", "PlayStation")',
+            type: 'POST',
+            data: { RoomId: null },
+            dataType: 'json',
+            success: function (response) {
+                if (response.success && response.data) {
+                    var availableDevices = response.data.filter(function (device) {
+                        return device.DeviceId != currentDeviceId && device.HasActiveBill !== true;
+                    });
+
+                    $('#newDeviceSelect').empty();
+
+                    $('#newDeviceSelect').append('<option value="" disabled selected hidden>-- ' + getPsMessage('selectNewTable') + ' --</option>');
+
+                    availableDevices.forEach(function(device) {
+                        var option = $('<option>')
+                            .val(device.DeviceId)
+                            .text(device.DeviceName);
+                        $('#newDeviceSelect').append(option);
+                    });
+
+                    $('#newDeviceSelect').prop('disabled', false);
+
+                } else {
+                    $('#newDeviceSelect').empty();
+                    $('#newDeviceSelect').append('<option value="" disabled selected hidden>-- ' + getPsMessage('noAvailableTables') + ' --</option>');
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error loading devices:', error);
+                $('#newDeviceSelect').empty();
+                $('#newDeviceSelect').append('<option value="" disabled selected hidden>-- ' + getPsMessage('errorLoadingTables') + ' --</option>');
+                $('#newDeviceSelect').prop('disabled', true);
+                showToast(getPsMessage('errorLoadingTables'), true);
+            }
+        });
+    }
+
+    // ================= حفظ تغيير الطاولة =================
+    function saveChangeTable() {
+        var newDeviceId = $('#newDeviceSelect').val();
+
+        if (!newDeviceId || newDeviceId === '') {
+            $('#changeTableErrorMessage').text(getPsMessage('selectNewTableError'));
+            $('#changeTableError').show();
+            return;
+        }
+
+        if (newDeviceId === currentDeviceIdForChange) {
+            $('#changeTableErrorMessage').text(getPsMessage('cannotTransferToSame'));
+            $('#changeTableError').show();
+            return;
+        }
+
+        $('#changeTableError').hide();
+
+        $('#saveChangeTableBtn').prop('disabled', true)
+            .html('<i class="fa fa-spinner fa-spin"></i> ' + getPsMessage('transferring'));
+        $('#cancelChangeTableBtn').prop('disabled', true);
+
+        $.ajax({
+            url: '@Url.Action("ChangeBillDeviceAsync", "PlayStation")',
+            type: 'POST',
+            data: {
+                OldDeviceId: currentDeviceIdForChange,
+                NewDeviceId: newDeviceId
+            },
+            dataType: 'json',
+            success: function (response) {
+                $('#saveChangeTableBtn').prop('disabled', false)
+                    .html('<i class="fa fa-save"></i> ' + getPsMessage('saveChange'));
+                $('#cancelChangeTableBtn').prop('disabled', false);
+
+                if (response.success) {
+                    $('#changeTableModal').modal('hide');
+                    $('#tableActionsModal').modal('hide');
+
+                    showToast(getPsMessage('transferSuccess'));
+
+                    var roomId = $('#hallDropdown').val();
+                    if (roomId && roomId !== '') {
+                        loadDevicesByRoomId(roomId);
+                    }
+                } else {
+                    $('#changeTableErrorMessage').text(response.message || getPsMessage('transferError'));
+                    $('#changeTableError').show();
+                    showToast(getPsMessage('transferError'), true);
+                }
+            },
+            error: function (xhr, status, error) {
+                $('#saveChangeTableBtn').prop('disabled', false)
+                    .html('<i class="fa fa-save"></i> ' + getPsMessage('saveChange'));
+                $('#cancelChangeTableBtn').prop('disabled', false);
+
+                var errorMsg = getPsMessage('serverError');
+                try {
+                    var response = JSON.parse(xhr.responseText);
+                    if (response.message) {
+                        errorMsg = response.message;
+                    }
+                } catch (e) {
+                    if (xhr.responseText) {
+                        errorMsg = xhr.responseText.substring(0, 100);
+                    }
+                }
+
+                $('#changeTableErrorMessage').text(errorMsg);
+                $('#changeTableError').show();
+                showToast(errorMsg, true);
+            }
+        });
+    }
+
+    $('#closrtableActionsModal').click(function () {
+        $('#tableActionsModal').modal('hide');
+    });
+
+    // ================= دوال مساعدة =================
+    function showToast(message, isError = false) {
+        Swal.fire({
+            text: message,
+            icon: isError ? 'error' : 'success',
+            iconColor: isError ? '#dc2626' : '#10b981',
+            showConfirmButton: false,
+            timer: 1500,
+            position: 'top-end',
+            toast: true
+        });
+    }
+
+    // ================= زر تسجيل عدد الأفراد =================
+    $('#btnRegisterPersons').on('click', function () {
+        $('#tableActionsModal').modal('hide');
+
+        var deviceId = $('#tableActionsModal').data('device-id');
+        var deviceName = $('#tableActionsModal').data('device-name') || getPsMessage('device');
+
+        if (deviceId) {
+            openRegisterPersonsModal(deviceId, deviceName);
+        } else {
+            showToast(getPsMessage('error'), true);
+        }
+    });
+
+    // ================= فتح مودال تسجيل عدد الأفراد =================
+    function openRegisterPersonsModal(deviceId, deviceName) {
+        $('#currentDeviceIdForPersons').val(deviceId);
+        $('#currentDeviceNameForPersons').val(deviceName);
+
+        $('#personCountInput').val(1);
+
+        $('#registerPersonsError').hide();
+
+        $('#registerPersonsModal').modal('show');
+    }
+
+    // ================= التحكم في عدد الأفراد (+ و -) =================
+    function adjustPersonCount(delta) {
+        var input = $('#personCountInput');
+        var currentValue = parseInt(input.val()) || 1;
+        var newValue = currentValue + delta;
+
+        if (newValue < 1) newValue = 1;
+        if (newValue > 20) newValue = 20;
+
+        input.val(newValue);
+    }
+
+    // ================= زر حفظ عدد الأفراد =================
+    $('#saveRegisterPersonsBtn').on('click', function () {
+        savePersonCount();
+    });
+
+    // ================= زر إلغاء تسجيل عدد الأفراد =================
+    $('#cancelRegisterPersonsBtn, #closeRegisterPersonsModal').on('click', function () {
+        $('#registerPersonsModal').modal('hide');
+    });
+
+    // ================= حفظ عدد الأفراد =================
+    function savePersonCount() {
+        var deviceId = $('#currentDeviceIdForPersons').val();
+        var count = parseInt($('#personCountInput').val()) || 0;
+
+        if (count < 1 || count > 20) {
+            $('#registerPersonsErrorMessage').text(getPsMessage('enterCountBetween'));
+            $('#registerPersonsError').show();
+            return;
+        }
+
+        $('#registerPersonsError').hide();
+
+        $('#saveRegisterPersonsBtn').prop('disabled', true)
+            .html('<i class="fa fa-spinner fa-spin"></i> ' + getPsMessage('saving'));
+        $('#cancelRegisterPersonsBtn').prop('disabled', true);
+
+        $.ajax({
+            url: '@Url.Action("SetPersonCount", "PlayStation")',
+            type: 'POST',
+            data: {
+                DeviceId: deviceId,
+                Count: count
+            },
+            dataType: 'json',
+            success: function (response) {
+                $('#saveRegisterPersonsBtn').prop('disabled', false)
+                    .html('<i class="fa fa-save"></i> ' + getPsMessage('save'));
+                $('#cancelRegisterPersonsBtn').prop('disabled', false);
+
+                if (response.success) {
+                    $('#registerPersonsModal').modal('hide');
+                    $('#tableActionsModal').modal('hide');
+
+                    showToast(getPsMessage('personsSaved', count));
+
+                    var roomId = $('#hallDropdown').val();
+                    if (roomId && roomId !== '') {
+                        loadDevicesByRoomId(roomId);
+                    }
+                } else {
+                    $('#registerPersonsErrorMessage').text(response.message || getPsMessage('saveError'));
+                    $('#registerPersonsError').show();
+                    showToast(getPsMessage('saveError'), true);
+                }
+            },
+            error: function (xhr, status, error) {
+                $('#saveRegisterPersonsBtn').prop('disabled', false)
+                    .html('<i class="fa fa-save"></i> ' + getPsMessage('save'));
+                $('#cancelRegisterPersonsBtn').prop('disabled', false);
+
+                var errorMsg = getPsMessage('serverError');
+                try {
+                    var response = JSON.parse(xhr.responseText);
+                    if (response.message) {
+                        errorMsg = response.message;
+                    }
+                } catch (e) {
+                    if (xhr.responseText) {
+                        errorMsg = xhr.responseText.substring(0, 100);
+                    }
+                }
+
+                $('#registerPersonsErrorMessage').text(errorMsg);
+                $('#registerPersonsError').show();
+                showToast(errorMsg, true);
+            }
+        });
+    }
+
+    // ================= إغلاق المودال عند الضغط خارج المحتوى =================
+    $(document).on('click', '#registerPersonsModal', function (e) {
+        if (e.target === this) {
+            $('#registerPersonsModal').modal('hide');
+        }
+    });
+
+    // ================= إعادة تعيين المودال عند الإغلاق =================
+    $('#registerPersonsModal').on('hidden.bs.modal', function () {
+        $('#saveRegisterPersonsBtn').prop('disabled', false)
+            .html('<i class="fa fa-save"></i> ' + getPsMessage('save'));
+        $('#cancelRegisterPersonsBtn').prop('disabled', false);
+        $('#registerPersonsError').hide();
+        $('#personCountInput').val(1);
+    });
+
+    // ================= زر طباعة الشيك بدون إنهاء =================
+    $('#btnPrintWithoutClose').on('click', function () {
+        var deviceId = $('#tableActionsModal').data('device-id');
+        var deviceName = $('#tableActionsModal').data('device-name') || getPsMessage('device');
+
+        if (!deviceId) {
+            showToast(getPsMessage('error'), true);
+            return;
+        }
+
+        Swal.fire({
+            title: getPsMessage('printConfirmation'),
+            text: getPsMessage('printConfirmText', deviceName),
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#3763b7',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: getPsMessage('print'),
+            cancelButtonText: getPsMessage('cancel'),
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                printBill(deviceId);
+            }
+        });
+    });
+
+    // ================= طباعة الشيك =================
+    function printBill(deviceId) {
+        $('#tableActionsModal').modal('hide');
+
+        Swal.fire({
+            title: getPsMessage('printing'),
+            text: getPsMessage('pleaseWait'),
+            allowOutsideClick: false,
+            didOpen: function() {
+                Swal.showLoading();
+            }
+        });
+
+        $.ajax({
+            url: '@Url.Action("Print", "PlayStation")',
+            type: 'POST',
+            data: {
+                DeviceId: deviceId
+            },
+            dataType: 'json',
+            success: function (response) {
+                Swal.close();
+
+                if (response.success) {
+                    window.open(res.url, '_blank');
+                } else {
+                    showToast(response.message || getPsMessage('printError'), true);
+                }
+            },
+            error: function (xhr, status, error) {
+                Swal.close();
+
+                var errorMsg = getPsMessage('serverError');
+                try {
+                    var response = JSON.parse(xhr.responseText);
+                    if (response.message) {
+                        errorMsg = response.message;
+                    }
+                } catch (e) {
+                    if (xhr.responseText) {
+                        errorMsg = xhr.responseText.substring(0, 100);
+                    }
+                }
+                showToast(errorMsg, true);
+            }
+        });
+    }
+</script>

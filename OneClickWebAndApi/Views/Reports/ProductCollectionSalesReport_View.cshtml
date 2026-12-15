@@ -1,0 +1,610 @@
+﻿@* Views/Reports/ProductCollectionReport_View.cshtml *@
+@using OneClickBusiness.Resources;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+    ViewData["Title"] = Messages.ProductCollectionReport;
+}
+@{
+    var list = ViewBag.AllBillTypes;
+    var typeName = list?.GetType().FullName ?? "NULL";
+    var count = 0;
+    var firstTypeName = "EMPTY";
+
+    if (list != null)
+    {
+        var enumList = list as System.Collections.IEnumerable;
+        if (enumList != null)
+        {
+            var items = enumList.Cast<object>().ToList();
+            count = items.Count;
+            if (items.Any())
+            {
+                firstTypeName = items.First().GetType().FullName;
+            }
+        }
+    }
+}
+
+<div style="display:none;">
+    ViewBag.AllBillTypes type: @typeName <br />
+    Count: @count <br />
+    First element type: @firstTypeName
+</div>
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        #BranchId + .select2-container,
+        #SessionId + .select2-container,
+        #CategoryId + .select2-container,
+        #CaptainId + .select2-container,
+        #BillType + .select2-container {
+            width: 100% !important;
+        }
+
+            #BranchId + .select2-container .select2-selection--single,
+            #SessionId + .select2-container .select2-selection--single,
+            #CategoryId + .select2-container .select2-selection--single,
+            #CaptainId + .select2-container .select2-selection--single,
+            #BillType + .select2-container .select2-selection--single {
+                height: 38px !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: none !important;
+                padding: .375rem .75rem !important;
+                border: 1px solid var(--secondary) !important;
+                border-radius: 5px !important;
+                background-color: white !important;
+            }
+
+                #BranchId + .select2-container .select2-selection--single:focus,
+                #SessionId + .select2-container .select2-selection--single:focus,
+                #CategoryId + .select2-container .select2-selection--single:focus,
+                #CaptainId + .select2-container .select2-selection--single:focus,
+                #BillType + .select2-container .select2-selection--single:focus {
+                    border-color: #ffb347 !important;
+                    box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.2) !important;
+                }
+
+                #BranchId + .select2-container
+                .select2-selection--single
+                .select2-selection__rendered,
+                #SessionId + .select2-container
+                .select2-selection--single
+                .select2-selection__rendered,
+                #CategoryId + .select2-container
+                .select2-selection--single
+                .select2-selection__rendered,
+                #CaptainId + .select2-container
+                .select2-selection--single
+                .select2-selection__rendered,
+                #BillType + .select2-container
+                .select2-selection--single
+                .select2-selection__rendered {
+                    padding: 0 !important;
+                    line-height: 24px !important;
+                    text-align: center !important;
+                    color: #6C7293 !important;
+                }
+
+                #BranchId + .select2-container
+                .select2-selection--single
+                .select2-selection__arrow,
+                #SessionId + .select2-container
+                .select2-selection--single
+                .select2-selection__arrow,
+                #CategoryId + .select2-container
+                .select2-selection--single
+                .select2-selection__arrow,
+                #CaptainId + .select2-container
+                .select2-selection--single
+                .select2-selection__arrow,
+                #BillType + .select2-container
+                .select2-selection--single
+                .select2-selection__arrow {
+                    height: 36px !important;
+                }
+
+        .select2-container--bootstrap-5 .select2-selection, .select2-container .select2-selection--single {
+            width: auto;
+            max-width: -webkit-fill-available;
+            min-width: 250px;
+            border: 1px solid rgb(73 114 193 / 50%);
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f7 0%, #d9e2ec 100%);
+            font-family: Calibri, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        html,
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .form-check-input {
+            background-color: white;
+        }
+
+            .form-check-input:checked {
+                background-color: #0d6efd;
+                border-color: #0d6efd;
+            }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #ffb347 !important;
+            box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.2) !important;
+        }
+
+        .report-card {
+            max-width: 750px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 9px;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            backdrop-filter: blur(0px);
+            border: 1px solid rgba(255,255,240,0.6);
+            transition: 0.2s;
+        }
+
+        .card-header {
+            text-align: center;
+        }
+
+            .card-header h1 {
+                color: #2564d6;
+                font-size: 20px;
+                font-weight: 700;
+                letter-spacing: -0.3px;
+                margin: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+
+        .form-container {
+            padding: 2rem 2rem 1.8rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.8rem;
+        }
+
+            .input-group label {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-weight: 600;
+                color: #1f3b4c;
+                margin-bottom: 0.6rem;
+                font-size: 1rem;
+                white-space: nowrap;
+            }
+
+        .lang-radio-group {
+            display: flex;
+            gap: 2rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            width: fit-content;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+            .radio-option input {
+                width: 18px;
+                height: 18px;
+                cursor: pointer;
+                accent-color: #6c7293;
+            }
+
+        .body-content {
+            text-align: -webkit-center;
+        }
+
+        .range-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            align-items: flex-end;
+        }
+
+        .range-field {
+            flex: 1;
+            min-width: 130px;
+            display: flex;
+        }
+
+            .range-field input {
+                width: 100%;
+                padding: 1px 42px;
+                font-size: 1rem;
+                border: 1.5px solid #cfdfed;
+                border-radius: 4px;
+                background: white;
+                transition: 0.2s;
+                text-align: center;
+            }
+
+                .range-field input:focus {
+                    outline: none;
+                    border-color: #ffb347;
+                    box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.2);
+                }
+
+        .error-msg {
+            background: #ffe6e5;
+            color: #c7362b;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            border-right: 4px solid #c7362b;
+            display: none;
+            font-weight: 500;
+        }
+
+            .error-msg.show {
+                display: block;
+            }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .btn {
+            background-color: var(--secondary);
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+            .btn:hover {
+                background-color: #2f559f;
+                color: white;
+            }
+
+        .btn-print {
+            background: #1e3c5c;
+            color: white;
+            border-bottom: 3px solid #0f2b42;
+        }
+
+            .btn-print:hover {
+                background: #0f2b42;
+                transform: translateY(-2px);
+            }
+
+        .btn-cancel {
+            background: #f0f2f5;
+            color: #2c3e50;
+            border: 1px solid #ccd7e4;
+        }
+
+            .btn-cancel:hover {
+                background: #e2e8f0;
+                transform: translateY(-1px);
+            }
+
+        .card-footer {
+            background: #f9fbfd;
+            padding: 0.8rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c86a3;
+            border-top: 1px solid #e2edf7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="card shadow-sm w-100" style="max-width: 750px; transform: translateY(-30px);">
+            <div class="card-header text-center bg-white">
+                <h1 class="h4 mb-0 Calibiri">@Messages.ProductCollectionReport</h1>
+            </div>
+
+            <div class="card-body p-4">
+                <!-- Report Language -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-center gap-5 align-items-center">
+                        <div>
+                            <label class="form-label fw-bold text-start d-block text-dark mb-0">
+                                @Messages.ReportLanguage
+                            </label>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="form-check mb-0">
+                                <input class="form-check-input" type="radio" name="reportLang" id="langAr" value="ar" checked>
+                                <label class="form-check-label text-dark" for="langAr">@Messages.Arabic</label>
+                            </div>
+
+                            <div class="form-check mb-0">
+                                <input class="form-check-input" type="radio" name="reportLang" id="langEn" value="en">
+                                <label class="form-check-label text-dark" for="langEn">@Messages.English</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- From Date & To Date -->
+                <div class="mb-4">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="fromDate" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.FromDate
+                            </label>
+                            <input type="date" id="fromDate" class="form-control text-center bg-white" style="border-color: var(--secondary);">
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="toDate" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.ToDate
+                            </label>
+                            <input type="date" id="toDate" class="form-control text-center bg-white" style="border-color: var(--secondary);">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branch -->
+                <div class="mb-4">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="BranchId" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.BranchName
+                            </label>
+                            <select id="BranchId" class="form-select text-center bg-white" style="border-color: var(--secondary);">
+                                <option value="" selected disabled hidden>@Messages.SelectBranch</option>
+                                @if (ViewBag.AllBranches != null)
+                                {
+                                    foreach (var branch in ViewBag.AllBranches)
+                                    {
+                                        <option value="@branch.Id">@branch.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Session Date -->
+                        <div class="col-12 col-md-6">
+                            <label for="sessionDate" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.SessionDate
+                            </label>
+                            <input type="date" id="sessionDate" class="form-control text-center bg-white" style="border-color: var(--secondary);">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Session & Category -->
+                <div class="mb-4">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="SessionId" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.Session
+                            </label>
+                            <select id="SessionId" class="form-select text-center bg-white" style="border-color: var(--secondary);">
+                                <option value="" selected disabled hidden>@Messages.SelectSession</option>
+                                @if (ViewBag.AllSessions != null)
+                                {
+                                    foreach (var session in ViewBag.AllSessions)
+                                    {
+                                        <option value="@session.Id">@session.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="CategoryId" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.Category
+                            </label>
+                            <select id="CategoryId" class="form-select text-center bg-white" style="border-color: var(--secondary);">
+                                <option value="" selected disabled hidden>@Messages.SelectCategory</option>
+                                @if (ViewBag.AllCategories != null)
+                                {
+                                    foreach (var category in ViewBag.AllCategories)
+                                    {
+                                        <option value="@category.Id">@category.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bill Type & Captain -->
+                <div class="mb-4">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="BillType" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.BillType
+                            </label>
+                            <select id="BillType" name="billType" class="form-select text-center bg-white" style="border-color: var(--secondary);">
+                                <option value="" selected disabled hidden>@Messages.SelectBillType</option>
+                                @if (ViewBag.AllBillTypes != null)
+                                {
+                                    var enumList = ViewBag.AllBillTypes as System.Collections.IEnumerable;
+                                    if (enumList != null)
+                                    {
+                                        var items = enumList.Cast<object>().ToList();
+                                        foreach (var obj in items)
+                                        {
+                                            var type = obj.GetType();
+                                            var valueProp = type.GetProperty("Value");
+                                            var textProp = type.GetProperty("Text");
+
+                                            var value = valueProp?.GetValue(obj)?.ToString() ?? "";
+                                            var text = textProp?.GetValue(obj)?.ToString() ?? "";
+
+                                            <option value="@value">@text</option>
+                                        }
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="CaptainId" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.CaptainName
+                            </label>
+                            <select id="CaptainId" class="form-select text-center bg-white" style="border-color: var(--secondary);">
+                                <option value="" selected disabled hidden>@Messages.SelectCaptain</option>
+                                @if (ViewBag.AllCaptains != null)
+                                {
+                                    foreach (var captain in ViewBag.AllCaptains)
+                                    {
+                                        <option value="@captain.Id">@captain.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Print Button -->
+                <div class="d-grid">
+                    <button class="btn d-flex justify-content-center align-items-center gap-2 text-center" id="printBtn">
+                        <span class="btn-text">@Messages.Print</span>
+                        <div class="spinner-border spinner-border-sm d-none" id="printSpinner" role="status" aria-hidden="true"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@section Scripts
+{
+    <script>
+        var currentLang = $('html').attr('lang') || 'ar';
+        var productCollectionMessages = {
+            ar: {
+                printFailed: 'فشل في إنشاء التقرير',
+                serverError: 'حصل خطأ'
+            },
+            en: {
+                printFailed: 'Failed to generate report',
+                serverError: 'An error occurred'
+            }
+        };
+
+        function getProductCollectionMessage(key) {
+            return productCollectionMessages[currentLang] ? productCollectionMessages[currentLang][key] : productCollectionMessages['ar'][key];
+        }
+
+        $('#printBtn').on('click', function () {
+            let $btn = $(this);
+            let $spinner = $('#printSpinner');
+
+            let fromDate = $('#fromDate').val();
+            let toDate = $('#toDate').val();
+            let branchId = $('#BranchId').val();
+            let sessionDate = $('#sessionDate').val();
+            let sessionId = $('#SessionId').val();
+            let categoryId = $('#CategoryId').val();
+            let billType = $('#BillType').val();
+            let captainId = $('#CaptainId').val();
+            let search = $('#search').val();
+            let langIndex = $('input[name="reportLang"]:checked').val() === 'ar' ? 0 : 1;
+            
+
+            $btn.prop('disabled', true);
+            $spinner.removeClass('d-none');
+
+            $.ajax({
+                url: '/Reports/ProductCollectionSalesReport_Print',
+                type: 'GET',
+                data: {
+                    fromDate: fromDate,
+                    toDate: toDate,
+                    branchId: branchId,
+                    sessionDate: sessionDate,
+                    sessionId: sessionId,
+                    categoryId: categoryId,
+                    menuId: null,
+                    billType: billType,
+                    captainId: captainId,
+                    search: search,
+                    langIndex: langIndex
+                },
+                success: function (res) {
+                    if (res.url) {
+                        window.open(res.url, '_blank');
+                    } else {
+                        Swal.fire({
+                            text: getProductCollectionMessage('printFailed'),
+                            icon: "error",
+                            iconColor: "#2c5282",
+                            confirmButtonColor: "#2c5282",
+                            showConfirmButton: true,
+                        });
+                    }
+                },
+                error: function () {
+                    Swal.fire({
+                        text: getProductCollectionMessage('serverError'),
+                        icon: "error",
+                        iconColor: "#2c5282",
+                        confirmButtonColor: "#2c5282",
+                        showConfirmButton: true,
+                    });
+                },
+                complete: function () {
+                    $spinner.addClass("d-none");
+                    $btn.prop("disabled", false);
+                },
+            });
+        });
+
+        $(document).ready(function () {
+            $('#BranchId, #SessionId, #CategoryId, #BillType, #CaptainId').select2({
+                placeholder: '@Messages.Select',
+                width: '100%',
+                dir: $('html').attr('dir') || 'rtl'
+            });
+
+            $('#BranchId, #SessionId, #CategoryId, #BillType, #CaptainId').on('select2:open', function () {
+                setTimeout(function () {
+                    $('.select2-search__field').attr(
+                        'placeholder',
+                        '@Messages.SearchDropdown'
+                    );
+                }, 50);
+            });
+        });
+    </script>
+}
+</body>
+</html>

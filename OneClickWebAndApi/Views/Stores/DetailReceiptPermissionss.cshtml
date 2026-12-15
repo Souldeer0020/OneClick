@@ -1,0 +1,184 @@
+﻿
+@model List<OneClickWeb.Repositories.StoresBusiness.ViewDetails>
+
+@{
+    ViewBag.Title = "أذونات استلام";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .count-rows-label {
+        color: #3763b7;
+        font-weight: 600;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        margin-right: 60px;
+    }
+
+    .count-rows-value {
+        background: #fff;
+        color: #3763b7;
+        font-weight: 545;
+        font-size: 1rem;
+        padding: 8px 18px;
+        border-radius: 50px;
+        min-width: 70px;
+        text-align: center;
+        margin-left: -34px;
+    }
+
+    .count-rows-container {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+        border-radius: 12px;
+        padding: 3px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-width: 220px;
+        position: relative;
+        overflow: hidden;
+    }
+    .form-label {
+        margin-bottom: 0.15rem;
+    }
+
+    .card.shadow-sm {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .form-control[readonly] {
+        background-color: #f8f9fa;
+        border-color: #dee2e6;
+        font-weight: 600;
+    }
+
+    .form-control-sm {
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+        font-size: 0.85rem;
+    }
+</style>
+
+
+@{ var width = 800; }
+<div class="container-fluid @(width < 700 ? "pt-1 px-1" : "pt-4 px-4")">
+    @using (Html.BeginForm("DetailReceiptPermissionss", "Stores", FormMethod.Get))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class=" h-6 p-3">
+                <div class="head d-flex justify-content-between">
+                    <h4 class="Calibiri title-print">بيانات الإذن المخزني </h4>
+                    <a class="btn btn-Stoggle" onclick="totalToggle()">
+                        <span>&#8721;</span>
+                    </a>
+                </div>
+
+                <form class="Calibiri text-center Calibiri">
+
+
+                    <div class="row g-3 justify-content-center Calibiri" dir="rtl" style="margin-bottom:30px;">
+
+                        <div class="col-12 col-md-10 col-lg-8">
+                            <div class="card border-0 shadow-sm rounded-3">
+
+                                <div class="card-body py-3 px-4">
+
+                                    <div class="row g-3 align-items-center mb-2">
+                                        <!-- رقم الإذن -->
+                                        <div class="col-12 col-md-6 col-lg-3">
+                                            <label class="form-label mb-1 small fw-bold" style="color:var(--secondary)">رقم الإذن</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   value="@ViewBag.numNo"
+                                                   readonly />
+                                        </div>
+
+                                        <!-- تاريخ الإذن -->
+                                        <div class="col-12 col-md-6 col-lg-3">
+                                            <label class="form-label mb-1 small fw-bold" style="color:var(--secondary)">تاريخ الإذن</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   value="@ViewBag.BillDate"
+                                                   readonly />
+                                        </div>
+
+                                        <!-- اسم أمين المخزن -->
+                                        <div class="col-12 col-md-6 col-lg-3">
+                                            <label class="form-label mb-1 small fw-bold " style="color:var(--secondary)">اسم أمين المخزن</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   value="@ViewBag.Customer"
+                                                   readonly />
+                                        </div>
+
+                                        <!-- وقت الإذن -->
+                                        <div class="col-12 col-md-6 col-lg-3">
+                                            <label class="form-label mb-1 small fw-bold" style="color:var(--secondary)">وقت الإذن</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   value="@ViewBag.BillTime"
+                                                   readonly />
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <hr />
+
+                    <div class="table-responsive" style="margin-top:30px;">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col">الباركود  </th>
+                                    <th scope="col">إسم الصنف  </th>
+                                    <th scope="col">الكمية الداخلة   </th>
+                                    <th scope="col">الكمية الخارجة   </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="user-row" id="pnlTotal" style="display:none;">
+                                    <td></td>
+                                    <td></td>
+                                    <td>الإجمالي : @ViewBag.SumStockIn</td>
+                                    <td>الإجمالي : @ViewBag.SumStockOut</td>
+                                </tr>
+                                @foreach (var item in Model.ToList())
+                                {
+                                    <tr class="user-row">
+                                        <td style="min-width:160px;">@item.Barcode  </td>
+                                        <td style="min-width:160px;">@item.ProductName  </td>
+                                        <td style="min-width:160px;">@item.StockIn  </td>
+                                        <td style="min-width:160px;">@item.StockOut  </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </form>
+
+
+
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        x.style.display = (x.style.display === "none") ? "table-row" : "none";
+    }
+</script>

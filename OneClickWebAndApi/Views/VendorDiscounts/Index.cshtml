@@ -1,0 +1,894 @@
+@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.VendorDiscountVM>
+@using OneClickBusiness.Resources;
+@{
+    ViewBag.Title = Messages.VendorsDiscountRecord;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{ var width = 800; }
+
+<style>
+    #userDropdown + .select2-container .select2-selection--single {
+        height: 31px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        padding: .375rem .75rem !important;
+        border-radius: 5px !important;
+        background-color: #fff !important;
+        box-shadow: none !important;
+    }
+
+    #userDropdown + .select2-container .select2-selection__rendered {
+        height: 24px !important;
+        padding: 0 !important;
+        line-height: 18px !important;
+        text-align: center !important;
+        color: #6C7293 !important;
+        font-family: Calibri, sans-serif !important;
+        font-size: 1rem !important;
+        font-weight: 400 !important;
+    }
+
+    #userDropdown + .select2-container .select2-selection__arrow {
+        height: 30px !important;
+    }
+
+  
+    .custom-num-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 130px;
+    }
+
+    .custom-num-spins {
+        position: absolute;
+        inset-inline-end: 1px;
+        top: 1px;
+        bottom: 1px;
+        width: 18px;
+        display: flex;
+        flex-direction: column;
+        border-inline-start: 1px solid #ced4da;
+        background: #f8f9fa;
+        border-start-end-radius: 4px;
+        border-end-end-radius: 4px;
+    }
+
+        .custom-num-spins button {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 0;
+            margin: 0 !important;
+            font-size: 7px;
+            line-height: 1;
+            color: #3763b7;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .custom-num-spins button:first-child {
+                border-bottom: 1px solid #dee2e6;
+            }
+
+            .custom-num-spins button:hover {
+                background-color: #e0edff;
+                color: #1e3a8a;
+            }
+
+    @@media (max-width: 575.98px) {
+        #pnlSearch {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+            padding: 0 !important;
+            display: flex;
+            justify-content:center;
+        }
+
+        #pnlSearch .cashiergab {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 8px !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+            padding: 8px 6px !important;
+            overflow: hidden !important;
+        }
+
+        .filter-main-label {
+            flex: 0 0 53px !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            text-align: start !important;
+            white-space: nowrap !important;
+        }
+
+        .cashier-name-input {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            gap: 6px !important;
+            padding: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        .cashier-name-input .select2-container {
+            flex: 1 1 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        .cashier-name-input .select2-container .select2-selection--single {
+            height: 32px !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        .cashier-name-input .select2-container .select2-selection__rendered {
+            line-height: 20px !important;
+            font-size: 12px !important;
+        }
+
+        /* السطر الثاني: الرقم من وإلى على نفس السطر وبداية حقل من على حذا حقل اسم الكاشير */
+        .inputnumgap {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            gap: 6px !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        .numlabel-to {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            margin: 0 2px !important;
+            padding: 0 !important;
+            text-align: center !important;
+            white-space: nowrap !important;
+        }
+
+        #pnlSearch .custom-num-wrapper {
+            flex: 1 1 0 !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            display: flex !important;
+            box-sizing: border-box !important;
+        }
+
+        #pnlSearch .custom-num-wrapper input {
+            width: 100% !important;
+            min-width: 0 !important;
+            height: 32px !important;
+            font-size: 12px !important;
+            border-radius: 4px !important;
+            padding: 2px 20px 2px 4px !important;
+            box-sizing: border-box !important;
+        }
+    }
+
+</style>
+
+<div class="modal fade Calibiri" id="vendorDiscountModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"
+                    id="vendorDiscountModalTitle"
+                    style="color:black;">
+                </h5>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+            <div class="modal-body"
+                 id="vendorDiscountModalBody">
+            </div>
+            <div class="modal-footer"
+                 style="justify-content: center;">
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    @Messages.Close
+                </button>
+                <button type="submit"
+                        form="vendorDiscountForm"
+                        class="btn btn-primary"
+                        style="
+                            background-color: #3763b7;
+                            border-color: #3763b7;
+                            color: white;"
+                        onmouseover="
+                            this.style.backgroundColor='#4a7bd9';
+                            this.style.borderColor='#4a7bd9';"
+                        onmouseout="
+                            this.style.backgroundColor='#3763b7';
+                            this.style.borderColor='#3763b7';">
+                    @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <div class="col-sm-12 col-xl-12 table-customize">
+        <div class="PaddingFprmate">
+            <div class="head d-flex justify-content-between"  style = "margin-bottom: -11px;">
+                <h4 class="Calibiri title-print">@Messages.VendorsDiscountRecord</h4>
+                <p class="no-print">
+                    <a href="@Url.Action("Index")" class="btn btn-add Calibiri">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </a>
+                    <a class="btn btn-add-new" onclick="addNew()">
+                        <i class="fa fa-plus"></i>
+                    </a>
+                    <a class="btn btn-Stoggle" onclick="searchToggle()">
+                        <i class="fa fa-filter"></i>
+                    </a>
+                   
+                    <a href="javascript:void(0);" onclick="printVendorDiscountsReport();" class="btn btn-Stoggle" title="@Messages.Print">
+                        <i class="fa fa-print"></i>
+                    </a>
+                </p>
+            </div>
+
+            <!-- Search Panel -->
+            <div id="pnlSearch" style="display: none; background-color: rgb(233, 236, 239); color: #333; width: 100%; border-radius: 5px; max-width: 100%; box-sizing: border-box;">
+                <div class="cashiergab d-flex flex-wrap flex-column flex-md-row align-items-stretch align-items-md-center gap-3 rounded-3 shadow-sm p-2">
+
+                    <div class="cashier-name-input d-flex flex-row align-items-center gap-2">
+                        <label class="mb-0 text-nowrap filter-main-label" style="color: var(--secondary); font-weight: 700;">
+                            @Messages.CashierName
+                        </label>
+                        <select id="userDropdown" name="CasherId" class="bg-white fil-input text-center form-control form-control-sm Calibiri">
+                            <option value="">@Messages.SelectCashier</option>
+                            @foreach (var item in (ViewBag.Users as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                            {
+                                <option value="@item.Value" @(item.Value == ViewBag.CashierId?.ToString() ? "selected" : "")>
+                                    @item.Text
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="inputnumgap d-flex flex-row align-items-center gap-2">
+                        <label class="mb-0 text-nowrap filter-main-label" style="color: var(--secondary); font-weight: 700;">
+                            @Messages.NumberFrom
+                        </label>
+                        <div class="custom-num-wrapper">
+                            <input type="number"
+                                   class="form-control form-control-sm text-center input-box"
+                                   id="noFromInput"
+                                   name="FromNum"
+                                   value="@ViewBag.NoFrom"
+                                   min="0" style="border-color: rgb(73 114 193 / 50%);"/>
+                            <div class="custom-num-spins">
+                                <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepUp(); $(input).trigger('input').trigger('change');">▲</button>
+                                <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepDown(); $(input).trigger('input').trigger('change');">▼</button>
+                            </div>
+                        </div>
+
+                        <label class="numlabel-to mb-0 text-nowrap" style="color: var(--secondary); font-weight: 700;">
+                            @Messages.To
+                        </label>
+                        <div class="custom-num-wrapper">
+                            <input type="number"
+                                   class="form-control form-control-sm text-center input-box"
+                                   id="noToInput"
+                                   name="ToNum"
+                                   value="@ViewBag.NoTo"
+                                   min="0" style="border-color: rgb(73 114 193 / 50%);"/>
+                            <div class="custom-num-spins">
+                                <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepUp(); $(input).trigger('input').trigger('change');">▲</button>
+                                <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepDown(); $(input).trigger('input').trigger('change');">▼</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="vendorDiscounts">
+                    <thead>
+                        <tr class="main-row">
+                            <th style="width:100px;">@Messages.VendorNo</th>
+                            <th style="width:150px;">@Messages.VendorName</th>
+                            <th style="width:100px;">@Messages.DiscountValue</th>
+                            <th style="width:140px;">@Messages.Date</th>
+                            <th style="width:100px;">@Messages.Time</th>
+                            <th style="width:150px;">@Messages.Cashier</th>
+                            <th style="width:150px;">@Messages.Notes</th>
+                            <th style="width:150px;">@Messages.Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Data != null && Model.Data.Any())
+                        {
+                            foreach (var item in Model.Data)
+                            {
+                                <tr class="user-row">
+                                    <td>@item.No</td>
+                                    <td>@item.VendorName</td>
+                                    <td>@item.Value.ToString("N2")</td>
+                                    <td>@item.DateString</td>
+                                    <td>@item.TimeString</td>
+                                    <td>@item.UserName</td>
+                                    <td class="text-truncate" style="max-width: 180px;" title="@(item.Notes ?? "")">
+                                        @(string.IsNullOrWhiteSpace(item.Notes) ? "-" : item.Notes)
+                                    </td>
+                                    @Html.Partial("_ActionsColumn", item)
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7">@Messages.NoData</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @Html.Partial("_PaginationView")
+        </div>
+    </div>
+</div>
+
+<script>
+    console.log('[VendorDiscounts] Script started');
+
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var vendorDiscountMessages = {
+    ar: {
+        addTitle: 'إضافة خصم مورد',
+        editTitle: 'تعديل خصم مورد',
+        deleteConfirm: 'هل أنت متأكد من حذف خصم المورد؟',
+        deleteSuccess: 'تم حذف خصم المورد بنجاح',
+        deleteError: 'حدث خطأ أثناء حذف خصم المورد',
+        saveSuccess: 'تم حفظ خصم المورد بنجاح',
+        saveError: 'حدث خطأ أثناء حفظ خصم المورد',
+        serverError: 'حدث خطأ في الاتصال',
+        loadError: 'حدث خطأ في تحميل النموذج',
+        confirmDelete: 'نعم، احذف',
+        cancel: 'إلغاء',
+        noData: 'لا توجد بيانات',
+        total: 'الإجمالي',
+        valueRequired: 'من فضلك أدخل قيمة الخصم',
+        vendorRequired: 'من فضلك اختر المورد'
+    },
+    en: {
+        addTitle: 'Add Vendor Discount',
+        editTitle: 'Edit Vendor Discount',
+        deleteConfirm: 'Are you sure you want to delete this vendor discount?',
+        deleteSuccess: 'Vendor discount deleted successfully',
+        deleteError: 'An error occurred while deleting the vendor discount',
+        saveSuccess: 'Vendor discount saved successfully',
+        saveError: 'An error occurred while saving the vendor discount',
+        serverError: 'Server connection error',
+        loadError: 'Error loading form',
+        confirmDelete: 'Yes, delete it',
+        cancel: 'Cancel',
+        noData: 'No data',
+        total: 'Total',
+        valueRequired: 'Please enter the discount value',
+        vendorRequired: 'Please select a vendor'
+    }
+};
+
+    function getVendorDiscountMessage(key) {
+    return vendorDiscountMessages[currentLang]?.[key]
+        || vendorDiscountMessages.ar[key];
+}
+
+    function showError(message) {
+    Swal.fire({
+        text: message || getVendorDiscountMessage('serverError'),
+        icon: 'error',
+        iconColor: '#2c5282',
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#2c5282'
+    });
+}
+
+    function showWarning(message) {
+    Swal.fire({
+        text: message || getVendorDiscountMessage('serverError'),
+        icon: 'warning',
+        iconColor: '#2c5282',
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#2c5282'
+    });
+}
+
+    function showConfirmDelete(message, onConfirm) {
+    Swal.fire({
+        text: message,
+        icon: 'question',
+        iconColor: '#2c5282',
+        showCancelButton: true,
+        confirmButtonColor: '#2c5282',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: getVendorDiscountMessage('confirmDelete'),
+        cancelButtonText: getVendorDiscountMessage('cancel'),
+    }).then(function (result) {
+        if (result.isConfirmed && onConfirm) {
+            onConfirm();
+        }
+    });
+}
+
+    function showLoadingSwal() {
+        return Swal.fire({
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: function () {
+                Swal.showLoading();
+            }
+        });
+    }
+
+    function searchToggle() {
+    var x = document.getElementById('pnlSearch');
+
+    if (!x) return;
+
+    x.style.display = x.style.display === 'none'
+        ? 'block'
+        : 'none';
+}
+
+    function doSearch() {
+    window.searchFilters();
+}
+
+    function search(pageIndex) {
+    $('#pageIndex').val(pageIndex || 1);
+    window.paginationSearch(pageIndex || 1);
+}
+
+    function emptyDiscountForm(formSelector) {
+    var $form = $(formSelector);
+
+    if (!$form.length) return;
+
+    $form[0].reset();
+    $form.find('input[type="hidden"]').val('');
+    $form.find('#SupplierCredits').val('0');
+        $form.find('#notes').val('');
+    $form.find('select').val('').trigger('change');
+}
+
+    function attachVendorDiscountFormHandler() {
+    $('#vendorDiscountForm')
+        .off('submit.vendorDiscount')
+        .on('submit.vendorDiscount', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            var $form = $(this);
+            var vendorId = $form.find('[name="VendorId"]').val();
+            var value = parseFloat($form.find('[name="Value"]').val());
+            var Notes = $('#notes').val()?.trim() || '';
+
+            if (!vendorId) {
+                showWarning(getVendorDiscountMessage('vendorRequired'));
+                return;
+            }
+
+            if (!value || value <= 0) {
+                showWarning(getVendorDiscountMessage('valueRequired'));
+                return;
+            }
+
+            var loadingSwal = showLoadingSwal();
+
+            $.ajax({
+                url: '@Url.Action("SaveVendorDiscountForm", "VendorDiscounts")',
+                type: 'POST',
+                data: $form.serialize(),
+                dataType: 'json'
+            })
+            .done(function (response) {
+                loadingSwal.close();
+
+                if (!response || !response.success) {
+                    showWarning(
+                        response?.message
+                        || getVendorDiscountMessage('saveError')
+                    );
+                    return;
+                }
+
+                if (typeof showToast === 'function') {
+                    showToast(
+                        response.message
+                        || getVendorDiscountMessage('saveSuccess'),
+                        'success'
+                    );
+                } else {
+                    Swal.fire({
+                        text: response.message
+                            || getVendorDiscountMessage('saveSuccess'),
+                        icon: 'success',
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                }
+
+                $('#vendorDiscountModal').modal('hide');
+
+                if (typeof window.paginationSearch === 'function') {
+                    window.paginationSearch(1);
+                }
+            })
+            .fail(function (xhr) {
+                loadingSwal.close();
+                showError(
+                    xhr.responseJSON?.message
+                    || getVendorDiscountMessage('serverError')
+                );
+            });
+        });
+}
+
+    function addNew() {
+    var loadingSwal = showLoadingSwal();
+
+    $('#vendorDiscountModalTitle')
+        .text(getVendorDiscountMessage('addTitle'));
+
+    $('#vendorDiscountModalBody').html('');
+
+    $.ajax({
+        url: '@Url.Action("VendorDiscountForm", "VendorDiscounts")',
+        type: 'GET',
+        data: { id: '' },
+        cache: false
+    })
+    .done(function (response) {
+        loadingSwal.close();
+
+        if (typeof response === 'object' && response.success === false) {
+            showError(response.message || getVendorDiscountMessage('loadError'));
+            return;
+        }
+
+        $('#vendorDiscountModalBody').html(response);
+        $('#vendorDiscountModal').modal('show');
+
+        attachVendorDiscountFormHandler();
+    })
+    .fail(function () {
+        loadingSwal.close();
+        showError(getVendorDiscountMessage('loadError'));
+    });
+}
+
+    function editVendorDiscount(id) {
+        if (!id) return;
+
+        var loadingSwal = showLoadingSwal();
+
+        $('#vendorDiscountModalTitle')
+            .text(getVendorDiscountMessage('editTitle'));
+
+        $.ajax({
+            url: '@Url.Action("VendorDiscountForm", "VendorDiscounts")',
+            type: 'GET',
+            data: { id: id }
+        })
+        .done(function (response) {
+            loadingSwal.close();
+
+            if (typeof response === 'object' && response.success === false) {
+                showError(response.message || getVendorDiscountMessage('loadError'));
+                return;
+            }
+
+            $('#vendorDiscountModalBody').html(response);
+            $('#vendorDiscountModal').modal('show');
+            attachVendorDiscountFormHandler();
+        })
+            .fail(function (xhr) {
+                loadingSwal.close();
+                showError(xhr.responseJSON?.message || getVendorDiscountMessage('loadError')
+                );
+            });
+        }
+
+    function deleteVendorDiscount(id) {
+        if (!id) return;
+
+        showConfirmDelete(
+            getVendorDiscountMessage('deleteConfirm'),
+            function () {
+                var loadingSwal = showLoadingSwal();
+
+                $.ajax({
+                    url: '@Url.Action("Delete", "VendorDiscounts")',
+                    type: 'POST',
+                    data: { id: id },
+                    dataType: 'json'
+                })
+                .done(function (response) {
+                    loadingSwal.close();
+
+                    if (!response || !response.success) {
+                        showWarning(
+                            response?.message
+                            || getVendorDiscountMessage('deleteError')
+                        );
+                        return;
+                    }
+
+                    if (typeof showToast === 'function') {
+                        showToast(
+                            response.message
+                            || getVendorDiscountMessage('deleteSuccess'),
+                            'success'
+                        );
+                    }
+
+                    window.paginationSearch(window.currentPage || 1);
+                })
+                    .fail(function (xhr) {
+                loadingSwal.close();
+                showError(
+                    xhr.responseJSON?.message
+                    || getVendorDiscountMessage('serverError')
+                );
+            });
+                }
+        );
+    }
+
+    window.renderVendorDiscountsRows = function (data) {
+    if (!data || data.length === 0) {
+        return `
+            <tr>
+                <td colspan="7">${getVendorDiscountMessage('noData')}</td>
+            </tr>`;
+    }
+
+    var html = '';
+
+        data.forEach(function (item) {
+            var noteText = (item.Notes || item.notes || '').trim();
+        html += `
+            <tr class="user-row">
+                <td>${item.No ?? ''}</td>
+                <td>${item.VendorName ?? ''}</td>
+                <td>${item.Value != null
+                    ? parseFloat(item.Value).toFixed(2)
+                    : ''}</td>
+                <td>${item.DateString ?? ''}</td>
+                <td>${item.TimeString ?? ''}</td>
+                <td>${item.UserName ?? ''}</td>
+                <td class="text-truncate" style="max-width: 180px;" title="${noteText}">
+                ${noteText !== '' ? noteText : '-'}
+                </td>
+                <td>
+                    <a href="javascript:void(0);"
+                        onclick="editVendorDiscount('${item.Id}')"
+                        class="btn btn-secondary btn-sm"
+                        title="تعديل">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                    <a href="javascript:void(0);"
+                        onclick="deleteVendorDiscount('${item.Id}')"
+                        class="btn btn-danger btn-sm"
+                        title="حذف">
+                        <i class="fa fa-trash"></i>
+                    </a>
+                </td>
+            </tr>`;
+    });
+
+    return html;
+};
+
+    window.updateVendorDiscountsTable = function (data) {
+    var $table = $('table[data-table-type="vendorDiscounts"]');
+    var $tbody = $table.find('tbody');
+
+    if (!$table.length || !$tbody.length) return;
+
+    $tbody.html(window.renderVendorDiscountsRows(data));
+};
+
+    var vendorDiscountsDebounceTimer = null;
+    var vendorDiscountsAjaxReq = null;
+    window.paginationSearch = function (page) {
+        clearTimeout(vendorDiscountsDebounceTimer);
+        vendorDiscountsDebounceTimer = setTimeout(function () {
+            const pageNum = page || $('#pageIndex').val() || 1;
+            $('#pageIndex').val(pageNum);
+
+            window.currentPage = pageNum;
+
+            const $search = $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+            const searchVal = $search.length ? ($search.val() || '') : '';
+            const fromNum = $('#noFromInput').val() || '';
+            const toNum = $('#noToInput').val() || '';
+            const cashierId = $('#userDropdown').val() || '';
+
+            const requestParams = {
+                pageIndex: pageNum,
+                search: searchVal,
+                FromNum: fromNum,
+                ToNum: toNum,
+                CasherId: cashierId
+            };
+
+            const queryParams = new URLSearchParams();
+
+            if (parseInt(pageNum, 10) !== 1) {
+                queryParams.set('pageIndex', pageNum);
+            }
+
+            if (searchVal) queryParams.set('search', searchVal);
+            if (fromNum) queryParams.set('FromNum', fromNum);
+            if (toNum) queryParams.set('ToNum', toNum);
+            if (cashierId) queryParams.set('CasherId', cashierId);
+
+            const queryString = queryParams.toString();
+            const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({ path: newUrl }, '', newUrl);
+            }
+
+            if (vendorDiscountsAjaxReq && vendorDiscountsAjaxReq.readyState !== 4) {
+                vendorDiscountsAjaxReq.abort();
+            }
+
+            vendorDiscountsAjaxReq = $.ajax({
+                url: '@Url.Action("Search", "VendorDiscounts")',
+                type: 'GET',
+                data: requestParams,
+                beforeSend: function () {
+                    $('#paginationContainer button')
+                        .prop('disabled', true)
+                        .css('opacity', '0.6');
+                },
+                success: function (response) {
+                    if (response && response.success) {
+                        window.totalPages = response.totalPages || 1;
+                        window.currentPage = response.page || pageNum;
+
+                        window.updateVendorDiscountsTable(response.data || []);
+
+                        if (typeof renderPaginationLikeRazor === 'function') {
+                            renderPaginationLikeRazor(
+                                window.currentPage,
+                                window.totalPages
+                            );
+                        }
+
+                        $('.count-rows-value b').text(response.totalCount || 0);
+                    } else {
+                        window.updateVendorDiscountsTable([]);
+
+                        if (typeof renderPaginationLikeRazor === 'function') {
+                            renderPaginationLikeRazor(1, 1);
+                        }
+
+                        $('.count-rows-value b').text(0);
+                    }
+                },
+                error: function (xhr, status) {
+                    if (status === 'abort') return;
+                    console.log(xhr.responseText);
+                    window.updateVendorDiscountsTable([]);
+
+                    if (typeof renderPaginationLikeRazor === 'function') {
+                        renderPaginationLikeRazor(1, 1);
+                    }
+
+                    $('.count-rows-value b').text(0);
+                },
+                complete: function () {
+                    $('#paginationContainer button')
+                        .prop('disabled', false)
+                        .css('opacity', '1');
+                }
+            });
+        }, 60);
+    };
+
+    window.vendorDiscountsPaginationSearch = window.paginationSearch;
+
+    $(document).ready(function () {
+    console.log('[VendorDiscounts] document.ready started');
+
+    window.currentPage = window.initialPage || 1;
+    window.totalPages = window.initialTotalPages || 1;
+    window.pageSize = window.pageSize || 10;
+
+    if (typeof renderPaginationLikeRazor === 'function') {
+        renderPaginationLikeRazor(
+            window.currentPage,
+            window.totalPages
+        );
+    }
+
+    $('#userDropdown').select2({
+        placeholder: '@Messages.SelectCashier',
+        dir: $('html').attr('dir') || 'rtl',
+        allowClear: false
+    });
+
+
+    $('#btnOpen').on('click', function (e) {
+        e.preventDefault();
+        window.paginationSearch(1);
+    });
+
+    $('#userDropdown').on('select2:open', function () {
+        setTimeout(function () {
+            $('.select2-container--open .select2-search__field')
+                .attr('placeholder', '@Messages.SearchDropdown')
+                .focus();
+        }, 0);
+    });
+
+    $(document).on(
+        'shown.bs.modal',
+        '#vendorDiscountModal',
+        function () {
+            setTimeout(
+                attachVendorDiscountFormHandler,
+                100
+            );
+        }
+    );
+        window.paginationSearch = window.vendorDiscountsPaginationSearch;
+    console.log('[VendorDiscounts] document.ready finished');
+    });
+function printVendorDiscountsReport() {
+    var $search = $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+    var searchVal = $search.length ? ($search.val() || '').trim() : '';
+    var fromNum = $('#noFromInput').val() || '';
+    var toNum = $('#noToInput').val() || '';
+    var cashierId = $('#userDropdown').val() || '';
+
+    var params = new URLSearchParams();
+    if (cashierId) params.set('CasherId', cashierId);
+    if (fromNum) params.set('FromNum', fromNum);
+    if (toNum) params.set('ToNum', toNum);
+    if (searchVal) params.set('search', searchVal);
+
+    var url = '@Url.Action("VendorDiscountsReport", "VendorDiscounts")';
+    window.location.href = url + (params.toString() ? '?' + params.toString() : '');
+}
+</script>

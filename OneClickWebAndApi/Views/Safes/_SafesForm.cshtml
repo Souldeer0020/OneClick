@@ -1,0 +1,64 @@
+﻿    @using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model MoneySafesVM
+
+<style>
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+<form id="unitForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.OrderNo</label>
+        <input type="text" id="SafeNo" style="border-color: #86b7fe;" class="text-center form-control" name="No" value="@Model.No" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.SafeName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Name" value="@(Model?.Name ?? "")" placeholder="@Messages.EnterSafeName" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.BranchName</label>
+        <select class="text-center form-control" name="BranchId" style="background: white; border-color: #86b7fe;">
+            <option value="" disabled hidden selected>@Messages.SelectBranch</option>
+            @{
+                var selectedId = ViewBag.SelectedBranchId as string;
+                var branches = ViewBag.allBranches as List<DropDownVM<int>>;
+
+                if (branches != null)
+                {
+                    foreach (var item in branches)
+                    {
+                        if (!string.IsNullOrEmpty(selectedId) && selectedId == item.Id.ToString())
+                        {
+                            <option value="@item.Id" selected="selected">@item.Name</option>
+                        }
+                        else
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    }
+                }
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.OpeningBalance</label>
+        <input type="Number" style="border-color: #86b7fe; text-align: center;" class="form-control" name="OpenBalance" value="@(Model?.OpenBalance)" placeholder="@Messages.EnterOpeningBalance" />
+    </div>
+
+    <div class="mb-3 form-check">
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <input type="checkbox" class="form-check-input" id="IsVisaSafe" name="IsVisa" value="true" @(Model != null && Model.IsVisa ? "checked" : "") />
+            <label class="form-check-label" for="IsVisaSafe" style="color:black; font-weight:500; margin: 0;">
+                <i class="fab fa-cc-visa" style="color: #1a1f71; margin-left: 5px;"></i>
+                @Messages.Visa
+            </label>
+            <small style=" font-size: 16px; color: var(--dark);">@Messages.VisaSafeDescription</small>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,72 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model DeliveryVM
+
+<style>
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+<form id="unitForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.DriverName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control"
+               name="DeliverName" value="@(Model?.DeliverName ?? "")"
+               placeholder="@Messages.EnterDriverName" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.BirthDate</label>
+        <input type="date"
+               style="border-color: #86b7fe; text-align:center;"
+               class="form-control"
+               name="BirthDate"
+               value="@(Model?.BirthDate != null ? $"{Model.BirthDate:yyyy-MM-dd}" : $"{DateTime.Now:yyyy-MM-dd}")" />
+    </div>
+
+    <div class="mb-3">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label" style="color:black;">@Messages.Phone1</label>
+                    <input type="number" style="border-color: #86b7fe; text-align: center;" class="form-control" name="Phone1" value="@(Model?.Phone1 ?? "")" />
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label" style="color:black;">@Messages.Phone2</label>
+                    <input type="number" style="border-color: #86b7fe; text-align: center;" class="form-control" name="Phone2" value="@(Model?.Phone2 ?? "")" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <div class="mb-3">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="form-label" style="color:black;">@Messages.IdNumber</label>
+                        <input type="number" style="border-color: #86b7fe; text-align: center;" class="form-control" name="IdNumber"
+                               value="@ViewBag.IdNumber" />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="form-label" style="color:black;">@Messages.WarrantyIdNumber</label>
+                        <input type="number" style="border-color: #86b7fe; text-align: center;" class="form-control" name="WarrantyIdNumber"
+                               value="@ViewBag.WarrantyIdNumber" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" style="color:black;">@Messages.Address</label>
+            <textarea style="border-color: #86b7fe; background-color:white" class="form-control" name="Address">@(Model?.Address ?? "")</textarea>
+        </div>
+    </div>
+</form>

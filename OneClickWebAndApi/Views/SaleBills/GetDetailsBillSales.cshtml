@@ -1,0 +1,420 @@
+﻿@model OneClickBusiness.VM.SaleBillDetailsResponseVM
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.BillDetails;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{ var width = 800; }
+
+<style>
+    .border {
+        border: 1px solid #dee2e6 !important;
+    }
+    input[type=number] {
+        width: 100% !important;
+    }
+
+    .margin-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        flex-grow: 1;
+        gap: 12px;
+    }
+
+    .margin-label {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #495057;
+        white-space: nowrap;
+    }
+
+    .margin-value {
+        color: black;
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+    .input-box {
+        border-color: rgb(73 114 193 / 50%);
+    }
+    .card-heade-style {
+        background-color: #3763b7;
+        color: white;
+        border: 0;
+        text-align: center;
+    }
+    .InlineRemaindAndRemaind {
+        gap: 30px;
+        display: flex;
+        justify-content: center;
+    }
+</style>
+
+<div class="container-fluid">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class="PaddingFprmate">
+                <div class="container-fluid Calibiri" style="font-weight:700;">
+                    <div class="row g-3">
+                        <div class="col-lg-4">
+                            <div class="card border-0 shadow-lg h-100">
+                                <div class="card-header card-heade-style" style = "padding: 0px; min-height: 0px;">
+                                    <h9 class="mb-0 fw-light"style = "font-size:13px">
+                                        <i class="fas fa-receipt me-2"></i>@Messages.InvoiceDetails
+                                    </h9>
+                                </div>
+                                <div class="card-body pb-0 pt-2">
+                                    <div class="row g-2">
+                                        <div class="col-6  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.InvoiceNumber</label>
+                                            <input type="text" class="form-control input-box form-control-sm" style="padding: 0px; min-height: 0px;" value="@Model.Summary.BillNo" readonly />
+                                        </div>
+                                        <div class="col-6  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.InvoiceTime</label>
+                                            <input type="text" class="form-control input-box form-control-sm" style="padding: 0px; min-height: 0px;" value="@Model.Summary.Date.ToShortTimeString()" readonly />
+                                        </div>
+                                        <div class="col-6  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.InvoiceDate</label>
+                                            <input type="text"
+                                                   class="form-control input-box form-control-sm" style="padding: 0px; min-height: 0px;"
+                                                   value="@Model.Summary.Date.ToString("dd MMMM, yyyy", System.Globalization.CultureInfo.CurrentUICulture)"
+                                                   readonly />
+                                        </div>
+                                        @if (Model.Summary != null && !string.IsNullOrEmpty(Model.Summary.Casher))
+                                        {
+                                            <div class="col-6  m-0">
+                                                <label class="form-label fw-semibold small text-muted m-0">@Messages.CashierName</label>
+                                                <input type="text" class="form-control input-box form-control-sm" style="padding: 0px; min-height: 0px;" value="@Model.Summary.Casher" readonly />
+                                            </div>
+                                        }
+                                        @if (Model.Summary != null && !string.IsNullOrEmpty(Model.Summary.Type) && Model.Summary.Type == Messages.Delivery)
+                                           
+                                            {
+                                                <div class="col-12  m-0">
+                                                    <label class="form-label fw-semibold small text-muted m-0">@Messages.OrderType</label>
+                                                    <input type="text" class="form-control input-box form-control-sm" style="padding: 0px; min-height: 0px;" value="@Model.Summary.Type" readonly />
+                                                </div>}
+                                        else
+                                            {
+                                                <div class="col-6  m-0">
+                                                    <label class="form-label fw-semibold small text-muted m-0">@Messages.OrderType</label>
+                                                    <input type="text" class="form-control input-box form-control-sm" style="padding: 0px; min-height: 0px;" value="@Model.Summary.Type" readonly />
+                                                </div>
+                                                <div class="col-6  m-0">
+                                                    <label class="form-label fw-semibold small text-muted m-0">@Messages.TableNumber</label>
+                                                    <input type="text" class="form-control input-box form-control-sm" style="padding: 0px; min-height: 0px;" value="@Model.Summary.TableNo" readonly />
+                                                </div>
+
+                                                <div class="col-6 m-0">
+                                                    <label class="form-label fw-semibold small text-muted m-0">@Messages.HallCaptainName</label>
+                                                    <input type="text" class="form-control input-box form-control-sm" style="padding: 0px; min-height: 0px;" value="@Model.Summary.Captin" readonly />
+                                                </div>
+                                            }
+                                        @if (Model.Summary != null && !string.IsNullOrEmpty(Model.Summary.DeliveryMan) && Model.Summary.DeliveryMan != Messages.NotRegistered)
+                                        {<div class="col-6  m-0">
+                                                <label class="form-label fw-semibold small text-muted m-0">@Messages.DriverName</label>
+                                                <input type="text" class="form-control input-box form-control-sm" style="padding: 0px; min-height: 0px;" value="@Model.Summary.DeliveryMan" readonly />
+                                            </div>
+                                        }
+
+                                        <div class="col-6  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.DiscountPercent</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" style="padding: 0px; min-height: 0px;" value="@Model.Summary.DisPercent" readonly />
+                                        </div>
+                                        <div class="col-6  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.DiscountValue</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" style="padding: 0px; min-height: 0px;" value="@Model.Summary.DisValue" readonly />
+                                        </div>
+
+                                        <div class="col-6  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.TotalAfterDiscount</label>
+                                            <input type="text" class="form-control input-box form-control-sm" style="padding: 0px; min-height: 0px;" value="@Model.Summary.TotalAfterDiscount" readonly />
+                                        </div>
+
+
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold small text-muted mb-2 d-block" style="padding: 0px; min-height: 0px;">@Messages.PaymentType</label>
+                                            <div class="row g-2">
+                                                @if (Model.Summary.PaymentType == Messages.CashPaymentType)
+                                                {
+                                                    <div class="col-12 col-sm-4  m-0">
+                                                        <button type="button" class="btn btn-outline-primary btn-sm w-100 payment-btn active" style="padding: 0px; min-height: 0px;" disabled>
+                                                            <i class="fas fa-money-bill-wave me-1"></i>@Messages.CashPaymentType
+                                                        </button>
+                                                    </div>
+                                                }
+
+                                                @if (Model.Summary.PaymentType == Messages.CreditPayment)
+                                                {
+                                                    <div class="col-12 col-sm-4  m-0">
+                                                        <button type="button" class="btn btn-outline-warning btn-sm w-100 payment-btn active" style="padding: 0px; min-height: 0px;" disabled>
+                                                            <i class="fas fa-calendar-alt me-1"></i>@Messages.CreditPaymentType
+                                                        </button>
+                                                    </div>
+                                                }
+
+                                                @if (Model.Summary.PaymentMethodId == "1")
+                                                {
+                                                    <div class="col-12 col-sm-4  m-0">
+                                                        <button type="button" class="btn btn-outline-success btn-sm w-100 payment-btn active" style="padding: 0px; min-height: 0px;" disabled>
+                                                            <i class="fas fa-wallet me-1"></i>@Messages.CashMethod
+                                                        </button>
+                                                    </div>
+                                                }
+                                                @if (Model.Summary.PaymentMethodId == "2")
+                                                {
+                                                    <div class="col-12 col-sm-4  m-0">
+                                                        <button type="button" class="btn btn-outline-info btn-sm w-100 payment-btn active" style="padding: 0px; min-height: 0px;" disabled>
+                                                            <i class="fas fa-credit-card me-1"></i>@Messages.VisaMethod
+                                                        </button>
+                                                    </div>
+                                                }
+                                                @if (Model.Summary.PaymentMethodId == "3")
+                                                {
+                                                    <div class="col-12 col-sm-4  m-0">
+                                                        <button type="button" class="btn btn-outline-secondary btn-sm w-100 payment-btn active" style="padding: 0px; min-height: 0px;" disabled>
+                                                            <i class="fas fa-credit-card me-1"></i>@Messages.VisaAndCashMethod
+                                                        </button>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-lg-4">
+                            <div class="card border-0 shadow-lg h-100">
+                                <div class="card-header card-heade-style" style="background-color: #3763b7; color: white; border: 0; text-align: center; padding: 0px; min-height: 0px;">
+                                    <h7 class="mb-0 fw-light"  style = "font-size:13px">
+                                        <i class="fas fa-credit-card me-2"></i>@Messages.InvoiceTracking
+                                    </h7>
+                                </div>
+                                <div class="card-body pb-0 pt-2">
+                                    <div class="row g-2">
+                                        <div class="col-6  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.TaxPercent</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end"  style = "padding: 0px; min-height: 0px;" value="@Model.Summary.VatPercent" readonly />
+                                        </div>
+                                        <div class="col-6  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.TaxValue</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end"  style = "padding: 0px; min-height: 0px;" value="@Model.Summary.VatValue" readonly />
+                                        </div>
+                                        <div class="col-12  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.TotalAfterTax</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end"  style = "padding: 0px; min-height: 0px;" value="@Model.Summary.TotalAfterVat" readonly />
+                                        </div>
+                                        <div class="col-6  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.DeliveryFee</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end"  style = "padding: 0px; min-height: 0px;" value="@Model.Summary.DeliveryService" readonly />
+                                        </div>
+                                        <div class="col-6  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.ServiceValue</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end"  style = "padding: 0px; min-height: 0px;" value="@Model.Summary.Service" readonly />
+                                        </div>
+
+                                        <div class="col-12  m-0 mb-2">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.TotalAfterService</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end"  style = "padding: 0px; min-height: 0px;" value="@Model.Summary.TotalAfterService" readonly />
+                                        </div>
+
+
+                                        <div class="col-12  mb-3">
+                                            <div class="row g-2 text-center">
+
+                                                <div class="col-6  m-0">
+                                                    <div class=" rounded-3 shadow-sm border InlineRemaindAndRemaind">
+                                                        <small class="text-muted mb-1"  style = "padding: 0px; min-height: 0px;">@Messages.Paid</small>
+                                                        <strong class="fw-bold text-success" id="paidAmount">@Model.Summary.lPaid</strong>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6  m-0">
+                                                    <div class="rounded-3 shadow-sm border bg-gradient InlineRemaindAndRemaind">
+                                                        <small class="text-muted mb-1">@Messages.Remaining</small>
+                                                        <strong class="fw-bold text-danger" id="paidAmount">@Model.Summary.Rest</strong>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-12  m-0">
+                                                    <hr class="my-2">
+                                                    <div class="d-flex align-items-center" style="color: #3763b7; justify-content: center; gap: 30px;">
+                                                        <span>@Messages.TotalBill</span>
+                                                        <span id="subtotal">@Model.Summary.BillTotal</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- العمود الثاني - بيانات العميل وموظفي الصالة -->
+                        <div class="col-lg-4">
+                            <div class="card border-0 shadow-lg h-100">
+                                <div class="card-header card-heade-style" style="background-color: #3763b7; color: white; border: 0; padding: 0px; min-height: 0px;">
+                                    <h7 class="mb-0 fw-light"  style = "font-size:13px">
+                                        <i class="fas fa-user-circle me-2"></i>@Messages.ClientData
+                                    </h7>
+                                </div>
+                                <div class="card-body pb-1 pt-2">
+                                    <div class="row g-2">
+                                        <div class="col-6  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.ClientNo</label>
+                                            <input type="text" value="@Model.Summary.ClientNo" style = "padding: 0px; min-height: 0px;" class="form-control input-box form-control-sm" readonly />
+                                        </div>
+                                        <div class="col-6  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.ClientPhone</label>
+                                            <input type="tel" value="@Model.Summary.ClientPhone"  style = "padding: 0px; min-height: 0px;" class="form-control input-box form-control-sm" readonly />
+                                        </div>
+
+                                        <div class="col-12  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.ClientName</label>
+                                            <input type="text" value="@Model.Summary.Client"  style = "padding: 0px; min-height: 0px;" class="form-control input-box form-control-sm" readonly />
+                                        </div>
+
+                                        <div class="col-12  m-0">
+                                            <label class="form-label fw-semibold small text-muted m-0">@Messages.Address</label>
+                                            <textarea class="form-control  bg-white input-box form-control-sm"  style = "padding: 0px; min-height: 0px;" rows="2" readonly>@Model.Summary.Addresse</textarea>
+                                        </div>
+                                        <!-- موظفي الصالة -->
+                                      
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="head d-flex justify-content-between" style="margin-top: 10px;">
+                    <h4 class="Calibiri title-print">@Messages.ItemsOnInvoice</h4>
+                    <p class="no-print">
+                    </p>
+                </div>
+
+                <form class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="page" type="text" hidden value="" />
+                    <div class="container-fluid pt-0" style="display:none;" id="pnlSearch">
+                        <div class="row filter-cont align-items-center mb-3 Calibiri">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-3 col-md-12 col-sm-12 d-flex align-items-end justify-content-center justify-content-lg-end">
+                                <button type="button" class="btn btn-search Calibiri px-4 py-2" id="btnOpen" onclick="window.searchFilters()">
+                                    @Messages.Search <i class="fa-solid fa-magnifying-glass ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <br />
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col">@Messages.ItemNo</th>
+                                    <th scope="col">@Messages.ItemName</th>
+                                    <th scope="col">@Messages.Quantity</th>
+                                    <th scope="col">@Messages.UnitPrice</th>
+                                    <th scope="col">@Messages.Subtotal</th>
+                                    <th scope="col">@Messages.DiscountPercent</th>
+                                    <th scope="col">@Messages.DiscountValue</th>
+                                    <th scope="col">@Messages.TotalPrice</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="user-row" id="pnlTotal" style="display:none;">
+                                    <td>
+                                    <td>
+                                    <td>
+                                    <td>
+                                    <td>
+                                    <td>
+                                    <td>
+                                    <td>
+                                </tr>
+                                @foreach (var item in Model.Data)
+                                {
+                                    <tr class="user-row">
+                                        <th scope="row" style="min-width:50px;">@item.No</th>
+                                        <td style="min-width:160px;">@item.ProductName</td>
+                                        <td style="min-width:160px;">@item.Quantity</td>
+                                        <td style="min-width:160px;">@item.UnitPrice</td>
+                                        <td style="min-width:160px;">@item.TotalBeforeDiscont</td>
+                                        <td style="min-width:160px;">@item.DiscountPercent</td>
+                                        <td style="min-width:160px;">@item.DiscountValue</td>
+                                        <td style="min-width:160px;">@item.TotalPrice</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="container-fluid" style="justify-content: left; display: flex; margin-right: -9px; " >
+                        <div class="margin-container">
+                            <div class="margin-content">
+                                <div class="margin-label">@Messages.RowsCount</div>
+                                <div class="margin-value" aria-label="">@Model.TotalCounts</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    let pageIndexElement = document.getElementById("pageIndex");
+    function search(pageindex) {
+        pageIndexElement.value = pageindex;
+        document.getElementById('btnOpen').click();
+    };
+
+    $("#cmbSearchGovernment").on("change", function () {
+        var selectedValue = $(this).val();
+        LoadSearchCities(selectedValue);
+    });
+
+    function LoadSearchCities(value) {
+        var url = '/Villages/GetCities/' + value;
+        $.ajax({
+            type: "GET",
+            url: url,
+            data: { Id: value },
+            success: function (data) {
+                PopulateValueForSearhCitiesDropdown(data);
+            }
+        });
+
+    }
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        x.style.display = (x.style.display === "none") ? "table-row" : "none";
+    }
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+    function PopulateValueForSearhCitiesDropdown(data) {
+        $('#cmbSearchCities').empty();
+        data.forEach(function (item) {
+            $('#cmbSearchCities').append('<option value="' + item.Value + '">' + item.Text + '</option>');
+        });
+    };
+</script>

@@ -1,0 +1,485 @@
+﻿@{
+    Layout = null;
+    bool isSaudi = ViewBag.local?.ToString() == "سعودي";
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>نظام البيع - دعم الكسور الدقيقة</title>
+
+    <!-- الروابط الخارجية -->
+    <link rel="icon" type="image/png" href="@Url.Content("~/Images/logo.ico")" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- ملف CSS الخاص بنا -->
+    <link rel="stylesheet" href="~/Design/SaleBill/SaleBillRefundStyle.css">
+</head>
+
+<body>
+
+    <!-- مودال بيانات العميل للصالة (أجل) -->
+    <div id="salaClientModal" style="display: none; position: fixed; z-index: 100000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); overflow: auto;">
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 10% auto; padding: 0; width: 90%; max-width: 500px; direction: rtl; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+            <div style="background: linear-gradient(135deg, #2c5282 0%, #1a365d 100%); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="color: white; font-size: 20px; font-weight: bold;">بيانات العميل (فاتورة أجل)</span>
+                </div>
+                <button id="closeSalaClientModalBtn" style="background: rgba(255,255,255,0.2); border: none; color: white; font-size: 24px; cursor: pointer; width: 32px; height: 32px;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div style="background: white; padding: 25px;">
+                <!-- اسم العميل -->
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px;">
+                        <i class="fas fa-user"></i> اسم العميل
+                    </label>
+                    <select id="salaClientSelect" style="width: 100%; padding: 10px 12px; border: 2px solid #e2e8f0; font-size: 14px;">
+                        <option value="" selected disabled hidden>اختر العميل...</option>
+                        @if (ViewBag.AllClients != null)
+                        {
+                            foreach (var client in ViewBag.AllClients)
+                            {
+                                <option value="@client.Id">@client.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 20px; position: relative;">
+                    <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px;">
+                        <i class="fas fa-phone"></i> رقم الهاتف
+                    </label>
+                    <input type="text" id="salaClientPhone" style="width: 100%; padding: 10px 12px; border: 2px solid #e2e8f0; font-size: 14px;" placeholder="أدخل رقم الهاتف" autocomplete="off">
+                    <div id="salaClientPhoneSuggestions" class="suggestions-box"
+                         style="color: white; display: none; position: absolute; background: #2b6cb0; border: 1px solid #ccc; width: 100%; max-height: 150px; overflow-y: auto; z-index: 1000;"></div>
+                </div>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 15px 20px;display: flex; gap: 10px; justify-content: CENTER; border-top: 1px solid #e0d6c9;">
+                <button id="confirmSalaClientBtn" style="background: linear-gradient(135deg, #2c5282 0%, #1a365d 100%); color: white; border: none; padding: 10px 25px; cursor: pointer;">
+                    <i class="fas fa-check"></i> تأكيد وحفظ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال عرض العروض -->
+    <div id="OffersModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background: white; padding: 2px; border-radius: 10px; width: 1500px; max-width: 90%; text-align: center; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);">
+            <div id="sizesContainerOffers" style="display:grid; gap:10px; max-height: 500px; overflow-y: auto; padding: 10px;">
+            </div>
+            <button onclick="$('#OffersModal').css('display','none')" style="margin-top: 20px; margin-bottom: 10px; padding: 8px 20px; background: #3b82f6; font-size: 15px; color: white; border: none; border-radius: 5px; cursor: pointer;">إلغاء</button>
+        </div>
+    </div>
+
+    <!-- مودال عرض العناوين للعميل-->
+    <div id="addressesModal" style="display: none; position: fixed; z-index: 100001; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); overflow: auto;">
+        <div style="background-color: #fefefe; margin: 10% auto; padding: 0; border-radius: 15px; width: 90%; max-width: 500px; direction: rtl; box-shadow: 0 5px 30px rgba(0,0,0,0.3);">
+
+            <!-- Header -->
+            <div style="background: #2c5282; color: white; padding: 15px 20px; border-radius: 15px 15px 0 0; display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0;"><i class="fas fa-location-dot"></i> <span id="addressesModalTitle">عناوين العميل</span></h3>
+                <span id="closeAddressesModalBtn" style="cursor: pointer; font-size: 28px; font-weight: bold; color: white; opacity: 0.8;">&times;</span>
+            </div>
+
+            <!-- Body -->
+            <div style="padding: 20px;">
+                <div id="addressesListContainer" style="max-height: 400px; overflow-y: auto;">
+                    <div style="text-align: center; padding: 20px; color: #666;">
+                        <i class="fas fa-spinner fa-spin"></i> جاري تحميل العناوين...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== الشريط العلوي ===== -->
+    <div class="header-bar">
+        <div class="header-left">
+            <span style="font-size:12px;">رقم الطلب</span>
+            <div class="order-number" id="currentOrderNumber" style="margin-right: -6px;">@ViewBag.GetCurrentCount</div>
+            <input type="date" class="date-input" id="todayDate" value="" style="margin-right: 45px;">
+
+            <span style="font-size:12px; margin-right: 45px;">المخزن</span>
+            <div class="select-row">
+                <select class="custom-select enhanced" name="StoreLisId">
+                    @if (ViewBag.allStores != null)
+                    {
+                        var firstItem = true;
+                        foreach (var item in ViewBag.allStores)
+                        {
+                            if (firstItem)
+                            {
+                                <option value="@item.Id" selected>@item.Name</option>
+                                firstItem = false;
+                            }
+                            else
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        }
+                    }
+                </select>
+                <span style="font-size:12px; margin-right: 5px;">المنيو</span>
+                <select class="custom-select enhanced" name="MenusLisId" id="MenusLisId">
+                    <!-- ← أضف id -->
+                    <option value="" selected disabled hidden>اختر...</option>
+                    @if (ViewBag.allMenue != null)
+                    {
+                        foreach (var item in ViewBag.allMenue)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="safes-section" style="display: inline-flex; align-items: center; gap: 10px; margin-left: 50px; padding: 0px 9px; border-radius: 8px; ">
+                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; margin: 0;">
+                    <input type="checkbox" id="useSafeCheckbox" style=" width: 13px; height: 12px; cursor: pointer;">
+                    <span style="font-size: 13px; font-weight: 500; color: #2d3748;">استخدام الخزائن</span>
+                </label>
+
+                <select id="safeSelect" class="safe-dropdown" style="padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e0; background: white; font-size: 13px; min-width: 150px;" disabled>
+                    <option value="" selected disabled hidden>اختر الخزينة...</option>
+                    @if (ViewBag.AlllMoneySafes != null)
+                    {
+                        foreach (var item in ViewBag.AlllMoneySafes)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+
+
+            <!-- ===== طريقة السداد (جوه الهيدر) ===== -->
+            <div class="payment-in-header">
+                <span class="payment-label-header">طريقة السداد:</span>
+                <div class="payment-options-header">
+                    <label class="payment-option-header">
+                        <input type="radio" name="paymentMethod" value="cash" checked>
+                        <i class="fas fa-money-bill-wave"></i>
+                        <label>نقدي</label>
+                    </label>
+                    <label class="payment-option-header">
+                        <input type="radio" name="paymentMethod" value="credit">
+                        <i class="fas fa-credit-card"></i>
+                        <label>أجل</label>
+                    </label>
+                </div>
+            </div>
+
+
+
+            <!-- أزرار أنواع الطلبات -->
+            <button class="order-type-btn btn-takeaway active-type" style="margin-right: 61px;">@(isSaudi ? "سفري" : "تيك اواي")</button>
+            <button class="order-type-btn btn-delivery">@(isSaudi ? "توصيل" : "دليفري")</button>
+            <button class="order-type-btn btn-sala">@(isSaudi ? "محلي" : "صاله")</button>
+
+
+        </div>
+
+        <div class="header-right">
+            <div class="barcode-search" style="margin-right:10px;">
+                <input name="NavBarSearchModel" type="text" class="search-box" placeholder="بحث...">
+                <i class="fas fa-search" id="searchIcon"></i>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ===== بيانات العميل (دليفري) ===== -->
+    <div class="customer-section" style="display: flex;" id="customerInfo">
+        <div class="customer-fields">
+            <div class="customer-col" style="margin-right: 325px;">
+                <div class="input-group" style="display: block; margin-right: 8px; position: relative;">
+                    <label>رقم الهاتف</label>
+                    <input name="ClientDeliveryPhone" type="text" id="phoneInputDelivery" style="margin-right: 20px; width: 195px;" placeholder="هاتف" autocomplete="off">
+                    <div id="phoneSuggestions" class="suggestions-box" style="display: none;"></div>
+                </div>
+
+                <div class="input-group" style="display: block;">
+                    <label>اسم العميل</label>
+                    <select style="margin-right: 20px; width: 198px;" name="ClientDeliveryId" id="ClientDeliveryId">
+                        <option value="" selected disabled hidden>اختر...</option>
+                        @if (ViewBag.AllClients != null)
+                        {
+                            foreach (var item in ViewBag.AllClients)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="customer-col" style="margin-right: -33px; ">
+                <div class="input-group" style="display: block;">
+                    <label>العنوان</label><input name="ClientDeliveryAddress" type="text" style="margin-right: 27px; width: 197px;" rows="1" placeholder="العنوان">
+                </div>
+                <div class="input-group" style="display: block;">
+                    <label>المنطقة</label>
+                    <select style="margin-right: 20px; width: 198px;" name="DeliveryDeliveryTextArea">
+                        <option value="" selected disabled hidden>اختر...</option>
+                        @if (ViewBag.allDeliveryTextArea != null)
+                        {
+                            foreach (var item in ViewBag.allDeliveryTextArea)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="customer-buttons">
+            <button class="customer-btn"><i class="fas fa-search"></i> اختر العنوان</button>
+        </div>
+    </div>
+
+    <!-- ===== بيانات الصالة ===== -->
+    <div class="customer-section" id="localInfo" style="display: none; background: rgba(44, 82, 130, 0.67); width: 186%;">
+        <div class="customer-fields" style="margin-top:16px">
+            <div class="customer-col" style="display: contents;">
+                <div class="input-group" style="display: block; margin-right: 325px;">
+                    <label style="margin-right: 10px;">أسم الكابتن</label>
+                    <select style="width: 182px;" name="CaptainId">
+                        <option value="" selected disabled hidden>اختر...</option>
+                        @if (ViewBag.allSalaCaptain != null)
+                        {
+                            foreach (var item in ViewBag.allSalaCaptain)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="input-group" style="display: block;">
+                    <label style="margin-right: 10px;">الصالة</label>
+                    <select style="width: 182px;" name="SalaId">
+                        <option value="" selected disabled hidden>اختر...</option>
+                        @if (ViewBag.AllSala != null)
+                        {
+                            foreach (var item in ViewBag.AllSala)
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="input-group" style="display: block;">
+                    <label style="margin-right: 10px;">رقم الطاوله</label>
+                    <select style="width: 182px;" name="TableNumber">
+                        <option value="" selected disabled hidden>اختر الطاولة...</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="customer-buttons"></div>
+    </div>
+
+    <!-- ===== بيانات تيك اواي (العميل) ===== -->
+    <div class="customer-section" id="takeawayCustomerInfo" style="display: none; background: rgba(44, 82, 130, 0.67); width: 100%; padding: 15px 0;">
+        <div class="customer-fields" style="display: flex; justify-content: center; align-items: center; gap: 10px; margin: 0;">
+
+            <div style="display: contents; flex-direction: column; align-items: center;">
+                <label style="font-size: 16px; margin-bottom: 5px; margin-right: 320px;">اسم العميل</label>
+                <select name="ClienTakeawaytId" style="width: 250px; padding: 8px; font-size: 14px; border-radius: 5px; border: 1px solid #ced4da;">
+                    <option value="" selected disabled hidden>اختر العميل...</option>
+                    @if (ViewBag.AllClients != null)
+                    {
+                        foreach (var item in ViewBag.AllClients)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div style="display: contents; flex-direction: column; align-items: center;">
+                <label style="font-size: 16px; margin-bottom: 5px; margin-right: 143px;">رقم الهاتف</label>
+                <div style="position: relative;">
+                    <input type="text" name="ClientTakeawayPhone" id="phoneInputTakeaway" style="width: 250px; padding: 8px; font-size: 14px; border-radius: 5px; border: 1px solid #ced4da;" placeholder="أدخل رقم الهاتف" autocomplete="off">
+                    <div id="takeawayPhoneSuggestions" class="suggestions-box" style="display: none; width: 250px; position: absolute; top: 91.8576px; left: 656.84px; z-index: 1000;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== الأقسام + الأصناف ===== -->
+    <div class="top-area" style="height: 180px;">
+        <div class="categories-panel" id="categoriesPanel" style="display: none;"></div>
+        <div class="items-panel">
+            <div class="items-grid" id="itemsGrid"></div>
+        </div>
+    </div>
+
+    <!-- ===== الآلة الحاسبة + تفاصيل الطلب + الأزرار ===== -->
+    <hr style="height: 2px; border-width: 0; color: gray; background-color: gray; margin-bottom: -3px; margin-top: 290px;">
+    <div class="three-tables-section" style=" margin-left: 3px; margin-right: 3px;">
+        <!-- الآلة الحاسبة -->
+        <div class="keypad-col">
+            <div class="fraction-toggle">
+                <input type="checkbox" id="showFractions">
+                <label for="showFractions" style="color: black;">عرض الكسور</label>
+            </div>
+            <div class="keypad-grid" id="keypadGrid"></div>
+            <div class="calc-display">0.00</div>
+        </div>
+
+
+
+        <!-- تفاصيل الطلب الحالي -->
+        <div class="order-details-col">
+            <div class="barcode-search">
+                <i class="fas fa-barcode" id="barcodeIcon"></i>
+                <input type="text" id="barcodeInput" placeholder="بحث بالباركود">
+                <i class="fas fa-search" id="searchIcon"></i>
+            </div>
+
+            <div class="order-table">
+                <table id="orderDetailsTable">
+                    <thead>
+                        <tr>
+                            <th>الصنف</th>
+                            <th>العدد</th>
+                            <th>الوحدة</th>
+                            <th>السعر</th>
+                            <th>الإجمالي</th>
+                            <th>خصم%</th>
+                            <th>خصم$</th>
+                            <th>الإجمالي بعد الخصم</th>
+                            <th>السعر بعد الضريبة</th>
+                            <th>الإجمالي بعد الضريبة</th>
+                            <th>ملاحظات</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderDetailsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <!-- ===== الأزرار المربعة بشكل أزواج ===== -->
+        <div class="order-actions-pairs">
+            <!-- الزوج الأول: حفظ + جديد -->
+            <div class="action-pair">
+                <button class="action-btn-square btn-save-2" id="saveOrderBtn">
+                    <i class="fas fa-save"></i>
+                    <span>حفظ</span>
+                </button>
+                <button class="action-btn-square btn-new-2" id="newOrderBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>جديد</span>
+                </button>
+            </div>
+
+            <!-- الزوج الثاني: الأقسام + الخامات -->
+            <div class="action-pair">
+                <button class="action-btn-square btn-categories-square" id="showCategoriesBtn">
+                    <i class="fas fa-th-large"></i>
+                    <span>الأقسام</span>
+                </button>
+                <button class="action-btn-square btn-add-square btn-materials" id="materialsBtn">
+                    <i class="fas fa-cubes"></i>
+                    <span>الخامات</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== القيم السفلية (بنفس تصميم PurchaseBill) ===== -->
+    <div class="footer-totals">
+        <!-- الإجمالي -->
+        <div class="total-box">
+            <span class="total-label"><i class="fas fa-calculator"></i> الإجمالي</span>
+            <input type="number" class="total-value-input" id="footerTotal1" value="0" step="0.01" disabled>
+        </div>
+
+        <div class="footer-divider"></div>
+        <!-- خدمة التوصيل (دليفري/تيك اواي) -->
+        <div class="total-box" id="deliveryColumn">
+            <span class="total-label"><i class="fas fa-truck"></i> التوصيل</span>
+            <input type="number" class="total-value-input" id="footerDelivery" value="0" step="0.01">
+        </div>
+        <div class="footer-divider"></div>
+        <div class="total-box service-group" id="serviceColumn">
+            <!-- خصم % -->
+            <div class="service-inner">
+                <span class="total-label"><i class="fas fa-percent"></i> خصم </span>
+                <input type="number" class="total-value-input" id="footerDiscountPercent" value="0" step="0.01">
+            </div>
+
+            <!-- خصم $ -->
+            <div class="service-inner">
+                <span class="total-label"><i class="fas fa-dollar-sign"></i> خصم </span>
+                <input type="number" class="total-value-input" id="footerDiscountAmount" value="0" step="0.01">
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+
+        <!-- خدمة الصالة (نسبة + قيمة) -->
+        <div class="total-box service-group" id="serviceColumn">
+            <div class="service-inner">
+                <span class="total-label"><i class="fas fa-percent"></i> خدمة </span>
+                <input type="number" class="total-value-input service-percent" id="footerServicePercent" value="0" step="0.01">
+            </div>
+            <div class="service-inner">
+                <span class="total-label"><i class="fas fa-dollar-sign"></i> خدمة </span>
+                <input type="number" class="total-value-input service-amount" id="footerServiceAmount" value="0" step="0.01">
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+        <div class="total-box service-group" id="serviceColumn">
+            <!-- ضريبة % -->
+            <div class="service-inner">
+                <span class="total-label"><i class="fas fa-percent"></i> ضريبة </span>
+                <input type="number" class="total-value-input" id="footerVatPercent" value="0" step="0.01">
+            </div>
+
+            <!-- ضريبة $ -->
+            <div class="service-inner">
+                <span class="total-label"><i class="fas fa-dollar-sign"></i> ضريبة </span>
+                <input type="number" class="total-value-input" id="footerVatAmount" value="0" step="0.01">
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+
+        <div class="total-box service-group" id="serviceColumn">
+            <!-- الصافي -->
+            <div class="service-inner total-final">
+                <span class="total-label"><i class="fas fa-check-circle"></i> الصافي</span>
+                <input type="number" class="total-value-input" id="footerNet" value="0" step="0.01" disabled>
+            </div>
+
+            <!-- المدفوع -->
+            <div class="service-inner">
+                <span class="total-label"><i class="fas fa-credit-card"></i> المدفوع</span>
+                <input type="number" class="total-value-input" id="footerPaid" value="0" step="0.01" disabled>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- تمرير بيانات ViewBag إلى JavaScript -->
+    <script>
+        window.unitOptions = @Html.Raw(Json.Encode(ViewBag.AllUnits));
+        window.categoryOptions = @Html.Raw(Json.Encode(ViewBag.allCategory));
+        window.additionsOptions = @Html.Raw(Json.Encode(ViewBag.AllAdditions));
+        window.componentsOptions = @Html.Raw(Json.Encode(ViewBag.AllComponent));
+    </script>
+
+    <!-- ملف JavaScript الخاص بنا -->
+    <script src="~/Design/SaleBill/SaleBillRefundJS.js"></script>
+</body>
+</html>

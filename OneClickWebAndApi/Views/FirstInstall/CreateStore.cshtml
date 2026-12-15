@@ -1,0 +1,646 @@
+﻿@{
+    Layout = null;
+    string companySysK = ViewBag.CompanySysK ?? "";
+    var branches = ViewBag.Branches as IEnumerable<OneClickWebAndApi.Controllers.BranchOptionVM>;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Click - إعدادات المخزن</title>
+    <style>
+        /* نفس الـ CSS اللي كان عندك - هخليه مختصر هنا */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-y: auto;
+            background: linear-gradient(180deg, #86b7fe73 0%, #ffffff 100%) !important;
+            color: var(--text-dark);
+            font-family: Calibri, Cairo, Tahoma, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            position: relative;
+        }
+
+        .setup-card {
+            position: relative;
+            z-index: 1;
+            background: #eff6ff;
+            width: 800px;
+            max-width: 100%;
+            height: 710px;
+            border-radius: 5px;
+            box-shadow: 0 20px 60px rgba(37, 99, 235, 0.12), 0 4px 12px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            padding: 28px 33px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--border);
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 83.33%;
+            background: linear-gradient(90deg, var(--primary), #60a5fa);
+            border-radius: 4px;
+            transition: width .4s ease;
+        }
+
+        .top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .page-title::before {
+                content: '';
+                display: inline-block;
+                width: 5px;
+                height: 22px;
+                border-radius: 3px;
+                background: linear-gradient(180deg, var(--primary), #60a5fa);
+            }
+
+        .step-badge {
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 5px 14px;
+            border-radius: 5px;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: #3b82f6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 18px;
+        }
+
+            .form-grid .full {
+                grid-column: 1 / -1;
+            }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .field label {
+                font-size: 13px;
+                font-weight: 600;
+                color: #334155;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+
+                .field label .req {
+                    color: var(--danger);
+                    font-size: 14px;
+                }
+
+            .field input,
+            .field select {
+                width: 100%;
+                padding: 11px 14px;
+                font-size: 14px;
+                font-family: inherit;
+                color: var(--text-dark);
+                background: #fff;
+                border: 1.5px solid var(--border);
+                border-radius: 5px;
+                outline: none;
+                transition: all 0.2s;
+                text-align: center;
+            }
+
+            .field select {
+                cursor: pointer;
+                appearance: none;
+                background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+                background-repeat: no-repeat;
+                background-position: left 14px center;
+                padding-left: 38px;
+            }
+
+                .field input:hover,
+                .field select:hover {
+                    border-color: #cbd5e1;
+                }
+
+                .field input:focus,
+                .field select:focus {
+                    border-color: #b4dbed;
+                    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+                }
+
+        .input-icon {
+            position: relative;
+        }
+
+            .input-icon input {
+                padding-right: 38px;
+                text-align:center;
+            }
+
+            .input-icon .icon {
+                position: absolute;
+                right: 12px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #94a3b8;
+                font-size: 15px;
+                pointer-events: none;
+            }
+
+        .button-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 24px;
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            background-color: #ffffff;
+            color: var(--text-dark);
+            border: 1.5px solid var(--border);
+            padding: 7px 55px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none !important;
+        }
+
+            .btn:hover {
+                background-color: #f8fafc;
+                border-color: #cbd5e1;
+                transform: translateY(-1px);
+            }
+
+            .btn:active {
+                transform: translateY(0);
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #3b82f6);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+            .btn-primary:hover {
+                background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+                box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+            }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+            border-color: transparent;
+        }
+
+            .btn-danger:hover {
+                background: #dc2626;
+                box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3);
+            }
+
+        .btn-group-right {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-link {
+            position: relative;
+            z-index: 1;
+            width: 800px;
+            max-width: 100%;
+            margin-top: 18px;
+            font-size: 12.5px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+            .footer-link a {
+                color: var(--primary);
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+                .footer-link a:hover {
+                    text-decoration: underline;
+                }
+
+        /* ✅ رسالة تحذير لو مفيش فروع */
+        .no-branches-warning {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+            padding: 12px 16px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:disabled,
+        .btn-primary.disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+            opacity: 0.6;
+            transform: none;
+        }
+            .btn-primary:disabled:hover,
+            .btn-primary.disabled:hover {
+                background: #94a3b8;
+                transform: none;
+                box-shadow: none;
+            }
+
+        @@media (max-width: 850px) {
+            .setup-card {
+                width: 100%;
+                height: auto;
+                min-height: 710px;
+                padding: 28px 22px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-bar {
+                flex-direction: column-reverse;
+            }
+
+            .btn-group-right {
+                width: 100%;
+            }
+
+                .btn-group-right .btn {
+                    flex: 1;
+                    justify-content: center;
+                }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-link {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="setup-card">
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="top-bar">
+            <span class="page-title">إعدادات المخزن</span>
+            <span class="step-badge">الخطوة 5 من 6</span>
+        </div>
+
+        @using (Html.BeginForm("CreateStore", "FirstInstall", FormMethod.Post, new { id = "storeForm" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="sysK" id="sysK" value="@companySysK" />
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-title">📦 بيانات المخزن</div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="warehouseName">اسم المخزن <span class="req">*</span></label>
+                        <input type="text" id="warehouseName" name="Name" value="@(Model?.Name)" required oninput="validateStoreForm()" />
+                    </div>
+
+                    <div class="field">
+                        <label for="branch_id">الفرع التابع له <span class="req">*</span></label>
+                        @if (branches != null && branches.Count() > 0)
+                        {
+                    <select id="branch_id" name="branch_id" required onchange="validateStoreForm()">
+                        <option value="" disabled @(Model == null || Model.branch_id == 0 ? "selected" : "")>-- اختر الفرع --</option>
+                        @foreach (var branch in branches)
+                        {
+                          <option value="@branch.Id" @(Model != null && Model.branch_id == branch.Id ? "selected" : "")>@branch.Name</option>
+}
+                    </select> }
+                                    else
+                                    {
+                    <div class="no-branches-warning">
+                        ⚠️ لا توجد فروع مسجلة لهذه الشركة. يرجى إنشاء فرع أولاً.
+                    </div>
+                                        <select id="branch_id" name="branch_id" required disabled>
+                                            <option value="">لا توجد فروع متاحة</option>
+                                        </select>}
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="keeperName">اسم أمين المخزن <span class="req">*</span></label>
+                        <input type="text" id="keeperName" name="StoreResident" value="@(Model?.StoreResident)" required oninput="validateStoreForm()" />
+                        
+                    </div>
+
+                    <div class="field">
+                        <label for="warehouseAddress">عنوان المخزن <span class="req">*</span></label>
+                        <input type="text" id="warehouseAddress" name="Address" value="@(Model?.Address)" required oninput="validateStoreForm()" />
+                        
+                    </div>
+
+                    <div class="field">
+                        <label for="warehousePhone">رقم الهاتف</label>
+                        <div class="input-icon">
+                            <input type="tel" id="warehousePhone" name="Phone" value="@(Model?.Phone)" />
+                            <span class="icon">📱</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-bar">
+              
+                <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()" disabled>التالي</button>
+                <div class="btn-group-right">
+                    <button type="button" class="btn btn-danger" onclick="confirmExit()">إلغاء</button>
+                    <a href="@Url.Action("CreateBranch", "FirstInstall", new { sysK = ViewBag.CompanySysK })" class="btn btn-primary">
+                        السابق
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="footer-link">
+        لمزيد من المعلومات يرجى زيارة موقعنا
+        <a href="http://www.zahran4it.com" target="_blank" rel="noopener">www.zahran4it.com</a>
+    </div>
+
+    <script src="~/Design/lib/sweetalert2/sweetalert2.all.min.js" defer></script>
+    <script>
+        const nextBtn = document.getElementById('nextBtn');
+
+        function setNextButtonDisabled(disabled) {
+            if (!nextBtn) return;
+            nextBtn.disabled = disabled;
+            if (disabled) {
+                nextBtn.classList.add('disabled');
+            } else {
+                nextBtn.classList.remove('disabled');
+            }
+        }
+        function validateStoreForm() {
+            const warehouseName = document.getElementById('warehouseName').value.trim();
+            const branchId = document.getElementById('branch_id').value;
+            const keeperName = document.getElementById('keeperName').value.trim();
+            const warehouseAddress = document.getElementById('warehouseAddress').value.trim();
+
+            if (warehouseName === "" || !branchId || branchId === "" || keeperName === "" || warehouseAddress === "") {
+                setNextButtonDisabled(true);
+            } else {
+                setNextButtonDisabled(false);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            validateStoreForm();
+        });
+     function confirmExit() {
+            Swal.fire({
+                title: 'هل أنت متأكد؟',
+                text: "سيتم إلغاء العملية وحذف كافة البيانات المدخلة!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'نعم، أخرج',
+                cancelButtonText: 'تراجع',
+                reverseButtons: true,
+                heightAuto: false,
+                scrollbarPadding: false
+            }).then(async (result) => {
+                if (!result.isConfirmed) return;
+
+                const sysK = document.getElementById('sysK')?.value || '';
+                const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
+
+                try {
+                    const response = await fetch('@Url.Action("CancelSetup", "FirstInstall")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded'
+                        },
+                        body: new URLSearchParams({
+                            sysK: sysK,
+                            __RequestVerificationToken: token
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok || !data.success) {
+                        throw new Error(data.message || 'حدث خطأ أثناء إلغاء الإعداد');
+                    }
+
+                    window.location.href = data.redirectUrl || '@Url.Action("Index", "Home")';
+
+                } catch (err) {
+                    console.error('Error cancelling setup:', err);
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'حدث خطأ',
+                        text: err.message
+                    });
+                }
+            });
+        }
+
+        function nextStep() {
+            const warehouseName = document.getElementById('warehouseName').value.trim();
+            const keeperName = document.getElementById('keeperName').value.trim();
+            const warehouseAddress = document.getElementById('warehouseAddress').value.trim();
+            const branchId = document.getElementById('branch_id').value;
+            const sysK = document.getElementById('sysK').value;
+
+            if (!warehouseName) {
+                Swal.fire({
+                    text: 'يرجى إدخال اسم المخزن',
+                    icon: 'error',
+                    confirmButtonColor: '#2563eb',
+                    confirmButtonText: 'حسناً',
+                    heightAuto: false
+                });
+                return;
+            }
+
+            if (!branchId) {
+                Swal.fire({
+                    text: 'يرجى اختيار الفرع التابع له المخزن',
+                    icon: 'error',
+                    confirmButtonColor: '#2563eb',
+                    confirmButtonText: 'حسناً',
+                    heightAuto: false
+                });
+                return;
+            }
+            if (!keeperName) {
+                Swal.fire({
+                    text: 'يرجى إدخال اسم أمين المخزن',
+                    icon: 'error',
+                    confirmButtonColor: '#2563eb',
+                    confirmButtonText: 'حسناً',
+                    heightAuto: false
+                });
+                return;
+            }
+
+            if (!warehouseAddress) {
+                Swal.fire({
+                    text: 'يرجى إدخال عنوان المخزن',
+                    icon: 'error',
+                    confirmButtonColor: '#2563eb',
+                    confirmButtonText: 'حسناً',
+                    heightAuto: false
+                });
+                return;
+            }
+
+            const form = document.getElementById('storeForm');
+            const formData = new FormData(form);
+            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+            Swal.fire({
+                title: 'جاري الحفظ...',
+                allowOutsideClick: false,
+                didOpen: () => Swal.showLoading(),
+                heightAuto: false
+            });
+
+            fetch('@Url.Action("CreateStore", "FirstInstall")', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'RequestVerificationToken': token
+                }
+            })
+            .then(response => response.json().then(data => ({ status: response.status, body: data })))
+            .then(({ status, body }) => {
+                if (body.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        text: body.message || 'تم حفظ بيانات المخزن بنجاح',
+                        timer: 1000,
+                        timerProgressBar: true,
+                        showConfirmButton: false,
+                        allowOutsideClick: false,
+                        heightAuto: false
+                    }).then(() => {
+                        window.location.href = body.redirectUrl;
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        text: body.message || 'حدث خطأ أثناء الحفظ',
+                        confirmButtonColor: '#2563eb',
+                        confirmButtonText: 'حسناً',
+                        heightAuto: false
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                Swal.fire({
+                    icon: 'error',
+                    text: 'تعذّر الاتصال بالخادم',
+                    confirmButtonColor: '#2563eb',
+                    confirmButtonText: 'حسناً',
+                    heightAuto: false
+                });
+            });
+        }
+    </script>
+</body>
+</html>

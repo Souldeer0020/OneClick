@@ -1,0 +1,12 @@
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickPOS\bin\OneClickFullSsytem\OneClickUpdate.exe.config
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickPOS\bin\OneClickFullSsytem\OneClickUpdate.exe
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickPOS\bin\OneClickFullSsytem\OneClickUpdate.pdb
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickUpdate\obj\Debug\OneClickUpdate.csproj.AssemblyReference.cache
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickUpdate\obj\Debug\OneClickUpdate.FrmOneClickUpdate.resources
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickUpdate\obj\Debug\OneClickUpdate.Properties.Resources.resources
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickUpdate\obj\Debug\OneClickUpdate.csproj.GenerateResource.cache
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickUpdate\obj\Debug\OneClickUpdate.csproj.CoreCompileInputs.cache
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickUpdate\obj\Debug\OneClick.A44FBB35.Up2Date
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickUpdate\obj\Debug\OneClickUpdate.exe
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickUpdate\obj\Debug\OneClickUpdate.pdb
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickUpdate\obj\Debug\OneClickUpdate.exe.config

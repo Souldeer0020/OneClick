@@ -1,0 +1,307 @@
+﻿@using OneClickBusiness.Resources;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+    ViewData["Title"] = Messages.InventoryCountFormReports;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: Calibri, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-check-input {
+            background-color: white;
+        }
+
+            .form-check-input:checked {
+                background-color: #0d6efd;
+                border-color: #0d6efd;
+            }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #ffb347 !important;
+            box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.2) !important;
+        }
+
+        .btn {
+            background-color: var(--secondary);
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+            .btn:hover {
+                background-color: #2f559f;
+                color: white;
+            }
+
+            .btn:disabled {
+                opacity: 0.8;
+                cursor: not-allowed;
+            }
+
+        .card-header h1 {
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        @@media (max-width: 768px) {
+            .card-body {
+                padding: 1.5rem 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="card shadow-sm w-100" style="max-width: 650px; transform: translateY(-30px);">
+            <div class="card-header text-center bg-white">
+                <h1 class="h4 mb-0 Calibiri">@Messages.InventoryCountFormReports</h1>
+            </div>
+
+            <div class="card-body p-4">
+                <!-- Report Language (new style: label and radios in one row) -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-center gap-5 align-items-center">
+                        <div>
+                            <label class="form-label fw-bold text-start d-block text-dark mb-0">
+                                @Messages.ReportLanguage
+                            </label>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="form-check mb-0">
+                                <input class="form-check-input" type="radio" name="reportLang" id="langAr" value="ar" checked>
+                                <label class="form-check-label text-dark" for="langAr">@Messages.Arabic</label>
+                            </div>
+
+                            <div class="form-check mb-0">
+                                <input class="form-check-input" type="radio" name="reportLang" id="langEn" value="en">
+                                <label class="form-check-label text-dark" for="langEn">@Messages.English</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branch, Store, Category (three fields in one row) -->
+                <div class="mb-4">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <label for="BranchId" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.BranchName
+                            </label>
+                            <select id="BranchId" class="form-select text-center bg-white" style="border-color: var(--secondary);">
+                                <option value="" selected hidden disabled>@Messages.SelectBranch</option>
+                                @if (ViewBag.Branches != null)
+                                {
+                                    var first = true;
+                                    foreach (var client in ViewBag.Branches)
+                                    {
+                                        <option value="@client.Id" @(first ? "selected" : "")>@client.Name</option>
+                                        first = false;
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="StoreId" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.Store
+                            </label>
+                            <select id="StoreId"
+                                    class="form-select text-center bg-white"
+                                    style="border-color: var(--secondary);"
+                                    disabled>
+                                <option value="" selected disabled hidden>
+                                    @Messages.SelectStore
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="Category" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.Category
+                            </label>
+                            <select id="Category" class="form-select text-center bg-white" style="border-color: var(--secondary);">
+                                <option value="" selected hidden disabled>@Messages.SelectCategory</option>
+                                @if (ViewBag.Category != null)
+                                {
+                                    foreach (var client in ViewBag.Category)
+                                    {
+                                        <option value="@client.Id">@client.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Print Button -->
+                <div class="d-grid">
+                    <button class="btn d-flex justify-content-center align-items-center gap-2 text-center" id="printBtn">
+                        <span class="btn-text">@Messages.Print</span>
+                        <div class="spinner-border spinner-border-sm d-none" id="printSpinner" role="status" aria-hidden="true"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@section Scripts
+{
+    <script>
+        // تحديد اللغة الحالية
+        var currentLang = $('html').attr('lang') || 'ar';
+        var inventoryReportMessages = {
+            ar: {
+                printFailed: 'فشل في إنشاء التقرير',
+                serverError: 'حصل خطأ'
+            },
+            en: {
+                printFailed: 'Failed to generate report',
+                serverError: 'An error occurred'
+            }
+        };
+        function getInventoryReportMessage(key) {
+            return inventoryReportMessages[currentLang] ? inventoryReportMessages[currentLang][key] : inventoryReportMessages['ar'][key];
+        }
+
+        $('#printBtn').on('click', function () {
+            let $btn = $(this);
+            let $spinner = $('#printSpinner');
+
+            let Category = $('#Category').val();
+            let StoreId = $('#StoreId').val();
+            let BranchId = $('#BranchId').val();
+            let langIndex = $('input[name="reportLang"]:checked').val() === 'ar' ? 0 : 1;
+
+            $btn.prop('disabled', true);
+            $spinner.removeClass('d-none');
+
+            $.ajax({
+                url: '/Reports/InventoryReport_Print',
+                type: 'GET',
+                data: {
+                    BranchId: BranchId,
+                    StoreId: StoreId,
+                    Category: Category,
+                    langIndex: langIndex
+                },
+                success: function (res) {
+                    if (res.url) {
+                        window.open(res.url, '_blank');
+                    } else {
+                        Swal.fire({
+                            text: getInventoryReportMessage('printFailed'),
+                            icon: "error",
+                            iconColor: "#2c5282",
+                            confirmButtonColor: "#2c5282",
+                            showConfirmButton: true,
+                        });
+                    }
+                },
+                error: function () {
+                    Swal.fire({
+                        text: getInventoryReportMessage('serverError'),
+                        icon: "error",
+                        iconColor: "#2c5282",
+                        confirmButtonColor: "#2c5282",
+                        showConfirmButton: true,
+                    });
+                },
+                complete: function () {
+                    $btn.prop('disabled', false);
+                    $spinner.addClass('d-none');
+                }
+            });
+
+        });
+
+        $('#BranchId').on('change', function () {
+
+            var branchId = $(this).val();
+            var $store = $('#StoreId');
+
+            $store.empty();
+
+            $store.append(
+                $('<option></option>')
+                    .val('')
+                    .text('@Messages.SelectStore')
+                    .prop('selected', true)
+                    .prop('disabled', true)
+                    .prop('hidden', true)
+            );
+
+            if (!branchId) {
+                $store.prop('disabled', true);
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("GetStoresByBranch", "Reports")',
+                type: 'GET',
+                data: {
+                    branchId: branchId
+                },
+                success: function (response) {
+
+                    $.each(response.stores, function (index, store) {
+                        $store.append(
+                            $('<option></option>')
+                                .val(store.Value)
+                                .text(store.Text)
+                        );
+                    });
+
+                    // لا تفعّل القائمة إذا لم توجد مخازن
+                    $store.prop('disabled', response.stores.length === 0);
+                },
+                error: function () {
+                    $store.prop('disabled', true);
+
+                    Swal.fire({
+                        text: getInventoryReportMessage('serverError'),
+                        icon: 'error',
+                        confirmButtonColor: '#2c5282'
+                    });
+                }
+            });
+        });
+
+        // تحميل مخازن أول فرع تلقائيًا
+        $('#BranchId').trigger('change');
+
+     </script>
+}
+</body>
+</html>

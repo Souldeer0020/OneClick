@@ -1,0 +1,25 @@
+﻿@model OneClickBusiness.VM.StockTransfersVM
+
+<td>
+    <div class="d-flex flex-nowrap justify-content-center gap-1">
+        <a href="@Url.Action("Details", "StoreTransfers")?transferId=@Model.Id"
+           class="btn btn-info btn-sm text-white"
+           title="عرض التفاصيل">
+            <i class="fa-regular fa-eye"></i>
+        </a>
+
+        <a href="javascript:void(0);"
+           onclick="edit('@Model.Id');"
+           class="btn btn-secondary btn-sm"
+           title="تعديل">
+            <i class="fa fa-edit"></i>
+        </a>
+
+        <a href="javascript:void(0);"
+           onclick="deleteTransfer('@Model.Id')"
+           class="btn btn-danger btn-sm"
+           title="حذف">
+            <i class="fa fa-trash"></i>
+        </a>
+    </div>
+</td>

@@ -1,0 +1,1254 @@
+@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.ClientVM>
+@using OneClickBusiness.Resources;
+@{
+    ViewBag.Title = Messages.Clients;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["Search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+    var currentAddedFrom = Request["AddedFrom"] ?? "";
+    var currentAddedTo = Request["AddedTo"] ?? "";
+    var currentLastBillFrom = Request["LastBillFrom"] ?? "";
+    var currentLastBillTo = Request["LastBillTo"] ?? "";
+    var currentOrderTypeId = Request["OrderTypeId"] ?? "";
+}
+@{ var width = 800; }
+
+<style>
+    .btn-secondary {
+        color: #fff;
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+        .btn-secondary:hover {
+            color: #fff;
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+    .head {
+        margin-bottom: 0px;
+    }
+
+    html[lang="en"] #billsModal {
+        direction: ltr;
+    }
+
+    .bills-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(15, 23, 42, 0.7);
+        backdrop-filter: blur(4px);
+        z-index: 100002;
+        display: flex;
+        align-items: center !important;
+        justify-content: center !important;
+        direction: rtl;
+        padding: 20px;
+        box-sizing: border-box;
+        font-family: Calibri, sans-serif;
+    }
+
+    .bills-modal-card {
+        background: #ffffff;
+        border-radius: 5px;
+        width: 166%;
+        max-width: 166%;
+        height: 97vh;
+        max-height: 97vh;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        margin: auto;
+    }
+
+    .bills-modal-header {
+        background: #3763b7;
+        color: #ffffff;
+        padding: 7px 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+        .bills-modal-header h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: bold;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+    .close-btn {
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: #94a3b8;
+        cursor: pointer;
+        line-height: 1;
+        transition: color 0.2s ease;
+    }
+
+        .close-btn:hover {
+            color: #ffffff;
+        }
+
+    .client-info-bar {
+        background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 2px 10px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px 24px;
+        flex-shrink: 0;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: #475569;
+    }
+
+        .info-item i {
+            color: #3b82f6;
+            font-size: 15px;
+        }
+
+        .info-item strong {
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .info-item span {
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+    .bills-modal-body {
+        padding: 4px 4px;
+        overflow-y: auto;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        background: #ffffff;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+    }
+
+    .bills-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 13px;
+        text-align: center;
+    }
+
+        .bills-table thead th {
+            position: sticky;
+            top: 0;
+            background: #3763b7;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 5px 10px;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .bills-table tbody td {
+            padding: 2px 0px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        .bills-table tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+    .empty-state {
+        padding: 48px 16px !important;
+        color: #64748b;
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .btn-toggle-details {
+        background: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        width: 25px;
+        height: 25px;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .sub-details-row {
+        background-color: #f8fafc;
+    }
+
+    .sub-details-container {
+        border-radius: 5px;
+        margin: 0px;
+        background: #ffffff;
+    }
+
+    .container-fluid label {
+        text-align: start;
+    }
+
+    @@media (max-width: 568px) {
+        .filter-section {
+            gap: 10px !important;
+        }
+
+        .select-order-types {
+            margin: 0 35px;
+            width: 89% !important;
+        }
+    }
+
+    @@media (min-width: 768px) and (max-width: 1024px) {
+
+        .filter-section {
+            gap: 5px !important;
+        }
+
+        .flex-md-wrap {
+            flex-wrap: nowrap !important;
+        }
+    }
+
+</style>
+
+<div id="billsModal" class="bills-modal-overlay" style="display: none;">
+    <div class="bills-modal-card">
+
+        <div class="bills-modal-header">
+            <h3><i class="fas fa-history"></i> @Messages.ClientPreviousOrders</h3>
+            <button type="button" id="closeBillsModalBtn" class="close-btn" onclick="$('#billsModal').fadeOut(200);">&times;</button>
+        </div>
+
+        <div id="clientDetailsSection" class="client-info-bar">
+            <div class="info-item">
+                <i class="fas fa-hashtag"></i>
+                <strong>@Messages.ClientNumber:</strong>
+                <span id="headerClientNo">---</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-user"></i>
+                <strong>@Messages.Name:</strong>
+                <span id="infoClientName">---</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-calendar-alt"></i>
+                <strong>@Messages.RegistrationDate:</strong>
+                <span id="infoAddDate">---</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <strong>@Messages.Address:</strong>
+                <span id="infoAddress">---</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-wallet"></i>
+                <strong>@Messages.OpeningBalance:</strong>
+                <span id="infoOpenBalance">---</span>
+            </div>
+        </div>
+
+        <!-- الجدول -->
+        <div class="bills-modal-body">
+            <div class="table-wrapper">
+                <table id="billsTable" class="bills-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">@Messages.DetailsLabel</th>
+                            <th>@Messages.InvoiceNumber</th>
+                            <th>@Messages.Date</th>
+                            <th>@Messages.Time</th>
+                            <th>@Messages.InvoiceType</th>
+                            <th>@Messages.Total</th>
+                            <th>@Messages.Discount</th>
+                            <th>@Messages.AfterDiscount</th>
+                            <th>@Messages.Service</th>
+                            <th>@Messages.Tax</th>
+                            <th>@Messages.Net</th>
+                            <th>@Messages.Paid</th>
+                            <th>@Messages.Remaining</th>
+                            <th>@Messages.Cashier</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billsTableBody">
+                        <tr>
+                            <td colspan="14" class="empty-state">
+                                <i class="fas fa-inbox" style="font-size: 28px; margin-bottom: 8px; display: block; color: #94a3b8;"></i>
+                                @Messages.NoData
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal fade Calibiri" id="unitModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle" style="color:black;"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer" style="justify-content: center;">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="submit" form="unitForm"
+                        class="btn btn-primary"
+                        style="background-color: #3763b7; border-color: #3763b7; color: white;"
+                        onmouseover="this.style.backgroundColor='#4a7bd9'; this.style.borderColor='#4a7bd9';"
+                        onmouseout="this.style.backgroundColor='#3763b7'; this.style.borderColor='#3763b7';">
+                    @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "Clients", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="PaddingFprmate">
+                <div class="head d-flex justify-content-between" style="margin-bottom: -11px;">
+                    <h4 class="Calibiri title-print">@Messages.Clients</h4>
+                    <p class="no-print">
+                        <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-add-new" onclick="addNew()"><i class="fa fa-plus"></i></a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                        <a class="btn btn-print" href="/Reports/ClientReport_View" target="_blank"><i class="fa-solid fa-print"></i></a>
+                    </p>
+                </div>
+
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                    <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                    <div class="container-fluid pt-0" id="pnlSearch" style="display:none;">
+                        <div class="row Calibiri">
+                            <div class="col-12 p-0">
+                                <div class="filter-section d-flex flex-column flex-md-row flex-md-wrap align-items-stretch gap-4 rounded-3 shadow-sm p-2" style="background-color: #e9ecef;">
+
+                                    <div class="d-flex flex-column gap-2 border-start" style="min-width: 200px;">
+                                        <label class="fw-bold mb-1" style="font-size: 0.9rem; color: #6c757d">
+                                            <i class="fa fa-calendar-alt me-1" style="color: #6c757d;"></i> @Messages.AddedDate
+                                        </label>
+                                        <div class="d-flex flex-column gap-2">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span style="min-width: 30px; color: #6c757d; font-weight: bold; justify-content: left; display: flex;">@Messages.From</span>
+                                                <input type="date"
+                                                       class="form-control form-control-sm text-center input-box"
+                                                       name="AddedFrom"
+                                                       id="addedFromInput"
+                                                       value="@currentAddedFrom"
+                                                       style="width:300px;" />
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span style="min-width: 30px; color: #6c757d; font-weight: bold; justify-content: left; display: flex;">@Messages.To</span>
+                                                <input type="date"
+                                                       class="form-control form-control-sm text-center input-box"
+                                                       name="AddedTo"
+                                                       id="addedToInput"
+                                                       value="@currentAddedTo"
+                                                       style="width:300px;" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex flex-column gap-2 border-start" style="min-width: 200px;">
+                                        <label class="fw-bold mb-1" style="font-size: 0.9rem; color: #6c757d">
+                                            <i class="fa fa-receipt me-1" style="color: #6c757d;"></i> @Messages.LastBillDate
+                                        </label>
+                                        <div class="d-flex flex-column gap-2">
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span style="min-width: 30px; color: #6c757d; font-weight: bold; justify-content: left; display: flex;">@Messages.From</span>
+                                                <input type="date"
+                                                       class="form-control form-control-sm text-center input-box"
+                                                       name="LastBillFrom"
+                                                       id="lastBillFromInput"
+                                                       value="@currentLastBillFrom"
+                                                       style="width:300px;" />
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span style="min-width: 30px; color: #6c757d; font-weight: bold; justify-content: left; display: flex;">@Messages.To</span>
+                                                <input type="date"
+                                                       class="form-control form-control-sm text-center input-box"
+                                                       name="LastBillTo"
+                                                       id="lastBillToInput"
+                                                       value="@currentLastBillTo"
+                                                       style="width:300px;" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex flex-column gap-2 border-start">
+                                        <div class="d-flex flex-column" style="gap: 8px;">
+                                            <label for="OrderTypeId" class="fw-bold mb-1" style="font-size: 0.9rem; color: #6c757d">
+                                                <i class="fa fa-tag me-1" style="color: #6c757d;"></i> @Messages.OrderType
+                                            </label>
+                                            <select id="OrderTypeId" name="OrderTypeId"
+                                                    class="select-order-types form-control text-center form-control-sm input-box"
+                                                    style="width: 300px; background-color: white">
+                                                <option value="">@Messages.All</option>
+                                                <option value="2" @(currentOrderTypeId == "2" ? "selected" : "")>@Messages.Hall</option>
+                                                <option value="1" @(currentOrderTypeId == "1" ? "selected" : "")>@Messages.Delivery</option>
+                                                <option value="0" @(currentOrderTypeId == "0" ? "selected" : "")>@Messages.Takeaway</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="Clients" style="white-space: nowrap;">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="No"
+                                        style="cursor: pointer; user-select: none; width:100px;">
+                                        @Messages.ClientNo
+                                        @if (string.Equals(currentSortCol, "No", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="Name"
+                                        style="cursor: pointer; user-select: none; width:150px;">
+                                        @Messages.ClientName
+                                        @if (string.Equals(currentSortCol, "Name", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="Phone"
+                                        style="cursor: pointer; user-select: none; width:150px;">
+                                        @Messages.Phone
+                                        @if (string.Equals(currentSortCol, "Phone", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th style="width:180px;">@Messages.Address</th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="AddDate"
+                                        style="cursor: pointer; user-select: none; width:100px;">
+                                        @Messages.AddedDate
+                                        @if (string.Equals(currentSortCol, "AddDate", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="LastBillDate"
+                                        style="cursor: pointer; user-select: none; width:100px;">
+                                        @Messages.LastBillDate
+                                        @if (string.Equals(currentSortCol, "LastBillDate", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th style="width:100px;">@Messages.LastBillType</th>
+                                    <th style="width:100px;">@Messages.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data)
+                                    {
+                                        <tr class="user-row">
+                                            <td>@item.No</td>
+                                            <td>@item.Name</td>
+                                            <td>@item.Phone</td>
+                                            <td>@item.Address</td>
+                                            <td>@item.AddDate.ToString("dd-MM-yyyy hh:mm tt")</td>
+                                            <td>
+                                                @(DateTime.TryParse(item.LastBillDate, out var date) ? date.ToString("dd-MM-yyyy") : "")
+                                            </td>
+                                            <td>@item.Type</td>
+                                            @Html.Partial("_ActionsColumn", item)
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="8">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                @Html.Partial("_PaginationView")
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var clientMessages = {
+        ar: {
+            addTitle: 'إضافة بيانات عميل',
+            editTitle: 'تعديل بيانات عميل',
+            deleteConfirm: 'هل أنت متأكد من حذف هذا العميل؟',
+            deleteSuccess: 'تم حذف العميل بنجاح',
+            deleteError: 'حدث خطأ أثناء الحذف',
+            saveSuccess: 'تم حفظ العميل بنجاح',
+            saveError: 'حدث خطأ أثناء الحفظ',
+            serverError: 'حدث خطأ في الاتصال',
+            loadError: 'خطأ في التحميل',
+            noPreviousInvoicesForCustomer: 'لا توجد فواتير سابقة لهذا العميل',
+            confirmDelete: 'نعم، احذف',
+            cancel: 'إلغاء',
+            ok: 'Ok',
+            noData: 'لا توجد بيانات'
+        },
+        en: {
+            addTitle: 'Add Client',
+            editTitle: 'Edit Client',
+            deleteConfirm: 'Are you sure you want to delete this client?',
+            deleteSuccess: 'Client deleted successfully',
+            deleteError: 'An error occurred while deleting',
+            saveSuccess: 'Client saved successfully',
+            saveError: 'An error occurred while saving',
+            serverError: 'Server connection error',
+            loadError: 'Loading error',
+            noPreviousInvoicesForCustomer: 'No previous invoices for this customer',
+            confirmDelete: 'Yes, delete',
+            cancel: 'Cancel',
+            ok: 'Ok',
+            noData: 'No data'
+        }
+    };
+
+    function getClientMessage(key) {
+        return clientMessages[currentLang][key] || clientMessages['ar'][key];
+    }
+
+    function showError(message) {
+        Swal.fire({
+            text: message || getClientMessage('serverError'),
+            icon: 'error',
+            iconColor: '#2c5282',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#2c5282'
+        });
+    }
+
+    function showWarning(message) {
+        Swal.fire({
+            text: message || getClientMessage("serverError"),
+            icon: "warning",
+            iconColor: "#2c5282",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#2c5282",
+        });
+    }
+
+    function showConfirmDelete(message, onConfirm) {
+        Swal.fire({
+            text: message,
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: getClientMessage('confirmDelete'),
+            cancelButtonText: getClientMessage('cancel'),
+        }).then((result) => {
+            if (result.isConfirmed && onConfirm) {
+                onConfirm();
+            }
+        });
+    }
+
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+        $('#addedFromInput').val('');
+        $('#addedToInput').val('');
+        $('#lastBillFromInput').val('');
+        $('#lastBillToInput').val('');
+        $('#OrderTypeId').val('');
+        $('#pageIndex').val('1');
+
+        window.location.href = '@Url.Action("Index", "Clients")';
+    }
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        x.style.display = (x.style.display === "none") ? "block" : "none";
+    }
+
+    function emptyData(formSelector) {
+        const $form = $(formSelector);
+        $form[0].reset();
+        $form.find('input[type="hidden"]').val('');
+
+        if ($form.find('select').data('select2')) {
+            $form.find('select').val('').trigger('change');
+        }
+    }
+
+    function attachFormHandler() {
+        $('#unitForm').off('submit').on('submit', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const $form = $(this);
+            const token = $('input[name="__RequestVerificationToken"]').val();
+
+            if (typeof validateNonNegativeOnly === 'function' && !validateNonNegativeOnly($form)) {
+                return;
+            }
+
+            const formData = {
+                Id: $form.find('input[name="Id"]').val() || null,
+                Name: $form.find('input[name="ClientName"]').val(),
+                Phone: $form.find('input[name="ClientPhone"]').val(),
+                Address: $form.find('input[name="Address"]').val(),
+                Notes: $form.find('textarea[name="Notes"]').val(),
+                OpenBalance: parseFloat($form.find('input[name="OpenBalance"]').val()) || 0,
+                BranchId: 1,
+                Phones: (function () {
+                    try {
+                        const phonesJson = $('#additionalPhones').val();
+                        const phoneNumbers = phonesJson ? JSON.parse(phonesJson) : [];
+                        return phoneNumbers.map(phone => ({
+                            Id: null,
+                            PhoneNo: phone
+                        }));
+                    } catch (e) {
+                        return [];
+                    }
+                })(),
+                Addresses: (function () {
+                    try {
+                        const addressesJson = $('#additionalAddresses').val();
+                        const addressList = addressesJson ? JSON.parse(addressesJson) : [];
+                        return addressList.map(address => ({
+                            Id: null,
+                            Address: address
+                        }));
+                    } catch (e) {
+                        return [];
+                    }
+                })()
+            };
+
+            const isEdit = formData.Id && formData.Id !== '0' && formData.Id !== '00000000-0000-0000-0000-000000000000';
+
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: '@Url.Action("SaveUnit", "Clients")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(formData),
+                headers: {
+                    'RequestVerificationToken': token
+                }
+            })
+            .done(function (response) {
+                loadingSwal.close();
+
+                if (response.success) {
+                    showToast(response.message || getClientMessage('saveSuccess'), "success");
+                    window.paginationSearch(1);
+
+                    if (isEdit) {
+                        $('#unitModal').modal('hide');
+                    } else {
+                        emptyData('#unitForm');
+                    }
+                } else {
+                    showWarning(response.message || getClientMessage('saveError'));
+                }
+            })
+            .fail(function (xhr) {
+                loadingSwal.close();
+                showError(xhr.responseJSON?.message || getClientMessage('serverError'));
+            });
+        });
+    }
+
+    function showLoadingSwal() {
+        return Swal.fire({
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: function () {
+                Swal.showLoading();
+            }
+        });
+    }
+
+    function addNew() {
+        $('#modalTitle').text(getClientMessage('addTitle'));
+        const loadingSwal = showLoadingSwal();
+
+        $.get('@Url.Action("UnitForm", "Clients")')
+            .done(function (data) {
+                loadingSwal.close();
+                $('#modalBody').html(data);
+                $('#unitModal').modal('show');
+                attachFormHandler();
+            })
+            .fail(function () {
+                loadingSwal.close();
+                showError(getClientMessage('loadError'));
+            });
+    }
+
+    function editUnit(id) {
+        $('#modalTitle').text(getClientMessage('editTitle'));
+        const loadingSwal = showLoadingSwal();
+
+        $.get('@Url.Action("UnitForm", "Clients")?id=' + id)
+            .done(function (data) {
+                loadingSwal.close();
+                $('#modalBody').html(data);
+                $('#unitModal').modal('show');
+                attachFormHandler();
+            })
+            .fail(function () {
+                loadingSwal.close();
+                showError(getClientMessage('loadError'));
+            });
+    }
+
+    function deleteUnit(id) {
+        showConfirmDelete(getClientMessage('deleteConfirm'), function () {
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: '@Url.Action("Delete", "Clients")',
+                type: 'POST',
+                data: { id: id },
+                dataType: 'json'
+            })
+            .done(function (response) {
+                loadingSwal.close();
+
+                if (response.success) {
+                    showToast(response.message || getClientMessage('deleteSuccess'), "success");
+                    window.paginationSearch(1);
+                } else {
+                    showWarning(response.message || getClientMessage('deleteError'));
+                }
+            })
+            .fail(function (xhr) {
+                loadingSwal.close();
+                showError(xhr.responseJSON?.message || getClientMessage('serverError'));
+            });
+        });
+    }
+
+    window.renderClientsRows = function (data) {
+        let html = '';
+
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                // معالجة آمنة لتاريخ الإضافة لتفادي Invalid Date
+                let formattedAddDate = '';
+                if (item.AddDate) {
+                    let dateObj = new Date(item.AddDate);
+                    if (!isNaN(dateObj.getTime())) {
+                        formattedAddDate = dateObj.toLocaleString(currentLang === 'ar' ? 'ar-EG' : 'en-GB', {
+                            year: 'numeric',
+                            month: '2-digit',
+                            day: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: true
+                        });
+                    } else {
+                        formattedAddDate = item.AddDate;
+                    }
+                }
+
+                let formattedLastBill = item.LastBillDate || '';
+                if (formattedLastBill && formattedLastBill.indexOf('-') > -1) {
+                    const parts = formattedLastBill.split('-');
+                    if (parts.length === 3 && parts[0].length === 4) {
+                        formattedLastBill = `${parts[2]}-${parts[1]}-${parts[0]}`;
+                    }
+                }
+
+                const clientId = item.Id || item.id || '';
+
+                html += `
+                    <tr class="user-row">
+                        <td>${item.No ?? ''}</td>
+                        <td>${item.Name ?? ''}</td>
+                        <td>${item.Phone ?? ''}</td>
+                        <td>${item.Address ?? ''}</td>
+                        <td>${formattedAddDate}</td>
+                        <td>${formattedLastBill}</td>
+                        <td>${item.Type ?? ''}</td>
+                        <td scope="col">
+                            <a href="javascript:void(0);" onclick="editUnit('${clientId}');"
+                               class="btn btn-secondary btn-sm" title="${getClientMessage('editTitle')}">
+                                <i class="fa fa-edit"></i>
+                            </a>
+
+                            <a href="javascript:void(0);"
+                               onclick="deleteUnit('${clientId}')"
+                               class="btn btn-danger btn-sm" title="${getClientMessage('deleteConfirm')}">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                            <a href="javascript:void(0);" onclick="showClientBills('${clientId}');" style="background: #2564d6; border: none;"
+                               class="btn btn-info btn-sm me-1 text-white" title="فواتير العميل">
+                                <i class="fas fa-history text-white"></i>
+                            </a>
+                        </td>
+                    </tr>`;
+            });
+        } else {
+            html = `
+                <tr>
+                    <td colspan="8">${getClientMessage('noData')}</td>
+                </tr>`;
+        }
+
+        return html;
+    };
+
+    window.updateTable = function (data) {
+        const $table = $('table[data-table-type="Clients"]');
+        const tbody = $table.find('tbody');
+        tbody.html(window.renderClientsRows(data));
+    };
+
+    var clientsDebounceTimer = null;
+    var clientsAjaxReq = null;
+    window.paginationSearch = function (page, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        clearTimeout(clientsDebounceTimer);
+        clientsDebounceTimer = setTimeout(function () {
+            const pageNum = page || $('#pageIndex').val() || 1;
+            const $search = $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+            const searchVal = $search.length ? ($search.val() || '') : '';
+            $('#pageIndex').val(pageNum);
+
+            const addedFromVal = $('#addedFromInput').val() || '';
+            const addedToVal = $('#addedToInput').val() || '';
+            const lastBillFromVal = $('#lastBillFromInput').val() || '';
+            const lastBillToVal = $('#lastBillToInput').val() || '';
+            const orderTypeIdVal = $('#OrderTypeId').val() || '';
+            const sortColumnVal = $('#sortColumn').val() || '';
+            const sortDirVal = $('#sortDir').val() || 'true';
+
+            const requestParams = {
+                pageIndex: pageNum,
+                search: searchVal,
+                AddedFrom: addedFromVal,
+                AddedTo: addedToVal,
+                LastBillFrom: lastBillFromVal,
+                LastBillTo: lastBillToVal,
+                OrderTypeId: orderTypeIdVal,
+                "sortingDto.ColumnName": sortColumnVal,
+                "sortingDto.Dir": sortDirVal
+            };
+
+            if (clientsAjaxReq && clientsAjaxReq.readyState !== 4) {
+                clientsAjaxReq.abort();
+            }
+
+            clientsAjaxReq = $.ajax({
+                url: '@Url.Action("Index", "Clients")',
+                type: 'GET',
+                data: requestParams,
+                beforeSend: function () {
+                    $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+                },
+                success: function (response) {
+                    const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+
+                    if (Array.isArray(items)) {
+                        window.updateTable(items);
+                    }
+
+                    const totalPages = response.totalPages || response.TotalPages || 1;
+                    const currentPage = response.page || response.Page || pageNum;
+
+                    if (typeof renderPaginationLikeRazor === 'function') {
+                        renderPaginationLikeRazor(currentPage, totalPages);
+                    }
+
+                    const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                    $('.count-rows-value b').text(totalCount);
+
+                    const queryParams = new URLSearchParams();
+                    if (pageNum && pageNum !== 1) queryParams.set("pageIndex", pageNum);
+                    if (searchVal) queryParams.set("search", searchVal);
+                    if (addedFromVal) queryParams.set("AddedFrom", addedFromVal);
+                    if (addedToVal) queryParams.set("AddedTo", addedToVal);
+                    if (lastBillFromVal) queryParams.set("LastBillFrom", lastBillFromVal);
+                    if (lastBillToVal) queryParams.set("LastBillTo", lastBillToVal);
+                    if (orderTypeIdVal) queryParams.set("OrderTypeId", orderTypeIdVal);
+                    if (sortColumnVal) {
+                        queryParams.set("sortingDto.ColumnName", sortColumnVal);
+                        queryParams.set("sortingDto.Dir", sortDirVal);
+                    }
+
+                    const queryString = queryParams.toString();
+                    const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+                    window.history.pushState({ path: newUrl }, '', newUrl);
+                },
+                error: function (xhr, status) {
+                    if (status === 'abort') return;
+                    showError(getClientMessage('serverError'));
+                },
+                complete: function () {
+                    $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+                }
+            });
+        }, 60);
+    };
+
+    $(document).ready(function () {
+
+        var urlParams = new URLSearchParams(window.location.search);
+
+        var addedFrom = urlParams.get('AddedFrom') || '';
+        var searchVal = urlParams.get('search') || '';
+
+        const $search = $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+
+        if ($search.length) {
+            $search.val(searchVal);
+        }
+        var addedTo = urlParams.get('AddedTo') || '';
+        var lastBillFrom = urlParams.get('LastBillFrom') || '';
+        var lastBillTo = urlParams.get('LastBillTo') || '';
+        var orderTypeId = urlParams.get('OrderTypeId') || '';
+
+        $('#addedFromInput').val(addedFrom);
+        $('#addedToInput').val(addedTo);
+        $('#lastBillFromInput').val(lastBillFrom);
+        $('#lastBillToInput').val(lastBillTo);
+        $('#OrderTypeId').val(orderTypeId);
+
+        var hasFilters =
+            addedFrom !== '' ||
+            addedTo !== '' ||
+            lastBillFrom !== '' ||
+            lastBillTo !== '' ||
+            orderTypeId !== '';
+
+        $('#pnlSearch').toggle(hasFilters);
+
+        $(document).on('shown.bs.modal', '#unitModal', function () {
+            setTimeout(attachFormHandler, 100);
+        });
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+
+    function formatNumber(val) {
+        if (val === null || val === undefined || isNaN(val)) return '0.00';
+        return parseFloat(val).toFixed(2);
+    }
+
+    function displayClientInfo(clientInfo) {
+        $('#headerClientNo').text(clientInfo.ClientNo || '---');
+        $('#infoClientName').text(clientInfo.ClientName || '---');
+        $('#infoAddDate').text(clientInfo.AddDate || '---');
+        $('#infoAddress').text(clientInfo.CustomerAddress || '---');
+        $('#infoOpenBalance').text(formatNumber(clientInfo.OpenBalance));
+    }
+
+    function displayBillsTable(bills) {
+        let html = '';
+
+        bills.forEach(function (bill) {
+            let typeColor = '#718096';
+            let typeText = bill.billType || bill.type || '---';
+
+            if (typeText === 'مرتجع بيع') {
+                typeColor = '#e53e3e';
+            } else if (typeText === 'فاتورة بيع' || typeText === 'دليفري' || typeText === 'صاله') {
+                typeColor = '#48bb78';
+            }
+
+            const billId = bill.Id || bill.id || '';
+
+            html += `
+            <tr data-type="${bill.type || 'all'}" style="border-bottom: 1px solid #e2e8f0;">
+                <td>
+                    <button type="button" class="btn-toggle-details" onclick="toggleBillDetails('${billId}', this)" title="عرض التفاصيل">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </td>
+                <td style=" font-weight: bold;">${bill.bill_no || '---'}</td>
+                <td>${bill.DateString || '---'}</td>
+                <td>${bill.bill_time || '---'}</td>
+                <td>
+                    <span style="background: ${typeColor}; color: white; padding: 4px 10px; border-radius: 5px; font-size: 11px;">${typeText}</span>
+                </td>
+                <td>${formatNumber(bill.Total)}</td>
+                <td>${formatNumber(bill.DiscountValue)}</td>
+                <td>${formatNumber(bill.TotalAfterDiscount)}</td>
+                <td>${formatNumber(bill.Service)}</td>
+                <td>${formatNumber(bill.VatValue)}</td>
+                <td>${formatNumber(bill.FinalValue)}</td>
+                <td>${formatNumber(bill.Paid)}</td>
+                <td>${formatNumber(bill.Rest)}</td>
+                <td>${bill.CasherId || '---'}</td>
+            </tr>`;
+        });
+        $('#billsTableBody').html(html);
+    }
+
+    function toggleBillDetails(billId, btn) {
+        const $tr = $(btn).closest('tr');
+        const $icon = $(btn).find('i');
+
+        if ($tr.next().hasClass('sub-details-row')) {
+            $tr.next().find('.slide-wrapper').slideUp(250, function () {
+                $tr.next().remove();
+            });
+            $icon.removeClass('fa-minus').addClass('fa-plus');
+            $(btn).css('background', '#3b82f6');
+            return;
+        }
+
+        if (!billId) return;
+
+        const billNumber = $tr.find('td:nth-child(2)').text().trim() || '';
+
+        $icon.removeClass('fa-plus').addClass('fa-spinner fa-spin');
+        $(btn).css('background', '#64748b');
+
+        $.ajax({
+            url: '@Url.Action("GetDetailsBillSales", "Clients")',
+            type: 'GET',
+            data: { billId: billId },
+            success: function (response) {
+                $icon.removeClass('fa-spinner fa-spin').addClass('fa-minus');
+                $(btn).css('background', '#198754');
+
+                let itemsList = [];
+                if (response && response.success && response.data) {
+                    itemsList = response.data.Data || response.data.data || [];
+                } else if (response && (response.Data || response.data)) {
+                    itemsList = response.Data || response.data;
+                } else if (Array.isArray(response)) {
+                    itemsList = response;
+                }
+
+                let detailsHtml = `
+                <tr class="sub-details-row">
+                    <td colspan="14" style="padding: 0; background: #f8fafc; border-top: none; border-bottom: 2px solid #cbd5e1;">
+                        <div class="slide-wrapper" style="display: none; padding: 10px 15px 35px 15px;">
+                            <div class="sub-details-container" style="background: #ffffff; border-radius: 6px; overflow: hidden; border: 1px solid #cbd5e1; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
+
+                                <div style="background: #f1f5f9; padding: 10px 16px; font-weight: bold; font-size: 13px; color: #1e293b; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #cbd5e1;">
+                                    <i class="fas fa-boxes" style="color: #3763b7; font-size: 15px;"></i>
+                                    <span>أصناف الفاتورة رقم:</span>
+                                    <span style="color: #3763b7; font-weight: 700;">${billNumber}</span>
+                                </div>
+
+                                <div class="table-responsive m-0">
+                                    <table class="table table-hover table-sm text-center align-middle mb-0" style="background: white; font-size: 13px;">
+                                        <thead style="background: #3763b7; color: #ffffff;">
+                                            <tr>
+                                                <th style="padding: 10px 12px; color: #ffffff; font-weight: 600;">رقم الصنف</th>
+                                                <th style="padding: 10px 12px; color: #ffffff; font-weight: 600; text-align: right !important;">إسم الصنف</th>
+                                                <th style="padding: 10px 12px; color: #ffffff; font-weight: 600;">الوحدة</th>
+                                                <th style="padding: 10px 12px; color: #ffffff; font-weight: 600;">الكمية</th>
+                                                <th style="padding: 10px 12px; color: #ffffff; font-weight: 600;">سعر الوحدة</th>
+                                                <th style="padding: 10px 12px; color: #ffffff; font-weight: 600;">نسبة الخصم</th>
+                                                <th style="padding: 10px 12px; color: #ffffff; font-weight: 600;">قيمة الخصم</th>
+                                                <th style="padding: 10px 12px; color: #ffffff; font-weight: 600;">الإجمالي</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>`;
+
+                if (Array.isArray(itemsList) && itemsList.length > 0) {
+                    itemsList.forEach(detail => {
+                        detailsHtml += `
+                        <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <td style="font-weight: bold; font-size: 12px; color: #64748b;">${detail.No || detail.no || '---'}</td>
+                            <td style="font-weight: bold; font-size: 12px; color: #1e293b; text-align: right !important;">${detail.ProductName || detail.productName || '---'}</td>
+                            <td style="font-weight: bold; font-size: 12px; color: #475569;">${detail.UnitName || detail.unitName || '---'}</td>
+                            <td style="font-weight: bold; font-size: 12px; color: #0284c7;">${detail.Quantity || detail.quantity || 0}</td>
+                            <td style="font-weight: bold; font-size: 12px; color: #334155;">${formatNumber(detail.UnitPrice || detail.unitPrice)}</td>
+                            <td style="font-weight: bold; font-size: 12px; color: #334155;">${formatNumber(detail.DiscountPercent || detail.discountPercent)}</td>
+                            <td style="font-weight: bold; font-size: 12px; color: #e53e3e;">${formatNumber(detail.DiscountValue || detail.discountValue)}</td>
+                            <td style="font-weight: bold; font-size: 12px; color: #16a34a;">${formatNumber(detail.TotalPrice || detail.totalPrice)}</td>
+                        </tr>`;
+                    });
+                } else {
+                    detailsHtml += `<tr><td colspan="8" class="text-muted py-4" style="font-size: 14px;"><i class="fas fa-info-circle me-1 text-secondary"></i> لا توجد أصناف لهذه الفاتورة</td></tr>`;
+                }
+
+                detailsHtml += `
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>`;
+
+                $tr.after(detailsHtml);
+                $tr.next().find('.slide-wrapper').slideDown(300);
+            },
+            error: function () {
+                $icon.removeClass('fa-spinner fa-spin').addClass('fa-plus');
+                $(btn).css('background', '#3b82f6');
+                showError('حدث خطأ أثناء جلب تفاصيل الفاتورة');
+            }
+        });
+    }
+
+    function showClientBills(clientId) {
+        if (!clientId) {
+            Swal.fire({ text: 'لا يوجد عميل محدد', icon: 'warning', iconColor: '#2c5282', showConfirmButton: false, timer: 1500 });
+            return;
+        }
+
+        $('#billsModal').fadeIn(300);
+
+        $('#billsTableBody').html(`<tr><td colspan="14" class="empty-state"><i class="fas fa-spinner fa-spin fa-2x" style="font-size: 24px; margin-bottom: 8px;"></i><br>جاري تحميل الفواتير...</td></tr>`);
+
+        $.ajax({
+            url: '@Url.Action("GetBillsByClientId", "Clients")',
+            type: 'GET',
+            data: { clientId: clientId },
+            success: function (response) {
+                if (response.success) {
+                    displayClientInfo(response.clientInfo);
+                    if (response.bills && response.bills.length > 0) {
+                        displayBillsTable(response.bills);
+                    } else {
+                        $('#billsTableBody').html(`<tr><td colspan="14" class="empty-state"><i class="fas fa-folder-open fa-2x" style="font-size: 24px; margin-bottom: 8px; display: block; color: #94a3b8;"></i>${getClientMessage('noPreviousInvoicesForCustomer')}</td></tr>`);
+                    }
+                } else {
+                    $('#billsTableBody').html(`<tr><td colspan="14" class="empty-state" style="color: #e53e3e;"><i class="fas fa-exclamation-triangle fa-2x" style="font-size: 24px; margin-bottom: 8px; display: block;"></i>${response.message || 'حدث خطأ'}</td></tr>`);
+                }
+            },
+            error: function () {
+                $('#billsTableBody').html(`<tr><td colspan="14" class="empty-state" style="color: #e53e3e;"><i class="fas fa-exclamation-triangle fa-2x" style="font-size: 24px; margin-bottom: 8px; display: block;"></i>خطأ في الاتصال بالخادم أثناء جلب الطلبات</td></tr>`);
+            }
+        });
+    }
+</script>

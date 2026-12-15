@@ -1,0 +1,352 @@
+﻿@using OneClickBusiness.Resources;
+@model List<OneClickBusiness.DTOS.SafeSettlementRowDTO>
+<style>
+    .btn-outline-custom {
+        color: #3763b7;
+        border-color: rgba(0,0,0,.2);
+        background-color: white;
+        transition: all 0.2s ease-in-out;
+        padding: 5px;
+    }
+        .btn-outline-custom:hover:not([disabled]) {
+            background-color: #3763b7;
+            color: white;
+        }
+
+    .btn-fill-custom {
+        background-color: #3763b7;
+        color: white;
+        transition: all 0.2s ease-in-out;
+        padding: 5px;
+    }
+        .btn-fill-custom:hover:not([disabled]) {
+            background-color: #24468a;
+            color: white;
+        }
+
+    #btnAddAllSafes[disabled],
+    #btnAddCurrentSafe[disabled] {
+        cursor: not-allowed !important;
+        pointer-events: auto !important;
+        opacity: 0.65;
+        box-shadow: none !important;
+        padding: 5px;
+    }
+
+        #btnAddAllSafes[disabled]:hover {
+            background-color: #3763b7 !important;
+            color: white !important;
+        }
+
+        #btnAddCurrentSafe[disabled]:hover {
+            background-color: white !important;
+            color: #3763b7 !important;
+            border-color: #3763b7 !important;
+        }
+    @@media (max-width: 568px) {
+    .row {
+        gap:5px;
+    }
+    }
+</style>
+<form id="safeSettlementForm">
+    <input type="hidden" name="Id" value="" />
+
+    <div class="mb-1">
+        <label class="form-label" style="color:black;">@Messages.SettlementDate</label>
+        <input type="datetime-local"
+               style="border-color: #86b7fe; text-align: center;"
+               class="form-control"
+               name="trxDate"
+               value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")"
+               required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black; ">@Messages.SafeName</label>
+        <select id="safesDropdown" name="SafeId" class="fil-input form-select text-center form-select-sm Calibiri w-100 h-100">
+            <option value="" disabled hidden @(ViewBag.SafeId == null ? "selected" : "")>@Messages.SelectSafe</option>
+            @foreach (var item in (ViewBag.Safes as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+            {
+                <option value="@item.Value" @(item.Value == ViewBag.SafeId?.ToString() ? "selected" : "")>@item.Text</option>
+            }
+        </select>
+    </div>
+
+    <div class="row mb-1">
+        <div class="col-md-6">
+            <button type="button"
+                    id="btnAddAllSafes"
+                    class="btn btn-sm w-100 shadow-sm btn-fill-custom"
+                    onclick="addAllSafes()">
+                <i class="fas fa-plus-circle me-1"></i>
+                @Messages.AddAllSafes
+            </button>
+        </div>
+        <div class="col-md-6">
+            <button type="button"
+                    id="btnAddCurrentSafe"
+                    class="btn btn-sm w-100 shadow-sm border-2 btn-outline-custom"
+                    onclick="addCurrentSafe()"
+                    disabled>
+                <i class="fas fa-plus me-1"></i>
+                @Messages.AddSafe
+            </button>
+        </div>
+    </div>
+
+</form>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var safeSettlementMessages = {
+        ar: {
+            selectSafeFirst: 'برجاء اختيار الخزينة أولاً',
+            safeAlreadyExists: 'الخزينة موجودة بالفعل',
+            safeDataNotFound: 'تعذر العثور على بيانات الخزينة',
+            noDataToSave: 'لا توجد بيانات للحفظ',
+            saveSuccess: 'تم الحفظ بنجاح',
+            saveFailed: 'فشل الحفظ',
+            saveError: 'حدث خطأ أثناء الحفظ',
+            ok: 'Ok'
+        },
+        en: {
+            selectSafeFirst: 'Please select a safe first',
+            safeAlreadyExists: 'Safe already exists',
+            safeDataNotFound: 'Safe data not found',
+            noDataToSave: 'No data to save',
+            saveSuccess: 'Saved successfully',
+            saveFailed: 'Save failed',
+            saveError: 'An error occurred while saving',
+            ok: 'Ok'
+        }
+    };
+
+    function getSafeSettlementMessage(key) {
+        return safeSettlementMessages[currentLang][key] || safeSettlementMessages['ar'][key];
+    }
+
+    const safesData = @Html.Raw(Json.Encode(Model));
+</script>
+<script>
+    $(document).off('input change', '.real-balance-input').on('input change', '.real-balance-input', function () {
+        const $input = $(this);
+        const $row = $input.closest('tr');
+
+        if ($input.val() === '') {
+            $row.find('.decrease-cell').text(0);
+            $row.find('.increase-cell').text(0);
+            return; 
+        }
+
+        const currentBalance = parseFloat($input.data('balance')) || 0;
+        const realBalance = parseFloat($input.val()) || 0;
+
+        if (realBalance < currentBalance) {
+            $row.find('.decrease-cell').text(currentBalance - realBalance);
+            $row.find('.increase-cell').text(0);
+        } else if (realBalance > currentBalance) {
+            $row.find('.increase-cell').text(realBalance - currentBalance);
+            $row.find('.decrease-cell').text(0);
+        } else {
+            $row.find('.decrease-cell').text(0);
+            $row.find('.increase-cell').text(0);
+        }
+    });
+
+    function addAllSafes() {
+        const $mainTableBody = $('#safeSettlementTable tbody');
+
+        if ($mainTableBody.length === 0 || !Array.isArray(safesData)) {
+            return;
+        }
+
+        $mainTableBody.find('tr').has('td[colspan="6"]').remove();
+
+        safesData.forEach(function (safe) {
+            const safeId = safe.SafeId;
+            const safeName = safe.SafeName;
+            const balance = parseFloat(safe.Balance) || 0;
+            const realBalance = parseFloat(safe.RealBalance ?? 0);
+
+            const exists = $mainTableBody.find(`tr.user-row input.real-balance-input[data-safeid="${safeId}"]`).length > 0;
+
+            if (exists) {
+                return;
+            }
+
+            const rowCount = $mainTableBody.find('tr.user-row').length + 1;
+
+            let decrease = 0;
+            let increase = 0;
+            if (realBalance < balance) {
+                decrease = (balance - realBalance).toFixed(2);
+            } else if (realBalance > balance) {
+                increase = (realBalance - balance).toFixed(2);
+            }
+
+            const newRow = `
+                <tr class="user-row">
+                    <th scope="row" style="min-width:50px;">${rowCount}</th>
+                    <td style="min-width:160px;" class="safe-name">${escapeHtml(safeName)}</td>
+                    <td style="min-width:160px;">${balance}</td>
+                    <td style="min-width: 160px; padding: 0 !important;">
+                        <input type="number"
+                               class="form-control form-control-sm text-center real-balance-input"
+                               value="${realBalance}"
+                               data-id="${rowCount}"
+                               data-balance="${balance}"
+                               data-safeid="${safeId}"
+                               style="width: 85px; height: 28px; padding: 2px 4px; margin: 0 auto; font-size: 0.85rem; font-weight: 600; border-radius: 4px; border: 1px solid #ced4da;"
+                               min="0"
+                               step="any"
+                               required />
+                    </td>
+                    <td style="min-width:160px;" class="decrease-cell">${decrease}</td>
+                    <td style="min-width:160px;" class="increase-cell">${increase}</td>
+                </tr>
+            `;
+
+            $mainTableBody.append(newRow);
+        });
+
+        $('#safeSettlementModal').modal('hide');
+
+        if (typeof updateSummary === 'function') {
+            updateSummary();
+        }
+    }
+
+    function addCurrentSafe() {
+        const $dropdown = $('#safesDropdown');
+        const selectedSafeId = $dropdown.val();
+        const $mainTableBody = $('#safeSettlementTable tbody');
+
+        if (!selectedSafeId) {
+            Swal.fire({
+                target: document.getElementById('safeSettlementModal'),
+                text: getSafeSettlementMessage('selectSafeFirst'),
+                icon: 'warning',
+                confirmButtonText: getSafeSettlementMessage('ok'),
+                confirmButtonColor: '#3763b7'
+            });
+            return;
+        }
+
+        if ($mainTableBody.length === 0 || !Array.isArray(safesData)) {
+            return;
+        }
+
+        const exists = $mainTableBody.find(`tr.user-row input.real-balance-input[data-safeid="${selectedSafeId}"]`).length > 0;
+
+        if (exists) {
+            Swal.fire({
+                target: document.getElementById('safeSettlementModal'),
+                text: getSafeSettlementMessage('safeAlreadyExists'),
+                icon: 'info',
+                confirmButtonText: getSafeSettlementMessage('ok'),
+                confirmButtonColor: '#3763b7'
+            });
+            return;
+        }
+
+        const safe = safesData.find(x => String(x.SafeId) === String(selectedSafeId));
+
+        if (!safe) {
+            Swal.fire({
+                target: document.getElementById('safeSettlementModal'),
+                text: getSafeSettlementMessage('safeDataNotFound'),
+                icon: 'error',
+                confirmButtonText: getSafeSettlementMessage('ok'),
+                confirmButtonColor: '#3763b7'
+            });
+            return;
+        }
+
+        $mainTableBody.find('tr').has('td[colspan="6"]').remove();
+
+        const rowCount = $mainTableBody.find('tr.user-row').length + 1;
+        const balance = parseFloat(safe.Balance) || 0;
+        const realBalance = parseFloat(safe.RealBalance ?? 0);
+
+        // حساب العجز والزيادة المبدئي للصف الجديد
+        let decrease = 0;
+        let increase = 0;
+        if (realBalance < balance) {
+            decrease = (balance - realBalance).toFixed(2);
+        } else if (realBalance > balance) {
+            increase = (realBalance - balance).toFixed(2);
+        }
+
+        const newRow = `
+            <tr class="user-row">
+                <th scope="row" style="min-width:50px;">${rowCount}</th>
+                <td style="min-width:160px;" class="safe-name">${escapeHtml(safe.SafeName)}</td>
+                <td style="min-width:160px;">${balance}</td>
+                <td style="min-width: 160px; padding: 0 !important;">
+                    <input type="number"
+                           class="form-control form-control-sm text-center real-balance-input"
+                           value="${realBalance}"
+                           data-id="${rowCount}"
+                           data-balance="${balance}"
+                           data-safeid="${safe.SafeId}"
+                           style="width: 85px; height: 28px; padding: 2px 4px; margin: 0 auto; font-size: 0.85rem; font-weight: 600; border-radius: 4px; border: 1px solid #ced4da;"
+                           min="0"
+                           step="any"
+                           required />
+                </td>
+                <td style="min-width:160px;" class="decrease-cell">${decrease}</td>
+                <td style="min-width:160px;" class="increase-cell">${increase}</td>
+            </tr>
+        `;
+
+        $mainTableBody.append(newRow);
+        $('#safeSettlementModal').modal('hide');
+
+        // تحديث جدول ملخص الأرصدة في الصفحة الرئيسية
+        if (typeof updateSummary === 'function') {
+            updateSummary();
+        }
+    }
+
+    function collectSafeSettlementRows() {
+        const rows = [];
+
+        $('#safeSettlementTable tbody tr.user-row').each(function () {
+            const $row = $(this);
+            const $input = $row.find('.real-balance-input');
+
+            const balance = parseFloat($input.data('balance')) || 0;
+            const realBalance = parseFloat($input.val()) || 0;
+            const decrease = parseFloat($row.find('.decrease-cell').text()) || 0;
+            const increase = parseFloat($row.find('.increase-cell').text()) || 0;
+
+            rows.push({
+                SafeId: $input.data('safeid'),
+                SafeName: $row.find('.safe-name').text().trim(),
+                Balance: balance,
+                RealBalance: realBalance,
+                Decrease: decrease,
+                Increase: increase
+            });
+        });
+
+        return rows;
+    }
+
+    $(document).ready(function () {
+        toggleSafeButtons();
+    });
+
+    // دالة مساعدة لتجنب XSS
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/[&<>]/g, function (m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+</script>

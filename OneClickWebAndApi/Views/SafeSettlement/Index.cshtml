@@ -1,0 +1,536 @@
+@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.SafeSettlementVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.TreasuryReconciliation;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{ var width = 800; }
+<style>
+    #btnSaveSettlement {
+        transition: all 0.3s ease;
+    }
+
+        #btnSaveSettlement:hover {
+            background-color: #2c4f92 !important;
+            color: white !important;
+        }
+   
+    .summary-card {
+        border-radius: 5px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.08);
+        width: 50%;
+    }
+
+    .bg-light-blue {
+        background-color: #f0f4f9 !important;
+    }
+
+    .custom-summary-table th {
+        font-weight: bold;
+        color: #1e3a8a;
+        padding: 5px 3px;
+        font-size: 13px;
+        border-bottom-width: 2px;
+    }
+
+    .custom-summary-table td {
+        vertical-align: middle;
+    }
+
+    .summary-badge {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        min-width: 60px;
+    }
+    .table {
+    margin-bottom: 0px !important;
+    }
+    @@media (max-width: 569px) {
+        .summaryTable {
+            max-width: 100% !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            margin-left: 10px;
+        }
+
+        .summaryTable .col-12 {
+            padding: 0 !important;
+            width: 100% !important;
+        }
+
+        .summary-card {
+            border-radius: 6px !important;
+            overflow: hidden !important;
+            width: 100% !important;
+        }
+
+        .summaryTable .card-body {
+            overflow: visible !important;
+            padding: 0 !important;
+        }
+
+        .summaryTable table {
+            display: table !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            table-layout: fixed !important;
+            overflow: visible !important;
+            margin-bottom: 0 !important;
+        }
+
+        .summaryTable table th {
+            white-space: normal !important;
+            word-break: normal !important;
+            overflow-wrap: break-word !important;
+            padding: 6px 2px !important;
+            font-size: 11px !important;
+            line-height: 1.2 !important;
+            vertical-align: middle !important;
+            width: 25% !important;
+        }
+
+        .summaryTable table td {
+            white-space: nowrap !important;
+            padding: 6px 2px !important;
+            width: 25% !important;
+            vertical-align: middle !important;
+        }
+
+        .summary-badge {
+            font-size: 12px !important;
+            padding: 2px 2px !important;
+            min-width: 0 !important;
+            display: block !important;
+            text-align: center !important;
+            direction: ltr !important;
+        }
+        
+    }
+</style>
+
+<div class="modal fade Calibiri" id="safeSettlementModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle" style="color:black;"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class="PaddingFprmate">
+                <div class="head d-flex justify-content-between" style="margin-bottom: -7px">
+                    <h4 class="Calibiri title-print">@Messages.TreasuryReconciliation</h4>
+                    <p class="no-print">
+                        <a href="@Url.Action("Index")" class="btn btn-add Calibiri">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-add-new" onclick="addNew()">
+                            <i class="fa fa-plus"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="page" type="text" hidden value="" />
+                    <div class="container-fluid pt-0" style="display:none;" id="pnlSearch">
+                        <div class="row filter-cont align-items-center mb-3 Calibiri">
+                        </div>
+                        <div class="row">
+                            <div style="display:flex; justify-content:center;">
+                                <button type="submit" formaction="@Url.Action("Index", "Menus")"
+                                        style="margin-left:10px; width:300px;"
+                                        class="btn btn-block btn-success Calibiri" id="btnOpen">
+                                    بحث
+                                </button>
+                            </div>
+                        </div>
+                        <br />
+                    </div>
+                    <div class="safeSettlementTable table-responsive">
+                        <table id="safeSettlementTable" class="table table-bordered Calibiri text-center align-middle table-layout">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col">@Messages.Serial</th>
+                                    <th scope="col">@Messages.SafeName</th>
+                                    <th scope="col">@Messages.CurrentBalance</th>
+                                    <th scope="col">@Messages.ActualBalance</th>
+                                    <th scope="col">@Messages.Decrease</th>
+                                    <th scope="col">@Messages.Increase</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null && Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data)
+                                    {
+                                        <tr class="user-row">
+                                            <th scope="row" style="min-width:50px;">@item.No</th>
+                                            <td style="min-width:160px;" class="safe-name">@item.SafeName</td>
+                                            <td style="min-width:160px;">@item.Balance</td>
+                                            <td style="min-width: 160px; padding: 0 !important;">
+                                                <input type="number"
+                                                       class="form-control form-control-sm text-center real-balance-input"
+                                                       value="@item.RealBalance"
+                                                       data-id="@item.No"
+                                                       data-balance="@item.Balance"
+                                                       data-safeid="@item.SafeId"
+                                                       style="width: 85px; height: 28px; padding: 2px 4px; margin: 0 auto; font-size: 0.85rem; font-weight: 600; border-radius: 4px; border: 1px solid #ced4da;"
+                                                       min="1"
+                                                       step="any"
+                                                       required />
+                                            </td>
+                                            <td style="min-width:160px; padding: 5px 0px;" class="decrease-cell">0</td>
+                                            <td style="min-width:160px;" class="increase-cell">0</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="6">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="row mb-3 mt-3 text-center Calibiri">
+                        <div class="col-md-12">
+                            <button type="button"
+                                    id="btnSaveSettlement"
+                                    style="color: white; background-color: #3763b7;font-size: 14px; padding: 4px 14px !important;"
+                                    class="btn shadow-sm"
+                                    onclick="saveSafeSettlementRows()">
+                                <i class="fa fa-save me-2"></i>
+                                @Messages.SaveReconciliation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summaryTable row Calibiri mt-2" style="max-width: 100%; width: 100%; margin: 0;">
+                <div class="col-12 col-lg-10 col-xl-8 px-0">
+                    <div class="card summary-card shadow-sm border-0">
+                        <div class="card-header text-white d-flex align-items-center justify-content-center" style="background-color: #3763b7e0; font-size: 16px; padding: 5px 0px;">
+                            <h7 class="mb-0 fw-bold d-flex align-items-center justify-content-center gap-2 text-center w-100">
+                                <i class="bi bi-bar-chart-line-fill"></i>
+                                @Messages.CashBoxesBalancesSummaryAndReconciliation
+                            </h7>
+                        </div>
+
+                        <div class="card-body p-0">
+                            <table id="summaryTable" class="table table-hover align-middle mb-0 text-center custom-summary-table">
+                                <thead class="bg-light-blue text-dark border-bottom">
+                                    <tr>
+                                        <th>@Messages.TotalCurrentBalance</th>
+                                        <th>@Messages.TotalActualBalance</th>
+                                        <th>@Messages.TotalShortage</th>
+                                        <th>@Messages.TotalSurplus</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <span class="summary-badge" id="totalCurrentBalance">
+                                                0.00
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="summary-badge" id="totalRealBalance">
+                                                0.00
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="summary-badge" id="totalDecrease">
+                                                0.00
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="summary-badge" id="totalIncrease">
+                                                0.00
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+
+<script>
+    var currentLang = ($('html').attr('lang') || 'ar').substring(0, 2).toLowerCase();
+
+    // 1. دالة حساب العجز والزيادة لسطر محدد
+    function calculateRow($input) {
+        const $row = $input.closest('tr');
+        const rawVal = $input.val();
+        const val = rawVal !== undefined && rawVal !== null ? String(rawVal).trim() : '';
+
+        const currentBalance = parseFloat($input.data('balance')) || 0;
+
+        if (val === '') {
+            $row.find('.decrease-cell').text('0.00');
+            $row.find('.increase-cell').text('0.00');
+            return;
+        }
+
+        const realBalance = parseFloat(val);
+
+        if (isNaN(realBalance)) {
+            $row.find('.decrease-cell').text('0.00');
+            $row.find('.increase-cell').text('0.00');
+            return;
+        }
+
+        if (realBalance < currentBalance) {
+            $row.find('.decrease-cell').text((currentBalance - realBalance).toFixed(2));
+            $row.find('.increase-cell').text('0.00');
+        } else if (realBalance > currentBalance) {
+            $row.find('.increase-cell').text((realBalance - currentBalance).toFixed(2));
+            $row.find('.decrease-cell').text('0.00');
+        } else {
+            $row.find('.decrease-cell').text('0.00');
+            $row.find('.increase-cell').text('0.00');
+        }
+    }
+
+    // 2. دالة تحديث ملخص الأرصدة الإجمالية
+    function updateSummary() {
+        let totalCurrent = 0;
+        let totalReal = 0;
+        let totalDecrease = 0;
+        let totalIncrease = 0;
+
+        $('#safeSettlementTable tbody tr.user-row').each(function () {
+            const $row = $(this);
+            const $input = $row.find('.real-balance-input');
+
+            const currentBalance = parseFloat($input.data('balance')) || 0;
+            const rawVal = $input.val();
+            const val = rawVal !== undefined && rawVal !== null ? String(rawVal).trim() : '';
+            const realBalance = val !== '' ? (parseFloat(val) || 0) : 0;
+
+            const decrease = parseFloat($row.find('.decrease-cell').text()) || 0;
+            const increase = parseFloat($row.find('.increase-cell').text()) || 0;
+
+            totalCurrent += currentBalance;
+            totalReal += realBalance;
+            totalDecrease += decrease;
+            totalIncrease += increase;
+        });
+
+        $('#totalCurrentBalance').text(totalCurrent.toFixed(2));
+        $('#totalRealBalance').text(totalReal.toFixed(2));
+        $('#totalDecrease').text(totalDecrease.toFixed(2));
+        $('#totalIncrease').text(totalIncrease.toFixed(2));
+    }
+
+    var safeSettlementMessages = {
+        ar: {
+            addTitle: 'إضافة خزائن',
+            loadError: 'خطأ في التحميل',
+            ok: 'Ok',
+            saveSuccess: 'تم الحفظ بنجاح',
+            saveError: 'حدث خطأ أثناء الحفظ',
+            connectionError: 'حدث خطأ في الاتصال',
+            NoDataToSaveOrBalancesUnchanged: 'لا توجد بيانات للحفظ أو لم يتم تعديل الأرصدة الفعليّة',
+            invalidActualBalance: 'يرجى إدخال الرصيد الفعلي بقيمة أكبر من صفر.'
+        },
+        en: {
+            addTitle: 'Add Safes',
+            loadError: 'Loading error',
+            ok: 'Ok',
+            saveSuccess: 'Saved successfully',
+            saveError: 'An error occurred while saving',
+            connectionError: 'Connection error',
+            NoDataToSaveOrBalancesUnchanged: 'No data to save or actual balances have not been modified',
+            invalidActualBalance: 'Please enter an actual balance greater than zero.'
+        }
+    };
+
+    function getSafeSettlementMessage(key) {
+        return safeSettlementMessages[currentLang][key] || safeSettlementMessages['ar'][key];
+    }
+
+    function showError(message) {
+        Swal.fire({
+            text: message || getSafeSettlementMessage('connectionError'),
+            icon: 'error',
+            iconColor: '#2c5282',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#2c5282'
+        });
+    }
+
+    function showWarning(message) {
+        Swal.fire({
+            text: message || getSafeSettlementMessage("serverError"),
+            icon: "warning",
+            iconColor: "#2c5282",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#2c5282"
+        });
+    }
+
+    function showSuccess(message) {
+        Swal.fire({
+            text: message || getSafeSettlementMessage('saveSuccess'),
+            icon: 'success',
+            iconColor: '#2c5282',
+            showConfirmButton: false,
+            timer: 1500
+        });
+    }
+
+    function addNew() {
+        $('#modalTitle').text(getSafeSettlementMessage('addTitle'));
+        $.get('/SafeSettlement/safeSettlementForm')
+            .done(function (data) {
+                $('#modalBody').html(data);
+                $('#safeSettlementModal').modal('show');
+                toggleSafeButtons();
+                attachFormHandler();
+            })
+            .fail(function () {
+                showError(getSafeSettlementMessage('loadError'));
+            });
+    }
+
+    function toggleSafeButtons() {
+        const selectedSafeId = $('#safesDropdown').val();
+        if (selectedSafeId) {
+            $('#btnAddCurrentSafe').prop('disabled', false);
+            $('#btnAddAllSafes').prop('disabled', true);
+        } else {
+            $('#btnAddCurrentSafe').prop('disabled', true);
+            $('#btnAddAllSafes').prop('disabled', false);
+        }
+    }
+
+    function attachFormHandler() {
+        $('#safeSettlementForm').off('submit').on('submit', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            saveSafeSettlementRows();
+        });
+    }
+
+    function saveSafeSettlementRows() {
+        const rows = [];
+        let invalid = false;
+
+        $('#safeSettlementTable tbody tr.user-row').each(function () {
+            const $row = $(this);
+            const $input = $row.find('.real-balance-input');
+            const value = $input.val().trim();
+
+            if (value === '' || parseFloat(value) < 0) {
+                invalid = true;
+                $input.focus();
+                return false;
+            }
+
+            const balance = parseFloat($input.data('balance')) || 0;
+            const realBalance = parseFloat(value) || 0;
+
+            rows.push({
+                SafeId: $input.data('safeid'),
+                SafeName: $row.find('.safe-name').text().trim(),
+                Balance: balance,
+                RealBalance: realBalance,
+                Increase: realBalance > balance ? (realBalance - balance) : 0,
+                Decrease: balance > realBalance ? (balance - realBalance) : 0
+            });
+        });
+
+        if (invalid) return;
+
+        if (rows.length === 0) {
+            showWarning(getSafeSettlementMessage('NoDataToSaveOrBalancesUnchanged'));
+            return;
+        }
+
+        const now = new Date();
+        const trxDate = new Date(now.getTime() - (now.getTimezoneOffset() * 60000)).toISOString().slice(0, 16);
+
+        const formData = {
+            trxDate: trxDate,
+            rows: rows
+        };
+
+        const loadingSwal = Swal.fire({
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: function () {
+                Swal.showLoading();
+            }
+        });
+
+        $.ajax({
+            url: '/SafeSettlement/SaveSafeSettlementForm',
+            type: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            data: JSON.stringify(formData)
+        })
+            .done(function (response) {
+                loadingSwal.close();
+                if (response.success) {
+                    showSuccess(response.message || getSafeSettlementMessage('saveSuccess'));
+                    setTimeout(function () {
+                        window.location.reload();
+                    }, 1500);
+                } else {
+                    showWarning(response.message || getSafeSettlementMessage('saveError'));
+                }
+            })
+            .fail(function (xhr) {
+                loadingSwal.close();
+                showError(xhr.responseJSON?.message || getSafeSettlementMessage('connectionError'));
+            });
+    }
+
+    $(document).ready(function () {
+        // حساب السطور الموجودة وتحديث الملخص عند تحميل الصفحة
+        $('.real-balance-input').each(function () {
+            calculateRow($(this));
+        });
+        updateSummary();
+
+        $(document).on('shown.bs.modal', '#safeSettlementModal', function () {
+            setTimeout(attachFormHandler, 100);
+        });
+
+        $(document).off('change', '#safesDropdown').on('change', '#safesDropdown', function () {
+            toggleSafeButtons();
+        });
+
+        // الاستماع لكل أحداث الكتابة والتعديل بالجدول وتحديث السطر والملخص معاً
+        $(document).on('input keyup change', '.real-balance-input', function () {
+            calculateRow($(this));
+            updateSummary();
+        });
+    });
+</script>

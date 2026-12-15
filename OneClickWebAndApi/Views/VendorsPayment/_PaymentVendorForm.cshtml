@@ -1,0 +1,505 @@
+﻿@model OneClickBusiness.DTOS.VendorPaymentDTO
+@using OneClickBusiness.Resources;
+
+@{
+    string FormatNumber(decimal? value)
+    {
+        if (value == null || value <= 0) return "";
+        if (value % 1 == 0) return value.Value.ToString("0");
+        return value.Value.ToString("0.##");
+    }
+}
+
+<style>
+    #vendorsDropdown + .select2-container {
+        width: 100% !important;
+    }
+
+        #vendorsDropdown + .select2-container .select2-selection--single {
+            height: 31px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            padding: 3px 10px !important;
+            border: 1px solid #86b7fe !important;
+            border-radius: 4px !important;
+            background-color: #fff !important;
+            box-shadow: none !important;
+        }
+
+        #vendorsDropdown + .select2-container .select2-selection__rendered {
+            height: 23px !important;
+            padding: 0 !important;
+            line-height: 23px !important;
+            text-align: center !important;
+            color: #6C7293 !important;
+            font-family: Calibri, sans-serif !important;
+            font-size: 0.875rem !important;
+            font-weight: 400 !important;
+        }
+
+        #vendorsDropdown + .select2-container .select2-selection__arrow {
+            height: 29px !important;
+        }
+
+    /* حالة التعطيل عند تعديل سند قديم */
+    #vendorsDropdown:disabled + .select2-container .select2-selection--single {
+        background-color: #e9ecef !important;
+        cursor: not-allowed !important;
+        opacity: 0.75 !important;
+    }
+
+    .select2-dropdown-inside-modal {
+        z-index: 99999 !important;
+    }
+
+    .select2-container--open .select2-dropdown {
+        z-index: 99999 !important;
+    }
+
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+
+<form id="vendorPaymentForm">
+    <input type="hidden" name="BranchId" value="@(Model.BranchId)" />
+    <input type="hidden" name="SessionId" value="@(Model?.SessionId ?? "")" />
+    <input type="hidden" name="CreatedUserId" value="@(Model?.CreatedUserId ?? "")" />
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+    <input type="hidden" name="VendorId" value="@(Model?.VendorId ?? "")" />
+    <input type="hidden" name="No" value="@(Model.No)" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.VendorName</label>
+        <select id="vendorsDropdown" name="VendorId" class="text-center fil-input form-select form-select-sm Calibiri w-100 h-100"
+                required @(!string.IsNullOrEmpty(Model?.Id) ? "disabled" : "")>
+            <option value="" disabled hidden selected>@Messages.SelectVendor</option>
+            @foreach (var item in (ViewBag.Vendors as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+            {
+                <option value="@item.Value" @(item.Value == ViewBag.VendorId?.ToString() ? "selected" : "")>@item.Text</option>
+            }
+        </select>
+    </div>
+    @if (ViewBag.UseMoneySafeWhileSaleing == true)
+    {
+        if (ViewBag.MustUseSafes)
+        {
+            <div class="mb-3">
+                <label class="form-label en-dir-ltr" style="color:black;">@Messages.Safe</label>
+                <select id="safesDropdown" class="text-center form-control" disabled style="background-color: #e9ecef; border-color: #ccc; cursor: not-allowed; opacity: 1;">
+                    <option value="" disabled selected>@Messages.SelectSafe</option>
+                    @foreach (SelectListItem safe in ViewBag.Safes)
+                    {
+                        <option value="@safe.Value" @(ViewBag?.ExistSafeId?.ToString() == safe.Value?.ToString() || ViewBag?.SafeId?.ToString() == safe.Value?.ToString() ? "selected" : "")>
+                            @safe.Text
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3" dir="rtl">
+                <fieldset class="en-dir-ltr" style="border: 1px solid #ced4da; padding: 10px 15px; border-radius: 4px; margin-top: 15px;">
+                    <legend style="font-size: 14px; color: #1f4e78; font-weight: bold; width: auto; padding: 0 8px; margin-bottom: 0; float: none; display: inline-block;">@Messages.SafeType</legend>
+                    <input type="hidden" name="safes.Index" value="0" />
+                    <div class="d-flex justify-content-around mt-2 flex-wrap gap-2">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="safes[0].SafeId" id="safeCash"
+                                   value="@ViewBag.CashSafe"
+                                   @(Model?.safes?.Any(x => x.SafeId == (string)ViewBag.CashSafe) == true ? "checked" : "")>
+                            <label class="form-check-label" for="safeCash" style="color: #1f4e78; font-weight: bold;">@Messages.CashType</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="safes[0].SafeId" id="safeInsta"
+                                   value="@ViewBag.InstaSafe"
+                                   @(Model?.safes?.Any(x => x.SafeId == (string)ViewBag.InstaSafe) == true ? "checked" : "")>
+                            <label class="form-check-label" for="safeInsta" style="color: #1f4e78; font-weight: bold;">@Messages.InstaPay</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="safes[0].SafeId" id="safeVodafone"
+                                   value="@ViewBag.VodafoneCashSafe"
+                                   @(Model?.safes?.Any(x => x.SafeId == (string)ViewBag.VodafoneCashSafe) == true ? "checked" : "")>
+                            <label class="form-check-label" for="safeVodafone" style="color: #1f4e78; font-weight: bold;">@Messages.VodafoneCash</label>
+                        </div>
+
+                        <!-- خيار خزائن أخرى -->
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="safes[0].SafeId" id="safeOther" value="other"
+                                   @(Model?.safes?.Any(x => x.SafeId != (string)ViewBag.CashSafe && x.SafeId != (string)ViewBag.InstaSafe && x.SafeId != (string)ViewBag.VodafoneCashSafe && !string.IsNullOrEmpty(x.SafeId)) == true ? "checked" : "")>
+                            <label class="form-check-label" for="safeOther" style="color: #1f4e78; font-weight: bold;">خزن أخرى</label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        else
+        {
+            <div class="mb-3" id="safeDropdownWrapper">
+                <div class="mb-3">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <label class="form-label" style="color:black; margin-bottom: 0;">@Messages.SafeName</label>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <select class="text-center fil-input form-select form-select-sm Calibiri w-100 h-100" id="safesDropdown" name="safes[0].SafeId"
+                                style="background: white; border-color: #86b7fe; border-radius: 6px; padding: 8px; height: 45px;">
+                            <option value="" selected>@Messages.SelectSafe</option>
+                            @if (ViewBag.Safes != null)
+                            {
+                                foreach (SelectListItem safe in ViewBag.Safes)
+                                {
+                                    <option value="@safe.Value"
+                                            @(ViewBag.SafeId?.ToString() == safe.Value ? "selected" : "")>
+                                        @safe.Text
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.TotalDueAmount</label>
+        <input type="text" style="border-color: #86b7fe; text-align: center; cursor: not-allowed; background-color: #f0f0f0;" class="form-control"
+               id="vendorPaymentCurrentCredits" name="SupplierCredits" value="@(ViewBag.SupplierCredits ?? 0)" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.PaidTo</label>
+        <input type="number" style="border-color: #86b7fe; text-align:center;" class="form-control"
+               id="paidTo" name="PaidTo" placeholder="0" data-positive-only
+               value="@FormatNumber(Model?.PaidTo)"
+               step="any" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.ReceivedFrom</label>
+        <input type="number" style="border-color: #86b7fe; text-align:center;" class="form-control"
+               id="receivedFrom" name="RecievedFrom" placeholder="0"
+               value="@FormatNumber(Model?.RecievedFrom)" data-positive-only
+               step="any" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Date</label>
+        <input type="datetime-local" style="border-color: #86b7fe; text-align:center;" class="form-control"
+               id="paymentDate" name="Date"
+               value="@(Model?.Date != default(DateTime) && Model?.Date != null ? Model.Date.ToString("yyyy-MM-ddTHH:mm") : "")" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Notes</label>
+        <textarea name="Notes" class="form-control" style="border-color: #86b7fe; background: white; resize: vertical; text-align: center;"
+                  rows="1" placeholder="@Messages.EnterNotes">@(Model?.Notes ?? "")</textarea>
+    </div>
+</form>
+
+<script>
+    (function () {
+        var paymentDateInput = document.getElementById("paymentDate");
+        if (paymentDateInput && !paymentDateInput.value) {
+            var now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            paymentDateInput.value = now.toISOString().slice(0, 16);
+        }
+        var currentLang = document.documentElement.getAttribute('lang') || 'ar';
+
+        var paidTo = document.getElementById("paidTo");
+        var receivedFrom = document.getElementById("receivedFrom");
+
+        var originalBaseCredits = 0;
+        var currentDisplayedCredits = 0;
+        var isEditMode = '@(Model?.Id ?? "")' !== '';
+
+        function toggleInputs() {
+            var hasPaidToValue = paidTo.value && paidTo.value.trim() !== "";
+            var hasReceivedValue = receivedFrom.value && receivedFrom.value.trim() !== "";
+
+            receivedFrom.disabled = hasPaidToValue;
+            paidTo.disabled = hasReceivedValue;
+
+            receivedFrom.style.backgroundColor = hasPaidToValue ? "#f0f0f0" : "white";
+            receivedFrom.style.opacity = hasPaidToValue ? "0.6" : "1";
+            receivedFrom.style.cursor = hasPaidToValue ? "not-allowed" : "text";
+
+            paidTo.style.backgroundColor = hasReceivedValue ? "#f0f0f0" : "white";
+            paidTo.style.opacity = hasReceivedValue ? "0.6" : "1";
+            paidTo.style.cursor = hasReceivedValue ? "not-allowed" : "text";
+        }
+
+        if (paidTo) paidTo.addEventListener("input", toggleInputs);
+        if (receivedFrom) receivedFrom.addEventListener("input", toggleInputs);
+
+        toggleInputs();
+
+        function formatDisplayNumber(value) {
+            if (!value && value !== 0) return '';
+            var num = parseFloat(value);
+            if (isNaN(num)) return '';
+            if (num % 1 === 0) return num.toString();
+            return num.toFixed(2).replace(/\.00$/, '');
+        }
+
+        $(document).off('change', '#useSafeCheckbox').on('change', '#useSafeCheckbox', function () {
+            var safeSelect = document.getElementById('additionsSelect');
+            if (!safeSelect) return;
+
+            if ($(this).is(':checked')) {
+                safeSelect.disabled = false;
+                safeSelect.style.backgroundColor = 'white';
+                safeSelect.style.opacity = '1';
+                safeSelect.style.cursor = 'pointer';
+            } else {
+                safeSelect.disabled = true;
+                safeSelect.value = '';
+                safeSelect.style.backgroundColor = '#f0f0f0';
+                safeSelect.style.opacity = '0.6';
+                safeSelect.style.cursor = 'not-allowed';
+            }
+        });
+
+        function updateSupplierCredits() {
+            var paidToVal = parseFloat($("input[name='PaidTo']").val()) || 0;
+            var receivedFromVal = parseFloat($("input[name='RecievedFrom']").val()) || 0;
+
+            var newCredits = originalBaseCredits - paidToVal + receivedFromVal;
+
+            currentDisplayedCredits = newCredits;
+            $("#vendorPaymentCurrentCredits").val(formatDisplayNumber(newCredits));
+
+            if (newCredits < 0) {
+                $("#vendorPaymentCurrentCredits").css({ "color": "red", "font-weight": "bold" });
+            } else {
+                $("#vendorPaymentCurrentCredits").css({ "color": "black", "font-weight": "normal" });
+            }
+        }
+
+        $(document).off('change', '#vendorsDropdown').on('change', '#vendorsDropdown', function () {
+            var vendorId = $(this).val();
+            if (vendorId) {
+                var loadingMsg = (currentLang === 'en') ? 'Loading...' : 'جاري التحميل...';
+                $("#vendorPaymentCurrentCredits").val(loadingMsg);
+
+                $.ajax({
+                    type: "GET",
+                    url: "/VendorsPayment/GetDepits?Id=" + vendorId,
+                    dataType: "json",
+                    success: function (response) {
+                        if (response.success) {
+                            originalBaseCredits = parseFloat(response.data) || 0;
+
+                            if (!isEditMode) {
+                                currentDisplayedCredits = originalBaseCredits;
+                                $("#vendorPaymentCurrentCredits").val(formatDisplayNumber(originalBaseCredits));
+                                $("input[name='PaidTo']").val('');
+                                $("input[name='RecievedFrom']").val('');
+                                $("input[name='PaidTo']").prop('disabled', false);
+                                $("input[name='RecievedFrom']").prop('disabled', false);
+                            } else {
+                                var paidToVal = parseFloat($("input[name='PaidTo']").val()) || 0;
+                                var receivedFromVal = parseFloat($("input[name='RecievedFrom']").val()) || 0;
+
+                                currentDisplayedCredits = originalBaseCredits - paidToVal + receivedFromVal;
+                                $("#vendorPaymentCurrentCredits").val(formatDisplayNumber(currentDisplayedCredits));
+                            }
+                        } else {
+                            $("#vendorPaymentCurrentCredits").val('0');
+                        }
+                    },
+                    error: function() {
+                        $("#vendorPaymentCurrentCredits").val('0');
+                    }
+                });
+            }
+        });
+
+        $(document).off('input', "input[name='PaidTo']").on('input', "input[name='PaidTo']", function () {
+            var paidToValue = $(this).val();
+
+            if (paidToValue && paidToValue !== '') {
+                $("input[name='RecievedFrom']").prop('disabled', true).val('');
+            } else {
+                $("input[name='RecievedFrom']").prop('disabled', false);
+            }
+
+            updateSupplierCredits();
+        });
+
+        $(document).off('input', "input[name='RecievedFrom']").on('input', "input[name='RecievedFrom']", function () {
+            var receivedFromValue = $(this).val();
+
+            if (receivedFromValue && receivedFromValue !== '') {
+                $("input[name='PaidTo']").prop('disabled', true).val('');
+            } else {
+                $("input[name='PaidTo']").prop('disabled', false);
+            }
+
+            updateSupplierCredits();
+        });
+
+        if (isEditMode) {
+            @if (ViewBag.SupplierCredits != null)
+            {
+             <text>
+                    var paidToVal = parseFloat($("input[name='PaidTo']").val()) || 0;
+                    var receivedFromVal = parseFloat($("input[name='RecievedFrom']").val()) || 0;
+
+                    var displayedCredits = @(ViewBag.SupplierCredits);
+
+                    if (receivedFromVal > 0) {
+                        originalBaseCredits = displayedCredits - receivedFromVal;
+                    } else if (paidToVal > 0) {
+                        originalBaseCredits = displayedCredits + paidToVal;
+                    } else {
+                        originalBaseCredits = displayedCredits;
+                    }
+
+                    currentDisplayedCredits = displayedCredits;
+                    $("#vendorPaymentCurrentCredits").val(formatDisplayNumber(currentDisplayedCredits));
+             </text>
+            }
+
+            var editPaidTo = $("input[name='PaidTo']").val();
+            var editReceivedFrom = $("input[name='RecievedFrom']").val();
+
+            if (editPaidTo && editPaidTo !== '') {
+                $("input[name='PaidTo']").val(formatDisplayNumber(editPaidTo));
+                $("input[name='RecievedFrom']").prop('disabled', true);
+            }
+
+            if (editReceivedFrom && editReceivedFrom !== '') {
+                $("input[name='RecievedFrom']").val(formatDisplayNumber(editReceivedFrom));
+                $("input[name='PaidTo']").prop('disabled', true);
+            }
+        }
+
+        setTimeout(function () {
+            $('#useSafeCheckbox').trigger('change');
+        }, 50);
+    })();
+
+// تهيئة Select2 بره الـ IIFE
+$(function() {
+    setTimeout(function() {
+        var $vendors = $('#vendorsDropdown');
+
+        if (!$vendors.length) return;
+
+        // تدمير Select2 لو موجود
+        if ($vendors.hasClass('select2-hidden-accessible')) {
+            $vendors.select2('destroy');
+        }
+
+        // شيل الـ disabled مؤقتاً
+        var wasDisabled = $vendors.prop('disabled');
+        $vendors.prop('disabled', false);
+
+        // تهيئة Select2
+        $vendors.select2({
+            placeholder: '@Messages.SelectVendor',
+            width: '100%',
+            dir: $('html').attr('dir') || 'rtl',
+            allowClear: false,
+            dropdownParent: $('#vendorPaymentForm'),
+            language: {
+                searching: function () {
+                    return 'جاري البحث...';
+                },
+                noResults: function () {
+                    return 'لا توجد نتائج';
+                }
+            }
+        });
+
+        $vendors.on('select2:open', function () {
+            setTimeout(function () {
+                var $searchField = $('.select2-container--open .select2-search__field');
+                if ($searchField.length) {
+                    $searchField
+                        .attr('placeholder', '@Messages.SearchDropdown')
+                        .focus();
+                }
+            }, 100);
+        });
+
+        // لو كان disabled، رجّعه
+        if (wasDisabled) {
+            $vendors.prop('disabled', true);
+        }
+    }, 200);
+});
+</script>
+
+<script>
+    $(function () {
+        var paymentDateInput = document.getElementById("paymentDate");
+        if (paymentDateInput && !paymentDateInput.value) {
+            var now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            paymentDateInput.value = now.toISOString().slice(0, 16);
+        }
+        function setDropdown(safeId, isOther = false) {
+            var $safesDropdown = $('#safesDropdown');
+            var $otherRadio = $('#safeOther');
+
+            if (isOther) {
+                $safesDropdown.prop('disabled', false);
+                $safesDropdown.css({
+                    "background-color": "white",
+                    "cursor": "pointer",
+                    "opacity": "1"
+                });
+                if ($safesDropdown.val()) {
+                    $otherRadio.val($safesDropdown.val());
+                } else if (safeId) {
+                    $safesDropdown.val(safeId);
+                    $otherRadio.val(safeId);
+                }
+            } else {
+                if (safeId) {
+                    $safesDropdown.val(safeId);
+                } else {
+                    $safesDropdown.prop('selectedIndex', 0);
+                }
+                $safesDropdown.prop('disabled', true);
+                $safesDropdown.css({
+                    "background-color": "#e9ecef",
+                    "cursor": "not-allowed",
+                    "opacity": "1"
+                });
+            }
+        }
+
+        // تحديث قيمة الـ radio الخاص بـ "أخرى" عند اختيار خزينة من القائمة
+        $('#safesDropdown').on('change', function () {
+            if ($('#safeOther').is(':checked')) {
+                $('#safeOther').val($(this).val());
+            }
+        });
+
+        $('.safe-type-radio').on('change', function () {
+            var val = $(this).val();
+            if ($(this).is(':checked')) {
+                if ($(this).attr('id') === 'safeOther') {
+                    var selectedVal = $('#safesDropdown').val() || $('#safesDropdown option:not([value=""]):first').val();
+                    $('#safeOther').val(selectedVal);
+                    setDropdown(selectedVal, true);
+                } else {
+                    setDropdown(val, false);
+                }
+            }
+        });
+
+        var $checkedRadio = $('.safe-type-radio:checked');
+        if ($checkedRadio.length) {
+            if ($checkedRadio.attr('id') === 'safeOther') {
+                var currentSafeVal = '@(Model?.safes?.FirstOrDefault()?.SafeId ?? ViewBag.ExistSafeId ?? ViewBag.SafeId ?? "")';
+                $('#safeOther').val(currentSafeVal);
+                setDropdown(currentSafeVal, true);
+            } else {
+                setDropdown($checkedRadio.val(), false);
+            }
+        }
+    });
+</script>

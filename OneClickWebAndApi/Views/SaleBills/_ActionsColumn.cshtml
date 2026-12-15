@@ -1,0 +1,46 @@
+﻿@model OneClickBusiness.VM.SaleBillVM
+
+<td scope="col">
+
+    <!-- عرض التفاصيل -->
+    <a href="@Url.Action("GetDetailsBillSales", "SaleBills")?BillId=@Model.BillId"
+       class="btn btn-sm me-1"
+       title="عرض التفاصيل"
+       onmouseover="this.style.backgroundColor='#d6e1f5';"
+       onmouseout="this.style.backgroundColor='#e8eef9';"
+       style="color: #3763b7;">
+
+        <i class="fa-regular fa-eye"></i>
+    </a>
+
+    @if (Model.Type == "دليفري" || Model.Type == "Delivery")
+    {
+        <!-- تغيير الدليفري -->
+        <a href="javascript:void(0);"
+           onclick="openChangeDeliveryModal(
+               '@Model.BillId',
+               '@Html.Raw(HttpUtility.JavaScriptStringEncode(Model.DeliveryManName ?? ""))'
+           )"
+           class="btn btn-sm me-1"
+           title="@OneClickBusiness.Resources.Messages.ChangeDriver"
+           onmouseover="this.style.backgroundColor='#d6ead6';"
+           onmouseout="this.style.backgroundColor='#e9f4e9';"
+           style=" color: #268026;">
+
+            <i class="fa-solid fa-motorcycle"></i>
+        </a>
+    }
+
+    <!-- حذف -->
+    <a href="javascript:void(0);"
+       onclick="deleteUnit('@Model.BillId')"
+       class="btn btn-sm"
+       title="حذف"
+       onmouseover="this.style.backgroundColor='#ffd1d1';"
+       onmouseout="this.style.backgroundColor='#ffe8e8';"
+       style="color: #ff0000;">
+
+        <i class="fa-solid fa-trash-can"></i>
+    </a>
+
+</td>

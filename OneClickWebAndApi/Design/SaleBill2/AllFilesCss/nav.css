@@ -1,0 +1,189 @@
+﻿.top-header {
+    height: 46px;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+    .top-header .header-right,
+    .top-header .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+        .top-header .header-right .order-info-row .order-number {
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+            .top-header .header-right .order-info-row .order-number .num {
+                background-color: var(--bg-main);
+                padding: 3px 12px;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                margin-right: 6px;
+                font-weight: 800;
+            }
+
+        .top-header .header-right .order-info-row .date-badge {
+            color: var(--text-muted);
+            font-weight: 700;
+            background-color: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 0 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-family: inherit;
+            cursor: pointer;
+            outline: none;
+            height: 30px;
+            transition: all 0.15s ease-in-out;
+            box-sizing: border-box;
+        }
+
+            .top-header .header-right .order-info-row .date-badge:focus {
+                border-color: var(--primary);
+                background-color: var(--surface);
+                color: var(--text-main);
+                box-shadow: 0 0 0 2px rgba(55, 99, 183, 0.15);
+            }
+
+
+        .top-header .header-right .order-info-row,
+        .top-header .header-right .selects-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+            .top-header .header-right .selects-row .store-select label,
+            .top-header .header-right .selects-row .menu-select label {
+                font-weight: 700;
+                margin-left: 6px;
+                color: var(--text-muted);
+            }
+            .top-header .header-right .selects-row .store-select .custom-select {
+                height: 30px;
+                padding: 0 10px;
+                border-radius: 6px;
+                background-color: #f8fafc;
+                border: 1px solid var(--border);
+                font-size: 12px;
+                font-weight: 700;
+                transition: all 0.15s ease-in-out;
+                cursor: pointer;
+            }
+
+                .top-header .header-right .selects-row .store-select .custom-select:focus {
+                    border-color: var(--primary);
+                    box-shadow: 0 0 0 2px rgba(55, 99, 183, 0.15);
+                }
+
+        .top-header .header-right .header-cat-btn {
+            height: 30px;
+            padding: 0px 27px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            cursor: pointer;
+            align-self: flex-end;
+            margin-bottom: 4px;
+            transition: all 0.15s ease-in-out;
+        }
+
+            .top-header .header-right .header-cat-btn:hover {
+                background-color: var(--primary-dark);
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+                transform: translateY(-1px);
+            }
+
+            .top-header .header-right .header-cat-btn:active {
+                transform: scale(0.97);
+            }
+
+            .top-header .header-right .header-cat-btn i {
+                font-size: 13px;
+            }
+        .top-header .header-left .order-types {
+            display: flex;
+            gap: 4px;
+            background: #f1f5f9;
+            padding: 2px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+            .top-header .header-left .order-types .type-btn {
+                padding: 4px 16px;
+                font-weight: 700;
+                color: var(--text-main);
+                border-radius: 6px;
+                font-size: 12px;
+                transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+            }
+
+                .top-header .header-left .order-types .type-btn:hover {
+                    background-color: #e2e8f0;
+                }
+
+                .top-header .header-left .order-types .type-btn.active {
+                    background-color: #3763b7;
+                    color: white;
+                }
+
+                    .top-header .header-left .order-types .type-btn.active:hover {
+                        background-color: #264b91;
+                        box-shadow: 0 0 8px rgba(55, 99, 183, 0.4);
+                    }
+        .top-header .header-left .search-box {
+            display: flex;
+            align-items: center;
+        }
+
+            .top-header .header-left .search-box .search-btn {
+                height: 30px;
+                background-color: var(--primary);
+                color: white;
+                border: 1px solid var(--primary);
+                border-left: none;
+                border-radius: 0 6px 6px 0;
+                padding: 0 16px;
+                font-weight: 700;
+                font-size: 12px;
+                transition: all 0.15s ease-in-out;
+            }
+
+                .top-header .header-left .search-box s.search-btn:hover {
+                    background-color: var(--primary-dark);
+                    border-color: var(--primary-dark);
+                }
+
+            .top-header .header-left .search-box input {
+                height: 30px;
+                width: 220px;
+                padding: 0 10px;
+                border: 1px solid var(--border);
+                border-radius: 6px 0 0 6px;
+                font-size: 12px;
+                font-weight: 600;
+                transition: all 0.15s ease-in-out;
+            }
+
+                .top-header .header-left .search-box input:focus {
+                    border-color: var(--primary);
+                    box-shadow: 0 0 0 2px rgba(55, 99, 183, 0.15);
+                }
+

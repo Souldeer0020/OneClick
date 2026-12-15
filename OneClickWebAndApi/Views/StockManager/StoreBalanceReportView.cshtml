@@ -1,0 +1,229 @@
+﻿@using OneClickBusiness.Resources;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var isAr = currentLang.StartsWith("ar");
+    var pageTitle = isAr ? "طباعة تقرير رصيد المخزن" : "Print Store Balance Report";
+    ViewData["Title"] = pageTitle;
+
+    bool useAllBranches = ViewBag.UseAllBranches != null && (bool)ViewBag.UseAllBranches;
+    var branches = ViewBag.Branches as SelectList;
+    var stores = ViewBag.GetAllStores as SelectList;
+    string currentType = ViewBag.Type?.ToString() ?? "";
+}
+
+<style>
+    .report-wrapper {
+        font-family: Calibri, sans-serif;
+        min-height: calc(100vh - 120px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .report-wrapper .form-check-input {
+            background-color: white;
+        }
+
+            .report-wrapper .form-check-input:checked {
+                background-color: #0d6efd;
+                border-color: #0d6efd;
+            }
+
+        .report-wrapper .form-control:focus,
+        .report-wrapper .form-select:focus {
+            border-color: #ffb347 !important;
+            box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.2) !important;
+        }
+
+        .report-wrapper .btn {
+            background-color: var(--secondary);
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+            .report-wrapper .btn:hover {
+                background-color: #2f559f;
+                color: white;
+            }
+
+            .report-wrapper .btn:disabled {
+                opacity: 0.8;
+                cursor: not-allowed;
+            }
+
+        .report-wrapper .card-header h1 {
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 700;
+        }
+</style>
+
+<div class="container report-wrapper">
+    <div class="card shadow-sm w-100" style="max-width: 700px;">
+        <div class="card-header text-center bg-white">
+            <h1 class="h4 mb-0 Calibiri">@pageTitle</h1>
+        </div>
+
+        <div class="card-body p-4">
+            <input type="hidden" id="sortColumn" value="@ViewBag.SortColumn" />
+            <input type="hidden" id="sortDir" value="@(ViewBag.SortDir.ToString().ToLower())" />
+
+            <!-- Report Language -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-center gap-5 align-items-center">
+                    <label class="form-label fw-bold text-dark mb-0">@Messages.ReportLanguage</label>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="form-check mb-0">
+                            <input class="form-check-input" type="radio" name="reportLang" id="langAr" value="ar" checked>
+                            <label class="form-check-label text-dark" for="langAr">@Messages.Arabic</label>
+                        </div>
+                        <div class="form-check mb-0">
+                            <input class="form-check-input" type="radio" name="reportLang" id="langEn" value="en">
+                            <label class="form-check-label text-dark" for="langEn">@Messages.English</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Branch & Store -->
+            <div class="mb-4">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="branchId" class="form-label fw-bold text-start d-block text-dark">@Messages.BranchLabel</label>
+                        <select id="branchId" class="form-select text-center bg-white" style="border-color: var(--secondary);" @(useAllBranches ? "" : "disabled")>
+                            @if (useAllBranches)
+                            {
+                                <option value="">@Messages.AllBranches</option>
+                            }
+                            @if (branches != null)
+                            {
+                                foreach (var item in branches)
+                                {
+                                    <option value="@item.Value" @(item.Selected ? "selected" : "")>@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="storeId" class="form-label fw-bold text-start d-block text-dark">@Messages.Store</label>
+                        <select id="storeId" class="form-select text-center bg-white" style="border-color: var(--secondary);">
+                            <option value="">@Messages.AllStores</option>
+                            @if (stores != null)
+                            {
+                                foreach (var item in stores)
+                                {
+                                    <option value="@item.Value" @(item.Selected ? "selected" : "")>@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Type & Search -->
+            <div class="mb-4">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="stockType" class="form-label fw-bold text-start d-block text-dark">@Messages.Type</label>
+                        <select id="stockType" class="form-select text-center bg-white" style="border-color: var(--secondary);">
+                            <option value="0" @(currentType == "0" || string.IsNullOrEmpty(currentType) ? "selected" : "")>@Messages.AllStock</option>
+                            <option value="1" @(currentType == "1" ? "selected" : "")>@Messages.ItemsStock</option>
+                            <option value="2" @(currentType == "2" ? "selected" : "")>@Messages.ComponentsStock</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="searchText" class="form-label fw-bold text-start d-block text-dark">@Messages.Search</label>
+                        <input type="text" id="searchText" value="@ViewBag.Search" class="form-control text-center bg-white" style="border-color: var(--secondary);">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checkboxes -->
+            <div class="mb-4 d-flex justify-content-center gap-4 flex-wrap">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="chkMinQuantity" @(ViewBag.ShowMinQuantityOnly == true ? "checked" : "")>
+                    <label class="form-check-label text-dark" for="chkMinQuantity">@Messages.Shortages</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="chkZeroBalance" @(ViewBag.ShowZeroBalance == true ? "checked" : "")>
+                    <label class="form-check-label text-dark" for="chkZeroBalance">@Messages.ZeroBalanceItems</label>
+                </div>
+            </div>
+
+            <!-- Print Button -->
+            <div class="d-grid">
+                <button type="button" class="btn d-flex justify-content-center align-items-center gap-2 text-center" id="printBtn">
+                    <span class="btn-text">@Messages.Print</span>
+                    <div class="spinner-border spinner-border-sm d-none" id="printSpinner" role="status" aria-hidden="true"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#branchId').on('change', function () {
+                var selectedBranchId = $(this).val();
+                var $store = $('#storeId');
+                $store.empty().append('<option value="">@Messages.AllStores</option>');
+
+                if (selectedBranchId) {
+                    $.get('@Url.Action("GetStoresByBranch", "ReceiptPermissions")', { branchId: selectedBranchId }, function (data) {
+                        if (data && data.length > 0) {
+                            $.each(data, function (i, item) {
+                                $store.append('<option value="' + item.Value + '">' + item.Text + '</option>');
+                            });
+                        }
+                    });
+                }
+            });
+
+            $('#printBtn').on('click', function () {
+                let $btn = $(this);
+                let $spinner = $('#printSpinner');
+                let langIndex = $('input[name="reportLang"]:checked').val() === 'ar' ? 0 : 1;
+
+                $btn.prop('disabled', true);
+                $spinner.removeClass('d-none');
+
+                $.ajax({
+                    url: '@Url.Action("StoreBalanceReport_Print", "StockManager")',
+                    type: 'GET',
+                    data: {
+                        BranchId: $('#branchId').val() || null,
+                        StoreId: $('#storeId').val() || null,
+                        Type: $('#stockType').val() || null,
+                        ShowMinQuantityOnly: $('#chkMinQuantity').is(':checked'),
+                        ShowZeroBalance: $('#chkZeroBalance').is(':checked'),
+                        search: $('#searchText').val() || null,
+                        "sortingDto.ColumnName": $('#sortColumn').val() || null,
+                        "sortingDto.Dir": $('#sortDir').val() || 'true',
+                        langIndex: langIndex
+                    },
+                    success: function (res) {
+                        if (res && res.url) {
+                            window.open(res.url, '_blank');
+                        } else {
+                            Swal.fire({ text: '@Messages.PrintFailed', icon: "error", confirmButtonColor: "#2c5282" });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire({ text: '@Messages.ServerError', icon: "error", confirmButtonColor: "#2c5282" });
+                    },
+                    complete: function () {
+                        $btn.prop('disabled', false);
+                        $spinner.addClass('d-none');
+                    }
+                });
+            });
+        });
+    </script>
+}

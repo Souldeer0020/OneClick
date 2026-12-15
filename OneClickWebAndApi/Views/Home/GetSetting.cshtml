@@ -1,0 +1,1691 @@
+@model OneClickBusiness.VM.SettingsVM
+@using OneClickBusiness.Resources;
+@{
+    ViewBag.Title = Messages.Settings;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = Messages.Settings;
+}
+
+<style>
+    :root {
+        --primary: #3763b7;
+        --primary-light: #e8eff9;
+        --primary-hover: #2b5096;
+        --bg-color: #f4f7fe;
+        --text-dark: #1e293b;
+        --text-gray: #64748b;
+        --white: #ffffff;
+        --border-color: #e2e8f0;
+        --yellow-highlight: #fef08a;
+        --danger: #ef4444;
+        --danger-hover: #dc2626;
+        --secondary-hover: #475569;
+    }
+
+    * {
+        box-sizing: border-box;
+        font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-dark);
+        font-size: 12px;
+    }
+
+    /* Header */
+    .settings-header {
+        background-color: var(--primary);
+        color: var(--white);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+        height: 45px;
+        flex-shrink: 0;
+    }
+
+    .settings-header-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .settings-header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .settings-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .settings-brand-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        line-height: 1.1;
+    }
+
+    .settings-brand-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    .settings-brand-subtitle {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .settings-brand-icon {
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 6px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.9rem;
+    }
+
+    /* Main Layout */
+    .settings-main-container {
+        display: flex;
+        height: calc(100vh - 115px);
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* Sidebar */
+    .settings-sidebar {
+        width: 160px;
+        background-color: var(--white);
+        display: flex;
+        flex-direction: column;
+        border-left: 1px solid var(--border-color);
+        z-index: 5;
+        padding-top: 5px;
+        flex-shrink: 0;
+    }
+
+    .settings-nav-item {
+        display: flex;
+        align-items: center;
+        padding: 8px 12px;
+        color: var(--text-gray);
+        text-decoration: none;
+        font-weight: 600;
+        gap: 8px;
+        transition: all 0.2s ease;
+        border-right: 3px solid transparent;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+        .settings-nav-item:hover {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .settings-nav-item.active {
+            color: var(--primary);
+            background-color: var(--primary-light);
+            border-right-color: var(--primary);
+            font-weight: 700;
+        }
+
+        .settings-nav-item i {
+            font-size: 1rem;
+            width: 18px;
+            text-align: center;
+        }
+
+    .settings-sidebar-bottom {
+        margin-top: auto;
+        padding: 10px 5px;
+        text-align: center;
+        color: var(--primary);
+        font-size: 13px;
+        background-color: var(--primary-light);
+        margin: 8px;
+        border-radius: 6px;
+        font-weight: 600;
+    }
+
+        .settings-sidebar-bottom i {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+            display: block;
+            opacity: 0.8;
+        }
+
+    /* Content Area */
+    .settings-content-area {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+        padding: 8px 12px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        gap: 8px;
+    }
+
+    .settings-grid-container {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .settings-col {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+        overflow: hidden;
+    }
+
+        .settings-col > .settings-card {
+            flex: 1 1 0;
+            min-height: 0;
+        }
+
+    #col1 > .settings-card,
+    #col2 > .settings-card,
+    #col3 > .settings-card,
+    #col4 > .settings-card,
+    #col5 > .settings-card {
+        height: 100%;
+    }
+
+    /* Cards */
+    .settings-card {
+        background: var(--white);
+        border-radius: 6px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+        .settings-card.flex-1 {
+            flex: 1;
+        }
+
+    .settings-card-header {
+        padding: 4px 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border-bottom: 1px solid var(--border-color);
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 15px;
+        background-color: #f8fafc;
+        flex-shrink: 0;
+    }
+
+    .settings-card-body {
+        padding: 6px 10px;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        gap: 8px; /* <--- ADD THIS INSTEAD for a consistent, normal space */
+    }
+
+    /* Form Elements */
+    .settings-form-group {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1px;
+        font-size: 11px;
+        gap: 2px;
+    }
+
+        .settings-form-group:last-child {
+            margin-bottom: 0;
+        }
+
+    .settings-form-label {
+        flex: 1;
+        color: var(--text-dark);
+        font-weight: 600;
+        font-size: 15px;
+    }
+
+    .settings-form-control {
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        padding: 0 6px;
+        font-family: inherit;
+        font-size: 13px;
+        height: 26px;
+        text-align: center;
+        background-color: #fff;
+        color: var(--text-dark);
+        transition: 0.2s;
+        font-weight: 600;
+        min-width: 0;
+        flex: 1;
+        max-width: 140px;
+    }
+
+        .settings-form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(55, 99, 183, 0.1);
+        }
+
+        .settings-form-control.highlight {
+            background-color: var(--yellow-highlight);
+            border-color: #eab308;
+            color: #854d0e;
+        }
+
+    select.settings-form-control {
+        text-align: center;
+        padding-right: 0px;
+        appearance: auto;
+        cursor: pointer;
+    }
+
+    .settings-input-group {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex: 1;
+        max-width: 140px;
+    }
+
+        .settings-input-group .settings-form-control {
+            width: 100%;
+            max-width: none;
+        }
+
+    .settings-checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        cursor: pointer;
+        color: var(--text-dark);
+        font-weight: 600;
+    }
+
+        .settings-checkbox-group input[type="checkbox"],
+        .settings-checkbox-group input[type="radio"] {
+            width: 14px;
+            height: 14px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .settings-checkbox-group input[type="checkbox"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            border: 2px solid #b0c4de;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+            background: #fff;
+        }
+
+            .settings-checkbox-group input[type="checkbox"]:hover {
+                border-color: var(--primary);
+                box-shadow: 0 0 0 3px rgba(55, 99, 183, 0.1);
+            }
+
+            .settings-checkbox-group input[type="checkbox"]:checked {
+                background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+                border-color: var(--primary);
+            }
+
+                .settings-checkbox-group input[type="checkbox"]:checked::after {
+                    content: '';
+                    position: absolute;
+                    left: 5px;
+                    top: 1px;
+                    width: 5px;
+                    height: 10px;
+                    border: solid white;
+                    border-width: 0 2px 2px 0;
+                    transform: rotate(45deg);
+                }
+
+    .settings-bottom-actions {
+        background: var(--white);
+        padding: 6px 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        border-radius: 6px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--border-color);
+        flex: 0 0 50px;
+        height: 50px;
+        min-height: 50px;
+    }
+
+    .settings-btn {
+        padding: 0 16px;
+        border: none;
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: inherit;
+        color: var(--white);
+        transition: all 0.2s ease;
+        height: 34px;
+    }
+
+        .settings-btn i {
+            font-size: 0.95rem;
+        }
+
+    .settings-btn-primary {
+        background-color: var(--primary);
+        min-width: 120px;
+        justify-content: center;
+        box-shadow: 0 2px 4px rgba(55, 99, 183, 0.2);
+    }
+
+        .settings-btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(55, 99, 183, 0.3);
+        }
+
+    .settings-emenu-group {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed var(--border-color);
+        display: flex;
+        width: 100%;
+    }
+
+    .settings-btn-emenu {
+        background: #E86320;
+        width: 100%;
+        height: 34px;
+        min-height: 34px;
+        justify-content: center;
+        box-shadow: 0 2px 4px rgba(16, 185, 129, 0.25);
+        color: var(--white);
+        font-weight: 700;
+        font-size: 13px;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s ease;
+    }
+
+    .DailySection {
+        margin: 5px 0;
+        border-radius: 5px;
+        padding: 8px;
+        background-color: #f1f5f9;
+        border: 1px solid var(--border-color);
+    }
+
+    .MustUseMoneySafeForTrx {
+        padding: 8px;
+        margin: 5px 0;
+        background: #fef3c7;
+        border: 1px solid #fcd34d;
+        border-radius: 5px;
+    }
+
+    .settings-input-group:has(input[type="checkbox"]) {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+        .settings-input-group:has(input[type="checkbox"]) .settings-form-label {
+            margin-bottom: 0;
+            flex: 0 1 auto;
+        }
+
+    .settings-col::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .settings-col::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .settings-col::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+    }
+
+        .settings-col::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+    /* Responsive */
+    @@media (max-width: 1400px) {
+        .settings-grid-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @@media (max-width: 900px) {
+        .settings-grid-container {
+            grid-template-columns: 1fr;
+        }
+
+        .settings-sidebar {
+            display: none;
+        }
+    }
+
+    @@media (min-width: 901px) {
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+        }
+    }
+
+    @@media (min-width: 1025px) and (max-width: 1280px) {
+
+        .settings-main-container {
+            height: calc(100vh - 115px);
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .settings-content-area {
+            height: 100%;
+            min-height: 0;
+            padding: 5px 7px;
+            gap: 5px;
+            overflow: hidden;
+        }
+
+        .settings-grid-container {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 5px;
+            min-height: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .settings-col {
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            gap: 5px;
+            overflow: hidden;
+        }
+
+        .settings-card {
+            min-height: 0;
+            border-radius: 5px;
+        }
+
+        .settings-card-header {
+            min-height: 26px;
+            padding: 3px 6px;
+            font-size: 13px;
+            gap: 4px;
+        }
+
+            .settings-card-header i {
+                font-size: 10px;
+            }
+
+        .settings-card-body {
+            min-height: 0;
+            padding: 4px 6px;
+            overflow: hidden;
+        }
+
+        .settings-form-group {
+            min-height: 22px;
+            margin-bottom: 3px;
+            gap: 4px;
+            font-size: 9px;
+        }
+
+        .settings-form-label {
+            font-size: 13px;
+            line-height: 1.1;
+        }
+
+        .settings-form-control {
+            height: 21px;
+            min-height: 21px;
+            padding: 0 3px;
+            font-size: 12px;
+        }
+
+        .settings-input-group {
+            max-width: 105px;
+            gap: 2px;
+        }
+
+            .settings-input-group .settings-form-control {
+                max-width: none;
+            }
+
+        .settings-form-group > input[type="checkbox"] {
+            width: 13px;
+            height: 13px;
+            min-width: 13px;
+            margin: 0;
+        }
+
+        .DailySection,
+        .MustUseMoneySafeForTrx {
+            margin: 2px 0;
+            padding: 3px;
+            border-radius: 4px;
+        }
+
+        .settings-offers-category-warning {
+            margin-top: 1px;
+            font-size: 8px;
+            line-height: 1.1;
+        }
+
+        .settings-bottom-actions {
+            height: 36px;
+            min-height: 36px;
+            flex: 0 0 36px;
+            padding: 3px 7px;
+            gap: 8px;
+        }
+
+        .settings-btn {
+            height: 27px;
+            min-width: 100px;
+            padding: 0 9px;
+            font-size: 10px;
+        }
+
+        .settings-emenu-group {
+            margin-top: 5px;
+            padding-top: 5px;
+        }
+
+        .settings-btn-emenu {
+            height: 26px;
+            min-height: 26px;
+            font-size: 11px;
+            gap: 4px;
+        }
+    }
+
+    @@media (min-width: 768px) and (max-width: 1024px) {
+
+        .settings-main-container {
+            height: calc(100vh - 115px);
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .settings-content-area {
+            height: 100%;
+            min-height: 0;
+            padding: 3px 4px;
+            gap: 3px;
+            overflow: hidden;
+        }
+
+        .settings-grid-container {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-rows: minmax(0, 1fr);
+            gap: 3px;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .settings-col {
+            min-width: 0;
+            min-height: 0;
+            height: 100%;
+            gap: 3px;
+            overflow: hidden;
+        }
+
+        .settings-card {
+            min-height: 0;
+            border-radius: 3px;
+        }
+
+        .settings-card-header {
+            min-height: 20px;
+            padding: 1px 3px;
+            gap: 2px;
+            font-size: 11px;
+            line-height: 1;
+        }
+
+            .settings-card-header i {
+                font-size: 7px;
+            }
+
+        .settings-card-body {
+            min-height: 0;
+            padding: 2px 3px;
+            overflow: hidden;
+        }
+
+        .settings-form-group {
+            min-height: 17px;
+            margin-bottom: 1px;
+            gap: 2px;
+            font-size: 7px;
+            line-height: 1;
+        }
+
+        .settings-form-label {
+            min-width: 0;
+            font-size: 10px;
+            line-height: 1.05;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        .settings-form-control {
+            height: 17px;
+            min-height: 17px;
+            padding: 0 2px;
+            font-size: 9px;
+            border-radius: 2px;
+        }
+
+        .settings-input-group {
+            max-width: 75px;
+            gap: 1px;
+        }
+
+            .settings-input-group .settings-form-control {
+                max-width: none;
+            }
+
+        .settings-form-group > input[type="checkbox"] {
+            width: 10px;
+            height: 10px;
+            min-width: 10px;
+            margin: 0;
+        }
+
+        .DailySection,
+        .MustUseMoneySafeForTrx {
+            margin: 1px 0;
+            padding: 2px;
+            border-radius: 2px;
+        }
+
+        .settings-offers-category-warning {
+            display: none !important;
+        }
+
+        .settings-bottom-actions {
+            height: 28px;
+            min-height: 28px;
+            flex: 0 0 28px;
+            padding: 2px 4px;
+            gap: 6px;
+        }
+
+        .settings-btn {
+            height: 22px;
+            min-width: 80px;
+            padding: 0 6px;
+            font-size: 8px;
+        }
+
+            .settings-btn i {
+                font-size: 8px;
+            }
+
+        .settings-emenu-group {
+            margin-top: 4px;
+            padding-top: 4px;
+        }
+
+        .settings-btn-emenu {
+            height: 22px;
+            min-height: 22px;
+            font-size: 9px;
+            gap: 3px;
+        }
+    }
+
+    /* موبايل فقط */
+    @@media (max-width: 767px) {
+
+        html,
+        body {
+            height: auto !important;
+            min-height: 100%;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+        }
+
+        .settings-main-container {
+            display: block;
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+        }
+
+        .settings-content-area {
+            display: block;
+            width: 100%;
+            height: auto !important;
+            min-height: 0 !important;
+            padding: 8px;
+            overflow: visible !important;
+        }
+
+        .settings-grid-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: auto !important;
+            min-height: 0 !important;
+            gap: 8px;
+            overflow: visible !important;
+        }
+
+        .settings-col {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: auto !important;
+            min-height: 0 !important;
+            flex: none !important;
+            gap: 8px;
+            overflow: visible !important;
+        }
+
+            .settings-col > .settings-card,
+            #col1 > .settings-card,
+            #col2 > .settings-card,
+            #col3 > .settings-card,
+            #col4 > .settings-card,
+            #col5 > .settings-card {
+                display: flex;
+                flex: 0 0 auto !important;
+                width: 100%;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+            }
+
+        .settings-card-body {
+            display: flex;
+            flex: 0 0 auto !important;
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+        }
+
+        .settings-bottom-actions {
+            height: auto !important;
+            min-height: 50px;
+            flex: 0 0 auto !important;
+            margin-top: 8px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .settings-emenu-group {
+            margin-top: 10px;
+            padding-top: 10px;
+        }
+
+        .settings-btn-emenu {
+            height: 38px;
+            min-height: 38px;
+            font-size: 14px;
+        }
+    }
+
+    .toast-message {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #1e2f4e;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 3rem;
+        font-size: 0.85rem;
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+    }
+
+        .toast-message.show {
+            opacity: 1;
+        }
+</style>
+
+<!-- Header -->
+<header class="settings-header">
+    <div class="settings-header-right ">
+        <i class="fas fa-cog"></i>
+        <span>@Messages.Settings</span>
+    </div>
+</header>
+
+<!-- Main Content -->
+<div class="settings-main-container">
+
+    <!-- Content Area -->
+    <main class="settings-content-area">
+
+        <div class="settings-grid-container" id="checkboxGrid">
+            <input type="hidden" id="MachineId" value="@Model.Machine.Id" />
+            <input type="hidden" id="BranchId" value="@Model.Branch.Id" />
+            <input type="hidden" id="CompanyId" value="@Model.Company.Id" />
+
+            <!-- ============================== -->
+            <!-- العمود الأول -->
+            <!-- ============================== -->
+            <div class="settings-col" id="col1">
+                <div class="settings-card flex-1">
+                    <div class="settings-card-header">
+                        <i class="fas fa-print"></i>
+                        <span>@Messages.PrinterSettings</span>
+                    </div>
+                    <div class="settings-card-body">
+
+                        <!-- طباعة بون الاستلام -->
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="PrintUsage">@Messages.ReceiptPrinterLabel</label>
+                            <input type="text" id="PrintUsage" name="PrintUsage" class="settings-form-control"
+                                   value="@((Model.Machine.PrintKitchen == true) ? Messages.printReceiveBoon : Messages.DoNotPrintReceiveBoon)" readonly />
+                        </div>
+
+                        <!-- اسم طابعة بون الاستلام -->
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="UsagePrinter">@Messages.ReceiptPrinterName</label>
+                            <input type="text" id="UsagePrinter" name="UsagePrinter" class="settings-form-control"
+                                   value="@Model.Machine.UsagePrinter" readonly />
+                        </div>
+
+                        <!-- طباعة بون المطبخ -->
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="PrintKitchen">@Messages.KitchenPrinterLabel</label>
+                            <input type="text" id="PrintKitchen" name="PrintKitchen" class="settings-form-control"
+                                   value="@((Model.Machine.PrintKitchen == true) ? Messages.PrintKitchenBoon : Messages.DoNotPrintKitchenBoon)" readonly />
+                        </div>
+
+                        <!-- اسم طابعة بون المطبخ -->
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="KitchenPrinter">@Messages.KitchenPrinterName</label>
+                            <input type="text" id="KitchenPrinter" name="KitchenPrinter" class="settings-form-control"
+                                   value="@Model.Machine.KitchenPrinter" readonly />
+                        </div>
+
+                        <!-- اسم طابعة الفواتير -->
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="ReceiptPrinter">@Messages.InvoicePrinterName</label>
+                            <input type="text" id="ReceiptPrinter" name="ReceiptPrinter" class="settings-form-control"
+                                   value="@Model.Machine.ReceiptPrinter" readonly />
+                        </div>
+
+                        <!-- طابعة الدليفري -->
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="DeliveryPrinterName">@Messages.DeliveryPrinterName</label>
+                            <input type="text" id="DeliveryPrinterName" name="DeliveryPrinterName" class="settings-form-control"
+                                   value="@Model.Machine.DeliveryPrinterName" readonly />
+                        </div>
+
+                        <!-- اسم طابعة الباركود -->
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="BarcodePrinterName">@Messages.BarcodePrinterName</label>
+                            <input type="text" id="BarcodePrinterName" name="BarcodePrinterName" class="settings-form-control"
+                                   value="@Model.Machine.BarcodePrinterName" readonly />
+                        </div>
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="BarcodeSize">@Messages.BarcodeStickerSize</label>
+                            <select id="BarcodeSize" name="BarcodeSize" class="settings-form-control">
+                                <option value="0" @(Model.Machine.BarcodeSize == 0 ? "selected" : "")>40mm * 20mm</option>
+                                <option value="1" @(Model.Machine.BarcodeSize == 1 ? "selected" : "")>40mm * 20 / 2 mm</option>
+                            </select>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="WeightBarcodeUsingTotal">@Messages.WeightBarcodeType</label>
+                            <select id="WeightBarcodeUsingTotal" name="WeightBarcodeUsingTotal" class="settings-form-control">
+                                <option value="true" @(Model.Machine.WeightBarcodeUsingTotal ? "selected" : "")>@Messages.Total</option>
+                                <option value="false" @(!Model.Machine.WeightBarcodeUsingTotal ? "selected" : "")>@Messages.Weight</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================== -->
+            <!-- العمود الثاني -->
+            <!-- ============================== -->
+            <div class="settings-col" id="col2">
+                <div class="settings-card flex-1">
+                    <div class="settings-card-header">
+                        <i class="fas fa-cog"></i>
+                        <span>@Messages.GeneralSettings</span>
+                    </div>
+                    <div class="settings-card-body">
+
+                        <div class="settings-form-group" style="align-items: flex-start;">
+                            <label class="settings-form-label" for="cmbLocale" style="margin-top: 4px;">@Messages.Language</label>
+
+                            <div style="flex: 1; display: flex; flex-direction: column; max-width: 140px; width: 100%;">
+                                <select id="cmbLocale" name="cmbLocale" class="settings-form-control">
+                                    <option value="مصري" @(Model.Branch.Locale == "مصري" ? "selected" : "")>مصري</option>
+                                    <option value="سعودي" @(Model.Branch.Locale == "سعودي" ? "selected" : "")>سعودي</option>
+                                    <option value="English" @(Model.Branch.Locale == "English" ? "selected" : "")>English</option>
+                                </select>
+
+                                <div id="localeWarning" style="display: none; font-size: 10px; margin-top: 4px; color: #ef4444; width: 100%; text-align: center; font-weight: bold;">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                    @Messages.ChanginLanguageInstruction
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="WhatsappNo">@Messages.AdminNumber</label>
+                            <input type="number"
+                                   id="WhatsappNo"
+                                   name="WhatsappNo"
+                                   value="@(Model.Branch.WhatsappNo)"
+                                   class="settings-form-control" />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="LogoUrl">@Messages.CurrencyName</label>
+                            <input type="text"
+                                   id="LogoUrl"
+                                   name="LogoUrl"
+                                   value="@(Model.Branch.LogoUrl)"
+                                   class="settings-form-control" />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="BillCopies">@Messages.ReceiptPrintCopies</label>
+                            <input type="number"
+                                   id="BillCopies"
+                                   name="BillCopies"
+                                   value="@(Model.Machine.BillCopies)"
+                                   class="settings-form-control" />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="WeighBalanceStartCode">@Messages.WeightBarcodeStartCode</label>
+                            <div class="settings-input-group">
+                                <input type="number"
+                                       id="WeighBalanceStartCode"
+                                       name="WeighBalanceStartCode"
+                                       value="@(Model.Machine.WeighBalanceStartCode)"
+                                       class="settings-form-control" /><span style="color:black; font-weight:bold;">%</span>
+                            </div>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="ServicePercent">@Messages.DefaultServicePercent</label>
+                            <div class="settings-input-group">
+                                <input type="number"
+                                       id="ServicePercent"
+                                       name="ServicePercent"
+                                       value="@(Model.Branch.ServicePercent)"
+                                       class="settings-form-control" /><span style="color:black; font-weight:bold;">%</span>
+                            </div>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="VatPercent">@Messages.DefaultVatPercent</label>
+                            <div class="settings-input-group">
+                                <input type="number"
+                                       id="VatPercent"
+                                       name="VatPercent"
+                                       value="@(Model.Branch.VatPercent)"
+                                       class="settings-form-control" /><span style="color:black; font-weight:bold;">%</span>
+                            </div>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="ChargingCost">@Messages.DefaultDeliveryCost</label>
+                            <div class="settings-input-group">
+                                <input type="text"
+                                       id="ChargingCost"
+                                       name="ChargingCost"
+                                       value="@(Model.Branch.ChargingCost)"
+                                       class="settings-form-control" /><span style="color:black; font-weight:bold;">%</span>
+                            </div>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="DiscountPercent">@Messages.DefaultDiscountPercent</label>
+                            <div class="settings-input-group">
+                                <input type="number"
+                                       id="DiscountPercent"
+                                       name="DiscountPercent"
+                                       value="@(Model.Branch.DiscountPercent)"
+                                       class="settings-form-control" /><span style="color:black; font-weight:bold;">%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================== -->
+            <!-- العمود الثالث -->
+            <!-- ============================== -->
+            <div class="settings-col" id="col3">
+                <div class="settings-card flex-1">
+                    <div class="settings-card-header">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>@Messages.SalesSettings</span>
+                    </div>
+                    <div class="settings-card-body" style="padding-top:4px; padding-bottom:4px;">
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="ShowPaymentScreen">@Messages.ShowPaymentScreen</label>
+                            <input type="checkbox" id="ShowPaymentScreen" name="ShowPaymentScreen" @(Model.Branch.ShowPaymentScreen ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="ShowTikwayClient">@Messages.ShowTakeawayClientName</label>
+                            <input type="checkbox" id="ShowTikwayClient" name="ShowTikwayClient" @(Model.Machine.ShowTikwayClient ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="ShowProductPicture">@Messages.ShowProductImages</label>
+                            <input type="checkbox" id="ShowProductPicture" name="ShowProductPicture" @(Model.Machine.ShowProductPicture ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="ProductBigPicture"> @Messages.DisplayItemsInLargeSizeOnSalesScreen</label>
+                            <input type="checkbox" id="ProductBigPicture" name="ProductBigPicture" @(Model.Machine.ProductBigPicture ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="ShowCategoryImage"> @Messages.DisplayCategoryImages</label>
+                            <input type="checkbox" id="ShowCategoryImage" name="ShowCategoryImage" @(Model.Machine.ShowCategoryImage ? "checked" : "") />
+                        </div>
+
+                        <!-- ترقيم يومي للفواتير -->
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="IsCountPerSession">@Messages.DailyInvoiceNumbering</label>
+                            <input type="checkbox" id="IsCountPerSession" name="IsCountPerSession" @(Model.Branch.IsCountPerSession ? "checked" : "") />
+                        </div>
+
+                        <section class="DailySection">
+                            <div class="settings-form-group">
+                                <label class="settings-form-label" for="CountIsSessionNotTimes">@Messages.InvoiceNumberingBySession</label>
+                                <input type="checkbox" id="CountIsSessionNotTimes" name="CountIsSessionNotTimes" @(Model.Branch.CountIsSessionNotTimes ? "checked" : "") />
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label class="settings-form-label" for="UseBillTypeInDailyCounts">@Messages.InvoiceNumberingByOrderType</label>
+                                <input type="checkbox" id="UseBillTypeInDailyCounts" name="UseBillTypeInDailyCounts" @(Model.Machine.UseBillTypeInDailyCounts ? "checked" : "") />
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label class="settings-form-label" for="DayStartTime">@Messages.DayStartTime</label>
+                                <input type="time"
+                                       id="DayStartTime"
+                                       name="DayStartTime"
+                                       value="@(Model.Branch.DayStartTime)"
+                                       class="settings-form-control" />
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label class="settings-form-label" for="DayEndTime">@Messages.DayEndTime</label>
+                                <input type="time"
+                                       id="DayEndTime"
+                                       name="DayEndTime"
+                                       value="@(Model.Branch.DayEndTime)"
+                                       class="settings-form-control" />
+                            </div>
+                        </section>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="AutoFinshSalaOreder">@Messages.AutoFinishHallInvoice</label>
+                            <input type="checkbox" id="AutoFinshSalaOreder" name="AutoFinshSalaOreder" @(Model.Machine.AutoFinishSala ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="AutoFinishTakeaway">@Messages.AutoFinishTakeawayInvoice</label>
+                            <input type="checkbox" id="AutoFinishTakeaway" name="AutoFinishTakeaway" @(Model.Machine.AutoFinishTakeaway ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="AutoFinishDelivery">@Messages.AutoFinishDeliveryInvoice</label>
+                            <input type="checkbox" id="AutoFinishDelivery" name="AutoFinishDelivery" @(Model.Machine.AutoFinishDelivery ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="AutoPrintTakeaway">@Messages.AutoPrintTakeawayInvoice</label>
+                            <input type="checkbox" id="AutoPrintTakeaway" name="AutoPrintTakeaway" @(Model.Machine.AutoPrintTakeaway ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="ShowSessionTotal">@Messages.ShowSessionTotalToCashier</label>
+                            <input type="checkbox" id="ShowSessionTotal" name="ShowSessionTotal" @(Model.Branch.ShowSessionTotal ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="ShowVisaPayment">@Messages.ShowVisaPaymentInSaleScreen</label>
+                            <input type="checkbox" id="ShowVisaPayment" name="ShowVisaPayment" @(Model.Branch.ShowVisaPayment ? "checked" : "") />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================== -->
+            <!-- العمود الرابع -->
+            <!-- ============================== -->
+            <div class="settings-col" id="col4">
+                <div class="settings-card flex-1">
+                    <div class="settings-card-header">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>@Messages.AdditionalSettings</span>
+                    </div>
+                    <div class="settings-card-body" style="padding-top:6px; padding-bottom:6px;">
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="ShowPriceAfterVat">@Messages.ShowPriceAfterVat</label>
+                            <input type="checkbox" id="ShowPriceAfterVat" name="ShowPriceAfterVat" @(Model.Branch.ShowPriceAfterVat ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="CaptinOrderNotRecieveBoon">@Messages.CaptainOrderInsteadOfReceipt</label>
+                            <input type="checkbox" id="CaptinOrderNotRecieveBoon" name="CaptinOrderNotRecieveBoon" @(Model.Branch.CaptinOrderNotRecieveBoon ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="SaleByStoreBalance">@Messages.SaleOnlyFromStockBalance</label>
+                            <input type="checkbox" id="SaleByStoreBalance" name="SaleByStoreBalance" @(Model.Machine.SaleByStoreBalance ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="SalesBySession">@Messages.CashierResponsibleForOwnSession</label>
+                            <input type="checkbox" id="SalesBySession" name="SalesBySession" @(Model.Branch.SalesBySession ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="ShowPaymentType">@Messages.ShowPaymentType</label>
+                            <input type="checkbox" id="ShowPaymentType" name="ShowPaymentType" @(Model.Branch.ShowPaymentType ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="IsSaleCash">@Messages.RecordInvoicesOnCredit</label>
+                            <input type="checkbox" id="IsSaleCash" name="IsSaleCash" @(Model.Branch.IsSaleCash ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="UseSmallTableView">@Messages.SmallTableInHallView</label>
+                            <input type="checkbox" id="UseSmallTableView" name="UseSmallTableView" @(Model.Machine.UseSmallTableView ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="PointsActive">@Messages.EnablePointsSystem</label>
+                            <input type="checkbox" id="PointsActive" name="PointsActive" @(Model.Branch.PointsActive ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="ShowItemDiscountInSaleScreen">@Messages.ShowItemDiscountInSaleScreen</label>
+                            <input type="checkbox" id="ShowItemDiscountInSaleScreen" name="ShowItemDiscountInSaleScreen" @(Model.Machine.ShowItemDiscountInSaleScreen ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="AlwaysShowCategoriesinSaleScreen">@Messages.AlwaysShowCategoriesInSaleScreen</label>
+                            <input type="checkbox" id="AlwaysShowCategoriesinSaleScreen" name="AlwaysShowCategoriesinSaleScreen" @(Model.Branch.AlwaysShowCategoriesinSaleScreen ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="UseSameProductMultiTimsInSaleBill">@Messages.AllowSameProductMultipleTimes</label>
+                            <input type="checkbox" id="UseSameProductMultiTimsInSaleBill" name="UseSameProductMultiTimsInSaleBill" @(Model.Branch.UseSameProductMultiTimsInSaleBill ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="UseMoneySafeWhileSaleing">@Messages.UseMainSafes</label>
+                            <input type="checkbox"
+                                   id="UseMoneySafeWhileSaleing"
+                                   name="UseMoneySafeWhileSaleing"
+                                   @(Model.Branch.UseMoneySafeWhileSaleing ? "checked" : "") />
+                        </div>
+
+                        <div class="settings-form-group MustUseMoneySafeForTrx">
+                            <label class="settings-form-label" for="MustUseMoneySafeForTrx">@Messages.NoFinancialTransactionsWithoutSafes</label>
+                            <input type="checkbox"
+                                   id="MustUseMoneySafeForTrx"
+                                   name="MustUseMoneySafeForTrx"
+                                   @(Model.Branch.MustUseMoneySafeForTrx ? "checked" : "") />
+                        </div>
+
+                        <!-- الغاء نظام الورديات -->
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="UseOneSession">@Messages.DisableShiftSystem</label>
+                            <input type="checkbox"
+                                   id="UseOneSession"
+                                   name="UseOneSession"
+                                   @(Model.Branch.UseOneSession ? "checked" : "") />
+                        </div>
+
+                        <!-- استخدام الارقام في الملاحظات -->
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="UseNumbersForNotes">@Messages.UseNumbersInNotes</label>
+                            <input type="checkbox"
+                                   id="UseNumbersForNotes"
+                                   name="UseNumbersForNotes"
+                                   @(Model.Branch.UseNumbersForNotes ? "checked" : "") />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================== -->
+            <!-- العمود الخامس الجديد (Stores) -->
+            <!-- ============================== -->
+            <div class="settings-col" id="col5">
+                <div class="settings-card flex-1">
+                    <div class="settings-card-header">
+                        <i class="fas fa-store"></i>
+                        <span>@Messages.Stores</span>
+                    </div>
+                    <div class="settings-card-body">
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="SaleStoreId">@Messages.DefaultSaleStore</label>
+                            <select id="SaleStoreId" name="SaleStoreId" class="settings-form-control">
+                                <option value="" selected>@Messages.SelectStore</option>
+                                @if (ViewBag.Stores != null)
+                                {
+                                    foreach (var item in ViewBag.Stores)
+                                    {
+                                <option value="@item.Id" @(Model.Branch.SaleStoreId == item.Id ? "selected" : "")>@item.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="settings-form-group">
+                            <label class="settings-form-label" for="PurchaseStoreId">@Messages.DefaultPurchaseStore</label>
+                            <select id="PurchaseStoreId" name="PurchaseStoreId" class="settings-form-control">
+                                <option value="" selected>@Messages.SelectStore</option>
+                                @if (ViewBag.Stores != null)
+                                {
+                                    foreach (var item in ViewBag.Stores)
+                                    {
+                                <option value="@item.Id" @(Model.Branch.PurchaseStoreId == item.Id ? "selected" : "")>@item.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="settings-form-group settings-offers-category-group">
+                            <label class="settings-form-label" for="DefaultCategoryId">
+                                @Messages.OffersCategory
+                            </label>
+
+                            <select id="DefaultCategoryId"
+                                    name="DefaultCategoryId"
+                                    class="settings-form-control"
+                                    onchange="validateOffersCategory()">
+                                <option value="" selected>@Messages.SelectCategory</option>
+
+                                @if (ViewBag.CategoryOffers != null)
+                                {
+                                    var additionIds = ViewBag.AdditionCategoryIds as List<string> ?? new List<string>();
+
+                                    foreach (var item in ViewBag.CategoryOffers)
+                                    {
+                                        bool isAddition = additionIds.Contains(item.Id.ToString());
+
+                                <option value="@item.Id"
+                                        data-is-addition="@(isAddition ? "true" : "false")"
+                                        @(Model.Company.DefaultCategoryId?.ToString() == item.Id.ToString() ? "selected" : "")>
+                                    @item.Name
+                                </option>
+                                    }
+                                }
+                            </select>
+
+                            <span id="offersCategoryWarning" class="settings-offers-category-warning">
+                                @Messages.AddOnsSectionCannotBeOffers
+                            </span>
+                        </div>
+
+                        <div class="settings-emenu-group">
+                            <button type="button" class="settings-btn settings-btn-emenu" id="btnCreateElectronicMenu" onclick="createElectronicMenu()">
+                                <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+                                @Messages.CreateElectronicMenu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="settings-bottom-actions">
+            <button class="settings-btn settings-btn-primary" style="font-size: 15px" id="btnSaveSettings" onclick="saveSettings()">
+                <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+                @Messages.SaveSettings
+            </button>
+        </div>
+
+    </main>
+</div>
+
+<script src="~/Design/jquery-3.4.1.min.js"></script>
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var originalLocale = $('#cmbLocale').val();
+
+            $('#cmbLocale').change(function () {
+                var newLocale = $(this).val();
+
+                if (newLocale !== originalLocale) {
+                    $('#localeWarning').fadeIn(300);
+                } else {
+                    $('#localeWarning').fadeOut(300);
+                }
+            });
+        });
+    </script>
+}
+<script>
+    var currentLang = (document.documentElement.lang || 'ar').toString();
+
+    function getSettingsMessage(key) {
+        var messages = {
+            ar: {
+                updateSuccess: 'تم التحديث بنجاح',
+                updateError: 'حدث خطأ أثناء التحديث',
+                ok: 'موافق',
+                processing: 'جاري المعالجة...',
+                pleaseWait: 'الرجاء الانتظار'
+            },
+            en: {
+                updateSuccess: 'Settings updated successfully',
+                updateError: 'An error occurred while updating',
+                ok: 'Ok',
+                processing: 'Processing...',
+                pleaseWait: 'Please wait'
+            }
+        };
+
+        var lang = 'ar';
+        if (typeof currentLang !== 'undefined' && currentLang && typeof currentLang === 'string') {
+            lang = currentLang.split('-')[0];
+        }
+
+        return (messages[lang] && messages[lang][key])
+            ? messages[lang][key]
+            : (messages['ar'][key] || key);
+    }
+
+    function saveSettings() {
+        let DeliveryPrinter = document.getElementById('DeliveryPrinterName')?.value || '';
+        const machineSettings = {
+            PrintUsage: document.getElementById('PrintUsage')?.value === 'true',
+            PrintKitchen: document.getElementById('PrintKitchen')?.value === 'true',
+            ShowProductPicture: document.getElementById('ShowProductPicture')?.checked || false,
+            ShowCategoryImage: document.getElementById('ShowCategoryImage')?.checked || false,
+            ProductBigPicture: document.getElementById('ProductBigPicture')?.checked || false,
+            ShowTikwayClient: document.getElementById('ShowTikwayClient')?.checked || false,
+            ShowItemDiscountInSaleScreen: document.getElementById('ShowItemDiscountInSaleScreen')?.checked || false,
+            AutoFinishTakeaway: document.getElementById('AutoFinishTakeaway')?.checked || false,
+            AutoFinishDelivery: document.getElementById('AutoFinishDelivery')?.checked || false,
+            AutoPrintTakeaway: document.getElementById('AutoPrintTakeaway')?.checked || false,
+            AutoFinishSala: document.getElementById('AutoFinshSalaOreder')?.checked || false,
+            SaleByStoreBalance: document.getElementById('SaleByStoreBalance')?.checked || false,
+            UseBillType: document.getElementById('UseBillTypeInDailyCounts')?.checked || false,
+            UseSmallTableView: document.getElementById('UseSmallTableView')?.checked || false,
+            IsDeliveryPrinter: document.getElementById('IsDeliveryPrinter')?.checked || false,
+            WeightUsingTotal: document.getElementById('WeightBarcodeUsingTotal')?.value === "true" || document.getElementById('WeightBarcodeUsingTotal')?.value === "1",
+            ReceiptPrinter: document.getElementById('ReceiptPrinter')?.value || '',
+            KitchenPrinter: document.getElementById('KitchenPrinter')?.value || '',
+            UsagePrinter: document.getElementById('UsagePrinter')?.value || '',
+            DeliveryPrinter: DeliveryPrinter,
+            IsDeliveryPrinter: DeliveryPrinter !== '',
+            BackupPath: document.getElementById('BackupPath')?.value || '',
+            BarcodePrinter: document.getElementById('BarcodePrinterName')?.value || '',
+            BillNotes: document.getElementById('BillNotes')?.value || '',
+            WeightStartCode: document.getElementById('WeighBalanceStartCode')?.value || '',
+            BillCopies: parseInt(document.getElementById('BillCopies')?.value) || 1,
+            BackupIndex: parseInt(document.getElementById('BackupIndex')?.value) || 0,
+            BarcodeSize: parseInt(document.getElementById('BarcodeSize')?.value) || 0,
+            Id: parseInt(document.getElementById('MachineId')?.value) || 0
+        };
+
+        const branchSettings = {
+            ShowPaymentScreen: document.getElementById('ShowPaymentScreen')?.checked || false,
+            ShowVisa: document.getElementById('ShowVisaPayment')?.checked || false,
+            ShowPaymentType: document.getElementById('ShowPaymentType')?.checked || false,
+            ShowSessionTotal: document.getElementById('ShowSessionTotal')?.checked || false,
+            PointsActive: document.getElementById('PointsActive')?.checked || false,
+            ShowPriceAfterVat: document.getElementById('ShowPriceAfterVat')?.checked || false,
+            IsCountPerSession: document.getElementById('IsCountPerSession')?.checked || false,
+            CountIsSessionNotTimes: document.getElementById('CountIsSessionNotTimes')?.checked || false,
+            CaptinOrderNotRecieveBoon: document.getElementById('CaptinOrderNotRecieveBoon')?.checked || false,
+            SalesBySession: document.getElementById('SalesBySession')?.checked || false,
+            UseSameProductMultiTimsInSaleBill: document.getElementById('UseSameProductMultiTimsInSaleBill')?.checked || false,
+            AlwaysShowCategoriesinSaleScreen: document.getElementById('AlwaysShowCategoriesinSaleScreen')?.checked || false,
+            IsSaleCash: document.getElementById('IsSaleCash')?.checked || false,
+            VatPercent: parseFloat(document.getElementById('VatPercent')?.value) || 0,
+            DiscountPercent: parseFloat(document.getElementById('DiscountPercent')?.value) || 0,
+            ChargingCost: parseFloat(document.getElementById('ChargingCost')?.value) || 0,
+            ServicePercent: parseFloat(document.getElementById('ServicePercent')?.value) || 0,
+            Currency: document.getElementById('LogoUrl')?.value || '',
+            Locale: document.getElementById('cmbLocale')?.value || '',
+            WhatsappNo: document.getElementById('WhatsappNo')?.value || '',
+            SaleStoreId: document.getElementById('SaleStoreId')?.value || '',
+            PurchaseStoreId: document.getElementById('PurchaseStoreId')?.value || '',
+            DayStart: document.getElementById('DayStartTime')?.value || '00:00:00',
+            DayEnd: document.getElementById('DayEndTime')?.value || '23:59:59',
+            Id: parseInt(document.getElementById('BranchId')?.value) || 0,
+            UseMoneySafeWhileSaleing:document.getElementById('UseMoneySafeWhileSaleing')?.checked || false,
+            MustUseMoneySafeForTrx: document.getElementById('MustUseMoneySafeForTrx')?.checked || false,
+            UseOneSession: document.getElementById('UseOneSession')?.checked || false,
+            UseNumbersForNotes: document.getElementById('UseNumbersForNotes')?.checked || false,
+        };
+
+        const companySetting = {
+            Id: document.getElementById('CompanyId')?.value || '',
+            DefaultCategoryId: document.getElementById('DefaultCategoryId')?.value || null
+        };
+
+        Swal.fire({
+            title: getSettingsMessage('processing') || 'جاري المعالجة...',
+            text: getSettingsMessage('pleaseWait') || 'الرجاء الانتظار',
+            allowOutsideClick: false,
+            showConfirmButton: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        $.ajax({
+            url: '@Url.Action("SaveSetting", "Home")',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                machineSettingsDTO: machineSettings,
+                branchSettingsDTO: branchSettings,
+                companyDTO: companySetting
+            }),
+            success: function (response) {
+                Swal.close();
+                if (response.success) {
+                    Swal.fire({
+                        text: getSettingsMessage('updateSuccess'),
+                        icon: 'success',
+                        timer: 1000,
+                        timerProgressBar: true,
+                        showConfirmButton: false,
+                        iconColor: '#2c5282',
+                        customClass: {
+                            popup: 'swal-on-top'
+                        }
+                    });
+                } else {
+                    Swal.fire({
+                        text: response.message || getSettingsMessage('updateError'),
+                        icon: 'error',
+                        confirmButtonText: getSettingsMessage('ok'),
+                        confirmButtonColor: '#2c5282'
+                    });
+                }
+            },
+            error: function (xhr, status, error) {
+                Swal.close();
+                let errorMessage = getSettingsMessage('updateError');
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMessage = xhr.responseJSON.message;
+                }
+                Swal.fire({
+                    text: errorMessage,
+                    icon: 'error',
+                    confirmButtonText: getSettingsMessage('ok'),
+                    confirmButtonColor: '#2c5282'
+                });
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        if (!$('#UseMoneySafeWhileSaleing').is(':checked')) {
+            $('#MustUseMoneySafeForTrx').closest('.settings-form-group').slideUp(0);
+        }
+    });
+
+    $('#UseMoneySafeWhileSaleing').on('change', function () {
+        var isChecked = $(this).is(':checked');
+        var $target = $('#MustUseMoneySafeForTrx').closest('.settings-form-group');
+
+        if (isChecked) {
+            $target.slideDown(300);
+            $('#MustUseMoneySafeForTrx').prop('disabled', false);
+        } else {
+            $target.slideUp(300);
+            $('#MustUseMoneySafeForTrx').prop({ disabled: true, checked: false });
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        validateOffersCategory();
+    });
+    function validateOffersCategory() {
+        var select = document.getElementById('DefaultCategoryId');
+        var warningSpan = document.getElementById('offersCategoryWarning');
+        var saveBtn = document.getElementById('btnSaveSettings');
+
+        if (!select || !warningSpan || !saveBtn) return;
+
+        if (select.selectedIndex >= 0) {
+            var selectedOption = select.options[select.selectedIndex];
+
+            if (!selectedOption.value) {
+                warningSpan.style.display = 'none';
+                saveBtn.disabled = false;
+                saveBtn.style.opacity = '1';
+                saveBtn.style.cursor = 'pointer';
+                saveBtn.style.pointerEvents = 'auto';
+                return;
+            }
+
+            var isAddition = selectedOption.getAttribute('data-is-addition') === 'true';
+
+            if (isAddition) {
+                warningSpan.style.display = 'block';
+                saveBtn.disabled = true;
+                saveBtn.style.opacity = '0.5';
+                saveBtn.style.cursor = 'not-allowed';
+                saveBtn.style.pointerEvents = 'none';
+            } else {
+                warningSpan.style.display = 'none';
+                saveBtn.disabled = false;
+                saveBtn.style.opacity = '1';
+                saveBtn.style.cursor = 'pointer';
+                saveBtn.style.pointerEvents = 'auto';
+            }
+        }
+    }
+
+    function createElectronicMenu() {
+        window.location.href = '@Url.Action("UpdateEMenu", "Menuhat")';
+    }
+
+    $(document).ready(function () {
+
+        var $dailySection = $('.DailySection');
+
+        function toggleDailyNumbering() {
+            var isChecked = $('#IsCountPerSession').is(':checked');
+
+            if (isChecked) {
+                $dailySection.slideDown(250);
+                $('#CountIsSessionNotTimes, #UseBillTypeInDailyCounts').prop('disabled', false);
+                $('#DayStartTime, #DayEndTime').prop('disabled', false);
+            } else {
+                $dailySection.slideUp(250);
+                $('#CountIsSessionNotTimes, #UseBillTypeInDailyCounts').prop({ disabled: true, checked: false });
+                $('#DayStartTime, #DayEndTime').prop('disabled', true);
+            }
+        }
+
+        $('#IsCountPerSession').on('change', toggleDailyNumbering);
+
+        $('#CountIsSessionNotTimes').on('change', function () {
+            if ($(this).is(':checked')) {
+                $('#UseBillTypeInDailyCounts').prop('checked', false);
+            }
+        });
+
+        $('#UseBillTypeInDailyCounts').on('change', function () {
+            if ($(this).is(':checked')) {
+                $('#CountIsSessionNotTimes').prop('checked', false);
+            }
+        });
+
+        toggleDailyNumbering();
+    });
+</script>

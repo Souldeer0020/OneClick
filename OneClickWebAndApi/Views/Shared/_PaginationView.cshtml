@@ -1,0 +1,679 @@
+﻿@using OneClickBusiness.Resources;
+
+<style>
+    #paginationContainer {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+    }
+
+    /* الأزرار العادية والصفحات */
+    .btn-panel, .btn-panel-active, .btn-panel-nactive {
+        min-width: 36px;
+        height: 36px;
+        padding: 0 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+        user-select: none;
+    }
+
+    /* أزرار التنقل (الأول / الأخير) */
+    .btn-panel {
+        background: #f1f5f9;
+        color: #3763b7;
+        border-color: #e2e8f0;
+        font-size: 0.8rem;
+    }
+
+    .btn-panel:hover:not(:disabled) {
+        background: #e2e8f0;
+        color: #1e3a8a;
+        transform: translateY(-1px);
+    }
+
+    /* أرقام الصفحات غير النشطة */
+    .btn-panel-nactive {
+        background: #ffffff;
+        color: #475569;
+        border-color: #e2e8f0;
+    }
+
+    .btn-panel-nactive:hover:not(:disabled) {
+        background: #f8fafc;
+        border-color: #3763b7;
+        color: #3763b7;
+        transform: translateY(-1px);
+    }
+
+    /* زر الصفحة النشطة الحالية */
+    .btn-panel-active {
+        background: linear-gradient(135deg, #3763b7 0%, #254b91 100%);
+        color: #ffffff;
+        border-color: transparent;
+        box-shadow: 0 4px 10px rgba(55, 99, 183, 0.3);
+    }
+
+    .btn-panel-active:hover {
+        color: #ffffff;
+    }
+
+    /* زر النقاط (...) */
+    .btn-panel-dots {
+        min-width: 30px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+    .btn-panel-dots:hover {
+        color: #3763b7;
+    }
+
+    /* حالة التعطيل */
+    .btn-panel:disabled, .btn-panel-active:disabled, .btn-panel-nactive:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        transform: none !important;
+        box-shadow: none !important;
+    }
+
+    .count-rows-label {
+        color: #64748b;
+        font-weight: 600;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+</style>
+
+<div class="Calibiri d-flex justify-content-between mt-2">
+    <div class="panel-info">
+        <div id="paginationContainer"></div>
+    </div>
+
+    <div class="count-rows-container">
+        <div class="count-rows-label">
+            @Messages.NumberOfRows
+        </div>
+        <div class="count-rows-value" aria-label="@Messages.NumberOfRows"><b>@Model.TotalCounts</b></div>
+    </div>
+</div>
+
+<script src="~/Design/jquery-3.4.1.min.js"></script>
+<script>
+    window.initialPage = @Model.PageNumber;
+    window.initialTotalPages = @Model.TotalPages;
+</script>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+    var isRtl = $('html').attr('dir') === 'rtl' || currentLang === 'ar';
+
+    var paginationMessages = {
+        ar: {
+            first: 'الأول',
+            last: 'الأخير',
+            numberOfRows: 'عدد الصفوف',
+            noData: 'لا توجد بيانات'
+        },
+        en: {
+            first: 'First',
+            last: 'Last',
+            numberOfRows: 'Rows Count',
+            noData: 'No Data'
+        }
+    };
+
+    function getPaginationMessage(key) {
+        return paginationMessages[currentLang][key] || paginationMessages['ar'][key];
+    }
+
+    (function (history) {
+        var originalPushState = history.pushState;
+        var originalReplaceState = history.replaceState;
+
+        function cleanAndInjectUrlParams(url) {
+            if (!url || typeof url !== 'string') return url;
+
+            var hashSplit = url.split('#');
+            var urlWithoutHash = hashSplit[0];
+            var hash = hashSplit.length > 1 ? '#' + hashSplit[1] : '';
+
+            var parts = urlWithoutHash.split('?');
+            var path = parts[0];
+            var query = parts.length > 1 ? parts[1] : '';
+
+            var searchParams = new URLSearchParams(query);
+
+            var globalSearchVal = window.currentSearch || $('#txtSearch').val() || $('.navbar-custom input[type="search"]').val() || '';
+            if (globalSearchVal && !searchParams.has('search') && !searchParams.has('Search')) {
+                searchParams.set('search', globalSearchVal);
+            }
+
+            var seenKeys = {};
+            var keysToDelete = [];
+            Array.from(searchParams.keys()).forEach(function (key) {
+                var lowerKey = key.toLowerCase();
+                if (seenKeys[lowerKey]) {
+                    keysToDelete.push(key);
+                } else {
+                    seenKeys[lowerKey] = true;
+                }
+            });
+
+            keysToDelete.forEach(function (k) {
+                searchParams.delete(k);
+            });
+
+            var newQuery = searchParams.toString();
+            return path + (newQuery ? '?' + newQuery : '') + hash;
+        }
+
+        history.pushState = function (state, title, url) {
+            return originalPushState.apply(history, [state, title, cleanAndInjectUrlParams(url)]);
+        };
+
+        history.replaceState = function (state, title, url) {
+            return originalReplaceState.apply(history, [state, title, cleanAndInjectUrlParams(url)]);
+        };
+    })(window.history);
+
+    var urlParamsOnLoad = new URLSearchParams(window.location.search);
+    var globalUrlSearch = urlParamsOnLoad.get('search') || urlParamsOnLoad.get('Search') || '';
+    if (globalUrlSearch) {
+        window.currentSearch = globalUrlSearch;
+    }
+
+    $(document).ready(function () {
+        if (window.currentSearch) {
+            $('#txtSearch, #searchInput, .navbar-custom input[type="search"]').val(window.currentSearch);
+        }
+    });
+
+    $.ajaxPrefilter(function (options, originalOptions, jqXHR) {
+        if (options.type && options.type.toUpperCase() === 'GET') {
+            var dataString = typeof options.data === 'string' ? options.data : ($.param(options.data || {}));
+            var isPagination = dataString.indexOf('pageIndex') !== -1;
+
+            if (isPagination) {
+                var currentUrlParams = new URLSearchParams(window.location.search);
+                var activeSearch = currentUrlParams.get('search') || currentUrlParams.get('Search') || window.currentSearch || $('#txtSearch').val() || $('.navbar-custom input[type="search"]').val() || '';
+
+                if (activeSearch) {
+                    if (options.url.toLowerCase().indexOf('search=') === -1) {
+                        var separator = options.url.indexOf('?') === -1 ? '?' : '&';
+                        options.url += separator + 'search=' + encodeURIComponent(activeSearch);
+                    }
+                }
+            }
+        }
+    });
+
+    function syncUrlWithState(paramsObj) {
+        if (!window.history || !window.history.replaceState) return;
+
+        if (paramsObj['search'] === undefined && paramsObj['Search'] === undefined) {
+            var urlParams = new URLSearchParams(window.location.search);
+            var urlSearch = urlParams.get('search') || urlParams.get('Search') || '';
+
+            var globalSearchVal = $('#txtSearch').val() || $('.navbar-custom input[type="search"]').val() || $('#searchInput').val() || window.currentSearch || urlSearch;
+
+            if (globalSearchVal) {
+                paramsObj['search'] = globalSearchVal;
+            }
+        }
+
+        var searchParams = new URLSearchParams();
+
+        var excludedKeys = [
+            '__RequestVerificationToken',
+            'X-Requested-With',
+            '_'
+        ];
+
+        Object.keys(paramsObj).forEach(function (key) {
+            if (excludedKeys.indexOf(key) !== -1 || key.indexOf('__RequestVerificationToken') !== -1) {
+                return;
+            }
+
+            var val = paramsObj[key];
+            if (val !== '' && val !== null && val !== undefined) {
+                if (key === 'pageIndex' && parseInt(val) === 1) return;
+                if (key === 'sortingDto.Dir' && !paramsObj['sortingDto.ColumnName']) return;
+
+                searchParams.set(key, val);
+            }
+        });
+
+        var queryString = searchParams.toString();
+        var newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+        window.history.replaceState({ path: newUrl }, '', newUrl);
+    }
+
+    var inputMap = {
+        '#txtSearch, #searchInput, .navbar-custom input[type="search"]': ['search', 'Search'],
+        '#phoneInput': ['phone', 'Phone'],
+        '#noFromInput': ['FromNum', 'noFrom'],
+        '#noToInput': ['ToNum', 'noTo'],
+        '#userDropdown': ['userId', 'UserId', 'CasherId', 'CashierId'],
+        '#branchDropdown': ['BranchId'],
+        '#hallDropdown': ['HallId', 'hallId'],
+        '#deliveryDropdown': ['DeliveryId'],
+        '#categoryDropdown': ['CategoryId'],
+        '#categoriesDropdown': ['CategoryId', 'ComponentCategoryId'],
+        '#priceFromInput': ['PriceFrom'],
+        '#priceToInput': ['PriceTo'],
+        '#tableNoFromInput': ['tableNoFrom'],
+        '#tableNoToInput': ['tableNoTo'],
+        '#chairNoFromInput': ['chairNoFrom'],
+        '#chairNoToInput': ['chairNoTo'],
+        '#JournalNoFromInput': ['JournalNoFrom'],
+        '#JournalNoToInput': ['JournalNoTo'],
+        '#DateFromInput': ['FromDate'],
+        '#DateToInput': ['ToDate'],
+        '#SessionDateInput': ['SessionDate'],
+        '#captainsDropdown': ['CaptainId', 'SalaCaptainId'],
+        '#sessionsDropdown': ['SessionId'],
+        '#clientsDropdown': ['ClientId'],
+        '#employeesDropdown, #searchEmployeesDropdown': ['EmployeeId'],
+        '#storesDropdown': ['StoreId'],
+        '#storeFromDropdown': ['StoreFrom'],
+        '#storeToDropdown': ['StoreTo'],
+        '#componentsDropdown': ['ComponentId'],
+        '#componentcategoriesDropdown': ['ComponentCategoryId'],
+        '#vendorsDropdowns': ['VendorId'],
+        '#safesDropdown': ['SafeId'],
+        '#operationsTypesDropdown': ['OperationId'],
+        '#BillTypeProductsCollectionsSalesDropdown': ['BillType'],
+        '#expensesSideDropdown': ['ExpencesSideId'],
+        '#stockManagerType': ['Type'],
+        '#ItemBarcodeInput': ['ItemBarcode'],
+        '#LastBillFrom': ['LastBillFrom'],
+        '#LastBillTo': ['LastBillTo'],
+        '#SupplierCredits': ['SupplierCredits'],
+        '#menusDropdown': ['MenuId'],
+        '#FromMonth': ['Month', 'FromMonth'],
+        '#FromYear': ['Year', 'FromYear'],
+        '#cashcmbBranches': ['PaymentType'],
+        '#religionDropDown': ['Religion', 'religion'],
+        '#socialStateDropdown': ['SocialState', 'socialState'],
+        '#salaryTypeDropdown': ['SalaryType'],
+        '#ordersTypeCmbBranches': ['OrderType'],
+        '#paidsTypeCmbBranches': ['PaidType'],
+        '#purchaseBillTypeCmbBranches': ['PurchaseBillType'],
+        '#BillType': ['BillType']
+    };
+
+    function restoreFiltersFromUrl() {
+        var urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.toString() === '') return;
+
+        urlParams.delete('salaryStatus');
+
+        var hasActiveFilter = false;
+
+        Object.keys(inputMap).forEach(function (selector) {
+            var $el = $(selector);
+            if ($el.length) {
+                var paramNames = inputMap[selector];
+                for (var i = 0; i < paramNames.length; i++) {
+                    if (urlParams.has(paramNames[i])) {
+                        var val = urlParams.get(paramNames[i]);
+                        $el.val(val);
+                        hasActiveFilter = true;
+                        break;
+                    }
+                }
+            }
+        });
+
+        if (urlParams.has('chkMinQuantity')) {
+            $('#chkMinQuantity').prop('checked', urlParams.get('chkMinQuantity') === 'true');
+            hasActiveFilter = true;
+        }
+        if (urlParams.has('chkZeroBalance')) {
+            $('#chkZeroBalance').prop('checked', urlParams.get('chkZeroBalance') === 'true');
+            hasActiveFilter = true;
+        }
+
+        if (urlParams.has('IsReceived')) {
+            const salaryStatus = urlParams.get('IsReceived') === 'true' ? 'delivered' : 'undelivered';
+            $('input[name="salaryStatus"][value="' + salaryStatus + '"]').prop('checked', true);
+            hasActiveFilter = true;
+        }
+
+        if (hasActiveFilter) {
+            var isReload = (window.performance.navigation && window.performance.navigation.type === 1) ||
+                (window.performance.getEntriesByType && window.performance.getEntriesByType("navigation").length > 0 && window.performance.getEntriesByType("navigation")[0].type === "reload");
+
+            if (isReload) {
+                $('#pnlSearch').show();
+            }
+        }
+
+        var searchValFromUrl = urlParams.get('search') || urlParams.get('Search');
+        if (searchValFromUrl) {
+            window.currentSearch = searchValFromUrl;
+            $('.navbar-custom input[type="search"], #searchInput, #txtSearch').val(window.currentSearch);
+        }
+
+        if (urlParams.has('pageIndex')) {
+            window.currentPage = parseInt(urlParams.get('pageIndex')) || 1;
+        }
+    }
+
+    $(document).ready(function () {
+        restoreFiltersFromUrl();
+
+        var defaultParams = new URLSearchParams(window.location.search);
+        defaultParams.delete('salaryStatus');
+        Object.keys(inputMap).forEach(function (selector) {
+            var $el = $(selector);
+            if ($el.length && $el.val()) {
+                defaultParams.set(inputMap[selector][0], $el.val());
+            }
+        });
+        var newQueryString = defaultParams.toString();
+        if (newQueryString) {
+            var newUrl = window.location.pathname + '?' + newQueryString;
+            window.history.replaceState({ path: newUrl }, '', newUrl);
+        }
+
+        window.totalPages = window.totalPages || window.initialTotalPages;
+        window.currentPage = window.currentPage || window.initialPage || 1;
+
+        renderPaginationLikeRazor(window.currentPage, window.totalPages);
+
+        if (window.location.search && window.location.search.length > 1) {
+            window.paginationSearch(window.currentPage);
+        }
+
+        window.paginationSearch = function (page, event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            const pageNum = page || $('#pageIndex').val() || 1;
+            $('#pageIndex').val(pageNum);
+            window.currentPage = pageNum;
+
+            const searchVal = $('#txtSearch').val() || $('#searchInput').val() || window.currentSearch || '';
+            const sortColumnVal = $('#sortColumn').val() || '';
+            const sortDirVal = $('#sortDir').val() || 'true';
+
+            const requestParams = {
+                pageIndex: pageNum,
+                search: searchVal,
+                "sortingDto.ColumnName": sortColumnVal,
+                "sortingDto.Dir": sortDirVal
+            };
+
+            Object.keys(inputMap).forEach(function (selector) {
+                var $el = $(selector);
+                if ($el.length && $el.val()) {
+                    var paramName = $el.attr('name') || inputMap[selector][0];
+                    if (paramName !== 'search') {
+                        requestParams[paramName] = $el.val();
+                    }
+                }
+            });
+
+            var formSerializeArray = $('#mainFilterForm').serializeArray();
+            $.each(formSerializeArray, function (i, field) {
+                if (field.name !== '__RequestVerificationToken' &&
+                    field.name !== 'search' &&
+                    field.name !== 'salaryStatus' &&
+                    field.value !== '' &&
+                    field.value !== null &&
+                    field.value !== undefined) {
+                    requestParams[field.name] = field.value;
+                }
+            });
+
+            const salaryStatusVal = $('input[name="salaryStatus"]:checked').val();
+            if (salaryStatusVal) {
+                requestParams['IsReceived'] = salaryStatusVal === 'delivered';
+            }
+
+            syncUrlWithState(requestParams);
+
+            $.ajax({
+                url: window.location.pathname,
+                type: 'GET',
+                data: requestParams,
+                beforeSend: function () {
+                    $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+                },
+                success: function (response) {
+                    const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+
+                    if (Array.isArray(items)) {
+                        window.updateTable(items, response.summary || response.Summary);
+                    }
+
+                    const totalPages = response.totalPages || response.TotalPages || 1;
+                    const currentPage = response.page || response.Page || pageNum;
+
+                    if (typeof renderPaginationLikeRazor === 'function') {
+                        renderPaginationLikeRazor(currentPage, totalPages);
+                    }
+
+                    const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                    $('.count-rows-value b').text(totalCount);
+                },
+                error: function (xhr) {
+                    console.log(xhr.responseText);
+                },
+                complete: function () {
+                    $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+                }
+            });
+        };
+
+        window.searchWithKeyword = function (keyword) {
+            window.currentSearch = keyword ? keyword.trim() : '';
+            window.currentPage = 1;
+            if (typeof window.paginationSearch === 'function') {
+                window.paginationSearch(1);
+            }
+        };
+
+        var filterSelectors = '#branchDropdown, #operationsTypesDropdown, #safesDropdown, #chkZeroBalance, #chkMinQuantity, #FromYear, #FromMonth, #SessionDateInput, #BillTypeProductsCollectionsSalesDropdown, #menusDropdown, #OrderTypeId, #LastBillFrom, #LastBillTo, #storeFromDropdown, #storeToDropdown, #componentsDropdown, #componentcategoriesDropdown, #stockManagerType, #employeesDropdown, #religionDropDown, #socialStateDropdown, #salaryTypeDropdown, #expensesSideDropdown, #deliveryDropdown, #captainsDropdown, #userDropdown, #noFromInput, #noToInput, #phoneInput, #JournalNoFromInput, #JournalNoToInput, #DateFromInput, #DateToInput, #priceFromInput, #priceToInput, #tableNoFromInput, #tableNoToInput, #chairNoFromInput, #chairNoToInput, #clientsDropdown, #BillType, #ordersTypeCmbBranches, #paidsTypeCmbBranches, #cashcmbBranches, #storesDropdown, #categoriesDropdown, #vendorsDropdowns, #purchaseBillTypeCmbBranches, #SupplierCredits';
+
+        $(filterSelectors).on('input change', function () {
+            window.currentPage = 1;
+            window.paginationSearch(1);
+        });
+
+        $('input[name="salaryStatus"]').on('change', function () {
+            window.currentPage = 1;
+            window.paginationSearch(1);
+        });
+    });
+
+    // ===== Update Table =====
+    window.updateTable = function (data, summary) {
+        if (typeof summary === 'undefined') {
+            summary = {};
+        }
+
+        var messages = {
+            ar: { total: 'الإجمالي', finalBalance: 'الرصيد النهائي' },
+            en: { total: 'Total', finalBalance: 'Final Balance' }
+        };
+        function getMessage(key) { return messages[currentLang][key]; }
+
+        if (summary) {
+            $('#displayName').text(summary.CompanyName || '-');
+            $('#displayClientNumber').text(summary.ClientNo || '-');
+            $('#displayClientName').text(summary.ClientName || '-');
+            $('#displayMobile').text(summary.ClientPhone || '-');
+            $('#displayAddress').text(summary.ClientAddress || '-');
+
+            $('#TotalSales').text(summary.TotalSales || '-');
+            $('#TotalRefundedSales').text(summary.TotalRefundedSales || '-');
+            $('#NetSales').text(summary.NetSales || '-');
+            $('#DeliveryTotals').text(summary.DeliveryTotals || '-');
+            $('#RowCount').text(summary.RowCount || '-');
+            $('#BillTotals').text(summary.BillTotals || '-');
+            $('#TotalWithoutDelivery').text(summary.TotalWithoutDelivery || '-');
+            $('#Collected').text(summary.Collected || '-');
+            $('#UnCollected').text(summary.UnCollected || '-');
+            $('#Profit').text(summary.Profit || '-');
+        }
+
+        const $table = $('table[data-table-type]');
+        const tbody = $table.find('tbody');
+        const tableType = $table.data('table-type');
+        let html = '';
+
+        if (!tableType) return;
+
+        const rendererName = 'render' + tableType.charAt(0).toUpperCase() + tableType.slice(1) + 'Rows';
+
+        if (typeof window[rendererName] === 'function') {
+            html = window[rendererName](data, summary);
+            tbody.html(html);
+            return;
+        }
+
+        if (data && data.length > 0) {
+            data.forEach(item => {
+                switch (tableType) {
+                    case 'inventorySettlement':
+                        let currentBal = item.CurrentBalance || 0;
+                        let realBal = item.RealBalance || 0;
+                        let barcodeId = item.Barcode || "";
+                        let isReadOnly = (item.Id && item.Id !== "0" && item.Id !== "") ? "readonly" : "";
+
+                        html += `<tr class="user-row">
+                            <td>${item.No || ''}</td>
+                            <td>${barcodeId}</td>
+                            <td>${item.ProductName || ''}</td>
+                            <td>${currentBal}</td>
+                            <td>
+                                <input type="number"
+                                       class="form-control form-control-sm text-center"
+                                       value="${realBal}"
+                                       data-id="${barcodeId}"
+                                       data-current="${currentBal}"
+                                       oninput="calculateDifference(this)"
+                                       ${isReadOnly}
+                                       style="width: 100px; margin: auto; ${isReadOnly ? 'background-color: #f8f9fa;' : ''}"
+                                       min="0" step="any" />
+                            </td>
+                            <td class="increase-cell text-success fw-bold">${item.Increase || 0}</td>
+                            <td class="decrease-cell text-danger fw-bold">${item.Decrease || 0}</td>
+                            <td>${item.Type || ''}</td>
+                            <td class="action-column">
+                                 ${!isReadOnly ? `
+                                 <a href="javascript:void(0);"
+                                     onclick="removePendingRow(this, '${item.Id}')"
+                                     class="btn btn-danger btn-sm" title="حذف">
+                                     <i class="fa fa-trash"></i>
+                                 </a>` : ''}
+                            </td>
+                        </tr>`;
+                        break;
+                }
+            });
+        } else {
+            html = `<tr><td colspan="50">${getPaginationMessage('noData')}</td></tr>`;
+        }
+        tbody.html(html);
+    };
+
+    function renderPaginationLikeRazor(currentPage, totalPages) {
+        if (!totalPages || totalPages <= 1) {
+            $('#paginationContainer').html('');
+            return;
+        }
+        if (!currentPage || currentPage < 1) currentPage = 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        let html = '';
+
+        const iconFirst = isRtl ? '<i class="fa-solid fa-angles-right"></i>' : '<i class="fa-solid fa-angles-left"></i>';
+        const iconLast = isRtl ? '<i class="fa-solid fa-angles-left"></i>' : '<i class="fa-solid fa-angles-right"></i>';
+
+        const isFirstDisabled = currentPage === 1 ? 'disabled' : '';
+        html += `<button type="button" class="btn btn-panel" ${isFirstDisabled} onclick="window.paginationSearch(1, event)" title="${getPaginationMessage('first')}">${iconFirst}</button>`;
+
+        // تحديد العدد الأقصى: صفحتين للشاشات <= 576px و 4 صفحات للشاشات الأكبر
+        const isMobile = window.innerWidth <= 576;
+        const maxPagesToShow = isMobile ? 2 : 4;
+
+        let start, end;
+        if (isMobile) {
+            start = currentPage;
+            end = currentPage + 1;
+        } else {
+            start = currentPage - 1;
+            end = currentPage + 2;
+        }
+
+        if (start < 1) {
+            start = 1;
+            end = Math.min(totalPages, maxPagesToShow);
+        }
+
+        if (end > totalPages) {
+            end = totalPages;
+            start = Math.max(1, end - maxPagesToShow + 1);
+        }
+
+        // نقاط الانتقال للخلف
+        if (start > 1) {
+            html += `<button type="button" class="btn-panel-dots" onclick="window.paginationSearch(${Math.max(1, start - 1)}, event)" title="...">•••</button>`;
+        }
+
+        // أرقام الصفحات
+        for (let i = start; i <= end; i++) {
+            let cssclass = (i === currentPage) ? 'btn btn-panel-active' : 'btn btn-panel-nactive';
+            html += `<button type="button" class="${cssclass}" onclick="window.paginationSearch(${i}, event)">${i}</button>`;
+        }
+
+        // نقاط الانتقال للأمام
+        if (end < totalPages) {
+            html += `<button type="button" class="btn-panel-dots" onclick="window.paginationSearch(${Math.min(totalPages, end + 1)}, event)" title="...">•••</button>`;
+        }
+
+        const isLastDisabled = currentPage === totalPages ? 'disabled' : '';
+        html += `<button type="button" class="btn btn-panel" ${isLastDisabled} onclick="window.paginationSearch(${totalPages}, event)" title="${getPaginationMessage('last')}">${iconLast}</button>`;
+
+        $('#paginationContainer').html(html);
+    }
+
+    // إعادة رسم أزرار الترقيم فورياً إذا تغير مقاس الشاشة
+    $(window).on('resize', function () {
+        if (typeof renderPaginationLikeRazor === 'function' && window.totalPages > 1) {
+            renderPaginationLikeRazor(window.currentPage, window.totalPages);
+        }
+    });
+
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+        var searchValFromUrl = urlParams.get('search') || urlParams.get('Search');
+        if (searchValFromUrl) {
+            window.currentSearch = searchValFromUrl; 
+            $('#txtSearch, #searchInput, .navbar-custom input[type="search"]').val(searchValFromUrl);
+        }
+    });
+</script>

@@ -1,0 +1,1063 @@
+﻿@*@model OneClickWeb.Models.ViewModels.PagesList<OneClickWeb.Models.ViewModels.tbl_SaleBillsVM>*@
+    @{
+        ViewBag.Title = "حساب الدليفري";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+        var selected = Request["SessionType"];
+    }
+    @{ var width = 800; }
+
+    <style>
+        .count-rows-label {
+            color: #3763b7;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            margin-right: 60px;
+        }
+
+        .count-rows-value {
+            background: #fff;
+            color: #3763b7;
+            font-weight: 545;
+            font-size: 1rem;
+            padding: 8px 18px;
+            border-radius: 50px;
+            min-width: 70px;
+            text-align: center;
+            margin-left: -34px;
+        }
+
+        .count-rows-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+            border-radius: 12px;
+            padding: 3px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-width: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+        .main-container-menustrip {
+            direction: rtl;
+            margin-bottom: 30px;
+            width: 100%;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(13, 110, 253, 0.12);
+            padding: 2px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .menustrip {
+            display: flex;
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            width: 100%;
+            padding: 4px;
+            box-shadow: 0 2px 8px rgba(13, 110, 253, 0.1);
+            gap: 4px;
+            margin-bottom: 16px;
+
+        }
+
+        .menustrip-tab {
+            list-style: none;
+            padding: 12px 24px;
+            cursor: pointer;
+            color: #495057;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            user-select: none;
+            flex: 1;
+            text-align: center;
+            background-color: transparent;
+        }
+
+            .menustrip-tab.active {
+                background-color: #0d6efd;
+                color: white;
+                font-weight: 600;
+                box-shadow: 0 2px 8px rgba(13, 110, 253, 0.25);
+            }
+
+            .menustrip-tab:hover:not(.active) {
+                background-color: rgba(13, 110, 253, 0.1);
+                color: #0d6efd;
+            }
+
+        .tab-content {
+          /*  background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 12px;*/
+            padding: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            color: #333;
+            width: 100%;
+            max-width: 100%;
+            margin-top: 0;
+        }
+
+        .form-check-label {
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .fil-in.form-select, .fil-in.form-control {
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.2s ease;
+        }
+
+            .fil-in.form-select:focus, .fil-in.form-control:focus {
+                border-color: #0d6efd;
+                box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+                outline: none;
+            }
+
+
+
+
+
+
+        .margin-container {
+            width: 100%;
+            max-width: 320px;
+            margin: 40px auto;
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(13, 110, 253, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .margin-label {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #0d6efd;
+            white-space: nowrap;
+        }
+
+        .margin-value {
+            background-color: #0d6efd;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 6px 14px;
+            border-radius: 24px;
+            box-shadow: 0 2px 8px rgba(13, 110, 253, 0.35);
+            min-width: 70px;
+            text-align: center;
+            user-select: none;
+        }
+
+
+
+
+        .custom-table-container-789 {
+            max-width: 700px;
+            margin: 40px auto;
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #fff;
+        }
+
+        .custom-table-789 thead {
+            background-color: #347de9;
+            color: white;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .custom-table-789 tbody tr:hover {
+            background-color: rgba(13, 110, 253, 0.1);
+        }
+
+        .custom-table-789 tbody td {
+            font-family: Calibri;
+            text-align: center;
+            font-size: 20px;
+            color: #333;
+            font-weight: bold;
+        }
+
+
+
+
+        .btn-search {
+            background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            box-shadow: 0 2px 8px 0 rgba(55,99,183,0.1);
+            transition: background 0.3s, transform 0.2s;
+        }
+
+            .btn-search:hover, .btn-search:focus {
+                background: linear-gradient(90deg, #295090 0%, #3763b7 100%);
+                color: #fff;
+                transform: translateY(-2px) scale(1.05);
+            }
+
+            .btn-search i {
+                color: #fff;
+                font-size: 1em;
+                vertical-align: middle;
+            }
+
+
+
+
+
+
+
+
+
+        .comp-wrap {
+            width: 100%;
+            margin: 0;
+            border-radius: 0;
+            background: #fafafa;
+            box-shadow: none;
+            padding: 32px 32px 18px 32px;
+            font-family: 'Segoe UI', 'Cairo', Arial, sans-serif;
+            box-sizing: border-box;
+            direction: rtl;
+        }
+
+        .comp-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .comp-label {
+            font-size: 17px;
+            font-weight: 400;
+            color: #373737;
+            letter-spacing: 0.5px;
+            padding-right: 6px;
+        }
+
+        .comp-dropdown {
+            font-size: 16px;
+            padding: 6px 24px 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #dadada;
+            background: #fff;
+            min-width: 180px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .comp-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .comp-btn {
+            background: #e2e8f0;
+            color: #2d3748;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 7px 22px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.18s;
+        }
+
+            .comp-btn.active-btn {
+                background: #3759ef;
+                color: #fff;
+            }
+
+            .comp-btn:hover {
+                background: #cbd5e1;
+                color: #3759ef;
+            }
+
+        .comp-details {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f0f2f7;
+            border-radius: 7px;
+            padding: 12px 18px;
+            margin-top: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .comp-details-select {
+            font-size: 15px;
+            border-radius: 5px;
+            border: 1px solid #d0d0d0;
+            background: #fff;
+            padding: 5px 16px 5px 8px;
+            min-width: 180px;
+            margin-left: 6px;
+            outline: none;
+        }
+
+        .comp-radio-label {
+            font-size: 15px;
+            color: #323232;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            padding-left: 12px;
+        }
+
+        .comp-radio-input {
+            margin-left: 5px;
+            accent-color: #3759ef;
+        }
+
+        .comp-date-nav {
+            display: none;
+            align-items: center;
+            gap: 16px;
+            margin-top: 24px;
+            background: #ededfc;
+            border-radius: 7px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            padding: 16px 16px;
+        }
+
+        .comp-nav-label {
+            font-size: 16px;
+            color: #2f2f48;
+            margin-right: 4px;
+            display: flex;
+            align-items: center;
+        }
+
+        .comp-nav-checkbox {
+            accent-color: #3858f2;
+            width: 18px;
+            height: 18px;
+        }
+
+        .comp-date-inputs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .comp-date-input {
+            font-size: 15px;
+            border: 1px solid #b4b7d1;
+            border-radius: 5px;
+            background: #fff;
+            padding: 4px 10px;
+            min-width: 108px;
+            text-align: center;
+        }
+
+        .comp-date-separator {
+            font-size: 16px;
+            color: #464a8c;
+            font-weight: 500;
+        }
+
+
+        .dashboard-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-end;
+            justify-content: center;
+            margin: 40px auto 0px;
+            max-width: 1200px;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .summary-label {
+            font-weight: bold;
+            font-size: 15px;
+            color: #222;
+            margin-bottom: 8px;
+            text-align: center;
+            letter-spacing: 0.3px;
+            line-height: 1.4;
+        }
+
+        .summary-value {
+            width: 115px;
+            height: 38px;
+            line-height: 38px;
+            font-size: 19px;
+            font-weight: bold;
+            text-align: center;
+            border: 1.5px solid #c8c8c8;
+            border-radius: 5px;
+            box-shadow: 0 2px 7px rgba(0,0,0,0.06);
+            transition: box-shadow 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+            .summary-value.summary-white {
+                background: #fff;
+                color: #444;
+            }
+
+            .summary-value.summary-light-green {
+                background: #dcffe1;
+                color: #222;
+            }
+
+            .summary-value.summary-green {
+                background: #22c245;
+                color: #fff;
+            }
+
+            .summary-value.summary-yellow {
+                background: #fff26e;
+                color: #222;
+            }
+
+            .summary-value.summary-red {
+                background: #f8cccc;
+                color: #a90000;
+            }
+
+
+
+
+
+
+
+        @@media (max-width: 320px) {
+            .comp-wrap {
+                padding: 8px 2px;
+            }
+
+            .comp-header, .comp-actions, .comp-details, .comp-date-nav {
+                flex-direction: row;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .comp-details-select, .comp-dropdown, .comp-date-input {
+                font-size: 13px;
+                padding: 3px 7px;
+            }
+
+            .comp-btn {
+                font-size: 13px;
+                padding: 6px 8px;
+                width: 100%;
+            }
+
+            .comp-date-inputs {
+                flex-direction: column;
+                gap: 3px;
+            }
+
+            .comp-date-input {
+                width: 100px;
+            }
+
+            .dashboard-summary {
+                flex-direction: column;
+                gap: 7px;
+                max-width: 99vw;
+            }
+
+            .summary-item {
+                min-width: 70px;
+                width: 93vw;
+                margin: 0 auto;
+            }
+
+            .summary-value {
+                width: 80vw;
+                font-size: 12px;
+                height: 27px;
+            }
+
+            .summary-label {
+                font-size: 10px;
+            }
+        }
+
+        @@media (min-width: 321px) and (max-width: 375px) {
+            .comp-wrap {
+                padding: 12px 8px;
+            }
+
+            .comp-header, .comp-actions, .comp-details, .comp-date-nav {
+                flex-direction: column;
+                justify-content: center;
+                align-items: start;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .comp-details-select, .comp-dropdown, .comp-date-input {
+                font-size: 14px;
+                padding: 5px 10px;
+            }
+
+            .comp-btn {
+                font-size: 14px;
+                padding: 7px 10px;
+                width: 100%;
+            }
+
+            .comp-date-inputs {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .comp-date-input {
+                width: 100%;
+                /*   margin-right: 30px;*/
+            }
+
+            .comp-section-2 {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+
+            .dashboard-summary {
+                flex-direction: column;
+                gap: 10px;
+                max-width: 99vw;
+            }
+
+            .summary-item {
+                min-width: 85px;
+                width: 93vw;
+                margin: 0 auto;
+            }
+
+            .summary-value {
+                width: 83vw;
+                font-size: 13px;
+                height: 28px;
+            }
+
+            .summary-label {
+                font-size: 11px;
+            }
+        }
+
+        @@media (min-width: 376px) and (max-width: 425px) {
+            .comp-wrap {
+                padding: 16px 18px;
+            }
+
+            .comp-header, .comp-actions, .comp-details, .comp-date-nav {
+                gap: 13px;
+                flex-wrap: wrap;
+                justify-content: start;
+                align-items: center;
+            }
+
+            .comp-details-select, .comp-dropdown, .comp-date-input {
+                flex-direction: column;
+                justify-content: center;
+                align-items: start;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .comp-btn {
+                font-size: 15px;
+                padding: 9px 12px;
+                width: 100%;
+            }
+
+            .comp-date-inputs {
+                flex-direction: row;
+                gap: 5px;
+            }
+
+            .comp-date-input {
+                width: 100%;
+            }
+
+            .comp-date-nav {
+                justify-content: start;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .comp-section-2 {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+
+            .dashboard-summary {
+                flex-direction: column;
+                gap: 12px;
+                max-width: 99vw;
+            }
+
+            .summary-item {
+                min-width: 90px;
+                width: 90vw;
+                margin: 0 auto;
+            }
+
+            .summary-value {
+                width: 78vw;
+                font-size: 13px;
+                height: 29px;
+            }
+
+            .summary-label {
+                font-size: 12px;
+            }
+        }
+
+        @@media (min-width: 426px) and (max-width: 768px) {
+            .comp-wrap {
+                padding: 20px 28px;
+            }
+
+            .comp-header, .comp-actions {
+                flex-direction: row;
+                gap: 16px;
+            }
+
+            .comp-details, .comp-date-nav {
+                flex-wrap: wrap;
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+            }
+
+            .comp-details-select, .comp-dropdown, .comp-date-input {
+                min-width: 150px;
+                font-size: 16px;
+                padding: 6px 18px;
+            }
+
+            .comp-btn {
+                font-size: 16px;
+                padding: 9px 16px;
+                width: auto;
+            }
+
+            .comp-date-inputs {
+                flex-direction: row;
+                gap: 6px;
+            }
+
+
+            .dashboard-summary {
+                flex-wrap: wrap;
+                gap: 11px;
+                justify-content: center;
+                max-width: 99vw;
+            }
+
+            .summary-item {
+                min-width: 80px;
+                width: 41vw;
+                margin: 0 4px;
+            }
+
+            .summary-value {
+                width: 93%;
+                font-size: 14px;
+                height: 30px;
+            }
+
+            .summary-label {
+                font-size: 13px;
+            }
+        }
+
+        @@media (min-width: 769px) and (max-width: 1024px) {
+            .comp-header, .comp-actions, .comp-details, .comp-date-nav {
+                flex-direction: row;
+                gap: 20px;
+            }
+
+            .comp-details-select, .comp-dropdown, .comp-date-input {
+                min-width: 170px;
+                font-size: 16px;
+                padding: 8px 22px;
+            }
+
+            .comp-btn {
+                font-size: 16px;
+                padding: 11px 22px;
+                width: auto;
+            }
+
+            .comp-date-inputs {
+                flex-direction: row;
+                gap: 8px;
+            }
+
+            .dashboard-summary {
+                flex-wrap: wrap;
+                gap: 14px;
+                justify-content: center;
+                max-width: 960px;
+            }
+
+            .summary-item {
+                min-width: 110px;
+                width: 24vw;
+                margin: 0 6px;
+            }
+
+            .summary-value {
+                width: 92px;
+                font-size: 15px;
+                height: 32px;
+            }
+
+            .summary-label {
+                font-size: 14px;
+            }
+
+            .comp-section-2 {
+                display: flex;
+            }
+
+            .comp-date-nav {
+                flex-direction: column;
+                align-items: self-start;
+            }
+        }
+
+        @@media (min-width: 1440px) {
+            .comp-wrap {
+                max-width: none;
+            }
+
+            .comp-header, .comp-actions {
+                gap: 32px;
+            }
+
+            .comp-details, .comp-date-nav {
+                gap: 30px;
+            }
+
+            .comp-details-select, .comp-dropdown, .comp-date-input {
+                min-width: 230px;
+                font-size: 18px;
+                padding: 12px 32px;
+            }
+
+            .comp-btn {
+                font-size: 18px;
+                padding: 13px 38px;
+                width: auto;
+            }
+
+            .comp-date-inputs {
+                gap: 18px;
+            }
+
+            .dashboard-summary {
+                gap: 18px;
+                max-width: 1200px;
+                justify-content: center;
+            }
+
+            .summary-item {
+                min-width: 130px;
+                margin: 0 10px;
+            }
+
+            .summary-value {
+                width: 110px;
+                font-size: 16px;
+                height: 34px;
+            }
+
+            .summary-label {
+                font-size: 15px;
+            }
+        }
+    </style>
+
+    <div class="container-fluid @(width < 700 ? "pt-1 px-1" : "pt-4 px-4")">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="col-sm-12 col-xl-12 table-customize ">
+                <div class=" h-6 p-3">
+                   
+
+                    <div class="head d-flex justify-content-between">
+                        <h4 class="Calibiri title-print">حساب الدليفري</h4>
+                        <p class="no-print">
+                            <a href="@Url.Action("Index")" class="btn btn-add Calibiri">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </a>
+                            <a class="btn btn-Stoggle" onclick="searchToggle()">
+                                <i class="fa fa-filter"></i>
+                            </a>
+                            <a class="btn btn-print" onclick="print()"><i class="fa-solid fa-print"></i></a>
+                        </p>
+                    </div>
+                    <form class="Calibiri text-center Calibiri">
+                        <input id="pageIndex" name="page" type="text" hidden value="" />
+
+                        <div class="container-fluid pt-0" id="pnlSearch" style="display:none;">
+                            <div class="row align-items-center justify-content-between mb-3">
+                                <!-- اسم الطيار -->
+                                <div class="col-lg-6 col-md-8 col-sm-12 px-1 d-flex flex-lg-row flex-column align-items-center gap-2">
+                                    <label class="mb-lg-0 mb-2 me-lg-2" style="min-width: 75px; color: var(--secondary); font-weight: 700;">إسم الطيار</label>
+
+                                    <select id="" name="DeliveryId" class="fil-input form-control form-control-sm Calibiri">
+                                        <option value="" disabled hidden selected>اختر الطيار</option>
+                                        @*@foreach (var item in (ViewBag.GetAllDelivery as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                        {
+                                            <option value="@item.Value" @(item.Value == ViewBag.DeliveryId?.ToString() ? "selected" : "")>@item.Text</option>
+                                        }*@
+                                    </select>
+                                    <!-- زر البحث -->
+                                    <div class="col-lg-6 col-md-4 col-sm-12 px-1 d-flex justify-content-lg-start justify-content-center mt-2 mt-lg-0">
+                                        <button type="submit" class="btn btn-search Calibiri px-4 py-2" id="btnOpen">
+                                            بحث <i class="fa-solid fa-magnifying-glass ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="main-container-menustrip Calibiri">
+                                    <ul class="menustrip d-flex flex-column flex-md-row" id="menustrip">
+                                        <li class="menustrip-tab active" data-content="content1">بحث وردية</li>
+                                        <li class="menustrip-tab" data-content="content2">من تاريخ إلى تاريخ</li>
+                                    </ul>
+
+
+                                    <div id="content1" class="tab-content">
+                                        <div class="filter-row d-flex flex-column flex-md-row flex-wrap align-items-center gap-3">
+
+                                            <div class="form-check d-flex align-items-center gap-2">
+                                                <label class="form-check-label mb-0" for="selectShift">تحديد وردية</label>
+                                                <select id="SessionId" name="SessionId" class="fil-input form-control Calibiri mb-3 mb-lg-0" style="min-width: 180px; max-width: 340px; width: 100%;">
+                                                    <option value="" disabled hidden selected>اختر وردية</option>
+                                                    @*@foreach (var item in ViewBag.AllSessions as SelectList)
+                                                    {
+                                                        <option value="@item.Value" @(item.Value == ViewBag.SessionId?.ToString() ? "selected" : "")>@item.Text</option>
+                                                    }*@
+                                                </select>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div id="content2" class="tab-content" style="display:none;">
+                                        <div class="row gx-4 gy-3 align-items-center">
+
+                                            <div class="col-12 col-lg-4">
+                                                <div class="bg-white border rounded shadow-sm p-3 d-flex align-items-center gap-3">
+                                                    <label for="FromDate" class="form-label fw-semibold mb-0 text-dark" style="min-width: 100px;">مبيع فترة من</label>
+                                                    <input type="datetime-local" id="" name="datefrom"
+                                                           value="@Request["datefrom"]"
+                                                           class="form-control text-center border-0 bg-light"
+                                                           style="font-family: Calibri; max-width: 170px;" />
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12 col-lg-4">
+                                                <div class="bg-white border rounded shadow-sm p-3 d-flex align-items-center gap-3">
+                                                    <label for="ToDate" class="form-label fw-semibold mb-0 text-dark" style="min-width: 60px;">إلى</label>
+                                                    <input type="datetime-local" id="" name="DateTo"
+                                                           value="@Request["DateTo"]"
+                                                           class="form-control text-center border-0 bg-light"
+                                                           style="font-family: Calibri; max-width: 170px;" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="table table-bordered Calibiri text-center align-middle table-layout">
+                                <thead>
+                                    <tr class="main-row">
+                                        <th scope="col">رقم الفاتوره</th>
+                                        <th scope="col">تاريخ الفاتورة</th>
+                                        <th scope="col">وقت الفاتورة</th>
+                                        <th scope="col">إسم العميل</th>
+                                        <th scope="col">العنوان</th>
+                                        <th scope="col">قيمة الخدمة</th>
+                                        <th scope="col">إجمالي بدون خدمة التوصيل</th>
+                                        <th scope="col">إجمالي الفاتورة</th>
+                                        <th scope="col">المدفوع كاش</th>
+                                        <th scope="col">المدفوع فيزا</th>
+                                        <th scope="col">الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @*@foreach (var item in Model.DataList)
+                                    {
+                                        <tr class="user-row">
+                                            <td>@item.Count</td>
+                                            <td>@item.DateString</td>
+                                            <td>@item.bill_time</td>
+                                            <td>@item.ClientName</td>
+                                            <td>@item.Client_Address</td>
+                                            <td>@item.ChargingCost</td>
+                                            <td>@item.bill_without_delivery</td>
+                                            <td>@item.FinalValue</td>
+                                            <td>@item.CashPaid</td>
+                                            <td>@item.VisaPaid</td>
+                                            <td>@item.CollectedFromDeliver</td>
+                                        </tr>
+                                    }*@
+                                </tbody>
+
+                            </table>
+                        </div>
+                        @Html.Partial("_PaginationView")
+
+                    </form>
+
+                    <!-- Dashboard Summary Section -->
+                    <div class="dashboard-summary">
+                        <!-- صفوف Section -->
+                        <div class="summary-item">
+                            <div class="summary-label">عدد الصفوف</div>
+                            <div class="summary-value summary-white"> @ViewBag.RowCount</div>
+                        </div>
+                        <!-- إجمالي الفواتير Section -->
+                        <div class="summary-item">
+                            <div class="summary-label">اجمالي الفواتير</div>
+                            <div class="summary-value summary-light-green">@ViewBag.BillTotals</div>
+                        </div>
+                        <!-- اجمالي بدون خدمة التوصيل Section -->
+                        <div class="summary-item">
+                            <div class="summary-label">اجمالي بدون خدمة التوصيل</div>
+                            <div class="summary-value summary-green">@ViewBag.totalwithoutdelivery</div>
+                        </div>
+                        <!-- قيمة خدمة التوصيل Section -->
+                        <div class="summary-item">
+                            <div class="summary-label">قيمة خدمة التوصيل</div>
+                            <div class="summary-value summary-yellow">@ViewBag.Collected</div>
+                        </div>
+                        <!-- اجمالي الفواتير المحصلة Section -->
+                        <div class="summary-item">
+                            <div class="summary-label">اجمالي الفواتير المحصلة</div>
+                            <div class="summary-value summary-light-green">@ViewBag.UnCollected</div>
+                        </div>
+                        <!-- اجمالي الفواتير الغير محصلة Section -->
+                        <div class="summary-item">
+                            <div class="summary-label">اجمالي الفواتير الغير محصلة</div>
+                            <div class="summary-value summary-red">@ViewBag.DeliveryTotals</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+
+
+    <script src="~/Scripts/jquery-3.3.1.min.js"></script>
+    <script>
+        let pageIndexElement = document.getElementById("pageIndex");
+        function search(pageindex) {
+            pageIndexElement.value = pageindex;
+            document.getElementById('btnOpen').click();
+        };
+
+        $("#cmbSearchGovernment").on("change", function () {
+            var selectedValue = $(this).val();
+            LoadSearchCities(selectedValue);
+        });
+
+        function LoadSearchCities(value) {
+            var url = '/Villages/GetCities/' + value;
+            $.ajax({
+                type: "GET",
+                url: url,
+                data: { Id: value },
+                success: function (data) {
+                    PopulateValueForSearhCitiesDropdown(data);
+                }
+            });
+
+        }
+        window.totalToggle = function () {
+            const x = document.getElementById("pnlTotal");
+            x.style.display = (x.style.display === "none") ? "table-row" : "none";
+        }
+        function searchToggle() {
+            var x = document.getElementById("pnlSearch");
+            if (x.style.display === "none") {
+                x.style.display = "block";
+            } else {
+                x.style.display = "none";
+            }
+        }
+        function PopulateValueForSearhCitiesDropdown(data) {
+            $('#cmbSearchCities').empty();
+            data.forEach(function (item) {
+                $('#cmbSearchCities').append('<option value="' + item.Value + '">' + item.Text + '</option>');
+            });
+        };
+
+
+
+
+
+
+
+
+        const tabs = document.querySelectorAll('.menustrip-tab');
+        const contents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => c.style.display = 'none');
+
+                tab.classList.add('active');
+                const contentId = tab.getAttribute('data-content');
+                document.getElementById(contentId).style.display = 'block';
+            });
+        });
+
+    </script>
+
+
+
+
+
+
+

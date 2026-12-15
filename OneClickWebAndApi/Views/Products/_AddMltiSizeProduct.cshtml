@@ -1,0 +1,1021 @@
+@model OneClickBusiness.VM.ProductMultiSizeVM
+@using OneClickBusiness.Resources;
+
+<style>
+    .multi-size-container {
+        padding: 16px;
+        background: #ffffff;
+        direction: rtl;
+        text-align: right;
+        max-height: 95% !important;
+    }
+
+    html[dir="ltr"] .multi-size-container {
+        direction: ltr;
+        text-align: left;
+    }
+
+    .ms-general-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 16px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+    }
+
+    .ms-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .ms-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #334155;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .ms-input {
+        background-color: #ffffff !important;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        height: 38px;
+        padding: 6px 12px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #1e293b;
+        transition: all 0.2s ease;
+        width: 100%;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .ms-input:focus,
+    .form-control:focus {
+        border-color: #3b82f6 !important;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+        outline: none !important;
+        background-color: #ffffff !important;
+    }
+
+    /* الحجم والجدول */
+    .sizes-section {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: stretch;
+    }
+
+    /* فورم إدخال الحجم */
+    .add-size-form {
+        flex: 0 0 290px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .size-form-title {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #1e3a8a;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed #cbd5e1;
+        margin-bottom: 2px;
+    }
+
+    .barcode-with-button {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        width: 100%;
+    }
+
+    .barcode-with-button .ms-input {
+        flex: 1;
+        text-align: center;
+    }
+
+    .btn-generate-barcode-modal {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        width: 42px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #2563eb;
+        cursor: pointer;
+        padding: 0;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .btn-generate-barcode-modal:hover {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-color: #93c5fd;
+    }
+
+    .btn-generate-barcode-modal i {
+        font-size: 16px;
+    }
+
+    .btn-insert {
+        font-size: 13.5px;
+        background: #2563eb;
+        border: 1px solid #2563eb;
+        color: #ffffff;
+        font-weight: 700;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        margin-top: 4px;
+        box-shadow: 0 1px 3px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-insert:hover {
+        background: #1d4ed8;
+        border-color: #1d4ed8;
+        box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
+        transform: translateY(-1px);
+    }
+
+    /* جدول المقاسات */
+    .sizes-table-card {
+        flex: 1;
+        min-width: 0;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sizes-table-wrapper {
+        width: 100%;
+        max-height: 250px;
+        overflow-y: auto;
+        overflow-x: auto;
+    }
+
+    .sizes-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+    }
+
+    .sizes-table thead th {
+        position: sticky;
+        top: 0;
+        background: #f1f5f9;
+        color: #334155;
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 9px 10px;
+        border-bottom: 2px solid #e2e8f0;
+        text-align: center;
+        white-space: nowrap;
+        z-index: 2;
+    }
+
+    .sizes-table tbody td {
+        padding: 8px 10px;
+        font-size: 13px;
+        color: #1e293b;
+        border-bottom: 1px solid #f1f5f9;
+        text-align: center;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .sizes-table tbody tr:hover {
+        background-color: #f8fafc;
+    }
+
+    .sizes-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .badge-price {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border: 1px solid #bfdbfe;
+        border-radius: 4px;
+        padding: 2px 8px;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    .badge-barcode {
+        background: #f8fafc;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+        padding: 2px 8px;
+        font-family: monospace;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .delete-icon {
+        color: #ef4444;
+        cursor: pointer;
+        font-size: 14px;
+        padding: 5px 8px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+        display: inline-block;
+    }
+
+    .delete-icon:hover {
+        color: #b91c1c;
+        background-color: #fee2e2;
+        transform: scale(1.1);
+    }
+
+    .empty-state-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 10px;
+        color: #94a3b8;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .empty-state-content i {
+        font-size: 24px;
+        margin-bottom: 6px;
+        color: #cbd5e1;
+    }
+
+    /* أزرار الحفظ والإلغاء */
+    .action-buttons-modal {
+        margin-top: 16px;
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        padding-top: 14px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .btn-save-modal {
+        background: #2563eb;
+        color: #ffffff;
+        border: 1px solid #2563eb;
+        padding: 8px 32px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        box-shadow: 0 2px 5px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-save-modal:hover {
+        background: #1d4ed8;
+        border-color: #1d4ed8;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+        transform: translateY(-1px);
+    }
+
+    .btn-cancel-modal {
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #cbd5e1;
+        padding: 8px 24px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .btn-cancel-modal:hover {
+        background: #e2e8f0;
+        color: #1e293b;
+        border-color: #94a3b8;
+    }
+
+    /* توافق شاشات 1024px */
+    @@media (min-width: 769px) and (max-width: 1024px) {
+        .multi-size-container {
+            padding: 12px 14px;
+            max-height: 95% !important;
+        }
+
+        .ms-general-info {
+            gap: 10px 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .ms-label {
+            font-size: 12.5px;
+            margin-bottom: 3px;
+        }
+
+        .ms-input {
+            height: 36px;
+            font-size: 13px;
+        }
+
+        .sizes-section {
+            gap: 12px;
+        }
+
+        .add-size-form {
+            flex: 0 0 250px;
+            padding: 12px;
+            gap: 10px;
+        }
+
+        .btn-insert {
+            height: 36px;
+            font-size: 13px;
+        }
+
+        .sizes-table-wrapper {
+            max-height: 220px;
+        }
+
+        .sizes-table thead th {
+            padding: 7px 6px;
+            font-size: 12px;
+        }
+
+        .sizes-table tbody td {
+            padding: 6px 6px;
+            font-size: 12px;
+        }
+
+        .action-buttons-modal {
+            margin-top: 12px;
+            padding-top: 10px;
+            gap: 8px;
+        }
+
+        .btn-save-modal,
+        .btn-cancel-modal {
+            padding: 7px 22px;
+            font-size: 13px;
+        }
+    }
+
+    /* توافق شاشات الموبايل */
+    @@media (max-width: 768px) {
+        .multi-size-container {
+            display: flex !important;
+            flex-direction: column !important;
+            max-height: 92% !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+        }
+
+        .multi-size-scroll-body {
+            flex: 1 1 auto !important;
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch;
+            padding: 10px 10px 6px 10px !important;
+        }
+
+        .ms-general-info {
+            grid-template-columns: 1fr;
+            gap: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .ms-label {
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .ms-input {
+            height: 36px;
+            font-size: 13px;
+        }
+
+        .sizes-section {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .add-size-form {
+            width: 100%;
+            flex: none;
+            padding: 10px;
+            gap: 8px;
+        }
+
+        .barcode-with-button .ms-input {
+            height: 36px;
+        }
+
+        .btn-generate-barcode-modal {
+            height: 36px;
+            width: 40px;
+        }
+
+        .btn-insert {
+            height: 36px;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .sizes-table-card {
+            width: 100%;
+        }
+
+        .sizes-table-wrapper {
+            max-height: 180px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .sizes-table thead th {
+            padding: 6px 4px;
+            font-size: 11.5px;
+        }
+
+        .sizes-table tbody td {
+            padding: 6px 4px;
+            font-size: 12px;
+        }
+
+        .action-buttons-modal {
+            flex-shrink: 0 !important;
+            position: sticky !important;
+            bottom: 0 !important;
+            background: #ffffff !important;
+            z-index: 100 !important;
+            margin: 0 !important;
+            padding: 10px 12px 14px 12px !important;
+            gap: 8px !important;
+            border-top: 1px solid #e2e8f0 !important;
+            box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.08) !important;
+            display: flex !important;
+            flex-direction: row !important;
+        }
+
+        .btn-save-modal,
+        .btn-cancel-modal {
+            flex: 1 !important;
+            padding: 9px 10px !important;
+            font-size: 13.5px !important;
+            margin: 0 !important;
+        }
+    }
+</style>
+
+<div class="multi-size-container">
+    <div class="multi-size-scroll-body">
+        <!-- بيانات الصنف الأساسية -->
+    <div class="ms-general-info">
+        <div class="ms-field">
+            <label class="ms-label" for="ProductName">
+                <i class="fas fa-cube"></i> @Messages.ProductName: <span class="text-danger">*</span>
+            </label>
+            <input type="text" id="ProductName" class="form-control ms-input text-center" placeholder="@Messages.EnterProductName" />
+        </div>
+
+        <div class="ms-field">
+            <label class="ms-label" for="CategoriesId">
+                <i class="fas fa-folder"></i> @Messages.Category: <span class="text-danger">*</span>
+            </label>
+            <select id="CategoriesId"
+                    name="CategoriesId"
+                    class="form-control ms-input text-center"
+                    required>
+                <option value="" hidden selected disabled>-- @Messages.SelectCategory --</option>
+                @if (ViewBag.Categories != null)
+                {
+                    foreach (var Categories in ViewBag.Categories)
+                    {
+                        <option value="@Categories.Id">@Categories.Name</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="ms-field">
+            <label class="ms-label" for="UnitsId">
+                <i class="fas fa-balance-scale"></i> @Messages.Unit: <span class="text-danger">*</span>
+            </label>
+            <select id="UnitsId"
+                    name="UnitsId"
+                    class="form-control ms-input text-center"
+                    required>
+                <option value="" hidden selected disabled>-- @Messages.SelectUnit --</option>
+                @if (ViewBag.Units != null)
+                {
+                    foreach (var Units in ViewBag.Units)
+                    {
+                        <option value="@Units.Id">@Units.Name</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="ms-field">
+            <label class="ms-label" for="StockType">
+                <i class="fas fa-boxes"></i> @Messages.StockType:
+            </label>
+            <select id="StockType"
+                    class="form-control ms-input text-center">
+                <option value="0">@Messages.StockTypeSelf</option>
+                <option value="1">@Messages.StockTypeComponent</option>
+                <option value="2">@Messages.StockTypeNone</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="sizes-section">
+        <div class="add-size-form">
+            <div class="size-form-title">
+                <i class="fas fa-layer-group"></i>
+                <span>@Messages.SizeData</span>
+            </div>
+
+            <div class="ms-field">
+                <label class="ms-label" for="SizesId">
+                    <i class="fas fa-expand-arrows-alt"></i> @Messages.Size: <span class="text-danger">*</span>
+                </label>
+                <select id="SizesId" name="SizesId" class="form-control ms-input text-center" required>
+                    <option value="" selected disabled hidden>-- @Messages.SelectSize --</option>
+                    @if (ViewBag.Sizes != null)
+                    {
+                        foreach (var Sizes in ViewBag.Sizes)
+                        {
+                            <option value="@Sizes.Id">
+                                @Sizes.Name
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="ms-field">
+                <label class="ms-label" for="SizePrice">
+                    <i class="fas fa-coins"></i> @Messages.Price: <span class="text-danger">*</span>
+                </label>
+                <input type="number" id="SizePrice" class="form-control ms-input text-center" value="0" step="0.01" />
+            </div>
+
+            <div class="ms-field">
+                <label class="ms-label" for="SizeBarcode">
+                    <i class="fas fa-barcode"></i> @Messages.Barcode:
+                </label>
+                <div class="barcode-with-button">
+                    <input type="text" id="SizeBarcode" class="form-control ms-input barcode-field" value="" />
+                    <button type="button" class="btn-generate-barcode-modal" onclick="generateModalBarcode()" title="@Messages.GenerateBarcode">
+                        <i class="fas fa-barcode"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" class="btn-insert" onclick="addSizeToTable()">
+                <i class="fas fa-plus"></i> @Messages.Insert
+            </button>
+        </div>
+
+        <!-- جدول المقاسات المدخلة -->
+        <div class="sizes-table-card">
+            <div class="sizes-table-wrapper">
+                <table class="sizes-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 32%;">@Messages.Size</th>
+                            <th style="width: 28%;">@Messages.Price</th>
+                            <th style="width: 30%;">@Messages.Barcode</th>
+                            <th style="width: 10%; min-width: 45px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="sizesTableBody">
+                        <tr class="empty-state-row">
+                            <td colspan="4">
+                                <div class="empty-state-content">
+                                    <i class="fas fa-info-circle"></i>
+                                    <div>@Messages.NoSizesAdded</div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- أزرار الإجراءات -->
+    <div class="action-buttons-modal">
+        <button type="button" class="btn-cancel-modal" onclick="closeModal()">
+            <i class="fas fa-times"></i> @Messages.Cancel
+        </button>
+        <button type="button" class="btn-save-modal" onclick="saveMultiSizeProduct()">
+            <i class="fas fa-check"></i> @Messages.Save
+        </button>
+    </div>
+</div>
+
+<script>
+    // تحديد اللغة الحالية
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    // رسائل الترجمة للـ JavaScript
+    var multiSizeMessages = {
+        ar: {
+            selectSize: 'الرجاء اختيار الحجم',
+            enterBarcode: 'الرجاء إدخال باركود للحجم',
+            enterValidPrice: 'الرجاء إدخال سعر صحيح للحجم',
+            sizeAdded: 'تم إضافة الحجم بنجاح',
+            confirmDelete: 'هل أنت متأكد من حذف هذا الحجم؟',
+            deleteSuccess: 'تم حذف الحجم بنجاح',
+            enterProductName: 'الرجاء إدخال اسم الصنف',
+            selectCategory: 'الرجاء اختيار القسم',
+            selectUnit: 'الرجاء اختيار الوحدة',
+            addAtLeastOneSize: 'الرجاء إضافة حجم واحد على الأقل',
+            saveSuccess: 'تم حفظ المنتج متعدد الأحجام بنجاح',
+            saveError: 'حدث خطأ، يرجى المحاولة مرة أخرى',
+            serverError: 'حدث خطأ أثناء حفظ البيانات',
+            noSizesAdded: 'لا توجد أحجام، قم بإضافة حجم جديد',
+            ok: 'Ok',
+            yes: 'نعم، احذف',
+            no: 'إلغاء',
+            sizeAlreadyAdded: 'تم إضافة الحجم مسبقا'
+        },
+        en: {
+            selectSize: 'Please select a size',
+            enterBarcode: 'Please enter a barcode for the size',
+            enterValidPrice: 'Please enter a valid price for the size',
+            sizeAdded: 'Size added successfully',
+            confirmDelete: 'Are you sure you want to delete this size?',
+            deleteSuccess: 'Size deleted successfully',
+            enterProductName: 'Please enter product name',
+            selectCategory: 'Please select a category',
+            selectUnit: 'Please select a unit',
+            addAtLeastOneSize: 'Please add at least one size',
+            saveSuccess: 'Multi-size product saved successfully',
+            saveError: 'An error occurred, please try again',
+            serverError: 'An error occurred while saving data',
+            noSizesAdded: 'There is no Sizes, Please Insert new Size',
+            ok: 'Ok',
+            yes: 'Yes, delete',
+            no: 'Cancel',
+            sizeAlreadyAdded: 'Size has already been added'
+        }
+    };
+
+    function getMultiSizeMessage(key) {
+        return multiSizeMessages[currentLang][key] || multiSizeMessages['ar'][key];
+    }
+
+    function generateModalBarcode() {
+        let barcode = '';
+        for (let i = 0; i < 11; i++) {
+            const randomDigit = Math.floor(Math.random() * 10);
+            barcode += randomDigit;
+        }
+        document.getElementById('SizeBarcode').value = barcode;
+    }
+
+    $(document).ready(function() {
+        generateModalBarcode();
+    });
+
+    function addSizeToTable() {
+        const sizeId = $('#SizesId').val();
+        const sizeName = $('#SizesId option:selected').text();
+        const price = $('#SizePrice').val();
+        const barcode = $('#SizeBarcode').val();
+
+        if (!sizeId) {
+            Swal.fire({
+                text: getMultiSizeMessage('selectSize'),
+                confirmButtonText: getMultiSizeMessage('ok'),
+                confirmButtonColor: '#2563eb',
+                position: 'top-end',
+                toast: true,
+                timer: 1500,
+                showConfirmButton: false,
+                customClass: {
+                    popup: 'animate__animated animate__fadeInRight'
+                }
+            });
+            return;
+        }
+
+        const alreadyExists = $('#sizesTableBody tr').filter(function () {
+            return $(this).data('size-id') == sizeId;
+        }).length > 0;
+
+        if (alreadyExists) {
+            Swal.fire({
+                text: getMultiSizeMessage('sizeAlreadyAdded'),
+                icon: 'error',
+                iconColor: '#2563eb',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#2563eb'
+            });
+            return;
+        }
+
+        if (!barcode || barcode === '') {
+            Swal.fire({
+                text: getMultiSizeMessage('enterBarcode'),
+                confirmButtonText: getMultiSizeMessage('ok'),
+                confirmButtonColor: '#2563eb',
+                position: 'top-end',
+                toast: true,
+                timer: 1500,
+                showConfirmButton: false,
+                customClass: {
+                    popup: 'animate__animated animate__fadeInRight'
+                }
+            });
+            return;
+        }
+
+        if (!price || price <= 0) {
+            Swal.fire({
+                text: getMultiSizeMessage('enterValidPrice'),
+                confirmButtonText: getMultiSizeMessage('ok'),
+                confirmButtonColor: '#2563eb',
+                position: 'top-end',
+                toast: true,
+                timer: 1500,
+                showConfirmButton: false,
+                customClass: {
+                    popup: 'animate__animated animate__fadeInRight'
+                }
+            });
+            return;
+        }
+
+        let tableBody = $('#sizesTableBody');
+
+        if (tableBody.find('tr').length === 1 && tableBody.find('td').attr('colspan')) {
+            tableBody.empty();
+        }
+
+        const newRow = `
+            <tr data-size-id="${sizeId}">
+                <td class="fw-bold">${escapeHtml(sizeName)}</td>
+                <td><span class="badge-price">${price}</span></td>
+                <td><span class="badge-barcode">${escapeHtml(barcode)}</span></td>
+                <td><i class="fas fa-trash-alt delete-icon" onclick="deleteSize(this)" title="@Messages.Delete"></i></td>
+            </tr>
+        `;
+
+        tableBody.append(newRow);
+
+        $('#SizePrice').val('0');
+        $('#SizesId').val('');
+        generateModalBarcode();
+
+        Swal.fire({
+            text: getMultiSizeMessage('sizeAdded'),
+            timer: 1500,
+            showConfirmButton: false,
+            toast: true,
+            position: 'top-end',
+            customClass: {
+                popup: 'animate__animated animate__fadeInRight'
+            }
+        });
+    }
+
+    function deleteSize(element) {
+        Swal.fire({
+            text: getMultiSizeMessage('confirmDelete'),
+            showCancelButton: true,
+            confirmButtonColor: '#dc2626',
+            cancelButtonColor: '#64748b',
+            confirmButtonText: getMultiSizeMessage('yes'),
+            cancelButtonText: getMultiSizeMessage('no'),
+            reverseButtons: true,
+            buttonsStyling: false,
+            customClass: {
+                confirmButton: 'btn btn-danger me-2',
+                cancelButton: 'btn btn-secondary'
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $(element).closest('tr').remove();
+
+                if ($('#sizesTableBody tr').length === 0) {
+                    $('#sizesTableBody').html(`
+                        <tr class="empty-state-row">
+                            <td colspan="4">
+                                <div class="empty-state-content">
+                                    <i class="fas fa-info-circle"></i>
+                                    <div>${getMultiSizeMessage('noSizesAdded')}</div>
+                                </div>
+                            </td>
+                        </tr>
+                    `);
+                }
+
+                Swal.fire({
+                    text: getMultiSizeMessage('deleteSuccess'),
+                    timer: 1500,
+                    showConfirmButton: false,
+                    toast: true,
+                    position: 'top-end',
+                    customClass: {
+                        popup: 'animate__animated animate__fadeInRight'
+                    }
+                });
+            }
+        });
+    }
+
+    function saveMultiSizeProduct() {
+        const productName = $('#ProductName').val();
+        const categoryId = $('#CategoriesId').val();
+        const unitId = $('#UnitsId').val();
+        const stockType = $('#StockType').val();
+
+        const sizes = [];
+        $('#sizesTableBody tr').each(function() {
+            if ($(this).find('td').length > 0 && !$(this).find('td').attr('colspan')) {
+                sizes.push({
+                    SizeId: $(this).data('size-id'),
+                    Barcode: $(this).find('td:eq(2)').text().trim(),
+                    Price: parseFloat($(this).find('td:eq(1)').text().trim())
+                });
+            }
+        });
+
+        if (!productName) {
+            Swal.fire({
+                text: getMultiSizeMessage('enterProductName'),
+                icon: 'warning',
+                confirmButtonText: "OK",
+                confirmButtonColor: "#2563eb",
+                showConfirmButton: true,
+                iconColor: '#2563eb',
+                customClass: {
+                    popup: 'animate__animated animate__fadeInRight'
+                }
+            });
+            return;
+        }
+
+        if (!categoryId) {
+            Swal.fire({
+                text: getMultiSizeMessage('selectCategory'),
+                confirmButtonText: getMultiSizeMessage('ok'),
+                confirmButtonColor: '#2563eb',
+                position: 'top-end',
+                toast: true,
+                timer: 1500,
+                showConfirmButton: false,
+                customClass: {
+                    popup: 'animate__animated animate__fadeInRight'
+                }
+            });
+            return;
+        }
+
+        if (!unitId) {
+            Swal.fire({
+                text: getMultiSizeMessage('selectUnit'),
+                confirmButtonText: getMultiSizeMessage('ok'),
+                confirmButtonColor: '#2563eb',
+                position: 'top-end',
+                toast: true,
+                timer: 1500,
+                showConfirmButton: false,
+                customClass: {
+                    popup: 'animate__animated animate__fadeInRight'
+                }
+            });
+            return;
+        }
+
+        if (sizes.length === 0) {
+            Swal.fire({
+                text: getMultiSizeMessage('addAtLeastOneSize'),
+                confirmButtonText: getMultiSizeMessage('ok'),
+                confirmButtonColor: '#2563eb',
+                position: 'top-end',
+                toast: true,
+                timer: 1500,
+                showConfirmButton: false,
+                customClass: {
+                    popup: 'animate__animated animate__fadeInRight'
+                }
+            });
+            return;
+        }
+
+        const data = {
+            Name: productName,
+            CategoryId: categoryId,
+            UnitId: unitId,
+            StockTypeIndex: parseInt(stockType),
+            Sizes: sizes
+        };
+
+        $('.btn-save-modal').prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> @Messages.Saving...');
+
+        $.ajax({
+            url: '@Url.Action("AddMltiSizeProduct", "Products")',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(data),
+            success: function(response) {
+                if (response.success) {
+                    Swal.fire({
+                        text: getMultiSizeMessage('saveSuccess'),
+                        timer: 1500,
+                        showConfirmButton: false,
+                        toast: true,
+                        position: 'top-end',
+                        customClass: {
+                            popup: 'animate__animated animate__fadeInRight'
+                        }
+                    }).then(() => {
+                        closeModal();
+                    });
+                } else {
+                    Swal.fire({
+                        text: response.message || getMultiSizeMessage('saveError'),
+                        timer: 1500,
+                        showConfirmButton: false,
+                        toast: true,
+                        position: 'top-end',
+                        customClass: {
+                            popup: 'animate__animated animate__fadeInRight'
+                        }
+                    });
+                }
+            },
+            error: function(xhr, status, error) {
+                Swal.fire({
+                    text: getMultiSizeMessage('serverError') + ': ' + error,
+                    timer: 1500,
+                    showConfirmButton: false,
+                    toast: true,
+                    position: 'top-end',
+                    customClass: {
+                        popup: 'animate__animated animate__fadeInRight'
+                    }
+                });
+            },
+            complete: function() {
+                $('.btn-save-modal').prop('disabled', false).html('<i class="fas fa-check"></i> @Messages.Save');
+            }
+        });
+    }
+
+    function closeModal() {
+        if (window.jQuery && $('#multiSizeModal').length) {
+            $('#multiSizeModal').fadeOut(150);
+        } else {
+            var modal = document.getElementById("multiSizeModal");
+            if (modal) modal.style.display = "none";
+        }
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+</script>

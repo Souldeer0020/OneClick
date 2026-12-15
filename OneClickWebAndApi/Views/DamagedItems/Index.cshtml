@@ -1,0 +1,1283 @@
+﻿@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.MortalVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.AddDamagedItems;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string tableModeClass = (ViewBag.InventoryId != null && ViewBag.InventoryId.ToString() != "0" && ViewBag.InventoryId.ToString() != "") ? "saved-mode" : "";
+}
+
+<style>
+    html[lang="en"] .arrows-section {
+        direction: rtl;
+    }
+
+    table.saved-mode .action-column {
+        display: none !important;
+    }
+
+    .btn-secondary {
+        color: #fff;
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+
+        .btn-secondary:hover {
+            color: #fff;
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+
+    .btn-outline-primary {
+        color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+        .btn-outline-primary:hover {
+            color: #fff;
+            background-color: #3763b7;
+            border-color: #3763b7;
+        }
+
+    .form-check-input {
+        background-color: white;
+    }
+
+        .form-check-input:checked {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+
+    .btn-add-item-new-inventory {
+        background-color: var(--primary);
+        color: white;
+        font-size: 15px;
+        height: 30px;
+    }
+
+        .btn-add-item-new-inventory:hover {
+            background-color: var(--light);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+    .input-border-color {
+        border-color: rgb(73 114 193 / 50%);
+    }
+
+    .scrollable-table {
+        max-height: 320px;
+        overflow-y: auto;
+        overflow-x: auto;
+    }
+
+        .scrollable-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background-color: #3763b7;
+            box-shadow: 0 1px 0 #dee2e6;
+        }
+
+            .scrollable-table thead th.action-column,
+            .scrollable-table tbody td.action-column {
+                position: sticky;
+                right: 0;
+            }
+
+        .scrollable-table tbody td.action-column {
+            background: inherit;
+            z-index: 6;
+        }
+
+        .scrollable-table thead th.action-column {
+            background-color: #3763b7;
+            color: #fff;
+            z-index: 8;
+        }
+
+    label {
+        width: 145px !important;
+    }
+
+    .btn-primary {
+        border-radius: 5px !important;
+    }
+
+    /* تنسيقات بانل تفاصيل الهالك الاحترافية */
+    .settlement-details-wrapper {
+        background-color: #f8fafd;
+        border-radius: 5px;
+    }
+
+    .settlement-card {
+        background: #ffffff;
+        border: 1px solid #e5eaf2;
+        border-radius: 10px;
+        padding: 16px;
+        height: 100%;
+        box-shadow: 0 2px 6px rgba(55, 99, 183, 0.04);
+    }
+
+    .settlement-field-label {
+        font-size: 13px !important;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: auto !important;
+    }
+
+        .settlement-field-label i {
+            color: #3763b7;
+            font-size: 13px;
+        }
+
+    .settlement-input {
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 5px !important;
+        font-size: 13.5px !important;
+        font-weight: 600;
+        color: #1e293b;
+        text-align: center;
+    }
+
+        .settlement-input:focus {
+            border-color: #3763b7 !important;
+            box-shadow: 0 0 0 3px rgba(55, 99, 183, 0.15) !important;
+            outline: none;
+        }
+
+        .settlement-input[readonly],
+        .settlement-input:disabled {
+            background-color: #f1f5f9 !important;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+    /* كارت التنقل والحفظ الجانبي */
+        .navigation-action-card {
+        background: linear-gradient(145deg, #ffffff 0%, #f1f6ff 100%);
+        border: 1px solid #d6e3f8;
+        border-radius: 5px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .nav-number-display {
+        min-width: 75px;
+        border-radius: 5px;
+        background-color: #3763b7;
+        color: #ffffff;
+        font-size: 1.25rem;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .btn-nav-arrow {
+        width: 38px;
+        height: 30px;
+        border-radius:5px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #cbd5e1;
+        background-color: #ffffff;
+        color: #3763b7;
+        transition: all 0.2s;
+    }
+
+        .btn-nav-arrow:hover:not(:disabled) {
+            background-color: #3763b7;
+            color: #ffffff;
+            border-color: #3763b7;
+            transform: translateY(-1px);
+        }
+
+    #saveSettlementBtn {
+        width: 100%;
+        max-width: 220px;
+        background: linear-gradient(90deg, #2b529c 0%, #467ae0 100%) !important;
+        border: none !important;
+        border-radius: 5px !important;
+        padding: 6px 0px !important;
+        font-weight: 700;
+        font-size: 14.5px;
+    }
+
+        #saveSettlementBtn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(55, 99, 183, 0.35);
+        }
+
+    @@media (max-width: 1024px) {
+        label {
+            font-size: 12px;
+        }
+    }
+
+    @@media (max-width: 568px) {
+        .arrows-section {
+            flex-direction: column !important;
+            margin-bottom: 12px;
+            justify-content: center !important;
+        }
+
+        #saveSettlementBtn {
+            font-size: 14px !important;
+            padding: 8px 12px !important;
+        }
+
+        .btn-outline-primary {
+            padding: 6px 10px !important;
+            font-size: 14px;
+        }
+
+        #currentNumber {
+            padding: 6px 12px !important;
+            font-size: 16px !important;
+            min-width: 60px !important;
+        }
+
+        label {
+            font-size: 12px;
+        }
+    }
+
+    @@media (max-width:395px) {
+        .btn-add-item-new-inventory {
+            margin-bottom: 2px !important;
+        }
+
+        .head {
+            flex-direction: column;
+            gap: 5px;
+        }
+    }
+</style>
+
+<div class="modal fade Calibiri" id="damagedItemsComponentAndItemModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitleComponentAndItem" style="color:black;"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBodyComponentAndItem"></div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="button" class="btn btn-outline-danger"
+                        onclick="$('#damagedItemsComponentAndItemForm')[0].reset(); $('input[name=\'ProductName\']').trigger('input');">
+                    @Messages.ClearSelection
+                </button>
+                <button type="submit"
+                        form="damagedItemsComponentAndItemForm"
+                        class="btn btn-primary"
+                        style="background-color: #3763b7; border-color: #3763b7; color: white;">
+                    @Messages.Add
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize Calibiri">
+            <div class="h-6 p-3">
+                <form class="Calibiri text-center">
+
+                    <div class="head d-flex justify-content-between align-items-center">
+                        <div style="display:flex; justify-content:center; align-items:center;">
+                            <h4 class="Calibiri title-print mb-0">@Messages.AddDamagedItems</h4>
+                        </div>
+                        <p class="no-print mb-0 d-flex align-items-center gap-1">
+                            <button type="button" class="btn btn-sm btn-add-item-new-inventory" id="toggleDetailsBtn" onclick="toggleDetailsSection()">
+                                <span id="toggleText" style="white-space : nowrap;">تفاصيل الهالك</span>
+                            </button>
+                            <a id="btnAddNewComponentAndItem"
+                               class="btn btn-add-item-new-inventory Calibiri"
+                               style="display:@(Request.QueryString["no"] != null ? "none" : "inline-block");">
+                                @Messages.AddItems
+                            </a>
+                            <a href="@Url.Action("Index")" class="btn btn-add Calibiri">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </a>
+                            <a class="btn btn-Stoggle" onclick="totalToggle()">
+                                <span>&#8721;</span>
+                            </a>
+                        </p>
+                    </div>
+
+                    <!-- قسم تفاصيل الهالك (يبدأ مخفياً style="display:none;") -->
+                    <div class="settlement-details-wrapper" style="display:none;" id="detailsSection">
+                        <div class="row g-1 align-items-stretch">
+
+                            <!-- الجزء الأول: حقول البيانات الأساسية -->
+                            <div class="col-12 col-lg-9">
+                                <div class="settlement-card">
+                                    <input type="hidden" id="inventoryId" value="@ViewBag.InventoryId" />
+
+                                    <div class="row g-3 text-start">
+                                        <!-- الصف الأول: الأرقام والتاريخ -->
+                                        <div class="col-12 col-sm-6 col-md-4">
+                                            <label for="settlementNumber" class="settlement-field-label">
+                                                <i class="fa-solid fa-hashtag"></i> @Messages.Serial
+                                            </label>
+                                            <input type="number" class="form-control form-control-sm settlement-input" id="settlementNumber" value="@ViewBag.SettlementNumber" name="settlementNumber" readonly />
+                                        </div>
+
+                                        <div class="col-12 col-sm-6 col-md-4">
+                                            <label for="inventoryRecordNumber" class="settlement-field-label">
+                                                <i class="fa-solid fa-file-invoice"></i> @Messages.DamagedItemNumber
+                                            </label>
+                                            <input type="number" class="form-control form-control-sm settlement-input" id="inventoryRecordNumber" value="@ViewBag.CurrentBillNo" name="ExternalNumber" />
+                                        </div>
+
+                                        <div class="col-12 col-sm-6 col-md-4">
+                                            <label for="inventoryDate" class="settlement-field-label">
+                                                <i class="fa-regular fa-calendar-days"></i> @Messages.DamageDate
+                                            </label>
+                                            <input type="date"
+                                                   class="form-control form-control-sm settlement-input"
+                                                   id="inventoryDate"
+                                                   name="RealDate"
+                                                   value="@(
+                                                       ViewBag.dtpDate != null
+                                                           ? Convert.ToDateTime(ViewBag.dtpDate).ToString("yyyy-MM-dd")
+                                                           : DateTime.Now.ToString("yyyy-MM-dd")
+                                                   )" />
+                                        </div>
+
+                                        <!-- الصف الثاني: الفرع والمخزن ومدير المخزن -->
+                                        <div class="col-12 col-sm-6 col-md-4">
+                                            <label for="branchName" class="settlement-field-label">
+                                                <i class="fa-solid fa-code-branch"></i> @Messages.BranchName
+                                            </label>
+                                            <select id="branchName" name="BranchId" class="form-select form-select-sm settlement-input">
+                                                <option value="" disabled selected hidden>@Messages.SelectBranch</option>
+                                                @foreach (var item in (ViewBag.Branches as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                                {
+                                                    <option value="@item.Value" @(item.Value == ViewBag.SelectedBranchId?.ToString() ? "selected" : "")>
+                                                        @item.Text
+                                                    </option>
+                                                }
+                                            </select>
+                                        </div>
+
+                                        <div class="col-12 col-sm-6 col-md-4">
+                                            <label for="storeName" class="settlement-field-label">
+                                                <i class="fa-solid fa-warehouse"></i> @Messages.StoreName
+                                            </label>
+                                            <select id="storeName" name="StoreManager" class="form-select form-select-sm settlement-input">
+                                                <option value="" disabled selected hidden>@Messages.SelectStore</option>
+                                                @foreach (var item in (ViewBag.GetAllStores as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                                {
+                                                    <option value="@item.Value" @(item.Value == ViewBag.StoreId?.ToString() ? "selected" : "")>
+                                                        @item.Text
+                                                    </option>
+                                                }
+                                            </select>
+                                        </div>
+
+                                        <div class="col-12 col-sm-6 col-md-4">
+                                            <label for="storeManager" class="settlement-field-label">
+                                                <i class="fa-solid fa-user-gear"></i> @Messages.StoreManagerName
+                                            </label>
+                                            <input type="text" class="form-control form-control-sm settlement-input" id="storeManager" name="storeManager" value="@ViewBag.StoreManager" />
+                                        </div>
+
+                                        <!-- الصف الثالث: الإدارة واللجنة المشرفة -->
+                                        <div class="col-12 col-sm-6 col-md-4">
+                                            <label for="branchManager" class="settlement-field-label">
+                                                <i class="fa-solid fa-user-tie"></i> @Messages.BranchManagerName
+                                            </label>
+                                            <input type="text" class="form-control form-control-sm settlement-input" id="branchManager" name="BranchManager" value="@ViewBag.BranchManager" />
+                                        </div>
+
+                                        <div class="col-12 col-sm-6 col-md-4">
+                                            <label for="supervisor1" class="settlement-field-label">
+                                                <i class="fa-solid fa-user-check"></i> @Messages.FirstSupervisorName
+                                            </label>
+                                            <input type="text" class="form-control form-control-sm settlement-input" id="supervisor1" name="Witness1" value="@ViewBag.Wittness1" />
+                                        </div>
+
+                                        <div class="col-12 col-sm-6 col-md-4">
+                                            <label for="supervisor2" class="settlement-field-label">
+                                                <i class="fa-solid fa-user-check"></i> @Messages.SecondSupervisorName
+                                            </label>
+                                            <input type="text" class="form-control form-control-sm settlement-input" id="supervisor2" name="Witness2" value="@ViewBag.Wittness2" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- الجزء الثاني: أذرع التنقل وزر الحفظ -->
+                            <div class="col-12 col-lg-3">
+                                <div class="navigation-action-card arrows-section">
+                                    <input type="hidden" id="hdnAvailableNumbers" value="@ViewBag.AvailableNumbersList" />
+
+                                    <div class="d-flex justify-content-center align-items-center gap-2">
+                                        <button type="button" class="btn btn-nav-arrow" id="nextBtn" title="@Messages.Next">
+                                            <i class="fa-solid fa-arrow-right"></i>
+                                        </button>
+
+                                        <div id="currentNumber" class="nav-number-display" style="font-family:Calibri;">
+                                            @ViewBag.InventoryNo
+                                        </div>
+
+                                        <button type="button" class="btn btn-nav-arrow" id="prevBtn" title="@Messages.Previous">
+                                            <i class="fa-solid fa-arrow-left"></i>
+                                        </button>
+                                    </div>
+
+                                    <button type="button"
+                                            class="btn btn-primary"
+                                            id="saveSettlementBtn"
+                                            style="display:@(Request.QueryString["no"] != null ? "none" : "inline-block");">
+                                        <i class="fa-solid fa-floppy-disk me-1"></i> @Messages.SaveRecord
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <input id="pageIndex" name="page" type="hidden" value="" />
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout @tableModeClass" data-table-type="damagedItems">
+                            <thead>
+                                <tr class="main-row">
+                                    <th>#</th>
+                                    <th>@Messages.Barcode</th>
+                                    <th>@Messages.ItemName</th>
+                                    <th>@Messages.CurrentBalance</th>
+                                    <th>@Messages.MortalCount</th>
+                                    <th>@Messages.PurchasePrice</th>
+                                    <th>@Messages.Total</th>
+                                    <th>@Messages.Type</th>
+                                    <th>@Messages.NewBalance</th>
+                                    <th class="action-column">@Messages.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="user-row" id="pnlTotal" style="display:none;">
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td id="summaryTotalMortalCount" class="fw-bold">0</td>
+                                    <td></td>
+                                    <td id="summaryTotalPrice" class="fw-bold">0</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td class="action-column"></td>
+                                </tr>
+                                @{
+                                    var currentSettlement = Model.Data != null
+                                        ? Model.Data.FirstOrDefault(x => x.No == (int)ViewBag.InventoryNo)
+                                        : null;
+                                }
+                                @if (currentSettlement != null && currentSettlement.Details != null && currentSettlement.Details.Any())
+                                {
+                                    foreach (var detail in currentSettlement.Details)
+                                    {
+                                        <tr class="user-row">
+                                            <td class="fw-bold">@detail.No</td>
+                                            <td>@detail.Barcode</td>
+                                            <td>@detail.ProductName</td>
+                                            <td>@detail.CurrentBalance</td>
+                                            <td>
+                                                <input type="number"
+                                                       class="form-control form-control-sm text-center mortal-count-input"
+                                                       value="@detail.MortalCount"
+                                                       data-id="@detail.Id"
+                                                       data-current="@detail.CurrentBalance"
+                                                       oninput="updateMortalCount(this)"
+                                                       style="width: 100px; margin: auto;"
+                                                       min="0"
+                                                       max="@detail.CurrentBalance"
+                                                       step="any" required />
+                                            </td>
+                                            <td>
+                                                <input type="number"
+                                                       class="form-control form-control-sm text-center item-price-input fw-bold"
+                                                       value="@detail.ItemPrice"
+                                                       data-id="@detail.Id"
+                                                       data-current="@detail.CurrentBalance"
+                                                       oninput="updateItemPrice(this)"
+                                                       style="width: 100px; margin: auto;"
+                                                       min="0"
+                                                       step="any" />
+                                            </td>
+                                            <td class="fw-bold total-price-cell">@detail.TotalPrice</td>
+                                            <td>@detail.Type</td>
+                                            <td class="last-balance-cell">@detail.LastBalance</td>
+                                            <td class="action-column">
+                                                <a href="javascript:void(0)" onclick="removePendingRow(this, '@detail.Id')" class="btn btn-danger btn-sm" title="@Messages.Delete">
+                                                    <i class="fa fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="10">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+    var isTotalVisible = false;
+
+    function toggleDetailsSection() {
+        var section = $('#detailsSection');
+
+        if (section.is(':visible')) {
+            section.slideUp(300);
+        } else {
+            section.slideDown(300);
+        }
+    }
+
+    var damagedItemsMessages = {
+        ar: {
+            storeNotSelected: 'لم يتم إختيار مخزن!',
+            selectStoreFirst: 'برجاء إختيار المخزن أولاً!',
+            loadError: 'خطأ في التحميل',
+            saveSuccess: 'تم حفظ السجل بنجاح',
+            saveError: 'حدث خطأ',
+            serverError: 'حدث مشكلة أثناء الاتصال بالخادم ولم يتم الحذف.',
+            noItems: 'لا توجد عناصر!',
+            noItemsInTable: 'الجدول فارغ حالياً، يرجى إضافة أصناف أو خامات للمتابعة',
+            confirmButtonOk: 'Ok',
+            settlementSaved: 'تم حفظ السجل بنجاح',
+            deleteSuccess: 'تم حذف العنصر بنجاح',
+            deleteError: 'حدث خطأ أثناء الحذف',
+            noData: 'لا توجد بيانات',
+            noDataTable: 'لا توجد بيانات',
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            totalItems: 'إجمالي العناصر',
+            item: 'عنصر',
+            delete: 'حذف',
+            NoWarehousesForBranch: 'لا توجد مخازن لهذا الفرع',
+            enterMortalCount: 'برجاء إدخال كمية للهالك أكبر من صفر'
+        },
+        en: {
+            storeNotSelected: 'No store has been selected!',
+            selectStoreFirst: 'Please select a store first!',
+            loadError: 'Loading error',
+            saveSuccess: 'Settlement saved successfully',
+            saveError: 'An error occurred',
+            serverError: 'A problem occurred while connecting to the server and the item was not deleted.',
+            noItems: 'No items! Please add items to the table first',
+            noItemsInTable: 'The table is currently empty. Please add items or materials to continue.',
+            confirmButtonOk: 'Ok',
+            settlementSaved: 'Settlement saved successfully',
+            deleteSuccess: 'Item deleted successfully',
+            deleteError: 'An error occurred while deleting',
+            noData: 'No data',
+            noDataTable: 'No data',
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            totalItems: 'Total Items',
+            item: 'Item',
+            delete: 'Delete',
+            NoWarehousesForBranch: 'No warehouses available for this branch',
+            enterMortalCount: 'Please enter a waste quantity greater than zero'
+        }
+    };
+
+    function getDamagedItemsMessage(key) {
+        return damagedItemsMessages[currentLang][key] || damagedItemsMessages['ar'][key];
+    }
+
+    function showError(message) {
+        Swal.fire({
+            text: message || getDamagedItemsMessage('serverError'),
+            icon: 'error',
+            iconColor: '#2c5282',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#2c5282'
+        });
+    }
+
+    function showWarning(message) {
+        Swal.fire({
+            text: message || getDamagedItemsMessage("serverError"),
+            icon: "warning",
+            iconColor: "#2c5282",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#2c5282",
+        });
+    }
+
+    function showSuccess(message) {
+        Swal.fire({
+            text: message || getDamagedItemsMessage('saveSuccess'),
+            icon: 'success',
+            iconColor: '#2c5282',
+            showConfirmButton: false,
+            timer: 1500
+        });
+    }
+
+    function showConfirmDelete(message, onConfirm) {
+        Swal.fire({
+            text: message,
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: getDamagedItemsMessage('delete'),
+            cancelButtonText: 'إلغاء',
+        }).then((result) => {
+            if (result.isConfirmed && onConfirm) {
+                onConfirm();
+            }
+        });
+    }
+
+    function showLoadingSwal() {
+        return Swal.fire({
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: function () {
+                Swal.showLoading();
+            }
+        });
+    }
+
+    function adjustArrowsDirection() {
+        try {
+            if (currentLang === 'en') {
+                $('#nextBtn i').removeClass('bi-arrow-right-circle').addClass('bi-arrow-left-circle');
+                $('#prevBtn i').removeClass('bi-arrow-left-circle').addClass('bi-arrow-right-circle');
+            } else {
+                $('#nextBtn i').removeClass('bi-arrow-left-circle').addClass('bi-arrow-right-circle');
+                $('#prevBtn i').removeClass('bi-arrow-right-circle').addClass('bi-arrow-left-circle');
+            }
+            $('#nextBtn').attr('title', '@Messages.Next');
+            $('#prevBtn').attr('title', '@Messages.Previous');
+        } catch(e) {
+            console.warn('adjustArrowsDirection error:', e);
+        }
+    }
+
+    let pageIndexElement = document.getElementById("pageIndex");
+
+    function search(pageindex) {
+        pageIndexElement.value = pageindex;
+        document.getElementById('btnOpen').click();
+    }
+
+    window.totalToggle = function () {
+        isTotalVisible = !isTotalVisible;
+        const x = document.getElementById("pnlTotal");
+        if (x) {
+            x.style.display = isTotalVisible ? "table-row" : "none";
+        }
+    };
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x) {
+            if (x.style.display === "none") {
+                x.style.display = "block";
+            } else {
+                x.style.display = "none";
+            }
+        }
+    }
+
+    function checkTableScroll() {
+        var $table = $('table[data-table-type="damagedItems"]');
+        if ($table.length === 0) return;
+        var rowCount = $table.find('tbody tr.user-row').length;
+        var $responsiveDiv = $table.closest('.table-responsive');
+        if (rowCount > 10) {
+            $responsiveDiv.addClass('scrollable-table');
+        } else {
+            $responsiveDiv.removeClass('scrollable-table');
+        }
+    }
+
+    window.pendingItems = window.pendingItems || [];
+
+    function loadStoresAndManagers(branchId, storeNameToSelect, skipOverride = false) {
+        if (!branchId) return;
+        $.ajax({
+            url: '/InventorySettlement/GetStoresByBranch',
+            type: 'GET',
+            data: { branchId: branchId },
+            success: function (response) {
+                if (!skipOverride) {
+                    $('#branchManager').val(response.branchManager || '');
+                }
+
+                var storeDropdown = $('#storeName');
+                storeDropdown.empty();
+
+                if (response.stores && response.stores.length > 0) {
+                    $.each(response.stores, function (index, item) {
+                        storeDropdown.append('<option value="' + item.Value + '">' + item.Text + '</option>');
+                    });
+
+                    if (storeNameToSelect) {
+                        storeDropdown.find('option').filter(function () {
+                            return $(this).text().trim() === storeNameToSelect.trim();
+                        }).prop('selected', true);
+                    } else {
+                        storeDropdown.prop('selectedIndex', 0);
+                    }
+
+                    let currentStoreId = storeDropdown.val();
+                    if (currentStoreId) {
+                        $.get('/InventorySettlement/GetStoreManager', { storeId: currentStoreId })
+                            .done(function (res) {
+                                if (!skipOverride) {
+                                    $('#storeManager').val(res.storeManager || '');
+                                }
+                            });
+                    }
+                } else {
+                    storeDropdown.append(`<option value="" disabled selected hidden>${getDamagedItemsMessage('NoWarehousesForBranch')}</option>`);
+                    if (!skipOverride) {
+                        $('#storeManager').val('');
+                    }
+                }
+            }
+        });
+    }
+
+    window.addNewComponentAndItem = function () {
+        const selectedStore = $('#storeName').val();
+
+        if (!selectedStore) {
+            showWarning(getDamagedItemsMessage('storeNotSelected'));
+            return;
+        }
+
+        $('#modalTitleComponentAndItem').text('');
+
+        const loadingSwal = showLoadingSwal();
+
+        $.get('/DamagedItems/DamagedItemsComponentAndItemForm')
+            .done(function (data) {
+                loadingSwal.close();
+                $('#modalBodyComponentAndItem').html(data);
+                $('#damagedItemsComponentAndItemModal').modal('show');
+            })
+            .fail(function () {
+                loadingSwal.close();
+                showError(getDamagedItemsMessage('loadError'));
+            });
+    };
+
+    $(document)
+        .off('click', '#btnAddNewComponentAndItem')
+        .on('click', '#btnAddNewComponentAndItem', function (e) {
+            e.preventDefault();
+            window.addNewComponentAndItem();
+        });
+
+    window.removePendingRow = function (btn, id) {
+        let inventoryId = $('#inventoryId').val();
+        let isSettlementSaved = (inventoryId && inventoryId !== "0" && inventoryId !== "");
+
+        if (isSettlementSaved) {
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            $.post('/DamagedItems/DeleteItemDetail', { id: id })
+                .done(function (response) {
+                    loadingSwal.close();
+                    if (response.success) {
+                        removeRowLocally(btn, id);
+                        showToast(getDamagedItemsMessage('deleteSuccess'), "success");
+                    } else {
+                        showWarning(response.message || getDamagedItemsMessage('deleteError'));
+                    }
+                })
+                .fail(function () {
+                    loadingSwal.close();
+                    showError(getDamagedItemsMessage('serverError'));
+                });
+        } else {
+            removeRowLocally(btn, id);
+        }
+    };
+
+    window.removeRowLocally = function (btn, id) {
+        let tbody = $('table[data-table-type="damagedItems"] tbody');
+
+        $(btn).closest('tr').remove();
+
+        window.pendingItems = window.pendingItems.filter(item => String(item.Id) !== String(id));
+
+        if (tbody.find('tr.user-row').not('#pnlTotal').length === 0) {
+            tbody.html(`
+                <tr class="user-row" id="pnlTotal" style="${isTotalVisible ? 'display:table-row;' : 'display:none;'}">
+                    <td></td><td></td><td></td><td></td>
+                    <td id="summaryTotalMortalCount" class="fw-bold">0</td>
+                    <td></td>
+                    <td id="summaryTotalPrice" class="fw-bold">0</td>
+                    <td></td><td></td>
+                    <td class="action-column"></td>
+                </tr>
+                <tr><td colspan="10" class="text-center">${getDamagedItemsMessage('noDataTable')}</td></tr>
+            `);
+        }
+
+        if (typeof window.checkTableScroll === 'function') {
+            setTimeout(function () { window.checkTableScroll(); }, 50);
+        }
+    };
+
+    window.updateTable = function () { };
+
+    $(document).ready(function () {
+        $('#pnlSearch').hide();
+
+        let currentInvId = $('#inventoryId').val();
+        const tableElement = $('table[data-table-type="damagedItems"]');
+
+        if (currentInvId && currentInvId !== "0" && currentInvId !== "") {
+            tableElement.addClass('saved-mode');
+            $('#saveSettlementBtn').hide();
+            $('#btnAddNewComponentAndItem').hide();
+        } else {
+            tableElement.removeClass('saved-mode');
+        }
+
+        adjustArrowsDirection();
+        checkTableScroll();
+
+        const availableStr = ($('#hdnAvailableNumbers').val() || "1").trim();
+        let availableNumbers = availableStr.split(',').map(x => parseInt(x.trim())).filter(x => !isNaN(x));
+        if (availableNumbers.length === 0) availableNumbers = [1];
+        availableNumbers.sort((a, b) => a - b);
+
+        let isRequestInProgress = false;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const requestedNo = urlParams.get('no');
+
+        if (requestedNo) {
+            loadInventoryData(parseInt(requestedNo));
+            window.history.replaceState(null, null, window.location.pathname);
+        } else {
+            let inventoryId = $('#inventoryId').val();
+            if (inventoryId && inventoryId !== "0" && inventoryId !== "") {
+                loadInventoryById(inventoryId);
+            }
+        }
+
+        function loadInventoryById(id) {
+            if (isRequestInProgress) return;
+            isRequestInProgress = true;
+            $('body').css('cursor', 'wait');
+
+            $.get('/DamagedItems/GetDamagedItemsById', { id: id })
+                .done(function (response) {
+                    if (response.success) {
+                        renderInventoryData(response);
+                    }
+                })
+                .always(function () {
+                    isRequestInProgress = false;
+                    $('body').css('cursor', 'default');
+                });
+        }
+
+        function renderInventoryData(response) {
+            const isSaved = (response.id && response.id !== 0 && response.id !== "");
+            const tableElement = $('table[data-table-type="damagedItems"]');
+            const fields = ['#inventoryRecordNumber', '#inventoryDate', '#branchManager', '#supervisor1', '#supervisor2', '#storeManager'];
+
+            fields.forEach(f => {
+                $(f).prop('readonly', isSaved);
+                if (isSaved) $(f).addClass('bg-light'); else $(f).removeClass('bg-light');
+            });
+
+            $('#storeName').prop('disabled', isSaved);
+            $('#branchName').prop('disabled', isSaved);
+
+            if (isSaved) {
+                $('#saveSettlementBtn').hide();
+                $('#btnAddNewComponentAndItem').hide();
+                tableElement.addClass('saved-mode');
+            } else {
+                $('#saveSettlementBtn').show();
+                $('#btnAddNewComponentAndItem').show();
+                tableElement.removeClass('saved-mode');
+            }
+
+            $('#currentNumber').text(response.no);
+            $('#inventoryId').val(response.id || '');
+            if ($('#settlementNumber').length) $('#settlementNumber').val(response.no);
+            if ($('#inventoryRecordNumber').length) $('#inventoryRecordNumber').val(response.externalNumber || '');
+            if ($('#inventoryDate').length) $('#inventoryDate').val(response.date || '');
+            if ($('#branchManager').length) $('#branchManager').val(response.branchManager || '');
+            if ($('#storeManager').length) $('#storeManager').val(response.storeManager || '');
+            if ($('#supervisor1').length) $('#supervisor1').val(response.witness1 || '');
+            if ($('#supervisor2').length) $('#supervisor2').val(response.witness2 || '');
+
+            if (response.branchId) {
+                $('#branchName').val(response.branchId);
+                loadStoresAndManagers(response.branchId, response.storeName, true);
+            }
+
+            window.pendingItems = [];
+            const tbody = $('table[data-table-type="damagedItems"] tbody');
+            tbody.empty();
+
+            let totalMortal = 0;
+            let totalPrice = 0;
+
+            if (response.details && response.details.length > 0) {
+                response.details.sort((a, b) => (a.No || a.no || 0) - (b.No || b.no || 0));
+
+                let serialNumber = 1;
+                let rowsHtml = "";
+
+                response.details.forEach(function (item) {
+                    let mCount = parseFloat(item.MortalCount || item.mortalCount || 0);
+                    let tPrice = parseFloat(item.TotalPrice || item.totalPrice || 0);
+                    totalMortal += mCount;
+                    totalPrice += tPrice;
+
+                    window.pendingItems.push({
+                        Id: item.Id || item.id,
+                        ProductId: item.ProductId || item.productId || null,
+                        ComponentId: item.ComponentId || item.componentId || null,
+                        UnitId: item.UnitId || item.unitId || null,
+                        CurrentBalance: item.CurrentBalance || item.currentBalance || 0,
+                        No: serialNumber,
+                        Barcode: item.Barcode || item.barcode || '',
+                        ProductName: item.ProductName || item.productName || '',
+                        MortalCount: mCount,
+                        ItemPrice: item.ItemPrice || item.itemPrice || 0,
+                        TotalPrice: tPrice,
+                        Type: item.Type || item.type || '',
+                        LastBalance: item.LastBalance || item.lastBalance || 0
+                    });
+
+                    rowsHtml += `
+                        <tr class="user-row">
+                            <td>${serialNumber}</td>
+                            <td>${escapeHtml(item.Barcode || item.barcode || '')}</td>
+                            <td>${escapeHtml(item.ProductName || item.productName || '')}</td>
+                            <td>${item.CurrentBalance || item.currentBalance || 0}</td>
+                            <td>${mCount}</td>
+                            <td class="fw-bold">${item.ItemPrice || item.itemPrice || 0}</td>
+                            <td class="fw-bold">${tPrice}</td>
+                            <td>${escapeHtml(item.Type || item.type || '')}</td>
+                            <td>${item.LastBalance || item.lastBalance || 0}</td>
+                            <td class="action-column">
+                                <button type="button" class="btn btn-danger btn-sm" onclick="removePendingRow(this, '${escapeHtml(item.Id || item.id || '')}')" title="${getDamagedItemsMessage('delete') || 'حذف'}">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                    serialNumber++;
+                });
+
+                tbody.append(`
+                    <tr class="user-row" id="pnlTotal" style="${isTotalVisible ? 'display:table-row;' : 'display:none;'}">
+                        <td></td><td></td><td></td><td></td>
+                        <td id="summaryTotalMortalCount" class="fw-bold">${totalMortal}</td>
+                        <td></td>
+                        <td id="summaryTotalPrice" class="fw-bold">${totalPrice.toFixed(2)}</td>
+                        <td></td><td></td>
+                        <td class="action-column"></td>
+                    </tr>
+                `);
+                tbody.append(rowsHtml);
+            } else {
+                tbody.html(`
+                    <tr class="user-row" id="pnlTotal" style="${isTotalVisible ? 'display:table-row;' : 'display:none;'}">
+                        <td></td><td></td><td></td><td></td>
+                        <td id="summaryTotalMortalCount" class="fw-bold">0</td>
+                        <td></td>
+                        <td id="summaryTotalPrice" class="fw-bold">0</td>
+                        <td></td><td></td>
+                        <td class="action-column"></td>
+                    </tr>
+                    <tr><td colspan="10">${getDamagedItemsMessage('noDataTable')}</td></tr>
+                `);
+            }
+
+            if (typeof window.checkTableScroll === 'function') {
+                setTimeout(function () { window.checkTableScroll(); }, 50);
+            }
+        }
+
+        function loadInventoryData(targetNo) {
+            if (isRequestInProgress) return;
+
+            isRequestInProgress = true;
+            $('#prevBtn, #nextBtn').prop('disabled', true);
+            $('body').css('cursor', 'wait');
+
+            $.get('/DamagedItems/GetDamagedItemsByNo', { inventoryNo: targetNo })
+                .done(function (response) {
+                    if (!response || !response.success) {
+                        $('#currentNumber').text(targetNo);
+                        $('#inventoryId').val('');
+                        if ($('#settlementNumber').length) $('#settlementNumber').val(targetNo);
+                        if ($('#inventoryRecordNumber').length) $('#inventoryRecordNumber').val(targetNo);
+                        if ($('#inventoryDate').length) $('#inventoryDate').val(new Date().toISOString().split('T')[0]);
+                        if ($('#supervisor1').length) $('#supervisor1').val('');
+                        if ($('#supervisor2').length) $('#supervisor2').val('');
+
+                        const fieldsToEnable = ['#inventoryRecordNumber', '#inventoryDate', '#branchManager', '#supervisor1', '#supervisor2', '#storeManager'];
+                        fieldsToEnable.forEach(f => {
+                            $(f).prop('readonly', false).removeClass('bg-light');
+                        });
+                        $('#storeName').prop('disabled', false);
+                        $('#branchName').prop('disabled', false);
+
+                        $('#saveSettlementBtn').show();
+                        $('#btnAddNewComponentAndItem').show();
+                        $('table[data-table-type="damagedItems"]').removeClass('saved-mode');
+
+                        $('#branchName option:not([disabled]):first').prop('selected', true);
+                        let firstBranchId = $('#branchName').val();
+
+                        loadStoresAndManagers(firstBranchId, null);
+
+                        let tbody = $('table[data-table-type="damagedItems"] tbody');
+                        tbody.html(`
+                            <tr class="user-row" id="pnlTotal" style="${isTotalVisible ? 'display:table-row;' : 'display:none;'}">
+                                <td></td><td></td><td></td><td></td>
+                                <td id="summaryTotalMortalCount" class="fw-bold">0</td>
+                                <td></td>
+                                <td id="summaryTotalPrice" class="fw-bold">0</td>
+                                <td></td><td></td>
+                                <td class="action-column"></td>
+                            </tr>
+                            <tr><td colspan="10" class="text-center">${getDamagedItemsMessage('noDataTable')}</td></tr>
+                        `);
+                        window.pendingItems = [];
+                        return;
+                    }
+
+                    renderInventoryData(response);
+                })
+                .always(function () {
+                    isRequestInProgress = false;
+                    $('#prevBtn, #nextBtn').prop('disabled', false);
+                    $('body').css('cursor', 'default');
+                });
+        }
+
+        $(document).on('click', '#prevBtn', function (e) {
+            e.preventDefault();
+            let currentNo = parseInt($('#currentNumber').text().trim());
+            if (isNaN(currentNo)) currentNo = availableNumbers[availableNumbers.length - 1];
+
+            let currentIndex = availableNumbers.indexOf(currentNo);
+
+            if (currentIndex === -1) {
+                let smallerNumbers = availableNumbers.filter(n => n < currentNo);
+                if (smallerNumbers.length > 0) {
+                    loadInventoryData(Math.max(...smallerNumbers));
+                }
+            } else if (currentIndex > 0) {
+                loadInventoryData(availableNumbers[currentIndex - 1]);
+            }
+        });
+
+        $(document).on('click', '#nextBtn', function (e) {
+            e.preventDefault();
+            let currentNo = parseInt($('#currentNumber').text().trim());
+            if (isNaN(currentNo)) currentNo = availableNumbers[0];
+
+            let currentIndex = availableNumbers.indexOf(currentNo);
+
+            if (currentIndex === -1) {
+                let largerNumbers = availableNumbers.filter(n => n > currentNo);
+                if (largerNumbers.length > 0) {
+                    loadInventoryData(Math.min(...largerNumbers));
+                }
+            } else if (currentIndex < availableNumbers.length - 1) {
+                loadInventoryData(availableNumbers[currentIndex + 1]);
+            }
+        });
+
+        $("#saveSettlementBtn").on("click", function () {
+            const itemsCount = window.pendingItems ? window.pendingItems.length : 0;
+
+            if (itemsCount === 0) {
+                showToast(getDamagedItemsMessage('noItems'), "info");
+                return;
+            }
+
+            const hasValidMortalCount = window.pendingItems.some(item => parseFloat(item.MortalCount || 0) > 0);
+
+            if (!hasValidMortalCount) {
+                showWarning(getDamagedItemsMessage('enterMortalCount'));
+                return;
+            }
+
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            const optimizedItems = window.pendingItems.map(function (item) {
+                return {
+                    ProductId: item.ProductId || null,
+                    ComponentId: item.ComponentId || null,
+                    UnitId: item.UnitId || null,
+                    CurrentBalance: parseFloat(item.CurrentBalance || 0),
+                    MortalCount: parseFloat(item.MortalCount || 0),
+                    ItemPrice: parseFloat(item.ItemPrice || 0),
+                    TotalPrice: parseFloat(item.TotalPrice || 0),
+                    LastBalance: parseFloat(item.LastBalance || 0)
+                };
+            });
+
+            const formData = {
+                ExternalNumber: parseInt($('#inventoryRecordNumber').val() || 0),
+                RealDate: $('#inventoryDate').val()
+                    ? $('#inventoryDate').val() + 'T' +
+                    new Date().toTimeString().slice(0, 5)
+                    : null,
+                BranchManager: $('#branchManager').val() || '',
+                StoreManager: $('#storeManager').val() || '',
+                Witness1: $('#supervisor1').val() || '',
+                Witness2: $('#supervisor2').val() || '',
+                StoreId: $('#storeName').val() || '',
+                Items: optimizedItems
+            };
+
+            $.ajax({
+                url: '/DamagedItems/SaveDamagedItemsComponentAndItemForm',
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify(formData),
+                success: function (response) {
+                    loadingSwal.close();
+
+                    if (response.success) {
+                        showToast(response.message || getDamagedItemsMessage('saveSuccess'), "success");
+                        window.pendingItems = [];
+                        setTimeout(function () {
+                            window.location.href = '/DamagedItems/Index';
+                        }, 1500);
+                    } else {
+                        showWarning(response.message || getDamagedItemsMessage('saveError'));
+                    }
+                },
+                error: function (xhr) {
+                    loadingSwal.close();
+                    showError(xhr.responseJSON?.message || getDamagedItemsMessage('saveError'));
+                }
+            });
+        });
+
+        $('#branchName').on('change', function (e) {
+            var selectedBranchId = $(this).val();
+
+            if (e.originalEvent) {
+                let tbody = $('table[data-table-type="damagedItems"] tbody');
+                tbody.html(`
+                    <tr class="user-row" id="pnlTotal" style="${isTotalVisible ? 'display:table-row;' : 'display:none;'}">
+                        <td></td><td></td><td></td><td></td>
+                        <td id="summaryTotalMortalCount" class="fw-bold">0</td>
+                        <td></td>
+                        <td id="summaryTotalPrice" class="fw-bold">0</td>
+                        <td></td><td></td>
+                        <td class="action-column"></td>
+                    </tr>
+                    <tr><td colspan="10" class="text-center">${getDamagedItemsMessage('noDataTable')}</td></tr>
+                `);
+                window.pendingItems = [];
+            }
+
+            loadStoresAndManagers(selectedBranchId, null, false);
+        });
+
+        var branchDropdown = $('#branchName');
+
+        if (!branchDropdown.val()) {
+            branchDropdown.find('option:not([disabled]):first').prop('selected', true);
+        }
+
+        let isSavedInv = $('#inventoryId').val() && $('#inventoryId').val() !== "0" && $('#inventoryId').val() !== "";
+        loadStoresAndManagers(branchDropdown.val(), $('#storeName option:selected').text(), isSavedInv);
+
+        $('#storeName').on('change', function (e) {
+            var selectedStoreId = $(this).val();
+            var inventoryId = $('#inventoryId').val();
+
+            if (selectedStoreId) {
+                $.get('/InventorySettlement/GetStoreManager', { storeId: selectedStoreId })
+                    .done(function (res) {
+                        $('#storeManager').val(res.storeManager || '');
+                    });
+            }
+
+            if (e && e.originalEvent && (!inventoryId || inventoryId === "0" || inventoryId === "")) {
+                let tbody = $('table[data-table-type="damagedItems"] tbody');
+                tbody.html(`
+                    <tr class="user-row" id="pnlTotal" style="${isTotalVisible ? 'display:table-row;' : 'display:none;'}">
+                        <td></td><td></td><td></td><td></td>
+                        <td id="summaryTotalMortalCount" class="fw-bold">0</td>
+                        <td></td>
+                        <td id="summaryTotalPrice" class="fw-bold">0</td>
+                        <td></td><td></td>
+                        <td class="action-column"></td>
+                    </tr>
+                    <tr><td colspan="10" class="text-center">${getDamagedItemsMessage('noDataTable')}</td></tr>
+                `);
+                window.pendingItems = [];
+            }
+        });
+    });
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+</script>

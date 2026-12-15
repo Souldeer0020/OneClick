@@ -1,0 +1,659 @@
+﻿@using OneClickBusiness.Resources;
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+
+    ViewData["Title"] = Messages.EmployeeAccountStatement;
+
+    var allBranches = ViewBag.AllBranches;
+    var currentBranchId = ViewBag.CurrentBranchId;
+}
+
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f7 0%, #d9e2ec 100%);
+            font-family: Calibri, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        html,
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #EmployeeId + .select2-container {
+            width: 100% !important;
+        }
+
+            #EmployeeId + .select2-container .select2-selection--single:focus {
+                border-color: #ffb347 !important;
+                box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.2) !important;
+            }
+
+            #EmployeeId + .select2-container .select2-selection--single {
+                height: 38px !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                padding: 6px 12px !important;
+                border: 1px solid var(--secondary) !important;
+                border-radius: 5px !important;
+                background-color: white !important;
+            }
+
+            #EmployeeId + .select2-container .select2-selection__rendered {
+                line-height: 24px !important;
+                padding: 0 !important;
+                text-align: center !important;
+                color: #6C7293 !important;
+            }
+
+            #EmployeeId + .select2-container .select2-selection__arrow {
+                height: 36px !important;
+            }
+
+        .form-check-input {
+            background-color: white;
+        }
+
+            .form-check-input:checked {
+                background-color: #0d6efd;
+                border-color: #0d6efd;
+            }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #ffb347 !important;
+            box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.2) !important;
+        }
+
+        .report-card {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 9px;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            backdrop-filter: blur(0px);
+            border: 1px solid rgba(255,255,240,0.6);
+            transition: 0.2s;
+        }
+
+        .card-header {
+            text-align: center;
+        }
+
+            .card-header h1 {
+                color: #2564d6;
+                font-size: 20px;
+                font-weight: 700;
+                letter-spacing: -0.3px;
+                margin: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+
+        .form-container {
+            padding: 2rem 2rem 1.8rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.8rem;
+        }
+
+            .input-group label {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-weight: 600;
+                color: #1f3b4c;
+                margin-bottom: 0.6rem;
+                font-size: 1rem;
+                white-space: nowrap;
+            }
+
+        .lang-radio-group {
+            display: flex;
+            gap: 2rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            width: fit-content;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+            .radio-option input {
+                width: 18px;
+                height: 18px;
+                cursor: pointer;
+                accent-color: #6c7293;
+            }
+
+        .body-content {
+            text-align: -webkit-center;
+        }
+
+        .range-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            align-items: flex-end;
+        }
+
+        .range-field {
+            flex: 1;
+            min-width: 130px;
+            display: flex;
+        }
+
+            .range-field input {
+                width: 100%;
+                padding: 1px 42px;
+                font-size: 1rem;
+                border: 1.5px solid #cfdfed;
+                border-radius: 4px;
+                background: white;
+                transition: 0.2s;
+                text-align: center;
+            }
+
+                .range-field input:focus {
+                    outline: none;
+                    border-color: #ffb347;
+                    box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.2);
+                }
+
+        .error-msg {
+            background: #ffe6e5;
+            color: #c7362b;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            border-right: 4px solid #c7362b;
+            display: none;
+            font-weight: 500;
+        }
+
+            .error-msg.show {
+                display: block;
+            }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .btn {
+            background-color: var(--secondary);
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+            .btn:hover {
+                background-color: #2f559f;
+                color: white;
+            }
+
+        .btn-print {
+            background: #1e3c5c;
+            color: white;
+            border-bottom: 3px solid #0f2b42;
+        }
+
+            .btn-print:hover {
+                background: #0f2b42;
+                transform: translateY(-2px);
+            }
+
+        .btn-cancel {
+            background: #f0f2f5;
+            color: #2c3e50;
+            border: 1px solid #ccd7e4;
+        }
+
+            .btn-cancel:hover {
+                background: #e2e8f0;
+                transform: translateY(-1px);
+            }
+
+        .card-footer {
+            background: #f9fbfd;
+            padding: 0.8rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c86a3;
+            border-top: 1px solid #e2edf7;
+        }
+
+        body {
+            display: block !important;
+        }
+
+        .container.d-flex.justify-content-center.align-items-center.min-vh-100 {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            min-height: auto !important;
+            margin: 0;
+            padding: 0 1.5rem;
+        }
+
+            .container.d-flex.justify-content-center.align-items-center.min-vh-100 > .card {
+                transform: translateY(-30px);
+            }
+
+        @@media (max-width: 568px) {
+            .container.d-flex.justify-content-center.align-items-center.min-vh-100  {
+                margin-top:20px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="card shadow-sm w-100" style="max-width: 650px; transform: translateY(-30px);">
+
+            <div class="card-header text-center bg-white">
+                <h1 class="h4 mb-0 Calibiri">@Messages.EmployeeAccountStatement</h1>
+            </div>
+
+            <div class="card-body p-4">
+
+                <div class="mb-4">
+                    <div class="d-flex justify-content-center gap-5 align-items-center">
+                        <div>
+                            <label class="form-label fw-bold text-start d-block text-dark mb-0">
+                                @Messages.ReportLanguage
+                            </label>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="form-check mb-0">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="reportLang"
+                                       id="langAr"
+                                       value="ar"
+                                       checked="@(currentLang.StartsWith("ar"))">
+
+                                <label class="form-check-label text-dark" for="langAr">
+                                    @Messages.Arabic
+                                </label>
+                            </div>
+
+                            <div class="form-check mb-0">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="reportLang"
+                                       id="langEn"
+                                       value="en"
+                                       checked="@(!currentLang.StartsWith("ar"))">
+
+                                <label class="form-check-label text-dark" for="langEn">
+                                    @Messages.English
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="fromDate" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.FromDate
+                            </label>
+
+                            <input type="date"
+                                   id="fromDate"
+                                   class="form-control text-center bg-white"
+                                   style="border-color: var(--secondary);">
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="toDate" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.ToDate
+                            </label>
+
+                            <input type="date"
+                                   id="toDate"
+                                   class="form-control text-center bg-white"
+                                   style="border-color: var(--secondary);">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label for="BranchId" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.BranchName
+                            </label>
+
+                            <select id="BranchId"
+                                    class="form-select text-center bg-white"
+                                    style="border-color: var(--secondary);">
+
+                                <option value="" selected disabled hidden>
+                                    @Messages.BranchName
+                                </option>
+
+                                @if (allBranches != null)
+                                {
+                                    foreach (var branch in allBranches)
+                                    {
+                                        <option value="@branch.Id"
+                                                selected="@(currentBranchId != null && branch.Id.ToString() == currentBranchId.ToString())">
+                                            @branch.branch_name
+                                        </option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label for="EmployeeId" class="form-label fw-bold text-start d-block text-dark">
+                                @Messages.Employee
+                            </label>
+
+                            <select id="EmployeeId"
+                                    class="form-select text-center bg-white"
+                                    style="border-color: var(--secondary);"
+                                    disabled>
+
+                                <option value="" selected disabled hidden>
+                                    @Messages.SelectEmployee
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid">
+                    <button class="btn d-flex justify-content-center align-items-center gap-2 text-center"
+                            id="printBtn">
+
+                        <span class="btn-text">
+                            @Messages.Print
+                        </span>
+
+                        <div class="spinner-border spinner-border-sm d-none"
+                             id="printSpinner"
+                             role="status"
+                             aria-hidden="true">
+                        </div>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    @section Scripts
+    {
+        <script>
+            var currentLang = $('html').attr('lang') || 'ar';
+            var messageLang = currentLang.toLowerCase().startsWith('ar') ? 'ar' : 'en';
+
+            var employeeStatementMessages = {
+                ar: {
+                    printFailed: 'فشل في إنشاء التقرير',
+                    serverError: 'حصل خطأ',
+                    selectBranch: 'برجاء اختيار الفرع',
+                    selectEmployee: 'برجاء اختيار الموظف',
+                    invalidDates: 'تاريخ البداية يجب أن يكون قبل تاريخ النهاية'
+                },
+                en: {
+                    printFailed: 'Failed to generate report',
+                    serverError: 'An error occurred',
+                    selectBranch: 'Please select a branch',
+                    selectEmployee: 'Please select an employee',
+                    invalidDates: 'The start date must be before the end date'
+                }
+            };
+
+            function getEmployeeStatementMessage(key) {
+                return employeeStatementMessages[messageLang][key];
+            }
+
+            $(document).ready(function () {
+
+                var employeesRequest = null;
+
+                $('#EmployeeId').select2({
+                    placeholder: '@Messages.SelectEmployee',
+                    width: '100%',
+                    dir: $('html').attr('dir') || 'rtl'
+                });
+
+                $('#EmployeeId').on('select2:open', function () {
+                    setTimeout(function () {
+                        $('.select2-search__field').attr(
+                            'placeholder',
+                            '@Messages.SearchDropdown'
+                        );
+                    }, 50);
+                });
+
+                function loadEmployees(branchId) {
+
+                    if (employeesRequest) {
+                        employeesRequest.abort();
+                        employeesRequest = null;
+                    }
+
+                    $('#EmployeeId')
+                        .empty()
+                        .append(new Option('@Messages.SelectEmployee', '', true, true))
+                        .val('')
+                        .trigger('change');
+
+                    if (!branchId) {
+                        $('#EmployeeId').prop('disabled', true);
+                        return;
+                    }
+
+                    $('#EmployeeId').prop('disabled', true);
+
+                    var request = $.ajax({
+                        url: '@Url.Action("EmployeeStatementReport_GetEmployees", "Reports")',
+                        type: 'GET',
+                        dataType: 'json',
+                        data: {
+                            branchId: branchId
+                        },
+                        success: function (employees) {
+
+                            $('#EmployeeId')
+                                .empty()
+                                .append(new Option('@Messages.SelectEmployee', '', true, true));
+
+                            $.each(employees, function (index, employee) {
+                                $('#EmployeeId').append(
+                                    new Option(employee.text, employee.id, false, false)
+                                );
+                            });
+
+                            $('#EmployeeId')
+                                .prop('disabled', false)
+                                .val('')
+                                .trigger('change');
+                        },
+                        error: function (xhr, status) {
+                            if (status !== 'abort') {
+                                Swal.fire({
+                                    text: getEmployeeStatementMessage('serverError'),
+                                    icon: "error",
+                                    iconColor: "#2c5282",
+                                    confirmButtonColor: "#2c5282",
+                                    showConfirmButton: true
+                                });
+                            }
+                        },
+                        complete: function () {
+                            if (employeesRequest === request) {
+                                employeesRequest = null;
+                            }
+                        }
+                    });
+
+                    employeesRequest = request;
+                }
+
+                $('#BranchId').on('change', function () {
+                    loadEmployees($(this).val());
+                });
+
+                var initialBranchId = $('#BranchId').val();
+
+                if (initialBranchId) {
+                    loadEmployees(initialBranchId);
+                }
+
+                $('#printBtn').on('click', function () {
+
+                    let $btn = $(this);
+                    let $spinner = $('#printSpinner');
+
+                    let branchId = $('#BranchId').val();
+                    let fromDate = $('#fromDate').val();
+                    let toDate = $('#toDate').val();
+                    let employeeId = $('#EmployeeId').val();
+
+                    let langIndex = $('input[name="reportLang"]:checked').val() === 'ar' ? 0 : 1;
+
+                    if (!branchId) {
+                        Swal.fire({
+                            text: getEmployeeStatementMessage('selectBranch'),
+                            icon: "error",
+                            iconColor: "#2c5282",
+                            confirmButtonColor: "#2c5282",
+                            showConfirmButton: true
+                        });
+                        return;
+                    }
+
+                    if (!employeeId) {
+                        Swal.fire({
+                            text: getEmployeeStatementMessage('selectEmployee'),
+                            icon: "error",
+                            iconColor: "#2c5282",
+                            confirmButtonColor: "#2c5282",
+                            showConfirmButton: true
+                        });
+                        return;
+                    }
+
+                    if (fromDate && toDate && fromDate > toDate) {
+                        Swal.fire({
+                            text: getEmployeeStatementMessage('invalidDates'),
+                            icon: "error",
+                            iconColor: "#2c5282",
+                            confirmButtonColor: "#2c5282",
+                            showConfirmButton: true
+                        });
+                        return;
+                    }
+
+                    $btn.prop('disabled', true);
+                    $spinner.removeClass('d-none');
+
+                    $.ajax({
+                        url: '@Url.Action("EmployeeStatementReport_Print", "Reports")',
+                        type: 'GET',
+                        data: {
+                            branchId: branchId,
+                            employeeId: employeeId,
+                            fromDate: fromDate,
+                            toDate: toDate,
+                            langIndex: langIndex
+                        },
+                        success: function (res) {
+
+                            if (res.url) {
+                                window.open(res.url, '_blank');
+                            }
+                            else if (res.error) {
+                                Swal.fire({
+                                    text: res.error,
+                                    icon: "error",
+                                    iconColor: "#2c5282",
+                                    confirmButtonColor: "#2c5282",
+                                    showConfirmButton: true
+                                });
+                            }
+                            else {
+                                Swal.fire({
+                                    text: getEmployeeStatementMessage('printFailed'),
+                                    icon: "error",
+                                    iconColor: "#2c5282",
+                                    confirmButtonColor: "#2c5282",
+                                    showConfirmButton: true
+                                });
+                            }
+                        },
+                        error: function () {
+                            Swal.fire({
+                                text: getEmployeeStatementMessage('serverError'),
+                                icon: "error",
+                                iconColor: "#2c5282",
+                                confirmButtonColor: "#2c5282",
+                                showConfirmButton: true
+                            });
+                        },
+                        complete: function () {
+                            $spinner.addClass('d-none');
+                            $btn.prop('disabled', false);
+                        }
+                    });
+                });
+            });
+        </script>
+    }
+</body>
+</html>

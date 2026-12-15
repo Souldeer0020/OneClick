@@ -1,0 +1,75 @@
+﻿@using OneClickBusiness.Resources;
+@using OneClickBusiness.VM
+@model OneClickBusiness.DTOS.UserDTO
+
+<form id="userForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.FullName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Name" value="@(Model?.Name ?? "")" placeholder="@Messages.EnterName" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.BranchName</label>
+        @Html.DropDownListFor(
+            m => m.BranchId,
+            new SelectList(
+                (List<DropDownVM<int>>)ViewBag.AllBranches,
+                "Id",
+                "Name",
+                Model?.BranchId
+            ),
+            new { @class = "text-center form-control", style = "background: white; border-color: #86b7fe;" }
+        )
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Email</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Email" value="@(Model?.Email ?? "")" placeholder="@Messages.EnterEmail" required/>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.UserName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="UserName" value="@(Model?.username ?? "")" placeholder="@Messages.EnterUserName" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Password</label>
+
+        <div class="position-relative" style="display: flex; align-items: center;">
+            <input type="password"
+                   name="Pass"
+                   value="@(ViewBag.Pass ?? "")"
+                   data-original-pass="@(ViewBag.Pass ?? "")"
+                   placeholder="@Messages.EnterPassword"
+                   class="text-center form-control"
+                   style="border-color:#86b7fe; padding-left: 40px !important;"
+                   required />
+
+            <span onclick="togglePasswordVisibility(this)"
+                  class="position-absolute"
+                  style="left: 10px; cursor: pointer; z-index: 9999; display: inline-block; padding: 5px;">
+                <i class="fas fa-eye text-secondary"></i>
+            </span>
+        </div>
+    </div>
+
+</form>
+
+<script>
+    function togglePasswordVisibility(spanElement) {
+        const input = spanElement.closest('.position-relative').querySelector('input');
+        const icon = spanElement.querySelector('i');
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+</script>

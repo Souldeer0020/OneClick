@@ -1,0 +1,1467 @@
+﻿@model OneClickBusiness.VM.ProductDetailsVM
+@using OneClickBusiness.Resources;
+@{
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+    ViewBag.Title = Model?.Id == null ? Messages.AddNewProduct : Messages.EditProduct;
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="language" content="@currentLang" />
+
+    <title>@ViewBag.Title</title>
+
+    <link rel="icon" type="image/png" href="@Url.Content("~/Images/logo.ico")" />
+    <link href="~/Design/lib/Font-Awesome/css/all.min.css" rel="stylesheet" />
+    <link href="~/Design/darkpan/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-subtle: #eff6ff;
+            --secondary: #64748b;
+            --bg-body: #f8fafc;
+            --surface: #ffffff;
+            --border-color: #e2e8f0;
+            --border-input: #cbd5e1;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --danger-subtle: #fee2e2;
+            --success: #10b981;
+            --radius-md: 5px;
+            --radius-lg: 5px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+            --shadow-floating: 0 10px 15px -3px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: Calibri, Cairo, Tahoma, sans-serif;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0px 0px 57px 0px;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 10px 18px;
+            margin-bottom: 5px;
+        }
+
+        .top-nav .title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-nav .title-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .top-nav h1 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0;
+            color: #1e3a8a;
+        }
+
+        .btn-top-extra {
+            background: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 7px 16px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-top-extra:hover {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-top-back {
+            background: #ffffff;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 7px 18px;
+            border-radius: var(--radius-md);
+            text-decoration: none !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-top-back:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+            border-color: #94a3b8;
+        }
+
+        /* Card Sections */
+        .content-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 8px 10px;
+            margin-bottom: 5px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .content-card .card-heading {
+            font-size: 15px;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .content-card .card-heading i {
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        /* Form Fields */
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 100%;
+        }
+
+        .field-group label {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 0;
+            white-space: nowrap;
+        }
+
+        .field-group .req-star {
+            color: #ef4444;
+            font-weight: 700;
+        }
+
+        .form-control, select.form-control, textarea.form-control {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: 38px;
+            padding: 6px 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #1e293b;
+            background-color: #ffffff;
+            border: 1px solid var(--border-input);
+            border-radius: var(--radius-md);
+            text-align: center
+        }
+
+        .form-control:focus, select.form-control:focus, textarea.form-control:focus {
+            background-color: #ffffff;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+            outline: none;
+        }
+
+        .form-control:disabled {
+            background-color: #f1f5f9;
+            color: #64748b;
+            border-color: #e2e8f0;
+            cursor: not-allowed;
+        }
+
+        /* Barcode Input Group */
+        .barcode-box {
+            display: flex;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .barcode-box input {
+            flex: 1 1 auto;
+            min-width: 0;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .barcode-box .btn-barcode {
+            flex: 0 0 42px;
+            height: 38px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius-md);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .barcode-box .btn-barcode:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        /* Modern Switch Box */
+        .switch-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            user-select: none;
+            height: 38px;
+            width: 100%;
+            transition: all 0.2s ease;
+        }
+
+        .switch-box:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .switch-box input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #ef4444;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .switch-box label {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        /* Tabs Styling */
+        .tabs-nav {
+            display: flex;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 5px;
+            margin-bottom: 0px;
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 16px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #64748b;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .tab-btn:hover {
+            color: #1e3a8a;
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            font-weight: 800;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .tab-btn[style*="display: none"] {
+            display: none !important;
+        }
+
+        .tab-btn:not([style*="display: none"]) {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+        }
+
+        /* Panels Inside Tabs */
+        .custom-panel {
+            background: transparent;
+            padding: 4px 0 0;
+            min-height: 220px;
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .panel-form-side {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .panel-table-side {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        /* Action Buttons Inside Panels */
+        .panel-add-btn {
+            width: 100%;
+            height: 38px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 13.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 4px;
+        }
+
+        .panel-add-btn:hover {
+            background: var(--primary-hover);
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+        }
+
+        /* Tables Inside Tabs */
+        .table-custom {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .table-custom thead th {
+            background: #f1f5f9;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            padding: 9px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .table-custom tbody td {
+            font-size: 13px;
+            padding: 8px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            text-align: center;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .table-custom tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .del-action-btn {
+            color: var(--danger);
+            cursor: pointer;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: all 0.18s;
+        }
+
+        .del-action-btn:hover {
+            background: var(--danger-subtle);
+            color: var(--danger-hover);
+        }
+
+        /* Bottom Fixed Action Bar */
+        .bottom-actions-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-top: 1px solid #e2e8f0;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-action-save {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 40px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-action-save:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.35);
+        }
+
+        .bottom-actions-bar .btn-top-back {
+            padding: 8px 36px;
+            font-size: 14px;
+        }
+
+        /* Modal Clean */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1050;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: #ffffff;
+            margin: 4% auto;
+            padding: 0;
+            width: 90%;
+            max-width: 850px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-floating);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-title {
+            color: #1e3a8a;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .modal-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            background: #f8fafc;
+        }
+
+        .multi-size-container {
+            max-height: 95% !important;
+        }
+
+        /* =========================================================
+           Responsive Design: 1024px Screen Optimization
+           ========================================================= */
+        @@media (min-width: 769px) and (max-width: 1024px) {
+            .page-wrapper {
+                max-width: 100%;
+                padding: 16px 14px 85px 14px;
+            }
+
+            .content-card {
+                padding: 16px 16px;
+            }
+
+            .panel-grid {
+                grid-template-columns: 290px 1fr;
+                gap: 12px;
+            }
+
+            .panel-form-side {
+                padding: 12px;
+            }
+
+            .tabs-nav .tab-btn {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            .modal-content {
+                width: 92% !important;
+                max-width: 780px !important;
+                margin: 24px auto !important;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .modal-content {
+                position: fixed !important;
+                top: 5px !important;
+                bottom: 20px !important;
+                left: 10px !important;
+                right: 10px !important;
+                margin: 0 auto !important;
+                width: auto !important;
+                max-width: calc(100% - 20px) !important;
+                height: calc(100vh - 25px) !important;
+                max-height: calc(100vh - 25px) !important;
+                display: flex !important;
+                flex-direction: column !important;
+                overflow: hidden !important;
+                border-radius: 12px !important;
+            }
+
+            .modal-content .modal-header {
+                flex-shrink: 0 !important;
+                padding: 12px 16px !important;
+                border-bottom: 1px solid #e2e8f0 !important;
+                background: #f8fafc !important;
+            }
+
+            .modal-content .modal-body {
+                flex: 1 1 auto !important;
+                height: 100% !important;
+                overflow: hidden !important;
+                display: flex !important;
+                flex-direction: column !important;
+                padding: 0 !important;
+            }
+
+            .multi-size-container {
+                max-height: 95% !important;
+            }
+
+            .page-wrapper {
+                padding: 12px 10px 85px 10px;
+            }
+
+            .top-nav {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                padding: 12px;
+            }
+
+            .top-nav .d-flex {
+                display: flex !important;
+                width: 100%;
+                gap: 8px !important;
+            }
+
+            .top-nav .btn-top-extra,
+            .top-nav .btn-top-back {
+                flex: 1;
+                justify-content: center;
+                text-align: center;
+                padding: 8px 10px;
+                font-size: 12.5px;
+                white-space: nowrap;
+            }
+
+            .content-card {
+                padding: 14px 12px;
+                margin-bottom: 12px;
+            }
+
+            .panel-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .panel-form-side {
+                padding: 12px;
+            }
+
+            .panel-table-side {
+                max-height: 220px;
+            }
+
+            .tabs-nav {
+                overflow-x: auto;
+                white-space: nowrap;
+                gap: 4px;
+                padding: 0px;
+            }
+
+            .tabs-nav .tab-btn {
+                padding: 7px 5px;
+                font-size: 12px;
+                flex: 0 0 auto;
+            }
+
+            .bottom-actions-bar {
+                padding: 8px 12px;
+                gap: 8px;
+            }
+
+            .bottom-actions-bar .btn-action-save,
+            .bottom-actions-bar .btn-top-back {
+                flex: 1;
+                padding: 10px 12px;
+                justify-content: center;
+                font-size: 13.5px;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .top-nav h1 {
+                font-size: 15px;
+            }
+
+            .top-nav .title-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 15px;
+            }
+
+            .field-group label {
+                font-size: 12.5px;
+            }
+
+            .form-control, select.form-control, textarea.form-control {
+                height: 36px;
+                font-size: 13px;
+            }
+
+            .barcode-box .btn-barcode {
+                height: 36px;
+                flex: 0 0 38px;
+            }
+
+            .switch-box {
+                height: 36px;
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="multiSizeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header d-flex justify-content-between align-items-center">
+                <h5 class="modal-title mb-0">@Messages.AddMultiSizeProduct</h5>
+                <button type="button" class="btn-close m-0" onclick="$('#multiSizeModal').fadeOut()"></button>
+            </div>
+
+            <!-- محتوى النافذة (Modal Body) -->
+            <div id="modalBody" class="modal-body p-0">
+                <div class="text-center p-4">
+                    <i class="fas fa-spinner fa-spin fa-2x text-primary"></i>
+                    <p class="mt-2 text-muted">@Messages.Loading...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="page-wrapper">
+
+        <!-- Top Header Navigation -->
+        <div class="top-nav">
+            <div class="title-wrap">
+                <div class="title-icon">
+                    <i class="fa fa-@(Model?.Id == null ? "cube" : "pen-to-square")"></i>
+                </div>
+                <div>
+                    <h1>@(Model?.Id == null ? Messages.AddNewProduct : Messages.EditProduct)</h1>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                @if (Model?.Id == null)
+                {
+                <button type="button" class="btn-top-extra" onclick="openMultiSizesModal()">
+                    <i class="fa fa-cubes me-1"></i> @Messages.AddMultiSizeProduct
+                </button>
+                }
+                @if (ViewBag.IsModal == true)
+{
+                <button type="button" class="btn-top-back" data-bs-dismiss="modal">
+                    <i class="fas fa-@(currentLang == "ar" ? "arrow-left" : "arrow-right") me-1"></i> @Messages.Back
+                </button>
+}
+else
+{
+            <a href="@Url.Action("Index", "Products")" class="btn-top-back">
+                <i class="fas fa-@(currentLang == "ar" ? "arrow-left" : "arrow-right") me-1"></i> @Messages.Back
+            </a>
+}
+            </div>
+        </div>
+
+        @using (Html.BeginForm("SaveProduct", "Products", FormMethod.Post, new { id = "productForm", enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <i class="fa-solid fa-cube"></i>
+                    <span>@Messages.BasicData</span>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6 col-12">
+                        <div class="field-group">
+                            <label for="SerialNo">@Messages.SerialNumber</label>
+                            <input type="text" id="SerialNo" name="SerialNo" class="form-control text-center" value="@(ViewBag.No)" disabled />
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-12">
+                        <div class="field-group">
+                            <label for="StopDealing">@Messages.Status</label>
+                            <div class="switch-box">
+                                <input type="checkbox" id="StopDealing" name="StopDealing" @(Model?.IsNotVisible == true ? "checked" : "") />
+                                <label for="StopDealing">@Messages.StopDealingWithItem</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- سطر 2: الباركود واسم الصنف -->
+                    <div class="col-md-6 col-12">
+                        <div class="field-group">
+                            <label for="Barcode">@Messages.Barcode <span class="req-star">*</span></label>
+                            <div class="barcode-box">
+                                <input type="text" id="Barcode" name="Barcode" class="form-control text-center" value="@(Model?.Barcode)" required />
+                                <button type="button" class="btn-barcode" onclick="generateBarcode()" title="توليد باركود تلقائي">
+                                    <i class="fas fa-barcode"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-12">
+                        <div class="field-group">
+                            <label for="ProductName">@Messages.ProductName <span class="req-star">*</span></label>
+                            <input type="text" id="ProductName" name="ProductName" class="form-control" value="@(Model?.Name)" required />
+                        </div>
+                    </div>
+
+                    <!-- سطر 3: القسم والوحدة -->
+                    <div class="col-md-6 col-12">
+                        <div class="field-group">
+                            <label for="CategoryId">@Messages.Category <span class="req-star">*</span></label>
+                            <select id="CategoryId" name="CategoryId" class="form-control" required>
+                                <option value="" selected hidden disabled>@Messages.SelectCategory</option>
+                                @if (ViewBag.Categories != null)
+                                {
+                                    foreach (var category in ViewBag.Categories)
+                                    {
+                                        <option value="@category.Id" @(Model?.CategoryId == category.Id ? "selected" : "")>@category.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <div class="field-group">
+                            <label for="UnitId">@Messages.Unit <span class="req-star">*</span></label>
+                            <select id="UnitId" name="UnitId" class="form-control" required>
+                                <option value="" selected hidden disabled>@Messages.SelectUnit</option>
+                                @if (ViewBag.Units != null)
+                                {
+                                    foreach (var unit in ViewBag.Units)
+                                    {
+                                        <option value="@unit.Id" @(Model?.UnitId == unit.Id ? "selected" : "")>@unit.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- سطر 4: نوع المخزون والملاحظات -->
+                    <div class="col-md-6 col-12">
+                        <div class="field-group">
+                            <label for="StoreTypeId">@Messages.StockType <span class="req-star">*</span></label>
+                            <select id="StoreTypeId" name="StoreTypeId" class="form-control" onchange="handleStoreTypeChange()" required>
+                                <option value="0" @(Model == null || Model.StockTypeIndex == 0 || Model.StockTypeIndex == null ? "selected" : "")>@Messages.StockTypeSelf</option>
+                                <option value="1" @(Model?.StockTypeIndex == 1 ? "selected" : "")>@Messages.StockTypeComponent</option>
+                                <option value="2" @(Model?.StockTypeIndex == 2 ? "selected" : "")>@Messages.StockTypeNone</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <div class="field-group">
+                            <label for="Notes">@Messages.Notes</label>
+                            <textarea id="Notes" name="Notes" class="form-control" rows="1">@(Model?.Notes)</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: الأسعار وحد الطلب -->
+            <div class="content-card">
+                <div class="card-heading">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>@Messages.PriceAndStock</span>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-4 col-12">
+                        <div class="field-group mb-0">
+                            <label for="PurchasePrice">@Messages.PurchasePrice</label>
+                            <input type="number" step="0.01" id="PurchasePrice" name="PurchasePrice" class="form-control text-center" value="@(Model?.PurchasePrice)" placeholder="0.00" />
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-12">
+                        <div class="field-group mb-0">
+                            <label for="SellingPrice">@Messages.SellingPrice</label>
+                            <input type="number" step="0.01" id="SellingPrice" name="PriceList" class="form-control text-center" value="@(Model?.PriceList)" placeholder="0.00" />
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-12">
+                        <div class="field-group mb-0">
+                            <label for="ReorderLevel">@Messages.ReorderLevel</label>
+                            <input type="number" id="ReorderLevel" name="MinQuantity" class="form-control text-center" value="@(Model?.MinQuantity)" placeholder="0" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: التبويبات المتقدمة -->
+            <div class="content-card">
+                <div class="tabs-nav">
+                    <button type="button" id="tab-opening" class="tab-btn active" onclick="showPanel(1, this)">
+                        <i class="fa fa-boxes-stacked me-1"></i> @Messages.OpeningBalance
+                    </button>
+                    <button type="button" id="tab-additions" class="tab-btn" onclick="showPanel(2, this)">
+                        <i class="fa fa-plus-circle me-1"></i> @Messages.ItemAdditions
+                    </button>
+                    <button type="button" id="tab-khama" class="tab-btn" onclick="showPanel(4, this)">
+                        <i class="fa fa-layer-group me-1"></i> @Messages.ItemComponents
+                    </button>
+                    <button type="button" id="tab-extra" class="tab-btn" onclick="showPanel(3, this)">
+                        <i class="fa fa-sliders me-1"></i> @Messages.AdditionalOptions
+                    </button>
+                </div>
+
+                <!-- Panel 1: الرصيد الافتتاحي -->
+                <div id="panel-1" class="custom-panel" style="display: block;">
+                    <div class="panel-grid">
+                        <div class="panel-form-side">
+                            <div class="field-group">
+                                <label>@Messages.Store</label>
+                                <select id="StoreId" name="StoreId" class="form-control">
+                                    @if (ViewBag.Stores != null)
+                                    {
+                                        foreach (var store in ViewBag.Stores)
+                                        {
+                                            <option value="@store.Id">@store.Name</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label>@Messages.OpeningBalance</label>
+                                <input type="number" id="BalanceQty" class="form-control text-center" value="0.000" min="0.001" step="0.001" />
+                            </div>
+                            <button type="button" class="panel-add-btn" onclick="addToBalanceGrid()">
+                                <i class="fas fa-plus"></i> @Messages.AddBalance
+                            </button>
+                        </div>
+                        <div class="panel-table-side">
+                            <table class="table-custom">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 60px;">@Messages.Delete</th>
+                                        <th>@Messages.Store</th>
+                                        <th>@Messages.Quantity</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="balanceTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2: إضافات الصنف -->
+                <div id="panel-2" class="custom-panel" style="display: none;">
+                    <div class="panel-grid">
+                        <div class="panel-form-side">
+                            <div class="field-group">
+                                <label>@Messages.SelectAddition</label>
+                                <select id="AdditionId" name="AdditionId" class="form-control">
+                                    @if (ViewBag.Additions != null)
+                                    {
+                                        foreach (var addition in ViewBag.Additions)
+                                        {
+                                            <option value="@addition.Id">@addition.Name</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                            <button type="button" class="panel-add-btn" onclick="addToExtraGrid()">
+                                <i class="fas fa-plus"></i> @Messages.InsertAmongAdditions
+                            </button>
+                        </div>
+                        <div class="panel-table-side">
+                            <table class="table-custom">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 60px;">@Messages.Delete</th>
+                                        <th>@Messages.AdditionName</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="extraAdditionsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: خيارات إضافية -->
+                <div id="panel-3" class="custom-panel" style="display: none;">
+                    <div class="p-3 rounded-3" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                        <div class="switch-box w-auto d-inline-flex mb-3">
+                            <input type="checkbox" id="SpicyNormalPopUp" @(Model?.SpicyNormalPopUp == true ? "checked" : "")>
+                            <label for="SpicyNormalPopUp">@Messages.EnableQuickNotes</label>
+                        </div>
+                        <div class="row align-items-center g-2 mt-2">
+                            <div class="col-auto">
+                                <label class="fw-bold mb-0 text-muted" style="font-size: 13.5px;">@Messages.NumberOfPieces:</label>
+                            </div>
+                            <div class="col-auto">
+                                <input type="number" id="PartsCount" name="PartsCount" class="form-control text-center" style="width: 120px;" value="@(Model?.PartsCount ?? 0)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 4: مكونات الصنف (الخامات) -->
+                <div id="panel-4" class="custom-panel" style="display: none;">
+                    <div class="panel-grid">
+                        <div class="panel-form-side">
+                            <div class="field-group">
+                                <label>@Messages.Component</label>
+                                <select id="ComponentId" name="ComponentId" class="form-control">
+                                    <option value="">-- @Messages.SelectComponent --</option>
+                                    @if (ViewBag.Component != null)
+                                    {
+                                        foreach (var comp in ViewBag.Component)
+                                        {
+                                            <option value="@comp.Id">@comp.Name</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label>@Messages.Unit</label>
+                                <select id="UnitsId" name="UnitsId" class="form-control">
+                                    <option value="">-- @Messages.SelectUnit --</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label>@Messages.Quantity</label>
+                                <input type="number" class="form-control text-center" id="qtyInput" value="1">
+                            </div>
+                            <button type="button" class="panel-add-btn" onclick="addToComponentsGrid()">
+                                <i class="fas fa-plus"></i> @Messages.InsertAmongComponents
+                            </button>
+                        </div>
+                        <div class="panel-table-side">
+                            <table class="table-custom">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 50px;">@Messages.Delete</th>
+                                        <th>@Messages.ComponentName</th>
+                                        <th>@Messages.Quantity</th>
+                                        <th>@Messages.UnitName</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="componentsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Floating Action Bar -->
+    <div class="bottom-actions-bar">
+        @if (ViewBag.IsModal == true)
+{
+        <button type="button" class="btn-top-back" data-bs-dismiss="modal">
+            <i class="fas fa-@(currentLang == "ar" ? "arrow-left" : "arrow-right") me-1"></i> @Messages.Back
+        </button>
+}
+else
+{
+        <a href="@Url.Action("Index", "Products")" class="btn-top-back">
+            <i class="fas fa-@(currentLang == "ar" ? "arrow-left" : "arrow-right") me-1"></i> @Messages.Back
+        </a>
+}
+        <button type="button" class="btn-action-save" onclick="saveProduct()">
+            <i class="fas fa-check"></i> @Messages.Save
+        </button>
+    </div>
+        }
+    </div>
+
+    <!-- Scripts -->
+    <script src="~/Design/lib/toastr.js/toastr.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/Design/lib/toastr.js/toastr.min.js" defer></script>
+    <script src="~/Design/lib/sweetalert2/sweetalert2.all.min.js" defer></script>
+
+    <script>
+        var currentLang = '@currentLang';
+
+        var productFormMessages = {
+            ar: {
+                selectStore: 'الرجاء اختيار المخزن',
+                enterValidQuantity: 'الرجاء إدخال رصيد افتتاحي أكبر من صفر',
+                additionExists: 'هذه الإضافة موجودة بالفعل',
+                additionAdded: 'تم إضافة الإضافة بنجاح',
+                selectAddition: 'الرجاء اختيار الإضافة',
+                selectComponent: 'الرجاء اختيار الخامة',
+                selectUnit: 'الرجاء اختيار الوحدة',
+                selectValidQuantity: 'الرجاء إدخال كمية صحيحة',
+                enterProductName: 'الرجاء إدخال اسم الصنف',
+                enterBarcode: 'الرجاء إدخال الباركود',
+                selectCategory: 'الرجاء اختيار القسم',
+                selectUnitProduct: 'الرجاء اختيار الوحدة',
+                selectStockType: 'الرجاء اختيار نوع المخزون',
+                saveSuccess: 'تم الحفظ بنجاح',
+                saveError: 'حدثت مشكلة أثناء الحفظ',
+                serverError: 'حدث خطأ في الاتصال بالسيرفر',
+                loadingUnits: 'جاري تحميل الوحدات...',
+                noUnitsAvailable: 'لا توجد وحدات متاحة لهذه الخامة',
+                errorLoadingUnits: 'حدث خطأ أثناء تحميل الوحدات',
+                ok: 'موافق',
+                saving: 'جارٍ الحفظ...',
+                confirmDelete: 'هل أنت متأكد من حذف هذا الحجم؟',
+                deleteSuccess: 'تم حذف الحجم بنجاح'
+            },
+            en: {
+                selectStore: 'Please select a store',
+                enterValidQuantity: 'Please enter an opening balance greater than zero',
+                additionExists: 'This addition already exists',
+                additionAdded: 'Addition added successfully',
+                selectAddition: 'Please select an addition',
+                selectComponent: 'Please select a component',
+                selectUnit: 'Please select a unit',
+                selectValidQuantity: 'Please enter a valid quantity',
+                enterProductName: 'Please enter product name',
+                enterBarcode: 'Please enter barcode',
+                selectCategory: 'Please select a category',
+                selectUnitProduct: 'Please select a unit',
+                selectStockType: 'Please select stock type',
+                saveSuccess: 'Saved successfully',
+                saveError: 'An error occurred while saving',
+                serverError: 'Server connection error',
+                loadingUnits: 'Loading units...',
+                noUnitsAvailable: 'No units available for this component',
+                errorLoadingUnits: 'Error loading units',
+                ok: 'Ok',
+                saving: 'Saving...',
+                confirmDelete: 'Are you sure you want to delete this size?',
+                deleteSuccess: 'Size deleted successfully'
+            }
+        };
+
+        function getProductFormMessage(key) {
+            return productFormMessages[currentLang][key] || productFormMessages['ar'][key];
+        }
+
+        function showToast(message, status) {
+            toastr.options = { closeButton: true, progressBar: true, positionClass: currentLang === 'ar' ? 'toast-top-left' : 'toast-top-right' };
+            switch (status) {
+                case 'success': toastr.success(message, '', { timeOut: 1500 }); break;
+                case 'error': toastr.error(message, '', { timeOut: 3000 }); break;
+                case 'info': toastr.info(message, '', { timeOut: 3000 }); break;
+                case 'warning': toastr.warning(message, '', { timeOut: 3000 }); break;
+            }
+        }
+
+        function setUnitsDropdownLoading(isLoading) {
+            const unitsDropdown = $('#UnitsId');
+            if (isLoading) {
+                unitsDropdown.prop('disabled', true);
+                unitsDropdown.html('<option value="">' + getProductFormMessage('loadingUnits') + '</option>');
+            } else {
+                unitsDropdown.prop('disabled', false);
+            }
+        }
+
+        function getUnitsByComponentId(componentId) {
+            if (!componentId || componentId === "") {
+                $('#UnitsId').html('<option value="">-- ' + getProductFormMessage('selectUnit') + ' --</option>');
+                return;
+            }
+            setUnitsDropdownLoading(true);
+            $.ajax({
+                url: '@Url.Action("GetUnitByComponentId", "Products")',
+                type: 'POST',
+                data: { ComponentId: componentId },
+                dataType: 'json',
+                success: function (response) {
+                    const unitsDropdown = $('#UnitsId');
+                    unitsDropdown.empty();
+                    unitsDropdown.append('<option value="">-- ' + getProductFormMessage('selectUnit') + ' --</option>');
+                    if (response && response.data && response.data.length > 0) {
+                        $.each(response.data, function (index, unit) {
+                            unitsDropdown.append($('<option>', { value: unit.Id, text: unit.Name }));
+                        });
+                    } else {
+                        unitsDropdown.append('<option value="" disabled>' + getProductFormMessage('noUnitsAvailable') + '</option>');
+                    }
+                },
+                error: function () {
+                    $('#UnitsId').html('<option value="">-- ' + getProductFormMessage('selectUnit') + ' --</option>');
+                    Swal.fire({ text: getProductFormMessage('errorLoadingUnits'), icon: 'error', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' });
+                },
+                complete: function () { setUnitsDropdownLoading(false); }
+            });
+        }
+
+        function generateBarcode() {
+            let barcode = '';
+            for (let i = 0; i < 11; i++) barcode += Math.floor(Math.random() * 10);
+            document.getElementById('Barcode').value = barcode;
+        }
+
+        function cancelForm() { window.location.href = '/Products'; }
+
+        function openMultiSizesModal() {
+            $('#modalBody').html('<div class="text-center p-4"><i class="fas fa-spinner fa-spin fa-2x text-primary"></i><p class="mt-2 text-muted">@Messages.Loading...</p></div>');
+            $('#multiSizeModal').fadeIn();
+            $.ajax({
+                url: '@Url.Action("GetMltiSizeProduct", "Products")',
+                type: 'GET',
+                success: function (response) { $('#modalBody').html(response); },
+                error: function () {
+                    $('#modalBody').html('<div class="text-center p-4 text-danger"><i class="fas fa-exclamation-circle fa-2x"></i><p>' + getProductFormMessage('serverError') + '</p></div>');
+                }
+            });
+        }
+
+        function loadExistingComponentUnit(row, componentId, unitId) {
+            if (!componentId) return;
+            $.ajax({
+                url: '@Url.Action("GetUnitByComponentId", "Products")',
+                type: 'POST',
+                data: { ComponentId: componentId },
+                dataType: 'json',
+                success: function (response) {
+                    if (response && response.data) {
+                        var unit = response.data.find(u => u.Id == unitId);
+                        if (unit) row.find('td:eq(3)').text(unit.Name);
+                    }
+                },
+                error: function () { row.find('td:eq(3)').text('--'); }
+            });
+        }
+
+        $(document).ready(function () {
+            var productId = '@(Model?.Id)';
+            var currentBarcode = '@(Model?.Barcode)';
+            if (!productId && (!currentBarcode || currentBarcode === '')) generateBarcode();
+
+            $('#ComponentId').on('change', function () { getUnitsByComponentId($(this).val()); });
+
+            @if(Model?.Id != null)
+            {
+                <text>
+                @if(Model.OpenBalances != null && Model.OpenBalances.Any())
+                {
+                    foreach(var balance in Model.OpenBalances)
+                    {
+                        <text>
+                        (function() {
+                            var storeName = $('#StoreId option[value="@balance.StoreId"]').text().trim();
+                            $('#balanceTableBody').append(`<tr data-store-id="@balance.StoreId">
+                                <td><span class="del-action-btn" onclick="$(this).closest('tr').remove()"><i class="fas fa-trash-alt"></i></span></td>
+                                <td>${storeName}</td>
+                                <td>@balance.Quantity</td>
+                            </tr>`);
+                        })();
+                        </text>
+                    }
+                }
+                @if(Model.Additions != null && Model.Additions.Any())
+                {
+                    foreach(var addition in Model.Additions)
+                    {
+                        <text>
+                        (function() {
+                            var additionName = $('#AdditionId option[value="@addition.AdditionId"]').text().trim();
+                            $('#extraAdditionsTableBody').append(`<tr data-addition-id="@addition.AdditionId">
+                                <td><span class="del-action-btn" onclick="$(this).closest('tr').remove()"><i class="fas fa-trash-alt"></i></span></td>
+                                <td>${additionName}</td>
+                            </tr>`);
+                        })();
+                        </text>
+                    }
+                }
+                @if(Model.Components != null && Model.Components.Any())
+                {
+                    foreach(var comp in Model.Components)
+                    {
+                        <text>
+                        (function() {
+                            var compName = $('#ComponentId option[value="@comp.ComponentId"]').text().trim();
+                            var newComponentRow = $(`<tr data-component-id="@comp.ComponentId" data-unit-id="@comp.UnitId">
+                                <td><span class="del-action-btn" onclick="$(this).closest('tr').remove()"><i class="fas fa-trash-alt"></i></span></td>
+                                <td>${compName}</td>
+                                <td>@comp.Quantity</td>
+                                <td>--</td>
+                            </tr>`);
+                            $('#componentsTableBody').append(newComponentRow);
+                            loadExistingComponentUnit(newComponentRow, '@comp.ComponentId', '@comp.UnitId');
+                        })();
+                        </text>
+                    }
+                }
+                if ('@(Model.SpicyNormalPopUp == true ? "true" : "false")' === 'true') $('#SpicyNormalPopUp').prop('checked', true);
+                $('#PartsCount').val('@(Model.PartsCount ?? 0)');
+                </text>
+            }
+
+            handleStoreTypeChange();
+        });
+
+        function showPanel(panelNumber, btn) {
+            $('.custom-panel').hide();
+            $('.tab-btn').removeClass('active');
+            $('#panel-' + panelNumber).show();
+            $(btn).addClass('active');
+        }
+
+        function addToBalanceGrid() {
+            let storeId = $('#StoreId').val();
+            let storeName = $('#StoreId option:selected').text();
+            let qty = $('#BalanceQty').val();
+            if (!storeId) { Swal.fire({ text: getProductFormMessage('selectStore'), icon: 'warning', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' }); return; }
+            if (!qty || qty == '0.000' || parseFloat(qty) <= 0) { Swal.fire({ text: getProductFormMessage('enterValidQuantity'), icon: 'warning', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' }); return; }
+
+            let existingRow = $('#balanceTableBody').find(`tr[data-store-id="${storeId}"]`);
+            if (existingRow.length > 0) {
+                existingRow.find('td').eq(2).text(qty);
+                existingRow.css('background-color', '#eff6ff');
+                setTimeout(() => existingRow.css('background-color', ''), 900);
+            } else {
+                $('#balanceTableBody').append(`<tr data-store-id="${storeId}">
+                    <td><span class="del-action-btn" onclick="$(this).closest('tr').remove()"><i class="fas fa-trash-alt"></i></span></td>
+                    <td>${storeName}</td>
+                    <td>${qty}</td>
+                </tr>`);
+            }
+            $('#BalanceQty').val('0.000');
+        }
+
+        function addToExtraGrid() {
+            let additionId = $('#AdditionId').val();
+            let additionName = $('#AdditionId option:selected').text();
+            if (!additionId) { Swal.fire({ text: getProductFormMessage('selectAddition'), icon: 'warning', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' }); return; }
+            if ($('#extraAdditionsTableBody').find(`tr[data-addition-id="${additionId}"]`).length > 0) {
+                Swal.fire({ text: getProductFormMessage('additionExists'), icon: 'warning', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' });
+                return;
+            }
+            $('#extraAdditionsTableBody').append(`<tr data-addition-id="${additionId}">
+                <td><span class="del-action-btn" onclick="$(this).closest('tr').remove()"><i class="fas fa-trash-alt"></i></span></td>
+                <td>${additionName}</td>
+            </tr>`);
+        }
+
+        function addToComponentsGrid() {
+            let componentId = $('#ComponentId').val();
+            let componentName = $('#ComponentId option:selected').text();
+            let unitId = $('#UnitsId').val();
+            let unitName = $('#UnitsId option:selected').text();
+            let qty = $('#qtyInput').val();
+            if (!componentId) { Swal.fire({ text: getProductFormMessage('selectComponent'), icon: 'warning', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' }); return; }
+            if (!unitId) { Swal.fire({ text: getProductFormMessage('selectUnit'), icon: 'warning', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' }); return; }
+            if (!qty || parseFloat(qty) <= 0) { Swal.fire({ text: getProductFormMessage('selectValidQuantity'), icon: 'warning', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' }); return; }
+
+            let existingRow = $('#componentsTableBody').find(`tr[data-component-id="${componentId}"]`);
+            if (existingRow.length > 0) {
+                existingRow.find('td').eq(2).text(qty);
+                existingRow.find('td').eq(3).text(unitName);
+                existingRow.attr('data-unit-id', unitId);
+                existingRow.css('background-color', '#eff6ff');
+                setTimeout(() => existingRow.css('background-color', ''), 900);
+            } else {
+                $('#componentsTableBody').append(`<tr data-component-id="${componentId}" data-unit-id="${unitId}">
+                    <td><span class="del-action-btn" onclick="$(this).closest('tr').remove()"><i class="fas fa-trash-alt"></i></span></td>
+                    <td>${componentName}</td>
+                    <td>${qty}</td>
+                    <td>${unitName}</td>
+                </tr>`);
+            }
+            $('#qtyInput').val('1');
+            $('#ComponentId').val('');
+            $('#UnitsId').html('<option value="">-- ' + getProductFormMessage('selectUnit') + ' --</option>');
+        }
+
+        function handleStoreTypeChange() {
+            const storeTypeId = document.getElementById("StoreTypeId").value;
+            const tabsMap = { "0": ["tab-opening", "tab-additions", "tab-extra"], "1": ["tab-additions", "tab-extra", "tab-khama"], "2": ["tab-additions", "tab-extra"] };
+            const activeTabs = tabsMap[storeTypeId] || [];
+            ["tab-opening", "tab-additions", "tab-khama", "tab-extra"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = activeTabs.includes(id) ? "inline-block" : "none";
+            });
+            $('.custom-panel').hide();
+            if (activeTabs.length > 0) {
+                const firstTab = document.getElementById(activeTabs[0]);
+                if (firstTab) firstTab.click();
+            }
+        }
+
+        function saveProduct() {
+            if (!$('#ProductName').val() || $('#ProductName').val().trim() === "") { Swal.fire({ text: getProductFormMessage('enterProductName'), icon: 'warning', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' }); return; }
+            if (!$('#Barcode').val() || $('#Barcode').val().trim() === "") { Swal.fire({ text: getProductFormMessage('enterBarcode'), icon: 'warning', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' }); return; }
+            if (!$('#CategoryId').val() || $('#CategoryId').val() === "") { Swal.fire({ text: getProductFormMessage('selectCategory'), icon: 'warning', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' }); return; }
+            if (!$('#UnitId').val() || $('#UnitId').val() === "") { Swal.fire({ text: getProductFormMessage('selectUnitProduct'), icon: 'warning', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' }); return; }
+            if (!$('#StoreTypeId').val() || $('#StoreTypeId').val() === "") { Swal.fire({ text: getProductFormMessage('selectStockType'), icon: 'warning', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' }); return; }
+
+            var formData = new FormData();
+            formData.append("Id", $("input[name='Id']").val());
+            formData.append("CategoryId", $("#CategoryId").val());
+            formData.append("UnitId", $("#UnitId").val());
+            formData.append("Notes", $("#Notes").val());
+            formData.append("Barcode", $("#Barcode").val());
+            formData.append("PurchasePrice", $("#PurchasePrice").val());
+            formData.append("IsNotVisible", $("#StopDealing").is(":checked"));
+            formData.append("Name", $("input[name='ProductName']").val());
+            formData.append("PriceList", $("input[name='PriceList']").val());
+            formData.append("MinQuantity", $("input[name='MinQuantity']").val());
+            formData.append("StockTypeIndex", $("#StoreTypeId").val());
+            formData.append("SpicyNormalPopUp", $("#SpicyNormalPopUp").is(":checked"));
+            formData.append("IsMinCharge", $("#IsMinCharge").is(":checked"));
+            formData.append("MinChargePrice2", $("#MinChargePrice2").val() || 0);
+            formData.append("MinChargePrice3", $("#MinChargePrice3").val() || 0);
+            formData.append("PartsCount", $("#PartsCount").val() || 0);
+
+            $("#balanceTableBody tr").each(function (index, tr) {
+                var storeId = $(tr).data('store-id');
+                var quantity = $(tr).find('td:eq(2)').text();
+                if (storeId && quantity) {
+                    formData.append(`OpenBalances[${index}].StoreId`, storeId);
+                    formData.append(`OpenBalances[${index}].Quantity`, quantity);
+                }
+            });
+            $("#extraAdditionsTableBody tr").each(function (index, tr) {
+                var additionId = $(tr).data('addition-id');
+                if (additionId) formData.append(`Additions[${index}].AdditionId`, additionId);
+            });
+            $("#componentsTableBody tr").each(function (index, tr) {
+                var componentId = $(tr).data('component-id');
+                var unitId = $(tr).data('unit-id');
+                var quantity = $(tr).find('td:eq(2)').text();
+                if (componentId && unitId && quantity) {
+                    formData.append(`Components[${index}].ComponentId`, componentId);
+                    formData.append(`Components[${index}].UnitId`, unitId);
+                    formData.append(`Components[${index}].Quantity`, quantity);
+                }
+            });
+
+            Swal.fire({
+                title: getProductFormMessage('saving'),
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: () => Swal.showLoading()
+            });
+
+            $.ajax({
+                url: '/Products/SaveProduct',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    Swal.close();
+                    if (response.success) {
+                        showToast(response.message || getProductFormMessage('saveSuccess'), 'success');
+                        setTimeout(() => window.location.reload(), 1500);
+                    } else {
+                        Swal.fire({ text: response.message || getProductFormMessage('saveError'), icon: 'warning', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' });
+                    }
+                },
+                error: function (xhr) {
+                    Swal.close();
+                    Swal.fire({ text: (xhr.responseJSON && xhr.responseJSON.message) || getProductFormMessage('serverError'), icon: 'error', confirmButtonText: getProductFormMessage('ok'), confirmButtonColor: '#2563eb' });
+                }
+            });
+        }
+    </script>
+</body>
+</html>

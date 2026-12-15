@@ -1,0 +1,431 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D657F992-C259-45AC-8BB2-CC8B3B6374CB}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>OneClickOldFix</RootNamespace>
+    <AssemblyName>OneClickOldFix</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\OneClickPOS\bin\OneClickFullSsytem\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmHome.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmHome.Designer.cs">
+      <DependentUpon>FrmHome.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\Addition.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\BankCheck.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\BankTrx.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\ClientAddress.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\ClientPhone.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\ClientsDiscount.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\Deleted_Rows.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\DeliveryAreaCost.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\DeliveryManSession.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\EmailList.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\Get.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\ItemsMenu.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\Logo.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\Mortal.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\MortalDetail.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\OldModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>OldModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\OldModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\OldModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>OldModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\Permission.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\PermissionGroup.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\ProductAddition.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\ProductType.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\Room.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\RoomDevice.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\SendReport.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\TablesCategory.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tble_stock_transfers.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_admin.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_attendance.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_box_inout.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_branches.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_casher_sessions.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_cashier_machines.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_categories.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_CategoriesGroup.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_CategoriesGroupItem.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_CategoryPrinter.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_clients.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_client_payments.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_Company.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_component.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_ComponentCategories.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_constraint_types.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_deliverymen.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_employees.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_employees_consumptions.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_employees_consumption_details.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_employees_payments.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_employee_advences.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_expences.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_expences_sides.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_given_salaries.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_Inventory_adjustment.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_inventory_details.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_Log.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_manufactoring.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_manufactoring_produced_components.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_manufactoring_used_components.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_MoneySafeConstraints.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_MoneySafes.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_MoneySafeTrxs.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_permissions.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_prizes_punishments.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_product.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_productsPriceSegment.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_products_parents.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_product_components.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_purchase_bills.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_Purchase_Bill_Transactions.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_Reservations.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_SalaCaptain.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_salary.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_SaleBills.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_sale_bill_transactions.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_session_info.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_sizes.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_stock_open_balance.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_stock_permissions.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_stock_permissions_info.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_stores.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_Tables.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_TablesReservations.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_units.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_users.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\tbl_user_permissions.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\TempSaleBill.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\TempTransaction.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\transactionsView.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\UsersPermission.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\ViewSoldItemsCache.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\View_PurchasedComponets.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\View_PurchaseItems.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OldModels\View_SoldItems.cs">
+      <DependentUpon>OldModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmHome.resx">
+      <DependentUpon>FrmHome.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EntityDeploy Include="OldModels\OldModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>OldModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="OldModels\OldModel.edmx.diagram">
+      <DependentUpon>OldModel.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="OldModels\OldModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>OldModel.Context.cs</LastGenOutput>
+      <DependentUpon>OldModel.edmx</DependentUpon>
+    </Content>
+    <Content Include="OldModels\OldModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>OldModel.edmx</DependentUpon>
+      <LastGenOutput>OldModel.cs</LastGenOutput>
+    </Content>
+    <None Include="Resources\user-login.png" />
+    <None Include="Resources\sqlCoImage.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\OneClickUpdate\OneClickUpdate.csproj">
+      <Project>{d2fe9e0d-95f0-4e0b-9327-63e5cd7a9152}</Project>
+      <Name>OneClickUpdate</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

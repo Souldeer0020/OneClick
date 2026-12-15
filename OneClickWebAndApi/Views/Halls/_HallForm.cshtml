@@ -1,0 +1,26 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model TableCategoriesVM
+
+<form id="hallForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Name</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Name" value="@(Model?.Name ?? "")" placeholder="@Messages.EnterName" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.BranchName</label>
+        <select name="BranchId"
+                id="branchDropdown"
+                class="text-center form-control"
+                style="background: white; border-color: #86b7fe; text-align:center !important">
+            <option value="" disabled hidden selected>@Messages.SelectBranch</option>
+            @foreach (dynamic item in ViewBag.Branches ?? new List<dynamic>())
+            {
+                <option value="@item.Id" selected="@(item.Id.ToString() == ViewBag.SelectedBranchId)">@item.Name</option>
+            }
+        </select>
+    </div>
+</form>

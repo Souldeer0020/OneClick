@@ -1,0 +1,891 @@
+@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.MoneySafesVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.Safes;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["search"] ?? Request["Search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+    var currentBranchId = Request["branchId"] ?? "";
+    var currentSelectedId = Request["selectedId"] ?? Request["safeId"] ?? "";
+}
+@{ var width = 800; }
+
+<style>
+    .btn-secondary {
+        color: #fff;
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+
+        .btn-secondary:hover {
+            color: #fff;
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+
+    .form-check-input {
+        background-color: white;
+    }
+
+        .form-check-input:checked {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+
+    .table tbody tr {
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: translateY(-1px);
+        }
+
+        .table tbody tr.selected-row td {
+            background-color: #bfd9ff !important;
+        }
+
+  
+
+    .btn-lg {
+        font-size: 14px;
+        font-weight: bold;
+        border-radius: 5px;
+        min-width: 220px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        background: linear-gradient(135deg, #3763b7 0%, #4a7bd9 100%);
+        border: none;
+        color: white;
+    }
+
+        .btn-lg:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            color: white;
+        }
+
+    .btn-safe-report {
+        font-size: 13.5px;
+        font-weight: 700;
+        border-radius: 6px;
+        padding: 5px 14px;
+        min-height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 6px rgba(55, 99, 183, 0.2);
+        background: linear-gradient(135deg, #3763b7 0%, #4a7bd9 100%);
+        border: none;
+        color: #fff !important;
+        white-space: nowrap;
+    }
+
+        .btn-safe-report:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(55, 99, 183, 0.3);
+            color: #fff !important;
+        }
+
+    @@media (max-width: 568px) {
+        .head .title-print {
+            order: 1 !important;
+            flex: 1 1 auto !important;
+            font-size: 1.15rem !important;
+            margin-bottom: 0 !important;
+        }
+
+        .head .head-action-icons {
+            order: 2 !important;
+            flex: 0 0 auto !important;
+            margin-bottom: 0 !important;
+        }
+
+        .safe-top-actions {
+            order: 3 !important;
+            width: 100% !important;
+            display: flex !important;
+            margin-top: 5px !important;
+        }
+
+        .btn-safe-report {
+            width: 100% !important;
+            min-height: 38px !important;
+            font-size: 13px !important;
+        }
+
+        #pnlSearch .filter-cont {
+            padding: 4px 0 !important;
+        }
+
+        #pnlSearch .filter-cont .col-auto {
+            width: 100% !important;
+        }
+
+        #pnlSearch #branchDropdown {
+            width: 100% !important;
+            min-width: 0 !important;
+        }
+    }
+</style>
+
+<!-- Unit Modal (AddUpdate) -->
+<div class="modal fade Calibiri" id="unitModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle" style="color:black;"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="submit" form="unitForm"
+                        class="btn btn-primary"
+                        style="background-color: #3763b7; border-color: #3763b7; color: white;"
+                        onmouseover="this.style.backgroundColor='#4a7bd9'; this.style.borderColor='#4a7bd9';"
+                        onmouseout="this.style.backgroundColor='#3763b7'; this.style.borderColor='#3763b7';">
+                    @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "Safes", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+    @Html.AntiForgeryToken()
+    <div class="col-sm-12 col-xl-12 table-customize">
+        <div class="PaddingFprmate">
+
+            <div class="head d-flex flex-wrap align-items-center justify-content-between">
+                <h4 class="Calibiri title-print mb-0">@Messages.Safes</h4>
+                <div class="safe-top-actions no-print">
+                    <button type="button" class="safe-actions btn btn-safe-report" onclick="showSafeReport()" id="btnReport">
+                        <i class="fas fa-chart-bar me-1"></i>
+                        @Messages.SafeReport
+                    </button>
+                </div>
+                <p class="no-print head-action-icons mb-0">
+                    <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </a>
+                    <a class="btn btn-add-new" onclick="addNew()"><i class="fa fa-plus"></i></a>
+                    <a class="btn btn-Stoggle" onclick="searchToggle()">
+                        <i class="fa fa-filter"></i>
+                    </a>
+                </p>
+            </div>
+
+            <div class="Calibiri text-center Calibiri">
+                <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                <div class="container-fluid pt-0" style="display: none; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); color: #333; width: 100%; max-width: 100%; border-radius: 5px;" id="pnlSearch">
+                    <div class="row filter-cont Calibiri mb-3 gy-2 gx-2 justify-content-start align-items-center" style="margin-bottom: 2px !important;">
+
+                        <div class="col-auto d-flex align-items-center gap-2 mt-0">
+                            <label class="col-form-label mb-0 fw-bold fs-14 text-start" style="color: var(--secondary); white-space: nowrap;">
+                                @Messages.BranchName
+                            </label>
+                            <select id="branchDropdown" name="branchId" class="fil-input form-select text-center form-select-sm text-start Calibiri" style="min-width: 200px;">
+                                <option value="" disabled hidden>@Messages.SelectBranch</option>
+                                @foreach (dynamic item in ViewBag.Branches ?? new List<dynamic>())
+                                    {
+                                <option value="@item.Id" @(item.Id.ToString() == currentBranchId?.ToString() ? "selected" : "")>@item.Name</option>
+                                    }
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="safes">
+                        <thead>
+                            <tr class="main-row">
+                                <th scope="col"
+                                    class="sortable-header"
+                                    data-column="No"
+                                    style="cursor: pointer; user-select: none; width: 80px;">
+                                    @Messages.OrderNo
+                                    @if (string.Equals(currentSortCol, "No", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                    <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                    <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                </th>
+                                <th scope="col"
+                                    class="sortable-header"
+                                    data-column="Name"
+                                    style="cursor: pointer; user-select: none;">
+                                    @Messages.SafeName
+                                    @if (string.Equals(currentSortCol, "Name", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                    <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                    <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                </th>
+                                <th scope="col"
+                                    data-column="BranchName"
+                                    style="cursor: pointer; user-select: none;">
+                                    @Messages.BranchName
+                                </th>
+                                <th scope="col"
+                                    class="sortable-header"
+                                    data-column="OpenBalance"
+                                    style="cursor: pointer; user-select: none;">
+                                    @Messages.OpeningBalance
+                                    @if (string.Equals(currentSortCol, "OpenBalance", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                    <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                    <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                </th>
+                                <th scope="col">@Messages.Active</th>
+                                <th scope="col">@Messages.Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data.ToList())
+                                    {
+                            <tr class="user-row @(!string.IsNullOrEmpty(currentSelectedId) && item.Id.ToString() == currentSelectedId ? "selected-row" : "")" data-id="@item.Id">
+                                <td scope="row" style="min-width:50px;">@item.No</td>
+                                <td style="min-width:160px;">@item.Name</td>
+                                <td style="min-width:160px;">@item.BranchName</td>
+                                <td style="min-width:160px;">@item.OpenBalance</td>
+                                <td style="min-width:80px;">
+                                    <input type="checkbox" class="form-check-input default-safe-checkbox" data-id="@item.Id" @(item.IsVisible ? "checked" : "") />
+                                </td>
+                                @Html.Partial("_ActionsColumn", item)
+                            </tr>
+                                    }
+                                }
+                                else
+                                {
+                            <tr>
+                                <td colspan="6">@Messages.NoData</td>
+                            </tr>
+                                }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            @Html.Partial("_PaginationView")
+
+        </div>
+    </div>
+    }
+</div>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var safeMessages = {
+        ar: {
+            selectSafeFirst: 'من فضلك اختر خزينة أولاً بالنقر عليها',
+            addTitle: 'إضافة بيانات خزينة',
+            editTitle: 'تعديل بيانات خزينة',
+            deleteConfirm: 'هل أنت متأكد من حذف هذه الخزينة؟',
+            deleteSuccess: 'تم حذف الخزينة بنجاح',
+            deleteError: 'حدث خطأ أثناء الحذف',
+            saveSuccess: 'تم الحفظ بنجاح',
+            saveError: 'حدث خطأ أثناء الحفظ',
+            serverError: 'خطأ في الحفظ: غير معروف',
+            loadError: 'خطأ في التحميل',
+            confirmDelete: 'نعم، احذفها',
+            cancel: 'إلغاء',
+            ok: 'Ok',
+            noData: 'لا توجد بيانات',
+            printError: 'حدث خطأ في جلب البيانات',
+            safeName: 'إسم الخزينة',
+            branch: 'الفرع',
+            openingBalance: 'الرصيد الإفتتاحي',
+            actions: 'العمليات',
+            safeReport: 'تقرير الخزينة',
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            totalSafes: 'إجمالي الخزائن',
+            safe: 'خزينة'
+        },
+        en: {
+            selectSafeFirst: 'Please select a safe first by clicking on it',
+            addTitle: 'Add Safe',
+            editTitle: 'Edit Safe',
+            deleteConfirm: 'Are you sure you want to delete this safe?',
+            deleteSuccess: 'Safe deleted successfully',
+            deleteError: 'An error occurred while deleting',
+            saveSuccess: 'Saved successfully',
+            saveError: 'An error occurred while saving',
+            serverError: 'Unknown save error',
+            loadError: 'Loading error',
+            confirmDelete: 'Yes, delete it!',
+            cancel: 'Cancel',
+            ok: 'Ok',
+            noData: 'No data to print',
+            printError: 'Error fetching data',
+            safeName: 'Safe Name',
+            branch: 'Branch',
+            openingBalance: 'Opening Balance',
+            actions: 'Actions',
+            safeReport: 'Safe Report',
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            totalSafes: 'Total Safes',
+            safe: 'Safe'
+        }
+    };
+
+    function getSafeMessage(key) {
+        return safeMessages[currentLang][key] || safeMessages['ar'][key];
+    }
+
+    function showError(message) {
+        Swal.fire({
+            text: message || getSafeMessage('serverError'),
+            icon: 'error',
+            iconColor: '#2c5282',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#2c5282'
+        });
+    }
+
+    function showWarning(message) {
+        Swal.fire({
+            text: message || getSafeMessage("serverError"),
+            icon: "warning",
+            iconColor: "#2c5282",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#2c5282",
+        });
+    }
+
+    function showSuccess(message) {
+        Swal.fire({
+            text: message || getSafeMessage('saveSuccess'),
+            icon: 'success',
+            iconColor: '#2c5282',
+            showConfirmButton: false,
+            timer: 1500
+        });
+    }
+
+    function showConfirmDelete(message, onConfirm) {
+        Swal.fire({
+            text: message,
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: getSafeMessage('confirmDelete'),
+            cancelButtonText: getSafeMessage('cancel'),
+        }).then((result) => {
+            if (result.isConfirmed && onConfirm) {
+                onConfirm();
+            }
+        });
+    }
+
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+        $('#pageIndex').val('1');
+
+        var $search = $('#txtSearch, #searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+        $search.val('');
+        window.currentSearch = '';
+
+        window.location.href = '@Url.Action("Index", "Safes")';
+    }
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x) {
+            x.style.display = (x.style.display === "none") ? "block" : "none";
+        }
+    }
+
+    function emptyData(formSelector, nextNo) {
+        const $form = $(formSelector);
+
+        // Clear only the fields that need to be cleared
+        $form.find('input[name="Id"]').val('');
+        $form.find('input[name="Name"]').val('');
+        $form.find('input[name="OpenBalance"]').val('');
+        $form.find('#IsVisaSafe').prop('checked', false);
+
+        // Set the new incremented Safe No directly
+        var newNo = nextNo !== undefined ? nextNo : (nextNo || '');
+        $form.find('input[name="No"]').val(newNo);
+    }
+
+    function attachFormHandler() {
+        $('#unitForm').off('submit').on('submit', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const $form = $(this);
+            const formData = {
+                No: $form.find('input[name="No"]').val() || 0,
+                Id: $form.find('input[name="Id"]').val(),
+                Name: $form.find('input[name="Name"]').val(),
+                BranchId: $form.find('select[name="BranchId"]').val() || '',
+                OpenBalance: $form.find('input[name="OpenBalance"]').val(),
+                IsVisa: $('#IsVisaSafe').is(':checked'),
+            };
+
+            const isEdit = formData.Id && formData.Id !== '0' && formData.Id !== '00000000-0000-0000-0000-000000000000';
+
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            $.post('@Url.Action("SaveSafe", "Safes")', formData)
+    .done(function (response) {
+        loadingSwal.close();
+
+        if (response.success) {
+            showToast(response.message || getSafeMessage('saveSuccess'), "success");
+            window.paginationSearch(1);
+
+            if (isEdit) {
+                $('#unitModal').modal('hide');
+            } else {
+                // Check both camelCase and PascalCase
+                var nextNumber = response.nextNo !== undefined ? response.nextNo : response.NextNo;
+
+                // Clear inputs and set the new number
+                emptyData('#unitForm', nextNumber);
+            }
+        } else {
+            showWarning(response.message || getSafeMessage('saveError'));
+        }
+    })
+                .fail(function (xhr) {
+                    loadingSwal.close();
+                    showError(xhr.responseJSON?.message || getSafeMessage('serverError'));
+                });
+        });
+    }
+
+    function addNew() {
+        $('#modalTitle').text(getSafeMessage('addTitle'));
+
+        $.get('@Url.Action("SafeForm", "Safes")')
+            .done(function (data) {
+                $('#modalBody').html(data);
+                $('#unitModal').modal('show');
+                attachFormHandler();
+            })
+            .fail(function () {
+                showError(getSafeMessage('loadError'));
+            });
+    }
+
+    function editUnit(id) {
+        $('#modalTitle').text(getSafeMessage('editTitle'));
+
+        $.get('@Url.Action("SafeForm", "Safes")?id=' + id)
+            .done(function (data) {
+                $('#modalBody').html(data);
+                $('#unitModal').modal('show');
+                attachFormHandler();
+            })
+            .fail(function () {
+                showError(getSafeMessage('loadError'));
+            });
+    }
+
+    function deleteUnit(id) {
+        showConfirmDelete(getSafeMessage('deleteConfirm'), function () {
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            if (activeSafesXHR && activeSafesXHR.readyState !== 4) activeSafesXHR.abort();
+        activeSafesXHR = $.ajax({
+                url: '@Url.Action("Delete", "Safes")',
+                type: 'POST',
+                data: { id: id },
+                dataType: 'json'
+            })
+            .done(function (response) {
+                loadingSwal.close();
+
+                if (response.success) {
+                    showToast(response.message || getSafeMessage('deleteSuccess'), "success");
+                    window.paginationSearch(1);
+                } else {
+                    showWarning(response.message || getSafeMessage('deleteError'));
+                }
+            })
+            .fail(function (xhr) {
+                loadingSwal.close();
+                showError(xhr.responseJSON?.message || getSafeMessage('serverError'));
+            });
+        });
+    }
+
+    let selectedRowId = '@(Html.Raw(HttpUtility.JavaScriptStringEncode(currentSelectedId)))' || null;
+    window.selectedRowId = selectedRowId;
+
+    function selectRow(row) {
+        const rowId = $(row).data('id');
+        if (!rowId) return;
+
+        $('.table tbody tr').removeClass('selected-row');
+        $(row).addClass('selected-row');
+        selectedRowId = rowId;
+        window.selectedRowId = rowId;
+
+        if (window.history && window.history.replaceState) {
+            var urlParams = new URLSearchParams(window.location.search);
+            urlParams.set('selectedId', rowId);
+            var newUrl = window.location.pathname + '?' + urlParams.toString();
+            window.history.replaceState({ path: newUrl }, '', newUrl);
+        }
+    }
+
+    $(document).on('click', '.table tbody tr.user-row', function (e) {
+        if ($(e.target).is('button') || $(e.target).is('a') ||
+            $(e.target).closest('button, a').length) {
+            return;
+        }
+        selectRow(this);
+    });
+
+    function showSafeReport() {
+        if (!selectedRowId) {
+            showWarning(getSafeMessage('selectSafeFirst'));
+            return;
+        }
+        window.location.href = '@Url.Action("SafeReport", "Safes")?id=' + selectedRowId;
+    }
+
+    var safesPaginationTimer = null;
+    var activeSafesXHR = null;
+
+    function executeSafesPaginationSearch(page) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        const pageNum = page || $('#pageIndex').val() || 1;
+        $('#pageIndex').val(pageNum);
+
+        const $search = $('#txtSearch, #searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+        const searchVal = $search.length ? ($search.val() || '') : (window.currentSearch || '');
+        const branchIdVal = $('#branchDropdown').val() || '';
+        const sortColumnVal = $('#sortColumn').val() || '';
+        const sortDirVal = $('#sortDir').val() || 'true';
+
+        const requestParams = {
+            pageIndex: pageNum,
+            search: searchVal,
+            branchId: branchIdVal
+        };
+
+        if (sortColumnVal && sortColumnVal.trim() !== '') {
+            requestParams["sortingDto.ColumnName"] = sortColumnVal;
+            requestParams["sortingDto.Dir"] = sortDirVal;
+        }
+
+        const queryParams = new URLSearchParams();
+        if (pageNum && parseInt(pageNum, 10) !== 1) queryParams.set("pageIndex", pageNum);
+        if (searchVal) queryParams.set("search", searchVal);
+        if (branchIdVal) queryParams.set("branchId", branchIdVal);
+
+        if (sortColumnVal && sortColumnVal.trim() !== '') {
+            queryParams.set("sortingDto.ColumnName", sortColumnVal);
+            queryParams.set("sortingDto.Dir", sortDirVal);
+        }
+
+        if (selectedRowId) {
+            queryParams.set("selectedId", selectedRowId);
+        }
+
+        const queryString = queryParams.toString();
+        const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState({ path: newUrl }, '', newUrl);
+        }
+
+        if (activeSafesXHR && activeSafesXHR.readyState !== 4) activeSafesXHR.abort();
+        activeSafesXHR = $.ajax({
+            url: window.location.pathname,
+            type: 'GET',
+            data: requestParams,
+            beforeSend: function () {
+                $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+            },
+            success: function (response) {
+                const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+
+                if (Array.isArray(items)) {
+                    window.updateTable(items);
+                }
+
+                const totalPages = response.totalPages || response.TotalPages || 1;
+                const currentPage = response.page || response.Page || pageNum;
+
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(currentPage, totalPages);
+                }
+
+                const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                $('.count-rows-value b').text(totalCount);
+            },
+            error: function () {
+                showError(getSafeMessage('serverError'));
+            },
+            complete: function () {
+                $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+            }
+        });
+    };
+
+    window.renderSafesRows = function (data) {
+        let html = '';
+
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                const isSelected = (selectedRowId && String(item.Id) === String(selectedRowId)) ? "selected-row" : "";
+                html += `
+                    <tr class="user-row ${isSelected}" data-id="${item.Id}">
+                        <td scope="row" style="min-width:50px;">${item.No ?? ""}</td>
+                        <td style="min-width:160px;">${item.Name ?? ""}</td>
+                        <td style="min-width:160px;">${item.BranchName ?? ""}</td>
+                        <td style="min-width:160px;">${item.OpenBalance ?? 0}</td>
+                        <td style="min-width:80px;">
+                            <input type="checkbox" class="form-check-input default-safe-checkbox" data-id="${item.Id}" ${item.IsVisible ? "checked" : ""} />
+                        </td>
+                        <td>
+                            <a href="javascript:void(0);" onclick="editUnit('${item.Id}');"
+                               class="btn btn-secondary btn-sm me-1" title="تعديل">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a href="javascript:void(0);"
+                               onclick="deleteUnit('${item.Id}')"
+                               class="btn btn-danger btn-sm" title="حذف">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>`;
+            });
+        } else {
+            html = `
+                <tr>
+                    <td colspan="6">${getSafeMessage('noData')}</td>
+                </tr>`;
+        }
+
+        return html;
+    };
+
+    window.updateTable = function (data) {
+        const $table = $('table[data-table-type="safes"]');
+        const tbody = $table.find('tbody');
+        let html = '';
+
+        if (typeof window.renderSafesRows === 'function') {
+            html = window.renderSafesRows(data);
+        } else {
+            html = `
+                <tr>
+                    <td colspan="6">${getSafeMessage('noData')}</td>
+                </tr>`;
+        }
+
+        tbody.html(html);
+    };
+
+    window.searchWithKeyword = function (keyword) {
+        window.currentSearch = keyword ? keyword.trim() : '';
+        window.paginationSearch(1);
+    };
+
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+
+        var savedSearch = urlParams.get('search') || urlParams.get('Search') || '@Html.Raw(HttpUtility.JavaScriptStringEncode(currentSearch))';
+        if (savedSearch) {
+            $('#txtSearch, #searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control').val(savedSearch);
+            window.currentSearch = savedSearch;
+        }
+
+        var hasBranchInUrl = (urlParams.has('branchId') && urlParams.get('branchId') !== '') ||
+                             (urlParams.has('BranchId') && urlParams.get('BranchId') !== '');
+
+        if (hasBranchInUrl) {
+            $('#branchDropdown').val(urlParams.get('branchId') || urlParams.get('BranchId'));
+        } else {
+            // اختيار أول فرع فعلي متاح تلقائياً وتثبيته في الـ URL
+            if ($('#branchDropdown').length && $('#branchDropdown option').length > 0) {
+                var $firstValidBranch = $('#branchDropdown option:not([disabled]):not([value=""]):first');
+                if ($firstValidBranch.length > 0) {
+                    $firstValidBranch.prop('selected', true);
+                    var autoBranchId = $firstValidBranch.val();
+
+                    var initParams = new URLSearchParams(window.location.search);
+                    initParams.set('branchId', autoBranchId);
+
+                    var newUrl = window.location.pathname + '?' + initParams.toString();
+                    if (window.history && window.history.replaceState) {
+                        window.history.replaceState({ path: newUrl }, '', newUrl);
+                    }
+
+                    window.paginationSearch(1);
+                }
+            }
+        }
+
+        $('#pnlSearch').hide();
+
+        var urlSelectedId = urlParams.get('selectedId') || urlParams.get('safeId') || '@(Html.Raw(HttpUtility.JavaScriptStringEncode(currentSelectedId)))';
+        if (urlSelectedId) {
+            selectedRowId = urlSelectedId;
+            window.selectedRowId = urlSelectedId;
+            var $targetRow = $('.table tbody tr.user-row').filter(function() {
+                return String($(this).data('id')) === String(urlSelectedId);
+            });
+            if ($targetRow.length > 0) {
+                $('.table tbody tr').removeClass('selected-row');
+                $targetRow.addClass('selected-row');
+            }
+        }
+
+        window.currentPage = window.initialPage || 1;
+        window.totalPages = window.initialTotalPages || 1;
+
+        if (typeof renderPaginationLikeRazor === 'function') {
+            renderPaginationLikeRazor(window.currentPage, window.totalPages);
+        }
+
+        $(document).on('shown.bs.modal', '#unitModal', function () {
+            setTimeout(attachFormHandler, 100);
+        });
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        if (x) {
+            x.style.display = (x.style.display === "none") ? "table-row" : "none";
+        }
+    };
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x) {
+            x.style.display = (x.style.display === "none") ? "block" : "none";
+        }
+    }
+
+    $(document).on('change', '.default-safe-checkbox', function () {
+        var $currentCheckbox = $(this);
+        var safeId = $currentCheckbox.data('id');
+        var isChecked = $currentCheckbox.is(':checked');
+
+        if (activeSafesXHR && activeSafesXHR.readyState !== 4) activeSafesXHR.abort();
+        activeSafesXHR = $.ajax({
+            url: '@Url.Action("SaveSafe", "Safes")',
+            type: 'POST',
+            data: {
+                Id: safeId,
+                IsVisible: isChecked,
+                isToggle: true
+            },
+            dataType: 'json',
+            beforeSend: function () {
+                Swal.fire({
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    showConfirmButton: false,
+                    didOpen: function () {
+                        Swal.showLoading();
+                    }
+                });
+            },
+            success: function (response) {
+                Swal.close();
+
+                if (response.success) {
+                    showToast(response.message || getSafeMessage('saveSuccess'), "success");
+                } else {
+                    showWarning(response.message || getSafeMessage('saveError'));
+                    $currentCheckbox.prop('checked', !isChecked);
+                }
+            },
+            error: function (xhr) {
+                Swal.close();
+                showError(getSafeMessage('serverError'));
+                $currentCheckbox.prop('checked', !isChecked);
+            }
+        });
+    });
+</script>

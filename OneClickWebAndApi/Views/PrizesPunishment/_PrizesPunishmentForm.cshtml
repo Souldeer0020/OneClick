@@ -1,0 +1,151 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model OneClickBusiness.DTOS.PrizePunishmentDto
+
+<style>
+    #employeesDropdown + .select2-container, #modalPrizeBranchDropdown + .select2-container {
+        width: 100% !important;
+    }
+
+        #employeesDropdown + .select2-container .select2-selection--single,
+        #modalPrizeBranchDropdown + .select2-container .select2-selection--single {
+            height: 38px !important;
+            padding: 5px 10px !important;
+            border: 1px solid #86b7fe !important;
+            border-radius: 4px !important;
+        }
+
+    .select2-container--open .select2-dropdown {
+        z-index: 99999 !important;
+    }
+
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+
+<form id="prizesPunishmentForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+    <input type="hidden" name="No" value="@(Model?.No ?? 0)" />
+
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.BranchName</label>
+        <select name="BranchId" id="modalPrizeBranchDropdown" class="form-control text-center" style="background: white; border-color: #86b7fe;" required>
+            <option value="" disabled hidden selected>@Messages.SelectBranch</option>
+            @foreach (var item in (ViewBag.Branches as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+            {
+                <option value="@item.Value" @(Model != null && item.Value == Model.BranchId.ToString() ? "selected" : "")>
+                    @item.Text
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.EmployeeName</label>
+        <select name="EmployeeId" id="employeesDropdown" class="bg-white text-center fil-input form-control Calibiri mb-3 mb-lg-0" style="width:100%" required>
+            <option value="" disabled hidden @(Model == null || string.IsNullOrEmpty(Model.EmployeeId) ? "selected" : "")>@Messages.SelectEmployee</option>
+            @foreach (var item in (ViewBag.AllEmployees as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+            {
+                bool isSelected = (Model != null && Model.EmployeeId?.ToString().Trim() == item.Value?.ToString().Trim()) ||
+                                  (ViewBag.EmployeeId != null && ViewBag.EmployeeId?.ToString().Trim() == item.Value?.ToString().Trim());
+                <option value="@item.Value" @(isSelected ? "selected" : "")>@item.Text</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Date</label>
+        <input type="date" style="border-color: #86b7fe; text-align: center;" class="form-control" name="Date"
+               value="@(Model?.Date.ToString("yyyy-MM-dd"))" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Value</label>
+        <input type="number" min="1" style="border-color: #86b7fe; text-align:center;" class="form-control" name="Value" value="@(Model?.Value ?? 1)" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.TransactionType</label><br />
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="IsPrize" id="isPrize" value="true"
+                   checked="@((Model?.IsPrize ?? true) == true ? "checked" : null)" />
+            <label class="form-check-label" style="color:black;" for="isPrize">@Messages.Prize</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="IsPrize" id="isPunishment" value="false"
+                   checked="@((Model?.IsPrize ?? true) == false ? "checked" : null)" />
+            <label class="form-check-label" style="color:black;" for="isPunishment">@Messages.Punishment</label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Reason</label>
+        <textarea name="Notes" class="form-control" style="border-color: #86b7fe; background: white; resize: vertical;"
+                  rows="1" placeholder="@Messages.EnterNotes">@(Model?.Reason ?? "")</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Notes</label>
+        <textarea name="Notes" class="form-control" style="border-color: #86b7fe; background: white; resize: vertical;"
+                  rows="1" placeholder="@Messages.EnterNotes">@(Model?.Notes ?? "")</textarea>
+    </div>
+</form>
+
+
+<script>
+    $(document).ready(function () {
+        var $employees = $('#prizesPunishmentForm #employeesDropdown');
+
+        if ($employees.length && !$employees.hasClass('select2-hidden-accessible')) {
+            $employees.select2({
+                placeholder: '@Messages.SelectEmployee',
+                width: '100%',
+                dir: $('html').attr('dir') || 'rtl',
+                dropdownParent: $('#prizesPunishmentModal')
+            });
+        }
+
+        // إذا كنا في حالة تعديل ولدشنا EmployeeId، نضمن تحديث الـ Select2 بقيمته
+        var preSelectedEmployee = '@(Model?.EmployeeId ?? ViewBag.EmployeeId ?? "")';
+        if (preSelectedEmployee) {
+            $employees.val(preSelectedEmployee).trigger('change');
+        }
+    });
+
+    // حدث تغيير الفرع لجلب موظفي الفرع الجديد ديناميكياً
+    $(document).off('change.prizeBranch', '#modalPrizeBranchDropdown').on('change.prizeBranch', '#modalPrizeBranchDropdown', function () {
+        var branchId = $(this).val();
+        var $employees = $('#prizesPunishmentForm #employeesDropdown');
+
+        if (!$employees.length) return;
+
+        $employees.empty();
+        $employees.append(new Option('@Messages.SelectEmployee', '', true, true));
+        $employees.prop('disabled', true).trigger('change');
+
+        if (!branchId) {
+            $employees.prop('disabled', false).trigger('change');
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("GetEmployeesByBranch", "PrizesPunishment")',
+            type: 'GET',
+            data: { branchId: branchId },
+            success: function (data) {
+                if (Array.isArray(data)) {
+                    $.each(data, function (index, emp) {
+                        $employees.append(new Option(emp.Name, emp.Id));
+                    });
+                }
+                $employees.prop('disabled', false).trigger('change');
+            },
+            error: function (xhr, status, error) {
+                console.error('Failed to load employees:', status, error);
+                $employees.prop('disabled', false).trigger('change');
+            }
+        });
+    });
+</script>

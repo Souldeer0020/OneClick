@@ -1,0 +1,233 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model TableVM
+<style>
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+
+<form id="tableForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Number</label>
+        <input type="number" style="border-color: #86b7fe; background-color: #e9ecef !important; " class="form-control text-center" name="No" value="@(Model?.No ?? 0)" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.TableName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Name" value="@(Model?.Name ?? "")" placeholder="@Messages.EnterName" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.NumberOfChairs</label>
+        <input type="text" min="1" style="border-color: #86b7fe;" class="form-control text-center" name="ChairsCount" value="@(Model?.ChairsCount ?? 1)"
+               placeholder="@Messages.EnterNumberOfChairs" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.BranchName</label>
+        <select id="formBranchDropdown" name="BranchId"
+                class="text-center form-control"
+                style="background: white; border-color: #86b7fe;" required>
+            <option value="" disabled hidden selected>@Messages.SelectBranch</option>
+            @foreach (dynamic item in ViewBag.Branches ?? new List<dynamic>())
+            {
+                <option value="@item.Id"
+                        @(item.Id.ToString() == ViewBag.SelectedBranchId?.ToString() ? "selected" : "")>
+                    @item.Name
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Hall</label>
+        <select id="formHallDropdown" name="TableCategoryId"
+                class="text-center form-control"
+                style="background: white; border-color: #86b7fe;" required>
+            <option value="" disabled hidden selected>@Messages.SelectHall</option>
+            @foreach (dynamic item in ViewBag.Halls ?? new List<dynamic>())
+            {
+                <option value="@item.Id"
+                        @(item.Id.ToString() == ViewBag.SelectedHallId?.ToString() ? "selected" : "")>
+                    @item.Name
+                </option>
+            }
+        </select>
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+        // تحديد ما إذا كان هذا تعديلاً أم إضافة جديدة
+        var tableId = $('input[name="Id"]').val();
+        var isEditMode = tableId && tableId !== '' && tableId !== '00000000-0000-0000-0000-000000000000';
+
+        var preSelectedHallId = '@(ViewBag.SelectedHallId?.ToString() ?? "")';
+        var currentNo = @(Model?.No ?? 0);
+
+        // متغير للتحكم في حالة التحديث الأول
+        var isFirstLoad = true;
+        // متغير لتحديد ما إذا كان الفورم تم تحميله حديثاً بعد الحفظ
+        var isAfterSave = false;
+
+        // إذا كان تعديلاً، ضع الرقم الحالي ولا تقم بتحديثه
+        if (isEditMode) {
+            $('input[name="No"]').val(currentNo);
+        }
+
+        function updateTableNo() {
+            console.log("Updating table number...");
+
+            if (isEditMode) {
+                console.log("Edit mode - skipping update");
+                return;
+            }
+
+            var branchId = $('#formBranchDropdown').val();
+            var hallId = $('#formHallDropdown').val();
+
+            console.log("BranchId:", branchId, "HallId:", hallId);
+
+            if (branchId && hallId) {
+                $.ajax({
+                    url: '/Tables/GetNextTableNo',
+                    type: 'GET',
+                    data: { branchId: branchId, hallId: hallId },
+                    success: function (response) {
+                        console.log("Response:", response);
+                        if (response.success) {
+                            var newNo = response.no;
+                            console.log("New table number:", newNo);
+                            $('input[name="No"]').val(newNo);
+
+                            // إذا كان بعد الحفظ، قم بإعادة تعيين العلم
+                            if (isAfterSave) {
+                                isAfterSave = false;
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Error getting next table number:", error);
+                    }
+                });
+            } else {
+                $('input[name="No"]').val('');
+            }
+        }
+
+        $('#formBranchDropdown').change(function () {
+            var branchId = $(this).val();
+            var $hallDropdown = $('#formHallDropdown');
+
+            $hallDropdown.empty();
+            $hallDropdown.append('<option value="" disabled hidden selected>جاري التحميل...</option>');
+
+            if (branchId) {
+                $.ajax({
+                    url: '/Tables/GetHallsByBranch',
+                    type: 'GET',
+                    data: { branchId: branchId },
+                    success: function (response) {
+                        $hallDropdown.empty();
+                        $hallDropdown.append('<option value="" disabled hidden selected>@Messages.SelectHall</option>');
+
+                        if (response.success && response.data) {
+                            $.each(response.data, function (index, item) {
+                                var id = item.Id || item.id;
+                                var name = item.Name || item.name;
+
+                                var isSelected = (id.toString() === preSelectedHallId);
+
+                                var $option = $('<option>', {
+                                    value: id,
+                                    text: name
+                                });
+
+                                if (isSelected) {
+                                    $option.prop('selected', true);
+                                }
+
+                                $hallDropdown.append($option);
+                            });
+
+                            if (!preSelectedHallId && response.data.length > 0) {
+                                $hallDropdown.val((response.data[0].Id || response.data[0].id).toString());
+                            }
+                        }
+
+                        preSelectedHallId = '';
+
+                        // تحديث رقم الطاولة بعد تحميل الصالات
+                        if (!isEditMode) {
+                            console.log("Calling updateTableNo from branch change");
+                            if (isFirstLoad || isAfterSave) {
+                                setTimeout(function() {
+                                    updateTableNo();
+                                    isFirstLoad = false;
+                                    isAfterSave = false;
+                                }, 150);
+                            } else {
+                                updateTableNo();
+                            }
+                        }
+                    },
+                    error: function () {
+                        $hallDropdown.empty();
+                        $hallDropdown.append('<option value="" disabled hidden selected>@Messages.SelectHall</option>');
+                        $('input[name="No"]').val('');
+                        alert("حدث خطأ في تحميل الصالات");
+                    }
+                });
+            } else {
+                $hallDropdown.empty();
+                $hallDropdown.append('<option value="" disabled hidden selected>@Messages.SelectHall</option>');
+                $('input[name="No"]').val('');
+            }
+        });
+
+        $('#formHallDropdown').change(function () {
+            // فقط قم بتحديث الرقم إذا كانت إضافة جديدة
+            if (!isEditMode) {
+                console.log("Calling updateTableNo from hall change");
+                updateTableNo();
+            }
+        });
+
+        // دالة لإعادة تحميل الفورم بعد الحفظ
+        window.reloadTableForm = function(branchId, hallId) {
+            console.log("Reloading form after save with BranchId:", branchId, "HallId:", hallId);
+
+            // تعيين علامة بعد الحفظ
+            isAfterSave = true;
+            isFirstLoad = true;
+
+            // إعادة تحميل الفورم مع الحفاظ على الفرع والصالة
+            $.get('/Tables/TableForm', { BranchId: branchId, HallId: hallId })
+                .done(function(data) {
+                    $('#modalBody').html(data);
+                    attachFormHandler();
+
+                    // بعد تحميل الفورم الجديد، سيتم تشغيل updateTableNo تلقائياً
+                })
+                .fail(function() {
+                    showError(getTableMessage('loadError'));
+                });
+        };
+
+        // فقط قم بتشغيل التحديث التلقائي إذا كانت إضافة جديدة
+        if (!isEditMode && $('#formBranchDropdown').val()) {
+            console.log("Initial load - triggering branch change");
+            $('#formBranchDropdown').trigger('change');
+        } else if (!isEditMode) {
+            // إذا لم يكن هناك فرع محدد، اختر الأول
+            var firstBranch = $('#formBranchDropdown option[value!=""]').first().val();
+            if (firstBranch) {
+                console.log("No branch selected, selecting first branch:", firstBranch);
+                $('#formBranchDropdown').val(firstBranch).trigger('change');
+            }
+        }
+    });
+</script>

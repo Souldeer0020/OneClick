@@ -1,0 +1,757 @@
+﻿@model IEnumerable<OneClickData.Models.AssetCategory>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.fixedAssetsCategory;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = ViewBag.SortColumn as string ?? Request["sortColumn"] ?? Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = ViewBag.SortDir as string ?? Request["sortDir"] ?? Request["sortingDto.Dir"] ?? "true";
+}
+<style>
+    @@media (max-width: 568px) {
+        .container-fluid {
+            padding-left: 4px !important;
+            padding-right: 4px !important;
+        }
+
+        #categoriesTableContainer .h-6 {
+            padding: 8px 4px !important;
+        }
+
+        .head h4 {
+            font-size: 15px !important;
+        }
+
+        .head .no-print .btn-add,
+        .head .no-print .btn-add-new {
+            font-size: 11px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-height: 30px !important;
+            white-space: nowrap !important;
+        }
+
+        .table-responsive {
+            margin-top: 6px !important;
+            border-radius: 4px !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+
+        .table {
+            font-size: 11px !important;
+            white-space: nowrap !important;
+            margin-bottom: 6px !important;
+        }
+
+        .table th,
+        .table td {
+            padding: 5px 4px !important;
+            font-size: 11px !important;
+        }
+
+        .table .btn-sm {
+            padding: 2px 5px !important;
+            font-size: 11px !important;
+        }
+
+        .modal .modal-dialog {
+            margin: 8px auto !important;
+            max-width: calc(100% - 16px) !important;
+            width: calc(100% - 16px) !important;
+        }
+
+        .modal-header {
+            padding: 8px 12px !important;
+        }
+
+        .modal-header .modal-title {
+            font-size: 13.5px !important;
+        }
+
+        .modal-body {
+            padding: 12px 10px !important;
+            max-height: calc(100vh - 120px) !important;
+            overflow-y: auto !important;
+        }
+
+        .modal-footer {
+            padding: 6px 8px !important;
+        }
+
+        .modal-footer .btn {
+            font-size: 11.5px !important;
+            padding: 4px 12px !important;
+        }
+    }
+</style>
+<div class="modal fade Calibiri" id="assetCategoryModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="modalTitle" style="color: #1e293b; font-size: 16px;">
+                    <i class="fa-solid fa-layer-group text-primary me-2"></i>
+                    <span>@Messages.addNewCategory</span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4" id="modalBody">
+            </div>
+            <div class="modal-footer" style="justify-content: center; gap: 10px;">
+                <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="submit" form="assetCategoryForm"
+                        id="btnSaveCategory"
+                        class="btn btn-primary px-4"
+                        style="background-color: #3763b7; border-color: #3763b7; color: white;"
+                        onmouseover="this.style.backgroundColor='#4a7bd9'; this.style.borderColor='#4a7bd9';"
+                        onmouseout="this.style.backgroundColor='#3763b7'; this.style.borderColor='#3763b7';">
+                    <i class="fa-solid fa-save me-1"></i>
+                    @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("AssetCategories", "AssetsManager", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+        <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+        <div class="col-sm-12 col-xl-12 table-customize Calibiri" id="categoriesTableContainer">
+            <div class="h-6 p-3">
+
+                <div class="head d-flex justify-content-between align-items-center">
+                    <h4 class="Calibiri title-print mb-0" style="white-space:nowrap">@Messages.fixedAssetsCategory</h4>
+                    <div class="no-print mb-0 d-flex align-items-center gap-1">
+                        <a href="@Url.Action("Index", "AssetsManager")" class="btn btn-add Calibiri" title="الرجوع لسجل الأصول">
+                            <i class="fa-solid fa-arrow-right me-1"></i>
+                            <span>@Messages.fixedAssetsList</span>
+                        </a>
+                        <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a href="javascript:void(0);" onclick="addNew();" class="btn btn-add-new Calibiri" title="إضافة تصنيف جديد">
+                            <i class="fa fa-plus me-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="table-responsive scrollable-table">
+                    <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="assetCategoriesTable">
+                        <thead>
+                            <tr class="main-row">
+                                <th scope="col" class="sortable-header" data-column="CategoryCode" style="cursor: pointer; user-select: none; width: 110px;">
+                                    @Messages.Code
+                                    @if (string.Equals(currentSortCol, "CategoryCode", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                    }
+                                </th>
+                                <th scope="col" class="sortable-header" data-column="CategoryName" style="cursor: pointer; user-select: none;">
+                                     @Messages.CategoryName
+                                    @if (string.Equals(currentSortCol, "CategoryName", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                    }
+                                </th>
+                                <th scope="col" class="sortable-header" data-column="DefaultDepreciationRate" style="cursor: pointer; user-select: none; width: 140px;">
+                                    @Messages.Depreciatiorate  %
+                                    @if (string.Equals(currentSortCol, "DefaultDepreciationRate", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                    }
+                                </th>
+                                <th scope="col" class="sortable-header" data-column="DefaultLifeMonths" style="cursor: pointer; user-select: none; width: 140px;">
+                                    @Messages.ageMonth
+                                    @if (string.Equals(currentSortCol, "DefaultLifeMonths", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                    }
+                                </th>
+                                <th scope="col" data-column="Notes" style="cursor: pointer; user-select: none;">
+                                    @Messages.Notes
+                                </th>
+                                <th scope="col" class="no-print" style="width: 110px;">@Messages.Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoriesTableBody">
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var item in Model)
+                                {
+                                    <tr class="user-row" id="row-@item.Id">
+                                        <td class="fw-bold">@item.CategoryCode</td>
+                                        <td>@item.CategoryName</td>
+                                        <td>@(item.DefaultDepreciationRate)%</td>
+                                        <td>@item.DefaultLifeMonths</td>
+                                        <td>@item.Notes</td>
+                                        <td class="no-print">
+                                            <a href="javascript:void(0);"
+                                               onclick="editAssetsCategory('@item.Id');"
+                                               class="btn btn-secondary btn-sm me-1"
+                                               title="تعديل">
+                                                <i class="fa fa-edit"></i>
+                                            </a>
+                                            <a href="javascript:void(0);"
+                                               onclick="deleteAssetsCategory('@item.Id');"
+                                               class="btn btn-danger btn-sm"
+                                               title="حذف">
+                                                <i class="fa fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6">@Messages.NoData</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    (function () {
+        var searchVal = '@(Html.Raw(HttpUtility.JavaScriptStringEncode(ViewBag.Search as string ?? "")))';
+        if (!searchVal && window.location.search) {
+            var urlParams = new URLSearchParams(window.location.search);
+            searchVal = urlParams.get('Search') || urlParams.get('search') || '';
+        }
+        if (searchVal) {
+            var el = document.getElementById('txtSearch');
+            if (el) {
+                el.value = searchVal;
+            }
+            window.currentSearch = searchVal;
+        }
+    })();
+</script>
+
+@section Scripts {
+    <script>
+    var searchTimer = null;
+    var currentSearchKeyword = '@(Html.Raw(HttpUtility.JavaScriptStringEncode(ViewBag.Search as string ?? "")))';
+
+    function updateUrlParams(keyword, sortCol, sortDir) {
+        try {
+            var url = new URL(window.location.href);
+            if (keyword && keyword.trim() !== '') {
+                url.searchParams.set('Search', keyword.trim());
+            } else {
+                url.searchParams.delete('Search');
+                url.searchParams.delete('search');
+            }
+
+            if (sortCol && sortCol.trim() !== '') {
+                url.searchParams.set('sortingDto.ColumnName', sortCol.trim());
+                url.searchParams.set('sortingDto.Dir', sortDir === 'false' ? 'false' : 'true');
+            } else {
+                url.searchParams.delete('sortingDto.ColumnName');
+                url.searchParams.delete('sortingDto.Dir');
+                url.searchParams.delete('sortColumn');
+                url.searchParams.delete('sortDir');
+            }
+
+            window.history.replaceState({ search: keyword, sortColumn: sortCol, sortDir: sortDir }, '', url.pathname + url.search);
+        } catch (e) {
+            console.error('فشل تحديث الرابط:', e);
+        }
+    }
+
+    function updateSortIcons(col, dir) {
+        $('.sortable-header .sort-icon')
+            .removeClass('fa-sort-up fa-sort-down')
+            .addClass('fa-sort');
+
+        if (col) {
+            var $th = $('.sortable-header').filter(function () {
+                return ($(this).data('column') || '').toLowerCase() === col.toLowerCase();
+            });
+            if ($th.length) {
+                var $icon = $th.find('.sort-icon');
+                if (dir === 'false') {
+                    $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+                } else {
+                    $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+                }
+            }
+        }
+    }
+
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return '';
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function filterCategories(keyword) {
+        if (keyword === undefined || keyword === null) {
+            keyword = $('#txtSearch').val() || window.currentSearch || '';
+        }
+        currentSearchKeyword = String(keyword).trim();
+        window.currentSearch = currentSearchKeyword;
+
+        var sortCol = $('#sortColumn').val() || '';
+        var sortDir = $('#sortDir').val() || 'true';
+
+        updateUrlParams(currentSearchKeyword, sortCol, sortDir);
+
+        $.ajax({
+            url: '@Url.Action("AssetCategories", "AssetsManager")',
+            type: 'GET',
+            data: {
+                Search: currentSearchKeyword,
+                "sortingDto.ColumnName": sortCol,
+                "sortingDto.Dir": sortDir,
+                isAjax: 'true'
+            },
+            dataType: 'json',
+            cache: false,
+            headers: { "X-Requested-With": "XMLHttpRequest" },
+            success: function (res) {
+                var items = null;
+                if (res && res.success && Array.isArray(res.data)) {
+                    items = res.data;
+                } else if (res && Array.isArray(res.data)) {
+                    items = res.data;
+                } else if (Array.isArray(res)) {
+                    items = res;
+                }
+                if (items !== null) {
+                    renderCategoriesTable(items);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('فشل جلب بيانات التصنيفات:', error, xhr);
+            }
+        });
+    }
+
+    window.searchFilters = function () {
+        var kw = (window.currentSearch !== undefined && window.currentSearch !== null)
+            ? window.currentSearch
+            : ($('#txtSearch').val() || '');
+        filterCategories(kw);
+    };
+
+    window.searchWithKeyword = function (keyword) {
+        window.currentSearch = (keyword || '').trim();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+            filterCategories(window.currentSearch);
+        }, 200);
+    };
+
+    function reloadCategoriesTable() {
+        filterCategories(currentSearchKeyword);
+    }
+
+    function renderCategoriesTable(items) {
+        var $tbody = $('#categoriesTableBody');
+        if (!$tbody.length) {
+            $tbody = $('table[data-table-type="assetCategoriesTable"] tbody');
+        }
+        if (!$tbody.length) {
+            $tbody = $('table.table tbody');
+        }
+
+        var html = '';
+        if (items && items.length > 0) {
+            $.each(items, function (_, item) {
+                var id = item.Id || item.id || '';
+                var code = item.CategoryCode || item.categoryCode || '';
+                var name = item.CategoryName || item.categoryName || '';
+                var depRate = item.DefaultDepreciationRate != null ? item.DefaultDepreciationRate : (item.defaultDepreciationRate != null ? item.defaultDepreciationRate : 0);
+                var lifeMonths = item.DefaultLifeMonths != null ? item.DefaultLifeMonths : (item.defaultLifeMonths != null ? item.defaultLifeMonths : 0);
+                var notes = item.Notes || item.notes || '';
+
+                html += `
+                    <tr class="user-row" id="row-${id}">
+                        <td class="fw-bold">${escapeHtml(code)}</td>
+                        <td>${escapeHtml(name)}</td>
+                        <td>${depRate}%</td>
+                        <td>${lifeMonths}</td>
+                        <td>${escapeHtml(notes)}</td>
+                        <td class="no-print">
+                            <a href="javascript:void(0);"
+                               onclick="editAssetsCategory('${id}');"
+                               class="btn btn-secondary btn-sm me-1"
+                               title="تعديل">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a href="javascript:void(0);"
+                               onclick="deleteAssetsCategory('${id}');"
+                               class="btn btn-danger btn-sm"
+                               title="حذف">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>`;
+            });
+        } else {
+            html = `
+                <tr>
+                    <td colspan="6">@Messages.NoData</td>
+                </tr>`;
+        }
+
+        $tbody.html(html);
+    }
+
+    function fetchNextCategoryCode() {
+        $.get('@Url.Action("GetNextCategoryCode", "AssetsManager")')
+            .done(function (res) {
+                if (res && res.success && res.code) {
+                    $('#categoryCode').val(res.code);
+                    $('input[name="CategoryCode"]').val(res.code);
+                }
+            })
+            .fail(function (err) {
+                console.error('فشل في جلب الكود التالي:', err);
+            });
+    }
+
+    function attachFormHandler() {
+        $('#assetCategoryForm').off('submit').on('submit', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const $form = $(this);
+            const name = $form.find('input[name="CategoryName"]').val().trim();
+            if (!name) {
+                if (typeof showToast === 'function') {
+                    showToast('@Messages.enterClassificationName', 'warning');
+                } else {
+                    Swal.fire({ icon: 'warning', text: '@Messages.enterClassificationName', confirmButtonText: '@Messages.Ok' });
+                }
+                $form.find('input[name="CategoryName"]').focus();
+                return;
+            }
+
+            const formData = {
+                Id: $form.find('input[name="Id"]').val() || '',
+                CategoryCode: $form.find('input[name="CategoryCode"]').val() || $form.find('#categoryCode').val() || '',
+                CategoryName: name,
+                DefaultDepreciationRate: parseFloat($form.find('input[name="DefaultDepreciationRate"]').val()) || 0,
+                DefaultLifeMonths: parseInt($form.find('input[name="DefaultLifeMonths"]').val(), 10) || 0,
+                DepreciationMethod: 1,
+                Notes: $form.find('textarea[name="Notes"]').val() || ''
+            };
+
+            const isEdit = formData.Id && formData.Id !== '' && formData.Id !== '0' && formData.Id !== '00000000-0000-0000-0000-000000000000';
+
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            const $btnSave = $('#btnSaveCategory');
+            $btnSave.prop('disabled', true);
+
+            $.post('@Url.Action("SaveAssetCategory", "AssetsManager")', formData)
+                .done(function (response) {
+                    loadingSwal.close();
+                    $btnSave.prop('disabled', false);
+
+                    if (response.success) {
+                        if (typeof showToast === 'function') {
+                            showToast(response.message || '@Messages.AddedSuccessfully', "success");
+                        }
+
+                        if (isEdit) {
+                            $('#assetCategoryModal').modal('hide');
+                            reloadCategoriesTable();
+                        } else {
+                            $form.find('input[name="Id"]').val('');
+                            $form.find('input[name="CategoryName"]').val('');
+                            $form.find('input[name="DefaultDepreciationRate"]').val('');
+                            $form.find('input[name="DefaultLifeMonths"]').val('');
+                            $form.find('textarea[name="Notes"]').val('');
+
+                            fetchNextCategoryCode();
+                            $form.find('input[name="CategoryName"]').focus();
+                            reloadCategoriesTable();
+                        }
+                    } else {
+                        if (typeof showWarning === 'function') {
+                            showWarning(response.message);
+                        } else {
+                            Swal.fire({ icon: 'warning', title: '@Messages.Warning', text: response.message, confirmButtonText: '@Messages.Ok' });
+                        }
+                    }
+                })
+                .fail(function (xhr) {
+                    loadingSwal.close();
+                    $btnSave.prop('disabled', false);
+                    var errMsg = xhr.responseJSON?.message || 'حدث خطأ أثناء حفظ التصنيف';
+                    if (typeof showError === 'function') {
+                        showError(errMsg);
+                    } else {
+                        Swal.fire({ icon: 'error', title: '@Messages.Error', text: errMsg, confirmButtonText: '@Messages.Ok' });
+                    }
+                });
+        });
+    }
+
+    function addNew() {
+        $('#modalTitle').html('<i class="fa-solid fa-layer-group text-primary me-2"></i> @Messages.addNewCategory');
+
+        const loadingSwal = Swal.fire({
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: function () {
+                Swal.showLoading();
+            }
+        });
+
+        $.get('@Url.Action("AssetCategoriesForm", "AssetsManager")')
+            .done(function (data) {
+                loadingSwal.close();
+                $('#modalBody').html(data);
+                $('#assetCategoryModal').modal('show');
+                attachFormHandler();
+                fetchNextCategoryCode();
+                setTimeout(function () { $('#categoryName').focus(); }, 300);
+            })
+            .fail(function () {
+                loadingSwal.close();
+                if (typeof showError === 'function') {
+                    showError('@Messages.errorLoadingModel');
+                } else {
+                    Swal.fire({ icon: 'error', text: '@Messages.errorLoadingModel', confirmButtonText: '@Messages.Ok' });
+                }
+            });
+    }
+
+    function addNewCategory() {
+        addNew();
+    }
+
+    function editAssetsCategory(id) {
+        if (!id) return;
+        $('#modalTitle').html('<i class="fa-solid fa-pen-to-square text-primary me-2"></i> @Messages.editAssetClassification');
+
+        const loadingSwal = Swal.fire({
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: function () {
+                Swal.showLoading();
+            }
+        });
+
+        $.get('@Url.Action("AssetCategoriesForm", "AssetsManager")?Id=' + encodeURIComponent(id))
+            .done(function (data) {
+                loadingSwal.close();
+                $('#modalBody').html(data);
+                $('#assetCategoryModal').modal('show');
+                attachFormHandler();
+                setTimeout(function () { $('#categoryName').focus(); }, 300);
+            })
+            .fail(function () {
+                loadingSwal.close();
+                if (typeof showError === 'function') {
+                    showError('حدث خطأ أثناء تحميل النموذج');
+                } else {
+                    Swal.fire({ icon: 'error', text: 'حدث خطأ أثناء تحميل النموذج', confirmButtonText: 'حسناً' });
+                }
+            });
+    }
+
+    function deleteAssetsCategory(id) {
+        if (!id) return;
+
+        Swal.fire({
+            title: '@Messages.ConfirmDelete',
+            text: '@Messages.ConfirmDeleteCategory',
+            icon: 'warning',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: '@Messages.YesDelete',
+            cancelButtonText: '@Messages.Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                const loadingSwal = Swal.fire({
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    showConfirmButton: false,
+                    didOpen: function () {
+                        Swal.showLoading();
+                    }
+                });
+
+                $.ajax({
+                    url: '@Url.Action("DeleteCategory", "AssetsManager")',
+                    type: 'POST',
+                    data: { id: id },
+                    dataType: 'json'
+                })
+                .done(function (response) {
+                    loadingSwal.close();
+                    if (response.success) {
+                        if (typeof showToast === 'function') {
+                            showToast(response.message || '@Messages.DeletedSuccessfully', 'success');
+                        }
+                        $('#row-' + id).fadeOut(300, function () {
+                            $(this).remove();
+                            if ($('#categoriesTableBody tr').length === 0) {
+                                renderCategoriesTable([]);
+                            }
+                        });
+                    } else {
+                        Swal.fire({ icon: 'warning', title: 'تنبيه', text: response.message, confirmButtonText: 'حسناً' });
+                    }
+                })
+                .fail(function (xhr) {
+                    loadingSwal.close();
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: xhr.responseJSON?.message || 'حدث خطأ أثناء الحذف', confirmButtonText: 'حسناً' });
+                });
+            }
+        });
+    }
+
+    window.addNew = addNew;
+    window.addNewCategory = addNewCategory;
+    window.editAssetsCategory = editAssetsCategory;
+    window.deleteAssetsCategory = deleteAssetsCategory;
+    window.fetchNextCategoryCode = fetchNextCategoryCode;
+    window.filterCategories = filterCategories;
+    window.reloadCategoriesTable = reloadCategoriesTable;
+    window.renderCategoriesTable = renderCategoriesTable;
+    window.updateUrlParams = updateUrlParams;
+    window.updateSortIcons = updateSortIcons;
+
+    $(document).ready(function () {
+        var $txtSearch = $('#txtSearch');
+        var urlParams = new URLSearchParams(window.location.search);
+
+        var initialSearch = '@(Html.Raw(HttpUtility.JavaScriptStringEncode(ViewBag.Search as string ?? "")))';
+        if (!initialSearch && window.location.search) {
+            initialSearch = urlParams.get('Search') || urlParams.get('search') || '';
+        }
+        if (initialSearch) {
+            if ($txtSearch.length) {
+                $txtSearch.val(initialSearch);
+            }
+            window.currentSearch = initialSearch;
+            currentSearchKeyword = initialSearch;
+        }
+
+        var initialSortCol = urlParams.get('sortColumn') || urlParams.get('sortingDto.ColumnName') || $('#sortColumn').val() || '';
+        var initialSortDir = urlParams.get('sortDir') || urlParams.get('sortingDto.Dir') || $('#sortDir').val() || 'true';
+        if (initialSortCol) {
+            $('#sortColumn').val(initialSortCol);
+            $('#sortDir').val(initialSortDir);
+            updateSortIcons(initialSortCol, initialSortDir);
+        }
+
+        $(document).off('click.sortableHeader', '.sortable-header')
+            .on('click.sortableHeader', '.sortable-header', function () {
+                const $th = $(this);
+                const columnName = $th.data('column');
+                if (!columnName) return;
+
+                const $sortColumnInput = $('#sortColumn');
+                const $sortDirInput = $('#sortDir');
+
+                let isAsc = true;
+                if ($sortColumnInput.val() === columnName) {
+                    isAsc = $sortDirInput.val() !== 'true';
+                }
+
+                $sortColumnInput.val(columnName);
+                $sortDirInput.val(isAsc.toString());
+
+                updateSortIcons(columnName, isAsc.toString());
+
+                filterCategories();
+            });
+
+        $(window).off('popstate.assetCategories')
+            .on('popstate.assetCategories', function () {
+                var urlParams = new URLSearchParams(window.location.search);
+                var searchVal = urlParams.get('Search') || urlParams.get('search') || '';
+                var sortCol = urlParams.get('sortColumn') || urlParams.get('sortingDto.ColumnName') || '';
+                var sortDir = urlParams.get('sortDir') || urlParams.get('sortingDto.Dir') || 'true';
+
+                $('#txtSearch').val(searchVal);
+                window.currentSearch = searchVal;
+                currentSearchKeyword = searchVal;
+
+                $('#sortColumn').val(sortCol);
+                $('#sortDir').val(sortDir);
+                updateSortIcons(sortCol, sortDir);
+
+                filterCategories(searchVal);
+            });
+    });
+        function resetFiltersAndReload() {
+            // 1. تصفير حقول الترتيب المخفية
+            $('#sortColumn').val('');
+            $('#sortDir').val('true');
+
+            // 2. تفريغ وتصفير حقول البحث والفلترة الظاهرة في لوحة البحث (#pnlSearch) أو النافبار
+            $('#searchInput, #txtSearch').val('');
+            window.currentSearch = '';
+
+            // تفريغ الفلاتر النصية وتواريخ البداية والنية
+            $('#FromPurchaseDate, #ToPurchaseDate, #DateFromInput, #DateToInput').val('');
+
+            // تفريغ أرقام البداية والنهاية (مثل رقم الحركة أو المستند)
+            $('#noFromInput, #noToInput').val('');
+
+            // إعادة ضبط جميع القوائم المنسدلة (Dropdowns) إلى قيمتها الفارغة الافتراضية
+            $('#CategoryId, #BranchId, #storesDropdown, #expensesSideDropdown, #userDropdown, #branchDropdown, #categoriesDropdown, #menusDropdown, #sessionsDropdown').val('').trigger('change');
+
+            // 3. ضبط رقم الصفحة على الصفحة الأولى
+            $('#pageIndex').val('1');
+
+            // 4. إرسال طلب تحديث الجدول نظيفاً بدون فلاتر وتحديث الرابط (URL) لتنظيفه تماماً
+            if (typeof window.paginationSearch === 'function') {
+                window.paginationSearch(1);
+            } else {
+                // كاحتياطي لو لم تكن دالة الـ AJAX موجودة، قم بإعادة توجيه نظيفة للرابط الأساسي بدون بارامترات
+                window.location.href = window.location.pathname;
+            }
+        }
+    </script>
+}

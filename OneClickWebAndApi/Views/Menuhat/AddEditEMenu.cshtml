@@ -1,0 +1,1258 @@
+@model OneClickBusiness.MenuhatBusiness.Menuhat.EMenu
+@using OneClickBusiness.Resources;
+@{ ViewBag.Title = Messages.UpdateEMenu;
+                Layout = "~/Views/Shared/_Layout.cshtml";
+                var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+                var isArabic = string.IsNullOrEmpty(currentLang) || currentLang.StartsWith("ar", StringComparison.OrdinalIgnoreCase); }
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<style>
+    .emenu-page-wrapper {
+        padding: 16px 20px 30px 20px;
+        background-color: #f8fafc;
+        min-height: calc(100vh - 70px);
+    }
+
+    .emenu-header-card {
+        background: #ffffff;
+        border-radius: 5px;
+        padding: 9px 20px;
+        margin-bottom: 7px;
+        border: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .emenu-header-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+        .emenu-header-title i {
+            color: #E86320;
+            font-size: 1.4rem;
+        }
+
+    .emenu-split-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        align-items: stretch;
+    }
+
+    .emenu-card {
+        background: #ffffff;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .emenu-card-header {
+        background: #f8fafc;
+        padding: 12px 18px;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .emenu-card-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #334155;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .emenu-card-body {
+        padding: 9px;
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .emenu-form-group {
+        margin-bottom: 16px;
+    }
+
+    .emenu-form-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .emenu-form-label .req {
+            color: #E86320;
+        }
+    .emenu-form-control,
+    .emenu-form-select {
+        border-radius: 5px;
+        border: 1px solid #cbd5e1;
+        padding: 8px 12px;
+        font-size: 0.95rem;
+        color: #1e293b;
+        transition: all 0.2s ease;
+        background-color: #ffffff;
+        width: 100%;
+        text-align: center;
+    }
+
+        .emenu-form-control:focus,
+        .emenu-form-select:focus {
+            border-color: #E86320;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(232, 99, 32, 0.2);
+        }
+
+    .readonly-coord {
+        background-color: #f1f5f9 !important;
+        border-color: #cbd5e1 !important;
+        cursor: not-allowed !important;
+        color: #0f172a !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.5px;
+    }
+
+    .emenu-coord-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .coord-alert {
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        transition: all 0.3s ease;
+    }
+
+        .coord-alert.alert-warning {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .coord-alert.alert-success {
+            background-color: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+    /* Map styling */
+        #emenuMap {
+        width: 100%;
+        height: 480px;
+        min-height: 420px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        z-index: 1;
+    }
+
+    .map-search-bar {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 5px;
+    }
+
+    .map-btn-gps {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #334155;
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s ease;
+    }
+
+        .map-btn-gps:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+            border-color: #94a3b8;
+        }
+
+    .emenu-actions {
+        display: flex;
+        gap: 10px;
+        padding-top: 5px;
+        border-top: 1px solid #e2e8f0;
+        justify-content: center;
+    }
+
+    .btn-save-menu {
+        background: linear-gradient(135deg, #E86320 0%, #d25415 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 24px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 2px 6px rgba(232, 99, 32, 0.3);
+        transition: all 0.2s ease;
+    }
+
+    .btn-cancel-menu {
+        background: #f1f5f9;
+        color: #475569;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        padding: 5px 20px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;;
+    }
+
+    .btn-sync-menu {
+        background: #E86320 !important;
+        color: #ffffff;
+        border: none;
+        border-radius: 5px;
+        padding: 5px 20px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-sync-menu:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+    /* Primary & Brand Color Overrides (#E86320) */
+        .text-primary, .emenu-card-header .text-primary, .emenu-card-body .text-primary {
+        color: #E86320 !important;
+    }
+
+    .btn-primary,
+    #btnSearchLocation {
+        background-color: #E86320 !important;
+        border-color: #E86320 !important;
+        color: #ffffff !important;
+        border-radius: 10px;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus,
+    .btn-primary:active,
+    #btnSearchLocation:hover,
+    #btnSearchLocation:focus {
+        background-color: #d25415 !important;
+        border-color: #d25415 !important;
+        color: #ffffff !important;
+    }
+
+    .bg-primary-subtle {
+        background-color: #fff7ed !important;
+        color: #E86320 !important;
+    }
+
+    .border-primary-subtle {
+        border-color: #fed7aa !important;
+    }
+
+    .badge.bg-primary-subtle {
+        background-color: #fff7ed !important;
+        color: #E86320 !important;
+        border-color: #fed7aa !important;
+    }
+
+    .swal2-styled.swal2-confirm {
+        background-color: #E86320 !important;
+    }
+
+    /* ================================================================
+       Responsive Adjustments: Tablets & 1024px
+       ================================================================ */
+    @@media (max-width: 991px) {
+        .emenu-page-wrapper {
+            padding: 12px 14px 28px 14px;
+        }
+
+        .emenu-split-container {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        #emenuMap {
+            height: 380px;
+            min-height: 300px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .emenu-page-wrapper {
+            padding: 10px 8px 24px 8px;
+        }
+
+        .emenu-header-card {
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+        }
+
+        .emenu-header-title {
+            font-size: 1.1rem;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .emenu-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .emenu-header-actions .btn-sync-menu,
+        .emenu-header-actions .btn-cancel-menu {
+            flex: 1;
+            padding: 9px 8px;
+            font-size: 0.85rem;
+            justify-content: center;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .emenu-card-header {
+            padding: 10px 14px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .emenu-card-title {
+            font-size: 0.95rem;
+        }
+
+        .emenu-card-body {
+            padding: 14px 12px;
+        }
+
+        .emenu-form-group {
+            margin-bottom: 12px;
+        }
+
+        .emenu-form-label {
+            font-size: 0.86rem;
+            margin-bottom: 4px;
+        }
+
+        .emenu-form-control,
+        .emenu-form-select {
+            font-size: 16px !important;
+            padding: 9px 12px;
+            border-radius: 8px;
+        }
+
+        /* 3. Map */
+        #emenuMap {
+            height: 320px;
+            min-height: 260px;
+            border-radius: 5px;
+        }
+
+        .map-search-bar {
+            gap: 6px;
+        }
+
+        .map-search-bar .emenu-form-control {
+            font-size: 14px !important;
+            padding: 8px 10px;
+        }
+
+        #btnSearchLocation {
+            padding: 8px 14px;
+            font-size: 0.88rem;
+        }
+
+        .map-btn-gps {
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            border-radius: 6px;
+        }
+
+        .coord-alert {
+            padding: 8px 12px;
+            font-size: 0.82rem;
+            margin-bottom: 12px;
+            word-break: break-all;
+        }
+
+        .emenu-actions {
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 12px;
+            margin-top: 8px;
+        }
+
+        .emenu-actions .btn-save-menu,
+        .emenu-actions .btn-sync-menu,
+        .emenu-actions .btn-cancel-menu {
+            width: 100%;
+            justify-content: center;
+            padding: 11px 16px;
+            font-size: 0.92rem;
+            border-radius: 8px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .emenu-page-wrapper {
+            padding: 8px 6px 20px 6px;
+        }
+
+        .emenu-header-title {
+            font-size: 1.02rem;
+        }
+
+        .emenu-header-title i {
+            font-size: 1.2rem;
+        }
+
+        .emenu-header-actions .btn-sync-menu,
+        .emenu-header-actions .btn-cancel-menu {
+            font-size: 0.8rem;
+            padding: 8px 6px;
+            gap: 4px;
+        }
+
+        .emenu-card-body {
+            padding: 12px 10px;
+        }
+
+        #emenuMap {
+            height: 270px;
+        }
+    }
+</style>
+
+<div class="emenu-page-wrapper">
+    <div class="emenu-header-card">
+        <h1 class="emenu-header-title">
+            <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+            @Messages.EditEMenuData
+        </h1>
+        <div class="d-flex align-items-center gap-2 flex-wrap emenu-header-actions">
+            <button type="button" class="btn-sync-menu" onclick="syncMenuProducts();" title="@Messages.SyncMenuProductsTooltip">
+                <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                @Messages.UpdateMenuProducts
+            </button>
+        </div>
+    </div>
+
+    <div class="emenu-split-container">
+        <div class="emenu-card">
+            <div class="emenu-card-header">
+                <h2 class="emenu-card-title">
+                    <i class="fa-solid fa-file-signature text-primary" aria-hidden="true"></i>
+                    @Messages.ActivityAndLocationData
+                </h2>
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle">@Messages.EditData</span>
+            </div>
+
+            <div class="emenu-card-body">
+                <form id="emenuForm" onsubmit="return false;">
+
+                    <div class="emenu-form-group">
+                        <label class="emenu-form-label" for="txtActivityName">
+                            <i class="fa-solid fa-store text-primary" aria-hidden="true"></i>
+                            @Messages.ActivityName <span class="req">*</span>
+                        </label>
+                        <input type="text"
+                               id="txtActivityName"
+                               name="ActivityName"
+                               class="emenu-form-control"
+                               value="@(Model?.clientName ?? ViewBag.ActivityName)"
+                               required />
+                    </div>
+
+                    <div class="row g-3 emenu-form-group">
+                        <div class="col-md-6 col-12">
+                            <label class="emenu-form-label" for="cmbGovernments">
+                                <i class="fa-solid fa-landmark text-primary" aria-hidden="true"></i>
+                                @Messages.Governorate <span class="req">*</span>
+                            </label>
+                            <select id="cmbGovernments" name="GovernorateId" class="emenu-form-select" required>
+                                <option value="" selected>@Messages.SelectGovernorate</option>
+                                @if (ViewBag.AllGovernments != null)
+                                {
+                                    foreach (var gov in ViewBag.AllGovernments)
+                                    {
+                                        var isSelected = Model != null && Model.governmentId == gov.id;
+                                        <option value="@gov.id" @(isSelected ? "selected" : "")>@gov.name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 col-12">
+                            <label class="emenu-form-label" for="cmbCities">
+                                <i class="fa-solid fa-city text-primary" aria-hidden="true"></i>
+                                @Messages.CityOrCenter <span class="req">*</span>
+                            </label>
+                            <select id="cmbCities" name="CityId" class="emenu-form-select" disabled required>
+                                <option value="" selected>@Messages.SelectCity</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="emenu-form-group">
+                        <label class="emenu-form-label" for="txtAddress">
+                            <i class="fa-solid fa-location-dot text-primary" aria-hidden="true"></i>
+                            @Messages.FullAddress
+                        </label>
+                        <textarea id="txtAddress"
+                                  name="Address"
+                                  class="emenu-form-control"
+                                  rows="1">@(Model?.address ?? ViewBag.Address)</textarea>
+                    </div>
+
+                    @{
+                        string formattedFrom = "09:00";
+                        if (!string.IsNullOrEmpty(Model?.fromTime))
+                        {
+                            TimeSpan tsF;
+                            if (TimeSpan.TryParse(Model.fromTime, out tsF))
+                            {
+                                formattedFrom = tsF.ToString(@"hh\:mm");
+                            }
+                            else if (Model.fromTime.Length >= 5)
+                            {
+                                formattedFrom = Model.fromTime.Substring(0, 5);
+                            }
+                        }
+                        else if (ViewBag.FromTime != null)
+                        {
+                            formattedFrom = ViewBag.FromTime.ToString();
+                        }
+
+                        string formattedTo = "23:00";
+                        if (!string.IsNullOrEmpty(Model?.toTime))
+                        {
+                            TimeSpan tsT;
+                            if (TimeSpan.TryParse(Model.toTime, out tsT))
+                            {
+                                formattedTo = tsT.ToString(@"hh\:mm");
+                            }
+                            else if (Model.toTime.Length >= 5)
+                            {
+                                formattedTo = Model.toTime.Substring(0, 5);
+                            }
+                        }
+                        else if (ViewBag.ToTime != null)
+                        {
+                            formattedTo = ViewBag.ToTime.ToString();
+                        }
+                    }
+
+                    <div class="row g-3 emenu-form-group">
+                        <div class="col-md-6 col-12">
+                            <label class="emenu-form-label" for="txtFromTime">
+                                <i class="fa-solid fa-clock text-primary" aria-hidden="true"></i>
+                                @Messages.FromTimeStartHour
+                            </label>
+                            <input type="time"
+                                   id="txtFromTime"
+                                   name="FromTime"
+                                   class="emenu-form-control"
+                                   value="@formattedFrom" />
+                        </div>
+
+                        <div class="col-md-6 col-12">
+                            <label class="emenu-form-label" for="txtToTime">
+                                <i class="fa-solid fa-clock-rotate-left text-primary" aria-hidden="true"></i>
+                                @Messages.ToTimeCloseHour
+                            </label>
+                            <input type="time"
+                                   id="txtToTime"
+                                   name="ToTime"
+                                   class="emenu-form-control"
+                                   value="@formattedTo" />
+                        </div>
+                    </div>
+
+                    <div class="row g-3 emenu-form-group">
+                        <div class="col-md-6 col-12">
+                            <label class="emenu-form-label" for="txtLatitude">
+                                <i class="fa-solid fa-arrows-up-down text-secondary" aria-hidden="true"></i>
+                                @Messages.LatitudeLabel
+                            </label>
+                            <input type="text"
+                                   id="txtLatitude" name="Latitude" class="emenu-form-control readonly-coord" placeholder="@Messages.DeterminedFromMap" value="@(Model?.latitude ?? "")" readonly disabled />
+                        </div>
+
+                        <div class="col-md-6 col-12">
+                            <label class="emenu-form-label" for="txtLongitude">
+                                <i class="fa-solid fa-arrows-left-right text-secondary" aria-hidden="true"></i>
+                                @Messages.LongitudeLabel
+                            </label>
+                            <input type="text"
+                                   id="txtLongitude" name="Longitude" class="emenu-form-control readonly-coord" placeholder="@Messages.DeterminedFromMap" value="@(Model?.longitude ?? "")" readonly disabled />
+                        </div>
+                    </div>
+
+                    @{
+                        bool hasCoords = Model != null && !string.IsNullOrEmpty(Model.latitude) && !string.IsNullOrEmpty(Model.longitude);
+                    }
+                    <div id="coordStatusBox" class="coord-alert @(hasCoords ? "alert-success" : "alert-warning")">
+                        @if (hasCoords)
+                        {
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>@Messages.LocationDeterminedSuccess @Model.latitude , @Model.longitude</span>
+                        }
+                        else
+                        {
+                            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                            <span>@Messages.LocationNotDeterminedYet</span>
+                        }
+                    </div>
+
+                    <div class="emenu-actions">
+                        <button type="button" id="btnSaveEMenu" class="btn-save-menu"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> @Messages.SaveMenuChanges</button>
+                        <a href="@Url.Action("Index", "Home")" class="btn-cancel-menu">
+                            @Messages.Cancel
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="emenu-card">
+            <div class="emenu-card-header">
+                <h2 class="emenu-card-title">
+                    <i class="fa-solid fa-map-location-dot text-primary" aria-hidden="true"></i>
+                    @Messages.SelectLocationOnMap
+                </h2>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" id="btnCurrentLocation" class="map-btn-gps" title="@Messages.DetectMyLocationGps">
+                        <i class="fa-solid fa-crosshairs text-primary" aria-hidden="true"></i>
+                        @Messages.MyCurrentLocation
+                    </button>
+                    <button type="button" id="btnResetMap" class="map-btn-gps" title="@Messages.ResetMap">
+                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="emenu-card-body">
+                <!-- شريط البحث في الخريطة -->
+                <div class="map-search-bar">
+                    <input type="text"
+                           id="txtMapSearch"
+                           class="emenu-form-control"
+                           placeholder="@Messages.SearchMapPlaceholder" style="border-radius: 20px"/>
+                    <button type="button" id="btnSearchLocation" class="btn btn-primary" style="white-space: nowrap;">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        @Messages.Search
+                    </button>
+                </div>
+
+                <!-- حاوية الخريطة التفاعلية -->
+                <div id="emenuMap"></div>
+
+                <div class="mt-2 text-muted" style="font-size: 0.8rem; display: flex; align-items: center; gap: 5px;">
+                    <i class="fa-solid fa-hand-pointer text-primary" aria-hidden="true"></i>
+                    <span>@Messages.MapClickHint</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        var currentLang = '@(isArabic ? "ar" : "en")';
+
+        var eMenuMessages = {
+            ar: {
+                selectGovernorate: '-- اختر المحافظة --',
+                selectCity: '-- اختر المدينة --',
+                loadingCities: 'جاري تحميل المدن...',
+                noCitiesAvailable: '-- لا توجد مدن متاحة --',
+                citiesLoadFailed: '-- تعذر تحميل المدن --',
+                detectingLocation: 'جاري التحديد...',
+                alertTitle: 'تنبيه',
+                geoFailed: 'تعذر تحديد الموقع الجغرافي تلقائياً. يمكنك الضغط مباشرة على الخريطة لتحديد الموقع.',
+                geoUnsupported: 'المتصفح لا يدعم ميزة تحديد الموقع الجغرافي. يرجى التحديد على الخريطة مباشرة.',
+                ok: 'حسناً',
+                selectedLocation: 'الموقع المختار',
+                activityLocation: 'موقع النشاط',
+                latitude: 'خط العرض',
+                longitude: 'خط الطول',
+                locationDeterminedSuccess: 'تم تحديد الموقع بنجاح:',
+                mapSearchTitle: 'بحث الخريطة',
+                mapSearchNotFound: 'لم يتم العثور على مكان مطابق بدقة. يمكنك الضغط مباشرة على المكان المطلوب بالخريطة.',
+                requiredDataTitle: 'بيانات مطلوبة',
+                enterActivityName: 'يرجى إدخال اسم النشاط',
+                selectGovRequired: 'يرجى اختيار المحافظة',
+                selectCityRequired: 'يرجى اختيار المدينة / المركز',
+                locationRequiredTitle: 'الموقع الجغرافي مطلوب',
+                selectLocationOnMapRequired: 'يرجى تحديد موقع النشاط على الخريطة أولاً بالنقر على الموقع المناسب.',
+                savingMenuSpinner: 'جاري حفظ تعديل المنيو',
+                savingTitle: 'جاري حفظ التعديل...',
+                pleaseWaitSeconds: 'يرجى الانتظار ثوانٍ معدودة',
+                successTitle: 'تم بنجاح',
+                saveSuccess: 'تم حفظ تعديل المنيو بنجاح',
+                errorTitle: 'خطأ',
+                saveError: 'حدث خطأ أثناء حفظ التعديل',
+                connectionErrorTitle: 'خطأ في الاتصال',
+                saveConnectionError: 'تعذر الاتصال بالخادم لحفظ التعديل.',
+                syncTitle: 'تحديث أصناف المنيو',
+                syncConfirmText: 'هل أنت متأكد من رغبتك في مزامنة وتحديث كافة أقسام وأصناف المنيو على السيرفر الآن؟',
+                confirmUpdate: 'نعم، ابدأ التحديث',
+                cancel: 'إلغاء',
+                updatingMenuSpinner: 'جاري تحديث أصناف المنيو...',
+                updatingBtnText: 'جاري التحديث...',
+                updateMenuProductsBtn: 'تحديث أصناف المنيو',
+                updateSuccessTitle: 'تم التحديث بنجاح',
+                updateSuccessText: 'تم تحديث أصناف المنيو بنجاح',
+                updateFailedTitle: 'فشل التحديث',
+                updateErrorText: 'حدث خطأ أثناء تحديث أصناف المنيو',
+                serverConnectionError: 'تعذر الاتصال بالسيرفر، يرجى التأكد من تشغيل السيرفر والمحاولة مرة أخرى.'
+            },
+            en: {
+                selectGovernorate: '-- Select Governorate --',
+                selectCity: '-- Select City --',
+                loadingCities: 'Loading cities...',
+                noCitiesAvailable: '-- No cities available --',
+                citiesLoadFailed: '-- Failed to load cities --',
+                detectingLocation: 'Detecting...',
+                alertTitle: 'Notice',
+                geoFailed: 'Unable to detect your geographic location automatically. You can click directly on the map to set the location.',
+                geoUnsupported: 'Your browser does not support geolocation. Please select directly on the map.',
+                ok: 'OK',
+                selectedLocation: 'Selected Location',
+                activityLocation: 'Activity Location',
+                latitude: 'Latitude',
+                longitude: 'Longitude',
+                locationDeterminedSuccess: 'Location set successfully:',
+                mapSearchTitle: 'Map Search',
+                mapSearchNotFound: 'No exact matching place was found. You can click directly on the desired location on the map.',
+                requiredDataTitle: 'Required Data',
+                enterActivityName: 'Please enter the activity name',
+                selectGovRequired: 'Please select a governorate',
+                selectCityRequired: 'Please select a city / center',
+                locationRequiredTitle: 'Geographic Location Required',
+                selectLocationOnMapRequired: 'Please select the activity location on the map first by clicking the appropriate spot.',
+                savingMenuSpinner: 'Saving menu changes',
+                savingTitle: 'Saving changes...',
+                pleaseWaitSeconds: 'Please wait a few seconds',
+                successTitle: 'Success',
+                saveSuccess: 'Menu changes saved successfully',
+                errorTitle: 'Error',
+                saveError: 'An error occurred while saving changes',
+                connectionErrorTitle: 'Connection Error',
+                saveConnectionError: 'Unable to connect to the server to save changes.',
+                syncTitle: 'Update Menu Products',
+                syncConfirmText: 'Are you sure you want to sync and update all menu categories and products on the server now?',
+                confirmUpdate: 'Yes, start update',
+                cancel: 'Cancel',
+                updatingMenuSpinner: 'Updating menu products...',
+                updatingBtnText: 'Updating...',
+                updateMenuProductsBtn: 'Update Menu Products',
+                updateSuccessTitle: 'Updated Successfully',
+                updateSuccessText: 'Menu products updated successfully',
+                updateFailedTitle: 'Update Failed',
+                updateErrorText: 'An error occurred while updating menu products',
+                serverConnectionError: 'Unable to connect to the server. Please make sure the server is running and try again.'
+            }
+        };
+
+        function getEMenuMessage(key) {
+            return eMenuMessages[currentLang][key] || eMenuMessages['ar'][key];
+        }
+
+        var map, marker;
+        var initialLat = @(Model != null && !string.IsNullOrEmpty(Model.latitude) ? Model.latitude : "null");
+        var initialLng = @(Model != null && !string.IsNullOrEmpty(Model.longitude) ? Model.longitude : "null");
+        var defaultLat = initialLat || 30.0444;
+        var defaultLng = initialLng || 31.2357;
+        var defaultZoom = (initialLat && initialLng) ? 15 : 11;
+        var initialCityId = '@(Model != null ? Model.cityId : 0)';
+
+        // دالة جلب وتحميل المدن للمحافظة المحددة
+        function loadCities(govId, selectedCityId) {
+            var $citySelect = $('#cmbCities');
+            if (!govId) {
+                $citySelect.empty().append($('<option>', { value: '', text: getEMenuMessage('selectCity') })).prop('disabled', true);
+                return;
+            }
+
+            $citySelect.prop('disabled', true);
+            $citySelect.empty().append($('<option>', { value: '', text: getEMenuMessage('loadingCities') }));
+
+            $.ajax({
+                url: '@Url.Action("LoadCities", "Menuhat")',
+                type: 'GET',
+                data: { id: govId },
+                dataType: 'json',
+                success: function (res) {
+                    $citySelect.empty().append($('<option>', { value: '', text: getEMenuMessage('selectCity') }));
+
+                    if (res && res.success && res.data && res.data.length > 0) {
+                        res.data.forEach(function (city) {
+                            $citySelect.append($('<option>', {
+                                value: city.id,
+                                text: city.name
+                            }));
+                        });
+                        if (selectedCityId && selectedCityId != '0') {
+                            $citySelect.val(selectedCityId);
+                        }
+                        $citySelect.prop('disabled', false);
+                    } else {
+                        $citySelect.empty().append($('<option>', { value: '', text: getEMenuMessage('noCitiesAvailable') }));
+                        $citySelect.prop('disabled', true);
+                    }
+                },
+                error: function () {
+                    $citySelect.empty().append($('<option>', { value: '', text: getEMenuMessage('citiesLoadFailed') }));
+                    $citySelect.prop('disabled', true);
+                }
+            });
+        }
+
+        // تهيئة الخريطة وتعبئة القوائم المنسدلة
+        $(document).ready(function () {
+
+            // 1. تحميل المدن للمحافظة المحددة مسبقاً في وضع التعديل
+            var initialGovId = $('#cmbGovernments').val();
+            if (initialGovId) {
+                loadCities(initialGovId, initialCityId);
+            }
+
+            // معالجة تغيير المحافظة عبر Ajax
+            $('#cmbGovernments').on('change', function () {
+                var selectedGovId = $(this).val();
+                var govName = $('#cmbGovernments option:selected').text().trim();
+                loadCities(selectedGovId, null);
+
+                // تحريك الخريطة تلقائياً إلى المحافظة المختارة بالاسم
+                if (govName && govName !== getEMenuMessage('selectGovernorate')) {
+                    geocodeQuery(govName + ', Egypt', 11);
+                }
+            });
+
+            // 2. معالجة تغيير المدينة من الدروب داون وتحريك الخريطة
+            $('#cmbCities').on('change', function () {
+                var cityName = $('#cmbCities option:selected').text().trim();
+                var govName = $('#cmbGovernments option:selected').text().trim();
+
+                if (cityName && cityName !== getEMenuMessage('selectCity') && !cityName.startsWith('--')) {
+                    var query = cityName + (govName && govName !== getEMenuMessage('selectGovernorate') ? ', ' + govName : '') + ', Egypt';
+                    geocodeQuery(query, 14);
+                }
+            });
+
+            // 3. تهيئة خريطة Leaflet
+            initMap();
+
+            // 4. زر البحث في الخريطة
+            $('#btnSearchLocation').on('click', function () {
+                var query = $('#txtMapSearch').val().trim();
+                if (query) {
+                    geocodeQuery(query, 14);
+                }
+            });
+
+            $('#txtMapSearch').on('keypress', function (e) {
+                if (e.which === 13) {
+                    e.preventDefault();
+                    $('#btnSearchLocation').click();
+                }
+            });
+
+            // 5. زر موقعي الحالي
+            $('#btnCurrentLocation').on('click', function () {
+                if ("geolocation" in navigator) {
+                    var $btn = $(this);
+                    var originalHtml = $btn.html();
+                    $btn.prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin"></i> ' + getEMenuMessage('detectingLocation'));
+
+                    navigator.geolocation.getCurrentPosition(function (position) {
+                        var lat = position.coords.latitude;
+                        var lng = position.coords.longitude;
+                        setMarkerLocation(lat, lng, 16);
+                        $btn.prop('disabled', false).html(originalHtml);
+                    }, function (err) {
+                        $btn.prop('disabled', false).html(originalHtml);
+                        Swal.fire({
+                            icon: 'warning',
+                            title: getEMenuMessage('alertTitle'),
+                            text: getEMenuMessage('geoFailed'),
+                            confirmButtonText: getEMenuMessage('ok')
+                        });
+                    }, { enableHighAccuracy: true, timeout: 8000 });
+                } else {
+                    Swal.fire({
+                        icon: 'info',
+                        title: getEMenuMessage('alertTitle'),
+                        text: getEMenuMessage('geoUnsupported')
+                    });
+                }
+            });
+
+            // 6. زر إعادة ضبط الخريطة
+            $('#btnResetMap').on('click', function () {
+                if (map) {
+                    map.flyTo([defaultLat, defaultLng], defaultZoom);
+                }
+            });
+
+            // 7. زر حفظ تعديل المنيو
+            $('#btnSaveEMenu').on('click', saveEMenuData);
+        });
+
+        // تهيئة الخريطة
+        function initMap() {
+            try {
+                map = L.map('emenuMap', {
+                    center: [defaultLat, defaultLng],
+                    zoom: defaultZoom,
+                    zoomControl: true
+                });
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors',
+                    maxZoom: 19
+                }).addTo(map);
+
+                // إذا كانت الإحداثيات موجودة مسبقاً نضع العلامة فوراً
+                if (initialLat && initialLng) {
+                    setMarkerLocation(initialLat, initialLng, defaultZoom);
+                }
+
+                // حدث الضغط على الخريطة
+                map.on('click', function (e) {
+                    setMarkerLocation(e.latlng.lat, e.latlng.lng);
+                });
+
+                // تأكيد حجم الخريطة بعد التحميل لتجنب المساحات الرمادية
+                setTimeout(function () {
+                    map.invalidateSize();
+                }, 300);
+
+                $(window).on('resize orientationchange', function () {
+                    if (map) {
+                        map.invalidateSize();
+                    }
+                });
+
+            } catch (err) {
+                console.error("Leaflet initialization error:", err);
+            }
+        }
+
+        // وضع أو نقل علامة الخريطة وتحديث خط الطول والعرض
+        function setMarkerLocation(lat, lng, zoomLevel) {
+            if (!map) return;
+
+            var latFixed = parseFloat(lat).toFixed(6);
+            var lngFixed = parseFloat(lng).toFixed(6);
+
+            if (marker) {
+                marker.setLatLng([lat, lng]);
+            } else {
+                marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+
+                // عند سحب الماركر
+                marker.on('dragend', function (e) {
+                    var pos = marker.getLatLng();
+                    updateCoordinates(pos.lat, pos.lng);
+                    marker.bindPopup("<b>" + getEMenuMessage('selectedLocation') + "</b><br>" + pos.lat.toFixed(6) + ", " + pos.lng.toFixed(6)).openPopup();
+                });
+            }
+
+            if (zoomLevel) {
+                map.flyTo([lat, lng], zoomLevel);
+            } else {
+                map.panTo([lat, lng]);
+            }
+
+            marker.bindPopup("<b>" + getEMenuMessage('activityLocation') + "</b><br>" + getEMenuMessage('latitude') + ": " + latFixed + "<br>" + getEMenuMessage('longitude') + ": " + lngFixed).openPopup();
+
+            // تحديث الحقول المعطلة وشريط الحالة
+            updateCoordinates(lat, lng);
+        }
+
+        // تحديث خانات خط الطول وخط العرض
+        function updateCoordinates(lat, lng) {
+            var latStr = parseFloat(lat).toFixed(6);
+            var lngStr = parseFloat(lng).toFixed(6);
+
+            $('#txtLatitude').val(latStr);
+            $('#txtLongitude').val(lngStr);
+
+            $('#coordStatusBox')
+                .removeClass('alert-warning')
+                .addClass('alert-success')
+                .html('<i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>' + getEMenuMessage('locationDeterminedSuccess') + ' ' + latStr + ' , ' + lngStr + '</span>');
+        }
+
+        // البحث عن مكان وتحريك الخريطة إليه
+        function geocodeQuery(query, zoom) {
+            var $btn = $('#btnSearchLocation');
+            var originalText = $btn.html();
+            $btn.prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin"></i>');
+
+            var url = 'https://nominatim.openstreetmap.org/search?format=json&countrycodes=eg&q=' + encodeURIComponent(query);
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                timeout: 7000
+            }).done(function (data) {
+                if (data && data.length > 0) {
+                    var item = data[0];
+                    var lat = parseFloat(item.lat);
+                    var lng = parseFloat(item.lon);
+                    setMarkerLocation(lat, lng, zoom || 15);
+                } else {
+                    Swal.fire({
+                        icon: 'info',
+                        title: getEMenuMessage('mapSearchTitle'),
+                        text: getEMenuMessage('mapSearchNotFound'),
+                        confirmButtonText: getEMenuMessage('ok')
+                    });
+                }
+            }).fail(function () {
+                // فشل صامت
+            }).always(function () {
+                $btn.prop('disabled', false).html(originalText);
+            });
+        }
+
+        // حفظ تعديل بيانات المنيو
+        function saveEMenuData() {
+            var activityName = $('#txtActivityName').val().trim();
+            var govId = $('#cmbGovernments').val();
+            var govName = $('#cmbGovernments option:selected').text();
+            var cityId = $('#cmbCities').val();
+            var cityName = $('#cmbCities option:selected').text();
+            var address = $('#txtAddress').val().trim();
+            var fromTime = $('#txtFromTime').val();
+            var toTime = $('#txtToTime').val();
+            var latitude = $('#txtLatitude').val().trim();
+            var longitude = $('#txtLongitude').val().trim();
+
+            if (!activityName) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: getEMenuMessage('requiredDataTitle'),
+                    text: getEMenuMessage('enterActivityName'),
+                    confirmButtonText: getEMenuMessage('ok')
+                });
+                $('#txtActivityName').focus();
+                return;
+            }
+
+            if (!govId) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: getEMenuMessage('requiredDataTitle'),
+                    text: getEMenuMessage('selectGovRequired'),
+                    confirmButtonText: getEMenuMessage('ok')
+                });
+                $('#cmbGovernments').focus();
+                return;
+            }
+
+            if (!cityId) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: getEMenuMessage('requiredDataTitle'),
+                    text: getEMenuMessage('selectCityRequired'),
+                    confirmButtonText: getEMenuMessage('ok')
+                });
+                $('#cmbCities').focus();
+                return;
+            }
+
+            if (!latitude || !longitude) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: getEMenuMessage('locationRequiredTitle'),
+                    text: getEMenuMessage('selectLocationOnMapRequired'),
+                    confirmButtonText: getEMenuMessage('ok')
+                });
+                return;
+            }
+
+            if (window.showSpinner) {
+                window.showSpinner(true, getEMenuMessage('savingMenuSpinner'));
+            } else {
+                Swal.fire({
+                    title: getEMenuMessage('savingTitle'),
+                    text: getEMenuMessage('pleaseWaitSeconds'),
+                    allowOutsideClick: false,
+                    didOpen: function () {
+                        Swal.showLoading();
+                    }
+                });
+            }
+
+            var dto = {
+                ActivityName: activityName,
+                GovernorateId: govId ? parseInt(govId) : null,
+                GovernorateName: govName,
+                CityId: cityId ? parseInt(cityId) : null,
+                CityName: cityName,
+                Address: address,
+                FromTime: fromTime,
+                ToTime: toTime,
+                Latitude: latitude ? parseFloat(latitude) : null,
+                Longitude: longitude ? parseFloat(longitude) : null
+            };
+
+            // إرسال البيانات للأكشن AddEditEMenu في MenuhatController
+            $.ajax({
+                url: '@Url.Action("AddEditEMenu", "Menuhat")',
+                type: 'POST',
+                data: JSON.stringify(dto),
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                success: function (res) {
+                    if (window.hideSpinner) { window.hideSpinner(); }
+                    if (res && res.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: getEMenuMessage('successTitle'),
+                            text: res.message || getEMenuMessage('saveSuccess'),
+                            timer: 2000,
+                            showConfirmButton: false
+                        }).then(function () {
+                            window.location.href = '@Url.Action("GetSetting", "Home")';
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: getEMenuMessage('errorTitle'),
+                            text: (res && res.message) ? res.message : getEMenuMessage('saveError'),
+                            confirmButtonText: getEMenuMessage('ok')
+                        });
+                    }
+                },
+                error: function (xhr) {
+                    if (window.hideSpinner) { window.hideSpinner(); }
+                    Swal.fire({
+                        icon: 'error',
+                        title: getEMenuMessage('connectionErrorTitle'),
+                        text: getEMenuMessage('saveConnectionError'),
+                        confirmButtonText: getEMenuMessage('ok')
+                    });
+                }
+            });
+        }
+
+        // دالة تحديث ومزامنة أصناف المنيو
+        function syncMenuProducts() {
+            var menuSerial = '@(Model?.serial)' || '';
+            Swal.fire({
+                title: getEMenuMessage('syncTitle'),
+                text: getEMenuMessage('syncConfirmText'),
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#10b981',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: getEMenuMessage('confirmUpdate'),
+                cancelButtonText: getEMenuMessage('cancel')
+            }).then(function (result) {
+                if (result.isConfirmed) {
+                    if (window.setMenuhatLoader) {
+                        window.setMenuhatLoader(true);
+                    }
+                    if (window.showSpinner) {
+                        window.showSpinner(true, getEMenuMessage('updatingMenuSpinner'));
+                    }
+
+                    $('.btn-sync-menu').prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> ' + getEMenuMessage('updatingBtnText'));
+
+                    $.ajax({
+                        url: '@Url.Action("UpdateMenuProducts", "Menuhat")',
+                        type: 'POST',
+                        data: { serial: menuSerial },
+                        dataType: 'json',
+                        timeout: 300000,
+                        success: function (res) {
+                            if (window.hideSpinner) { window.hideSpinner(); }
+                            $('.btn-sync-menu').prop('disabled', false).html('<i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> ' + getEMenuMessage('updateMenuProductsBtn'));
+                            if (res && res.success) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: getEMenuMessage('updateSuccessTitle'),
+                                    text: res.message || getEMenuMessage('updateSuccessText'),
+                                    confirmButtonText: getEMenuMessage('ok')
+                                });
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: getEMenuMessage('updateFailedTitle'),
+                                    text: (res && res.message) ? res.message : getEMenuMessage('updateErrorText'),
+                                    confirmButtonText: getEMenuMessage('ok')
+                                });
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            if (window.hideSpinner) { window.hideSpinner(); }
+                            $('.btn-sync-menu').prop('disabled', false).html('<i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> ' + getEMenuMessage('updateMenuProductsBtn'));
+                            Swal.fire({
+                                icon: 'error',
+                                title: getEMenuMessage('connectionErrorTitle'),
+                                text: getEMenuMessage('serverConnectionError'),
+                                confirmButtonText: getEMenuMessage('ok')
+                            });
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+}
+

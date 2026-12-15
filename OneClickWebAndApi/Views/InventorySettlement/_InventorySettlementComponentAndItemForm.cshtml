@@ -1,0 +1,430 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model EmployeeVM
+
+<style>
+    .real-balance-input {
+        border-color: #86b7fe;
+    }
+
+</style>
+
+<form id="inventorySettlementComponentAndItemForm" onsubmit="return false;">
+    <input type="hidden" id="inventoryId" value="@ViewBag.InventoryId" />
+
+    <div class="mb-3">
+        <div style="font-size: 21px; font-weight: bold; padding: 5px 10px; background: #3763b7; color:white;">@Messages.AddSingleItem</div>
+    </div>
+
+    <div class="mb-3">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label" style="color:black;">@Messages.ItemName</label>
+                    <input type="text" style="border-color: #86b7fe; text-align: center;" class="form-control" name="ProductName" list="productSuggestions" autocomplete="off" />
+                    <datalist id="productSuggestions"></datalist>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label" style="color:black;">@Messages.ComponentName</label>
+                    <input type="text" style="border-color: #86b7fe; text-align: center;" class="form-control" name="CategoryName" list="componentSuggestions" autocomplete="off" />
+                    <datalist id="componentSuggestions"></datalist>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <div style="font-size: 21px; font-weight: bold; padding: 5px 10px; background: #3763b7; color:white;">@Messages.AddMultipleItems</div>
+    </div>
+
+    <div class="mb-3">
+        <div class="form-check">
+            <input type="radio" class="form-check-input" id="allProducts" name="AddType" value="AllProducts" />
+            <label class="form-check-label" for="allProducts" style="color:black;">@Messages.AllItems</label>
+        </div>
+        <div class="form-check">
+            <input type="radio" class="form-check-input" id="allComponents" name="AddType" value="AllComponents" />
+            <label class="form-check-label" for="allComponents" style="color:black;">@Messages.AllComponents</label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <div class="form-check">
+            <input type="radio" class="form-check-input" id="byCategory" name="AddType" value="ByCategory" />
+            <label class="form-label" for="byCategory" style="color:black;">@Messages.ItemCategories</label>
+        </div>
+        <select name="CategoryId" id="categoriesDropdown" class="fil-input form-control Calibiri mb-3 mb-lg-0" style="width:100%" disabled>
+            <option value="" disabled hidden selected>@Messages.SelectCategory</option>
+            @foreach (var item in (ViewBag.GetAllCategory as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+            {
+                <option value="@item.Value">@item.Text</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <div class="form-check">
+            <input type="radio" class="form-check-input" id="byComponentCategory" name="AddType" value="ByComponentCategory" />
+            <label class="form-label" for="byComponentCategory" style="color:black;">@Messages.ComponentCategories</label>
+        </div>
+        <select name="ComponentCategoryId" id="componentcategoriesDropdown" class="fil-input form-control Calibiri mb-3 mb-lg-0" style="width:100%" disabled>
+            <option value="" disabled hidden selected>@Messages.SelectCategory</option>
+            @foreach (var item in (ViewBag.GetAllComponentCategories as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+            {
+                <option value="@item.Value">@item.Text</option>
+            }
+        </select>
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+
+        window.pendingItems = window.pendingItems || [];
+
+        var currentLang = $('html').attr('lang') || 'ar';
+
+        var inventoryItemFormMessages = {
+            ar: {
+                selectAdditionMethod: 'يرجى اختيار طريقة الإضافة أو كتابة اسم الصنف/الخامة',
+                selectCategory: 'يرجى اختيار قسم الأصناف',
+                selectComponentCategory: 'يرجى اختيار قسم الخامات',
+                noItemsFound: 'لا توجد عناصر مطابقة للبحث!',
+                serverError: 'حدث خطأ أثناء الاتصال بالسيرفر.',
+                ok: 'Ok'
+            },
+            en: {
+                selectAdditionMethod: 'Please choose an addition method or enter an item/component name',
+                selectCategory: 'Please select an item category',
+                selectComponentCategory: 'Please select a component category',
+                noItemsFound: 'No matching items found!',
+                serverError: 'An error occurred while connecting to the server.',
+                ok: 'Ok'
+            }
+        };
+
+        function getInventoryItemFormMessage(key) {
+            return inventoryItemFormMessages[currentLang][key] || inventoryItemFormMessages['ar'][key];
+        }
+
+        function showError(message) {
+            Swal.fire({
+                text: message || getInventoryItemFormMessage('serverError'),
+                icon: 'error',
+                iconColor: '#2c5282',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#2c5282'
+            });
+        }
+
+        function showSuccess(message) {
+            Swal.fire({
+                text: message || 'تم الحفظ بنجاح',
+                icon: 'success',
+                iconColor: '#2c5282',
+                showConfirmButton: false,
+                timer: 1500
+            });
+        }
+
+        function toggleInputs() {
+            const productNameVal = $('input[name="ProductName"]').val().trim();
+            const categoryNameVal = $('input[name="CategoryName"]').val().trim();
+            const addTypeChecked = $('input[name="AddType"]:checked').val();
+
+            if (productNameVal.length > 0) {
+                $('input[name="CategoryName"]').prop('disabled', true);
+                $('input[name="AddType"]').prop('disabled', true);
+                $('#categoriesDropdown').prop('disabled', true);
+                $('#componentcategoriesDropdown').prop('disabled', true);
+            }
+            else if (categoryNameVal.length > 0) {
+                $('input[name="ProductName"]').prop('disabled', true);
+                $('input[name="AddType"]').prop('disabled', true);
+                $('#categoriesDropdown').prop('disabled', true);
+                $('#componentcategoriesDropdown').prop('disabled', true);
+            }
+            else if (addTypeChecked) {
+                $('input[name="ProductName"]').prop('disabled', true);
+                $('input[name="CategoryName"]').prop('disabled', true);
+
+                $('#categoriesDropdown').prop('disabled', addTypeChecked !== 'ByCategory');
+                $('#componentcategoriesDropdown').prop('disabled', addTypeChecked !== 'ByComponentCategory');
+            }
+            else {
+                $('input[name="ProductName"]').prop('disabled', false);
+                $('input[name="CategoryName"]').prop('disabled', false);
+                $('input[name="AddType"]').prop('disabled', false);
+
+                $('#categoriesDropdown').prop('disabled', true);
+                $('#componentcategoriesDropdown').prop('disabled', true);
+            }
+        }
+
+        $('input[name="ProductName"], input[name="CategoryName"]').on('input', function () {
+            toggleInputs();
+        });
+
+        $('input[name="AddType"]').on('change', function () {
+            toggleInputs();
+        });
+
+        $('#inventorySettlementComponentAndItemModal').on('show.bs.modal', function () {
+            $('input[name="ProductName"]').val('');
+            $('input[name="CategoryName"]').val('');
+            $('input[name="AddType"]').prop('checked', false);
+            $('#categoriesDropdown').val('');
+            $('#componentcategoriesDropdown').val('');
+
+            toggleInputs();
+        });
+
+        let productTimer;
+        $('input[name="ProductName"]').on('input', function () {
+            clearTimeout(productTimer);
+            let term = $(this).val().trim();
+            if (term.length >= 2) {
+                productTimer = setTimeout(function () {
+                    $.get('/InventorySettlement/GetProductSuggestions', { term: term }, function (data) {
+                        let datalist = $('#productSuggestions');
+                        datalist.empty();
+                        data.forEach(function (item) {
+                            datalist.append('<option value="' + escapeHtml(item.Name) + '">');
+                        });
+                    });
+                }, 300);
+            }
+        });
+
+        let componentTimer;
+        $('input[name="CategoryName"]').on('input', function () {
+            clearTimeout(componentTimer);
+            let term = $(this).val().trim();
+            if (term.length >= 2) {
+                componentTimer = setTimeout(function () {
+                    $.get('/InventorySettlement/GetComponentSuggestions', { term: term }, function (data) {
+                        let datalist = $('#componentSuggestions');
+                        datalist.empty();
+                        data.forEach(function (item) {
+                            datalist.append('<option value="' + escapeHtml(item.Name) + '">');
+                        });
+                    });
+                }, 300);
+            }
+        });
+
+        $('#inventorySettlementComponentAndItemForm').off('submit').on('submit', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const addType = $('input[name="AddType"]:checked').val();
+            const productName = $('input[name="ProductName"]').val().trim();
+            const categoryName = $('input[name="CategoryName"]').val().trim();
+
+            if (!addType && !productName && !categoryName) {
+                showWarning(getInventoryItemFormMessage('selectAdditionMethod'));
+                return;
+            }
+
+            let searchData = {
+                storeId: $('#storeName').val() || $('[name="StoreId"]').val() || '',
+            };
+
+            let isSingleSearch = false;
+
+            if (productName || categoryName) {
+                searchData.search = productName || categoryName;
+                searchData.type = productName ? 'صنف' : 'خامة';
+                isSingleSearch = true;
+            }
+            else {
+                if (addType === 'AllProducts') {
+                    searchData.type = 'AllProducts';
+                } else if (addType === 'AllComponents') {
+                    searchData.type = 'AllComponents';
+                } else if (addType === 'ByCategory') {
+                    const catId = $('#categoriesDropdown').val();
+                    if (!catId) {
+                        showWarning(getInventoryItemFormMessage('selectCategory'));
+                        return;
+                    }
+                    searchData.type = 'ByCategory';
+                    searchData.categoryId = catId;
+                } else if (addType === 'ByComponentCategory') {
+                    const compCatId = $('#componentcategoriesDropdown').val();
+                    if (!compCatId) {
+                        showWarning(getInventoryItemFormMessage('selectComponentCategory'));
+                        return;
+                    }
+                    searchData.type = 'ByComponentCategory';
+                    searchData.componentCategoryId = compCatId;
+                }
+            }
+
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: '/InventorySettlement/GetItemsForSettlement',
+                type: 'GET',
+                data: searchData,
+                success: function (response) {
+                    loadingSwal.close();
+
+                    if (!response || !response.success || !response.data || response.data.length === 0) {
+                        showWarning(getInventoryItemFormMessage('noItemsFound'));
+                        return;
+                    }
+
+                    let isComp = searchData.type === 'خامة' || searchData.type === 'AllComponents' || searchData.type === 'ByComponentCategory';
+
+                    addItemsToTable(response.data, isComp);
+
+                    $('input[name="ProductName"]').val('');
+                    $('input[name="CategoryName"]').val('');
+
+                    $('#inventorySettlementComponentAndItemModal').modal('hide');
+                },
+                error: function (xhr) {
+                    loadingSwal.close();
+                    showError(getInventoryItemFormMessage('serverError'));
+                }
+            });
+        });
+
+        function addItemsToTable(records, isComponent) {
+            const tbody = $('table[data-table-type="inventorySettlement"] tbody');
+
+            if (tbody.find('td[colspan]').length > 0) {
+                tbody.empty();
+            }
+
+            const existingIds = new Set(window.pendingItems.map(i => String(i.Id)));
+            let htmlRows = [];
+            let rowNum = tbody.find('tr.user-row').length + 1;
+
+            tbody.hide();
+
+            records.forEach(record => {
+                const itemId = record.ProductId || record.ComponentId || Date.now();
+
+                if (existingIds.has(String(itemId))) {
+                    return;
+                }
+
+                existingIds.add(String(itemId));
+
+                window.pendingItems.push({
+                    Id: itemId,
+                    ProductId: record.ProductId || null,
+                    ComponentId: record.ComponentId || null,
+                    UnitId: record.UnitId || null,
+                    ProductName: record.ProductName || '',
+                    Barcode: record.Barcode || '',
+                    Type: record.Type || (isComponent ? 'خامة' : 'صنف'),
+                    CurrentBalance: record.CurrentBalance || 0,
+                    RealBalance: 0,
+                    Increase: 0,
+                    Decrease: 0,
+                    No: rowNum
+                });
+
+                htmlRows.push(`
+                    <tr class="user-row">
+                        <td class="fw-bold">${rowNum}</td>
+                        <td>${escapeHtml(record.Barcode || '')}</td>
+                        <td>${escapeHtml(record.ProductName || '')}</td>
+                        <td>${record.CurrentBalance || 0}</td>
+                        <td>
+                            <input type="number"
+                                   class="form-control form-control-sm text-center real-balance-input"
+                                   value="0"
+                                   data-id="${itemId}"
+                                   data-current="${record.CurrentBalance || 0}"
+                                   oninput="calculateDifference(this)"
+                                   style="width: 100px; margin: auto;" min="0" step="any" />
+                        </td>
+                        <td class="increase-cell text-success fw-bold">0</td>
+                        <td class="decrease-cell text-danger fw-bold">0</td>
+                        <td>${escapeHtml(record.Type || (isComponent ? 'خامة' : 'صنف'))}</td>
+                        <td class="action-column">
+                            <button type="button" class="btn btn-danger btn-sm" onclick="removePendingRow(this, '${itemId}')">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `);
+
+                rowNum++;
+            });
+
+            if (htmlRows.length > 0) {
+                tbody.append(htmlRows.join(''));
+            }
+
+            tbody.show();
+
+            if (typeof window.checkTableScroll === 'function') {
+                setTimeout(function () { window.checkTableScroll(); }, 50);
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text).replace(/[&<>]/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        let productTimer;
+        $('input[name="ProductName"]').on('input', function () {
+            clearTimeout(productTimer);
+            let term = $(this).val().trim();
+
+            if (term.length >= 2) {
+                productTimer = setTimeout(function () {
+                    $.get('/InventorySettlement/GetProductSuggestions', { term: term }, function (data) {
+                        let datalist = $('#productSuggestions');
+                        datalist.empty();
+                        data.forEach(function (item) {
+                            datalist.append('<option value="' + escapeHtml(item.Name) + '">');
+                        });
+                    });
+                }, 300);
+            }
+        });
+
+        let componentTimer;
+        $('input[name="CategoryName"]').on('input', function () {
+            clearTimeout(componentTimer);
+            let term = $(this).val().trim();
+
+            if (term.length >= 2) {
+                componentTimer = setTimeout(function () {
+                    $.get('/InventorySettlement/GetComponentSuggestions', { term: term }, function (data) {
+                        let datalist = $('#componentSuggestions');
+                        datalist.empty();
+                        data.forEach(function (item) {
+                            datalist.append('<option value="' + escapeHtml(item.Name) + '">');
+                        });
+                    });
+                }, 300);
+            }
+        });
+    });
+</script>

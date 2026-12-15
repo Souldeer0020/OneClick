@@ -1,0 +1,32 @@
+﻿@using OneClickBusiness.VM
+
+<form id="unitForm">
+    <div class="mb-6">
+        <div class="mb-3">
+            <label class="form-label" style="color:black; font-weight: 600;">الوحده</label>
+            <select name="CategoryId" class="form-control shadow-sm" id="additionsSelect"
+                    style="background: white; border-color: #ced4da; border-radius: 6px; padding: 8px; height: 45px;">
+                <option value="" selected disabled hidden>اختر الوحده من القائمة</option>
+                @if (ViewBag.LoadAllUnitsAsync != null)
+                {
+                    foreach (DropDownVM<string> unit in (List<DropDownVM<string>>)ViewBag.LoadAllUnitsAsync)
+                    {
+                        <option value="@unit.Id">@unit.Name</option>
+                    }
+                }
+            </select>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="form-check-label" for="subUnit" style="color:black;">السعر</label>
+            <input type="number" id="subUnit" name="Price" />
+        </div>
+    </div>
+
+
+</form>
+
+
+
+

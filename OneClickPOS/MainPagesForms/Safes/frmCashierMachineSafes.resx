@@ -1,0 +1,1341 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="lbFaceBook.Error" xml:space="preserve">
+    <value />
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="labelMainSafe.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="btnReset.Size" type="System.Drawing.Size, System.Drawing">
+    <value>129, 33</value>
+  </data>
+  <data name="labelMainSafe.Text" xml:space="preserve">
+    <value>الخزينة الرئيسية</value>
+  </data>
+  <data name="btnClose.Size" type="System.Drawing.Size, System.Drawing">
+    <value>34, 32</value>
+  </data>
+  <data name="lbFaceBook.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="cmbVodafoneSafe.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="labelVodafoneSafe.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="lblInstaSafeIcon.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;lbInstagram.Name" xml:space="preserve">
+    <value>lbInstagram</value>
+  </data>
+  <data name="&gt;&gt;panelInstaSafeIndicator.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;toolTip1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ToolTip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cmbMainSafe.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;lbFaceBook.Name" xml:space="preserve">
+    <value>lbFaceBook</value>
+  </data>
+  <data name="&gt;&gt;panelFooter.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnReset.Name" xml:space="preserve">
+    <value>btnReset</value>
+  </data>
+  <data name="panelMainSafeCard.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="panelMachineCard.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="cmbCashierMachine.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="cmbVodafoneSafe.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;labelMainSafe.Name" xml:space="preserve">
+    <value>labelMainSafe</value>
+  </data>
+  <data name="labelVodafoneSafe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>42, 3</value>
+  </data>
+  <data name="&gt;&gt;lbFaceBook.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="lbFaceBook.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="labelMachine.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="labelMachine.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="btnReset.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="panelHeader.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lblTitle.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="panelMachineCard.Size" type="System.Drawing.Size, System.Drawing">
+    <value>412, 75</value>
+  </data>
+  <data name="&gt;&gt;lblTitle.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panelContent.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="lbInstagram.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Left</value>
+  </data>
+  <data name="&gt;&gt;errorProvider1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ErrorProvider, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="lblVodafoneSafeIcon.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 20pt</value>
+  </data>
+  <data name="labelInstaSafe.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="panelVodafoneSafeCard.Size" type="System.Drawing.Size, System.Drawing">
+    <value>412, 75</value>
+  </data>
+  <data name="labelVodafoneSafe.Size" type="System.Drawing.Size, System.Drawing">
+    <value>351, 28</value>
+  </data>
+  <data name="&gt;&gt;panelFooter.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;panelInstaSafeCard.Name" xml:space="preserve">
+    <value>panelInstaSafeCard</value>
+  </data>
+  <data name="panelMachineCard.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lbFaceBook.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;btnClose.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panelVodafoneSafeCard.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lbFaceBook.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="labelVodafoneSafe.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Cairo, 11.249999pt, style=Bold</value>
+  </data>
+  <data name="lblMainSafeIcon.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="lblTitle.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left, Right</value>
+  </data>
+  <data name="btnSave.Size" type="System.Drawing.Size, System.Drawing">
+    <value>129, 33</value>
+  </data>
+  <data name="lbTwitter.Location" type="System.Drawing.Point, System.Drawing">
+    <value>39, 17</value>
+  </data>
+  <data name="panelMachineCard.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 17</value>
+  </data>
+  <data name="lblTitle.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="panelMainSafeCard.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="btnSave.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="lblMachineIcon.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="panelVodafoneSafeIndicator.Location" type="System.Drawing.Point, System.Drawing">
+    <value>402, 13</value>
+  </data>
+  <data name="&gt;&gt;cmbMainSafe.Name" xml:space="preserve">
+    <value>cmbMainSafe</value>
+  </data>
+  <data name="&gt;&gt;labelMachine.Parent" xml:space="preserve">
+    <value>panelMachineCard</value>
+  </data>
+  <data name="&gt;&gt;panelMainSafeCard.Parent" xml:space="preserve">
+    <value>panelContent</value>
+  </data>
+  <data name="labelMachine.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lblVodafoneSafeIcon.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;panelMachineCard.Name" xml:space="preserve">
+    <value>panelMachineCard</value>
+  </data>
+  <data name="&gt;&gt;lbTwitter.Parent" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="&gt;&gt;btnClose.Name" xml:space="preserve">
+    <value>btnClose</value>
+  </data>
+  <data name="&gt;&gt;btnReset.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lbTwitter.Type" xml:space="preserve">
+    <value>System.Windows.Forms.LinkLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panelVodafoneSafeCard.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="cmbInstaSafe.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="cmbInstaSafe.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Cairo, 9.749999pt, style=Bold</value>
+  </data>
+  <data name="lblMachineIcon.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;labelVodafoneSafe.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;labelVodafoneSafe.Name" xml:space="preserve">
+    <value>labelVodafoneSafe</value>
+  </data>
+  <data name="cmbCashierMachine.Size" type="System.Drawing.Size, System.Drawing">
+    <value>353, 32</value>
+  </data>
+  <data name="&gt;&gt;labelInstaSafe.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panelHeader.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;cmbVodafoneSafe.Parent" xml:space="preserve">
+    <value>panelVodafoneSafeCard</value>
+  </data>
+  <data name="&gt;&gt;lblMainSafeIcon.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="lbInstagram.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;labelInstaSafe.Parent" xml:space="preserve">
+    <value>panelInstaSafeCard</value>
+  </data>
+  <data name="lblMachineIcon.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 20pt</value>
+  </data>
+  <data name="&gt;&gt;labelMainSafe.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panelVodafoneSafeIndicator.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panelHeader.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>446, 446</value>
+  </data>
+  <data name="panelInstaSafeIndicator.Location" type="System.Drawing.Point, System.Drawing">
+    <value>402, 13</value>
+  </data>
+  <data name="lbInstagram.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="btnReset.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;pictureBoxLogo.Name" xml:space="preserve">
+    <value>pictureBoxLogo</value>
+  </data>
+  <data name="&gt;&gt;lblVodafoneSafeIcon.Parent" xml:space="preserve">
+    <value>panelVodafoneSafeCard</value>
+  </data>
+  <data name="pictureBoxLogo.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lbInstagram.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;panelMachineCard.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panelInstaSafeCard.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lblInstaSafeIcon.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="lbInstagram.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="lblTitle.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Cairo, 15.7499981pt, style=Bold</value>
+  </data>
+  <data name="cmbCashierMachine.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="pictureBoxLogo.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;lblVodafoneSafeIcon.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="pictureBoxLogo.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lbInstagram.Type" xml:space="preserve">
+    <value>System.Windows.Forms.LinkLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblMainSafeIcon.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="labelMainSafe.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="panelMainSafeCard.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;cmbMainSafe.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="labelVodafoneSafe.Text" xml:space="preserve">
+    <value>خزينة فودافون كاش</value>
+  </data>
+  <data name="lblInstaSafeIcon.Size" type="System.Drawing.Size, System.Drawing">
+    <value>40, 39</value>
+  </data>
+  <data name="&gt;&gt;panelContent.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="lbTwitter.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lbInstagram.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;btnClose.Parent" xml:space="preserve">
+    <value>panelHeader</value>
+  </data>
+  <data name="lblVodafoneSafeIcon.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="panelMainSafeCard.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;btnSave.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panelFooter.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lblMainSafeIcon.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 20pt</value>
+  </data>
+  <data name="cmbMainSafe.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Cairo, 9.749999pt, style=Bold</value>
+  </data>
+  <data name="panelMainSafeIndicator.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="panelContent.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>17, 17, 17, 17</value>
+  </data>
+  <data name="lblInstaSafeIcon.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 20pt</value>
+  </data>
+  <data name="&gt;&gt;pictureBoxLogo.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="panelInstaSafeCard.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lblMainSafeIcon.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lbInstagram.Parent" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="lblTitle.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="panelMachineCard.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>13, 13, 13, 13</value>
+  </data>
+  <data name="&gt;&gt;btnReset.Parent" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="panelFooter.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>13, 13, 13, 13</value>
+  </data>
+  <data name="lblMainSafeIcon.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="panelFooter.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 394</value>
+  </data>
+  <data name="&gt;&gt;lblMachineIcon.Name" xml:space="preserve">
+    <value>lblMachineIcon</value>
+  </data>
+  <data name="btnSave.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;panelVodafoneSafeCard.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cmbMainSafe.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lblTitle.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;labelMachine.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;pictureBoxLogo.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panelInstaSafeCard.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;lbTwitter.Name" xml:space="preserve">
+    <value>lbTwitter</value>
+  </data>
+  <data name="labelMainSafe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>38, 5</value>
+  </data>
+  <data name="lblVodafoneSafeIcon.Size" type="System.Drawing.Size, System.Drawing">
+    <value>40, 39</value>
+  </data>
+  <data name="btnClose.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;lblMachineIcon.Parent" xml:space="preserve">
+    <value>panelMachineCard</value>
+  </data>
+  <data name="lblVodafoneSafeIcon.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="panelInstaSafeIndicator.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="btnSave.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Cairo, 9.749999pt, style=Bold</value>
+  </data>
+  <data name="btnClose.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="btnSave.Text" xml:space="preserve">
+    <value>  حفظ التغييرات</value>
+  </data>
+  <data name="labelMainSafe.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;labelMainSafe.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;panelInstaSafeCard.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="panelMainSafeIndicator.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="cmbInstaSafe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>47, 36</value>
+  </data>
+  <data name="labelMachine.Location" type="System.Drawing.Point, System.Drawing">
+    <value>40, 2</value>
+  </data>
+  <data name="panelHeader.Size" type="System.Drawing.Size, System.Drawing">
+    <value>446, 61</value>
+  </data>
+  <data name="lbTwitter.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="panelContent.Size" type="System.Drawing.Size, System.Drawing">
+    <value>446, 333</value>
+  </data>
+  <data name="lbFaceBook.Size" type="System.Drawing.Size, System.Drawing">
+    <value>21, 22</value>
+  </data>
+  <data name="panelVodafoneSafeCard.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="labelInstaSafe.Size" type="System.Drawing.Size, System.Drawing">
+    <value>351, 28</value>
+  </data>
+  <data name="labelMachine.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="labelMainSafe.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="lblInstaSafeIcon.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="labelInstaSafe.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="pictureBoxLogo.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;cmbCashierMachine.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="btnReset.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="lblMainSafeIcon.Size" type="System.Drawing.Size, System.Drawing">
+    <value>40, 39</value>
+  </data>
+  <data name="&gt;&gt;lblMainSafeIcon.Name" xml:space="preserve">
+    <value>lblMainSafeIcon</value>
+  </data>
+  <data name="panelContent.AutoScroll" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="&gt;&gt;labelInstaSafe.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="lblVodafoneSafeIcon.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;panelInstaSafeCard.Parent" xml:space="preserve">
+    <value>panelContent</value>
+  </data>
+  <data name="&gt;&gt;panelMachineCard.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="pictureBoxLogo.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;panelFooter.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="panelMainSafeIndicator.Size" type="System.Drawing.Size, System.Drawing">
+    <value>7, 39</value>
+  </data>
+  <data name="btnSave.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Right</value>
+  </data>
+  <data name="&gt;&gt;lblTitle.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;cmbMainSafe.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>frmCashierMachineSafes</value>
+  </data>
+  <data name="lblInstaSafeIcon.Text" xml:space="preserve">
+    <value>📱</value>
+  </data>
+  <data name="&gt;&gt;panelMainSafeCard.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;labelVodafoneSafe.Parent" xml:space="preserve">
+    <value>panelVodafoneSafeCard</value>
+  </data>
+  <data name="&gt;&gt;lbInstagram.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="panelVodafoneSafeIndicator.Size" type="System.Drawing.Size, System.Drawing">
+    <value>7, 39</value>
+  </data>
+  <data name="lbTwitter.Size" type="System.Drawing.Size, System.Drawing">
+    <value>21, 22</value>
+  </data>
+  <data name="&gt;&gt;panelContent.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="panelVodafoneSafeIndicator.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="lblMachineIcon.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 19</value>
+  </data>
+  <data name="lbTwitter.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Left</value>
+  </data>
+  <data name="&gt;&gt;panelVodafoneSafeCard.Parent" xml:space="preserve">
+    <value>panelContent</value>
+  </data>
+  <data name="lbTwitter.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lbFaceBook.Parent" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="lblInstaSafeIcon.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="cmbVodafoneSafe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>47, 35</value>
+  </data>
+  <data name="&gt;&gt;panelMainSafeIndicator.Parent" xml:space="preserve">
+    <value>panelMainSafeCard</value>
+  </data>
+  <data name="panelContent.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="panelContent.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lbFaceBook.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Left</value>
+  </data>
+  <data name="panelInstaSafeCard.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="labelVodafoneSafe.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;panelInstaSafeIndicator.Name" xml:space="preserve">
+    <value>panelInstaSafeIndicator</value>
+  </data>
+  <data name="panelInstaSafeCard.Size" type="System.Drawing.Size, System.Drawing">
+    <value>412, 75</value>
+  </data>
+  <data name="&gt;&gt;panelContent.Name" xml:space="preserve">
+    <value>panelContent</value>
+  </data>
+  <data name="cmbInstaSafe.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lblTitle.Size" type="System.Drawing.Size, System.Drawing">
+    <value>316, 37</value>
+  </data>
+  <data name="labelVodafoneSafe.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="$this.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Yes</value>
+  </data>
+  <data name="&gt;&gt;panelVodafoneSafeIndicator.Parent" xml:space="preserve">
+    <value>panelVodafoneSafeCard</value>
+  </data>
+  <data name="panelMachineCard.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="btnReset.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="btnSave.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="panelVodafoneSafeCard.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 92</value>
+  </data>
+  <data name="panelFooter.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="panelInstaSafeCard.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;cmbInstaSafe.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panelInstaSafeIndicator.Size" type="System.Drawing.Size, System.Drawing">
+    <value>7, 39</value>
+  </data>
+  <data name="btnReset.Location" type="System.Drawing.Point, System.Drawing">
+    <value>163, 10</value>
+  </data>
+  <data name="panelContent.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="panelMainSafeIndicator.Location" type="System.Drawing.Point, System.Drawing">
+    <value>402, 13</value>
+  </data>
+  <data name="cmbCashierMachine.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Left, Right</value>
+  </data>
+  <data name="lbInstagram.Location" type="System.Drawing.Point, System.Drawing">
+    <value>64, 17</value>
+  </data>
+  <data name="labelInstaSafe.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="cmbVodafoneSafe.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Cairo, 9.749999pt, style=Bold</value>
+  </data>
+  <data name="panelMainSafeIndicator.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;labelMainSafe.Parent" xml:space="preserve">
+    <value>panelMainSafeCard</value>
+  </data>
+  <data name="&gt;&gt;panelInstaSafeCard.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="pictureBoxLogo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>395, 7</value>
+  </data>
+  <data name="lblVodafoneSafeIcon.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 15</value>
+  </data>
+  <data name="cmbMainSafe.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Left, Right</value>
+  </data>
+  <data name="btnSave.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="labelMainSafe.Size" type="System.Drawing.Size, System.Drawing">
+    <value>351, 28</value>
+  </data>
+  <data name="panelHeader.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lbFaceBook.Location" type="System.Drawing.Point, System.Drawing">
+    <value>13, 17</value>
+  </data>
+  <data name="&gt;&gt;btnClose.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;panelMainSafeIndicator.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="panelMainSafeCard.Size" type="System.Drawing.Size, System.Drawing">
+    <value>412, 80</value>
+  </data>
+  <data name="panelFooter.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Bottom</value>
+  </data>
+  <data name="lblMachineIcon.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;panelFooter.Name" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="&gt;&gt;btnSave.Parent" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="&gt;&gt;panelVodafoneSafeIndicator.Name" xml:space="preserve">
+    <value>panelVodafoneSafeIndicator</value>
+  </data>
+  <data name="labelVodafoneSafe.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="panelFooter.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lblMainSafeIcon.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 14</value>
+  </data>
+  <data name="cmbVodafoneSafe.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="labelMachine.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="$this.RightToLeftLayout" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="panelContent.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lbInstagram.Size" type="System.Drawing.Size, System.Drawing">
+    <value>21, 22</value>
+  </data>
+  <data name="btnSave.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;panelMainSafeCard.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panelInstaSafeIndicator.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lblVodafoneSafeIcon.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;cmbVodafoneSafe.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;cmbCashierMachine.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;cmbInstaSafe.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="panelVodafoneSafeIndicator.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;lbTwitter.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="panelVodafoneSafeCard.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="labelInstaSafe.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Cairo, 11.249999pt, style=Bold</value>
+  </data>
+  <data name="&gt;&gt;lblMainSafeIcon.Parent" xml:space="preserve">
+    <value>panelMainSafeCard</value>
+  </data>
+  <data name="&gt;&gt;lblInstaSafeIcon.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="cmbCashierMachine.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Cairo, 9.749999pt, style=Bold</value>
+  </data>
+  <data name="btnClose.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="labelMainSafe.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Cairo, 11.249999pt, style=Bold</value>
+  </data>
+  <data name="cmbInstaSafe.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Left, Right</value>
+  </data>
+  <data name="lblTitle.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="panelFooter.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="btnReset.Text" xml:space="preserve">
+    <value>إعادة تعيين</value>
+  </data>
+  <data name="&gt;&gt;cmbMainSafe.Parent" xml:space="preserve">
+    <value>panelMainSafeCard</value>
+  </data>
+  <data name="pictureBoxLogo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>39, 39</value>
+  </data>
+  <data name="lblMainSafeIcon.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="lblMachineIcon.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="btnReset.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Cairo, 9.749999pt, style=Bold</value>
+  </data>
+  <data name="btnClose.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;pictureBoxLogo.Parent" xml:space="preserve">
+    <value>panelHeader</value>
+  </data>
+  <data name="lblMachineIcon.Size" type="System.Drawing.Size, System.Drawing">
+    <value>40, 39</value>
+  </data>
+  <data name="lblMainSafeIcon.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="btnSave.Location" type="System.Drawing.Point, System.Drawing">
+    <value>300, 10</value>
+  </data>
+  <data name="&gt;&gt;panelHeader.Name" xml:space="preserve">
+    <value>panelHeader</value>
+  </data>
+  <data name="cmbInstaSafe.Size" type="System.Drawing.Size, System.Drawing">
+    <value>353, 32</value>
+  </data>
+  <data name="&gt;&gt;lblInstaSafeIcon.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panelVodafoneSafeIndicator.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="btnClose.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="cmbInstaSafe.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="btnReset.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lblMachineIcon.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;lblTitle.Name" xml:space="preserve">
+    <value>lblTitle</value>
+  </data>
+  <data name="lblInstaSafeIcon.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="$this.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="panelFooter.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="panelHeader.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="&gt;&gt;labelInstaSafe.Name" xml:space="preserve">
+    <value>labelInstaSafe</value>
+  </data>
+  <data name="&gt;&gt;cmbCashierMachine.Parent" xml:space="preserve">
+    <value>panelMachineCard</value>
+  </data>
+  <data name="btnClose.Location" type="System.Drawing.Point, System.Drawing">
+    <value>13, 12</value>
+  </data>
+  <data name="cmbCashierMachine.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="cmbInstaSafe.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="btnClose.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="panelVodafoneSafeIndicator.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lblVodafoneSafeIcon.Text" xml:space="preserve">
+    <value>📲</value>
+  </data>
+  <data name="&gt;&gt;cmbInstaSafe.Parent" xml:space="preserve">
+    <value>panelInstaSafeCard</value>
+  </data>
+  <data name="cmbVodafoneSafe.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;panelMainSafeCard.Name" xml:space="preserve">
+    <value>panelMainSafeCard</value>
+  </data>
+  <data name="pictureBoxLogo.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Zoom</value>
+  </data>
+  <data name="lbTwitter.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="labelMachine.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Cairo, 11.249999pt, style=Bold</value>
+  </data>
+  <data name="cmbVodafoneSafe.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Left, Right</value>
+  </data>
+  <data name="&gt;&gt;toolTip1.Name" xml:space="preserve">
+    <value>toolTip1</value>
+  </data>
+  <data name="panelMainSafeIndicator.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="btnSave.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="panelVodafoneSafeIndicator.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="labelInstaSafe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>37, 3</value>
+  </data>
+  <data name="&gt;&gt;panelHeader.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;btnSave.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;panelMainSafeIndicator.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="lblInstaSafeIcon.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="labelMachine.Text" xml:space="preserve">
+    <value>نقطة البيع (POS)</value>
+  </data>
+  <data name="panelVodafoneSafeCard.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="cmbCashierMachine.Location" type="System.Drawing.Point, System.Drawing">
+    <value>47, 34</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>تحديد الخزائن الافتراضية</value>
+  </data>
+  <data name="lblMainSafeIcon.Text" xml:space="preserve">
+    <value>💰</value>
+  </data>
+  <data name="panelContent.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;panelHeader.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="panelMachineCard.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;panelInstaSafeIndicator.Parent" xml:space="preserve">
+    <value>panelInstaSafeCard</value>
+  </data>
+  <data name="lblMachineIcon.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="panelVodafoneSafeCard.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="panelHeader.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="labelInstaSafe.Text" xml:space="preserve">
+    <value>خزينة إنستاباي</value>
+  </data>
+  <data name="cmbMainSafe.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="panelMainSafeCard.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>13, 13, 13, 13</value>
+  </data>
+  <data name="&gt;&gt;cmbVodafoneSafe.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
+    <value>CenterScreen</value>
+  </data>
+  <data name="&gt;&gt;panelInstaSafeIndicator.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="panelHeader.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="&gt;&gt;labelMachine.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panelHeader.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panelMainSafeCard.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="panelMainSafeCard.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 242</value>
+  </data>
+  <data name="panelMachineCard.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="btnSave.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="cmbInstaSafe.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="panelMainSafeIndicator.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="lbTwitter.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;lblInstaSafeIcon.Parent" xml:space="preserve">
+    <value>panelInstaSafeCard</value>
+  </data>
+  <data name="panelContent.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 61</value>
+  </data>
+  <data name="cmbVodafoneSafe.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lblTitle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>60, 9</value>
+  </data>
+  <data name="&gt;&gt;btnSave.Name" xml:space="preserve">
+    <value>btnSave</value>
+  </data>
+  <data name="&gt;&gt;errorProvider1.Name" xml:space="preserve">
+    <value>errorProvider1</value>
+  </data>
+  <data name="labelInstaSafe.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lblVodafoneSafeIcon.Name" xml:space="preserve">
+    <value>lblVodafoneSafeIcon</value>
+  </data>
+  <data name="cmbMainSafe.Size" type="System.Drawing.Size, System.Drawing">
+    <value>353, 32</value>
+  </data>
+  <data name="&gt;&gt;lbFaceBook.Type" xml:space="preserve">
+    <value>System.Windows.Forms.LinkLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cmbMainSafe.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="lblVodafoneSafeIcon.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="cmbCashierMachine.IconPadding" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="panelMainSafeCard.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>6, 13</value>
+  </data>
+  <data name="labelMainSafe.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;lblMachineIcon.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="lblMachineIcon.Text" xml:space="preserve">
+    <value>🖥️</value>
+  </data>
+  <data name="panelInstaSafeCard.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>13, 13, 13, 13</value>
+  </data>
+  <data name="lblMachineIcon.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;btnReset.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;panelMachineCard.Parent" xml:space="preserve">
+    <value>panelContent</value>
+  </data>
+  <data name="panelInstaSafeIndicator.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="labelInstaSafe.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;lblMachineIcon.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="panelMachineCard.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;labelMachine.Name" xml:space="preserve">
+    <value>labelMachine</value>
+  </data>
+  <data name="panelFooter.Size" type="System.Drawing.Size, System.Drawing">
+    <value>446, 52</value>
+  </data>
+  <data name="lblInstaSafeIcon.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 14</value>
+  </data>
+  <data name="&gt;&gt;lblTitle.Parent" xml:space="preserve">
+    <value>panelHeader</value>
+  </data>
+  <data name="&gt;&gt;cmbVodafoneSafe.Name" xml:space="preserve">
+    <value>cmbVodafoneSafe</value>
+  </data>
+  <data name="&gt;&gt;panelVodafoneSafeIndicator.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="labelMachine.Size" type="System.Drawing.Size, System.Drawing">
+    <value>351, 29</value>
+  </data>
+  <data name="panelVodafoneSafeCard.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>13, 13, 13, 13</value>
+  </data>
+  <data name="&gt;&gt;panelVodafoneSafeCard.Name" xml:space="preserve">
+    <value>panelVodafoneSafeCard</value>
+  </data>
+  <data name="labelVodafoneSafe.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="btnReset.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Right</value>
+  </data>
+  <data name="cmbMainSafe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>47, 38</value>
+  </data>
+  <data name="panelInstaSafeCard.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="panelInstaSafeCard.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 167</value>
+  </data>
+  <data name="panelInstaSafeIndicator.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="lblTitle.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="panelContent.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="cmbVodafoneSafe.Size" type="System.Drawing.Size, System.Drawing">
+    <value>353, 32</value>
+  </data>
+  <data name="cmbMainSafe.IconAlignment" type="System.Windows.Forms.ErrorIconAlignment, System.Windows.Forms">
+    <value>MiddleRight</value>
+  </data>
+  <data name="&gt;&gt;panelMainSafeIndicator.Name" xml:space="preserve">
+    <value>panelMainSafeIndicator</value>
+  </data>
+  <data name="&gt;&gt;labelVodafoneSafe.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="lblTitle.Text" xml:space="preserve">
+    <value>تحديد الخزائن الافتراضية</value>
+  </data>
+  <data name="cmbCashierMachine.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;lblInstaSafeIcon.Name" xml:space="preserve">
+    <value>lblInstaSafeIcon</value>
+  </data>
+  <data name="&gt;&gt;cmbCashierMachine.Name" xml:space="preserve">
+    <value>cmbCashierMachine</value>
+  </data>
+  <data name="panelInstaSafeIndicator.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="lblMainSafeIcon.Error" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;panelVodafoneSafeCard.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;cmbInstaSafe.Name" xml:space="preserve">
+    <value>cmbInstaSafe</value>
+  </data>
+  <data name="lblVodafoneSafeIcon.ToolTip" xml:space="preserve">
+    <value />
+  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <metadata name="errorProvider1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>114, 17</value>
+  </metadata>
+</root>

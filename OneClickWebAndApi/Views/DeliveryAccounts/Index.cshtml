@@ -1,0 +1,1317 @@
+﻿@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.DeliveryAccountsVM, OneClickBusiness.VM.DeliveryAccountsSummaryVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.DeliveryAccounts;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var selected = Request["SessionType"];
+}
+@{ var width = 800; }
+
+<style>
+    html[lang="en"] .en-text-right {
+        text-align: right !important;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        cursor: grab;
+        user-select: none;
+    }
+
+        .table-wrapper:active {
+            cursor: grabbing;
+        }
+
+    .status-success {
+        color: #198754 !important;
+        background-color: rgba(25, 135, 84, 0.12);
+        font-weight: 700;
+        border-radius: 6px;
+    }
+
+    .status-not-success {
+        color: #dc3545 !important;
+        background-color: rgba(220, 53, 69, 0.12);
+        font-weight: 700;
+        border-radius: 6px;
+    }
+
+    /* all existing styles remain exactly as provided */
+    .count-rows-label {
+        color: #3763b7;
+        font-weight: 600;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        margin-right: 60px;
+    }
+
+    .count-rows-value {
+        background: #fff;
+        color: #3763b7;
+        font-weight: 545;
+        font-size: 1rem;
+        padding: 8px 18px;
+        border-radius: 50px;
+        min-width: 70px;
+        text-align: center;
+        margin-left: -34px;
+    }
+
+    .count-rows-container {
+        background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,249,250,0.9) 100%);
+        border-radius: 12px;
+        padding: 3px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-width: 220px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .main-container-menustrip {
+        margin-bottom: 10px;
+        width: 100%;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(13,110,253,0.12);
+        padding: 2px;
+        overflow: hidden;
+    }
+
+    .menustrip {
+        display: flex;
+        background-color: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 12px;
+        width: 100%;
+        padding: 4px;
+        box-shadow: 0 2px 8px rgba(13,110,253,0.1);
+        gap: 4px;
+        margin-bottom: 10px;
+    }
+
+    .menustrip-tab {
+        list-style: none;
+        padding: 8px 24px;
+        cursor: pointer;
+        color: #495057;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        user-select: none;
+        flex: 1;
+        text-align: center;
+        background-color: transparent;
+    }
+
+        .menustrip-tab.active {
+            background-color: #a3a6a8;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(13,110,253,0.25);
+        }
+
+        .menustrip-tab:hover:not(.active) {
+            background-color: #59667e17;
+            color: black;
+        }
+
+    .tab-content {
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        color: #333;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 0;
+    }
+
+    .form-check-label {
+        font-weight: 500;
+        color: #495057;
+    }
+
+    .fil-in.form-select, .fil-in.form-control {
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+        box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+        transition: border-color 0.2s ease;
+    }
+
+        .fil-in.form-select:focus, .fil-in.form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.25);
+            outline: none;
+        }
+
+    .margin-container {
+        width: 100%;
+        max-width: 320px;
+        margin: 40px auto;
+        padding: 15px 20px;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(13,110,253,0.15);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .margin-label {
+        font-weight: 600;
+        font-size: 1rem;
+        color: #0d6efd;
+        white-space: nowrap;
+    }
+
+    .margin-value {
+        background-color: #0d6efd;
+        color: white;
+        font-weight: 600;
+        font-size: 1.2rem;
+        padding: 6px 14px;
+        border-radius: 24px;
+        box-shadow: 0 2px 8px rgba(13,110,253,0.35);
+        min-width: 70px;
+        text-align: center;
+        user-select: none;
+    }
+
+    .custom-table-container-789 {
+        max-width: 700px;
+        margin: 40px auto;
+        box-shadow: 0 4px 15px rgba(13,110,253,0.2);
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: #fff;
+    }
+
+    .custom-table-789 thead {
+        background-color: #347de9;
+        color: white;
+        font-weight: 600;
+        text-align: center;
+        font-size: 1.1rem;
+    }
+
+    .custom-table-789 tbody tr:hover {
+        background-color: rgba(13,110,253,0.1);
+    }
+
+    .custom-table-789 tbody td {
+        font-family: Calibri;
+        text-align: center;
+        font-size: 20px;
+        color: #333;
+        font-weight: bold;
+    }
+
+    .btn-search {
+        background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        box-shadow: 0 2px 8px 0 rgba(55,99,183,0.1);
+        transition: background 0.3s, transform 0.2s;
+    }
+
+        .btn-search:hover, .btn-search:focus {
+            background: linear-gradient(90deg, #295090 0%, #3763b7 100%);
+            color: #fff;
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .btn-search i {
+            color: #fff;
+            font-size: 1em;
+            vertical-align: middle;
+        }
+
+    .comp-wrap {
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+        background: #fafafa;
+        box-shadow: none;
+        padding: 32px 32px 18px 32px;
+        font-family: 'Segoe UI', 'Cairo', Arial, sans-serif;
+        box-sizing: border-box;
+        direction: rtl;
+    }
+
+    .comp-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .comp-label {
+        font-size: 17px;
+        font-weight: 400;
+        color: #373737;
+        letter-spacing: 0.5px;
+        padding-right: 6px;
+    }
+
+    .comp-dropdown {
+        font-size: 16px;
+        padding: 6px 24px 6px 10px;
+        border-radius: 6px;
+        border: 1px solid #dadada;
+        background: #fff;
+        min-width: 180px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+    .comp-actions {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .comp-btn {
+        background: #e2e8f0;
+        color: #2d3748;
+        font-size: 15px;
+        font-weight: 500;
+        padding: 7px 22px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.18s;
+    }
+
+        .comp-btn.active-btn {
+            background: #3759ef;
+            color: #fff;
+        }
+
+        .comp-btn:hover {
+            background: #cbd5e1;
+            color: #3759ef;
+        }
+
+    .comp-details {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #f0f2f7;
+        border-radius: 7px;
+        padding: 12px 18px;
+        margin-top: 16px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .comp-details-select {
+        font-size: 15px;
+        border-radius: 5px;
+        border: 1px solid #d0d0d0;
+        background: #fff;
+        padding: 5px 16px 5px 8px;
+        min-width: 180px;
+        margin-left: 6px;
+        outline: none;
+    }
+
+    .comp-radio-label {
+        font-size: 15px;
+        color: #323232;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        padding-left: 12px;
+    }
+
+    .comp-radio-input {
+        margin-left: 5px;
+        accent-color: #3759ef;
+    }
+
+    .comp-date-nav {
+        display: none;
+        align-items: center;
+        gap: 16px;
+        margin-top: 24px;
+        background: #ededfc;
+        border-radius: 7px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+        padding: 16px 16px;
+    }
+
+    .comp-nav-label {
+        font-size: 16px;
+        color: #2f2f48;
+        margin-right: 4px;
+        display: flex;
+        align-items: center;
+    }
+
+    .comp-nav-checkbox {
+        accent-color: #3858f2;
+        width: 18px;
+        height: 18px;
+    }
+
+    .comp-date-inputs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .comp-date-input {
+        font-size: 15px;
+        border: 1px solid #b4b7d1;
+        border-radius: 5px;
+        background: #fff;
+        padding: 4px 10px;
+        min-width: 108px;
+        text-align: center;
+    }
+
+    .comp-date-separator {
+        font-size: 16px;
+        color: #464a8c;
+        font-weight: 500;
+    }
+
+    .dashboard-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: flex-end;
+        justify-content: center;
+        margin: 40px auto 0px;
+        max-width: 1200px;
+        font-family: Tahoma, Arial, sans-serif;
+    }
+
+    .summary-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .summary-label {
+        font-weight: bold;
+        font-size: 15px;
+        color: #222;
+        margin-bottom: 8px;
+        text-align: center;
+        letter-spacing: 0.3px;
+        line-height: 1.4;
+    }
+
+    .summary-value {
+        width: 115px;
+        height: 38px;
+        line-height: 38px;
+        font-size: 19px;
+        font-weight: bold;
+        text-align: center;
+        border: 1.5px solid #c8c8c8;
+        border-radius: 5px;
+        box-shadow: 0 2px 7px rgba(0,0,0,0.06);
+        transition: box-shadow 0.2s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .summary-value.summary-white {
+            background: #fff;
+            color: #444;
+        }
+
+        .summary-value.summary-light-green {
+            background: rgba(0,0,0,.2);
+            color: #222;
+        }
+
+        .summary-value.summary-green {
+            background: rgba(0,0,0,.2);
+            color: #fff;
+        }
+
+        .summary-value.summary-yellow {
+            background: rgba(0,0,0,.2);
+            color: #222;
+        }
+
+        .summary-value.summary-red {
+            background: rgba(0,0,0,.2);
+            color: #222;
+        }
+
+    @@media (max-width: 320px) {
+        .comp-wrap {
+            padding: 8px 2px;
+        }
+
+        .comp-header, .comp-actions, .comp-details, .comp-date-nav {
+            flex-direction: row;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .comp-details-select, .comp-dropdown, .comp-date-input {
+            font-size: 13px;
+            padding: 3px 7px;
+        }
+
+        .comp-btn {
+            font-size: 13px;
+            padding: 6px 8px;
+            width: 100%;
+        }
+
+        .comp-date-inputs {
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .comp-date-input {
+            width: 100px;
+        }
+
+        .dashboard-summary {
+            flex-direction: column;
+            gap: 7px;
+            max-width: 99vw;
+        }
+
+        .summary-item {
+            min-width: 70px;
+            width: 93vw;
+            margin: 0 auto;
+        }
+
+        .summary-value {
+            width: 80vw;
+            font-size: 12px;
+            height: 27px;
+        }
+
+        .summary-label {
+            font-size: 10px;
+        }
+    }
+
+    @@media (min-width: 321px) and (max-width: 375px) {
+        .comp-wrap {
+            padding: 12px 8px;
+        }
+
+        .comp-header, .comp-actions, .comp-details, .comp-date-nav {
+            flex-direction: column;
+            justify-content: center;
+            align-items: start;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .comp-details-select, .comp-dropdown, .comp-date-input {
+            font-size: 14px;
+            padding: 5px 10px;
+        }
+
+        .comp-btn {
+            font-size: 14px;
+            padding: 7px 10px;
+            width: 100%;
+        }
+
+        .comp-date-inputs {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .comp-date-input {
+            width: 100%;
+        }
+
+        .comp-section-2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-summary {
+            flex-direction: column;
+            gap: 10px;
+            max-width: 99vw;
+        }
+
+        .summary-item {
+            min-width: 85px;
+            width: 93vw;
+            margin: 0 auto;
+        }
+
+        .summary-value {
+            width: 83vw;
+            font-size: 13px;
+            height: 28px;
+        }
+
+        .summary-label {
+            font-size: 11px;
+        }
+    }
+
+    @@media (min-width: 376px) and (max-width: 425px) {
+        .comp-wrap {
+            padding: 16px 18px;
+        }
+
+        .comp-header, .comp-actions, .comp-details, .comp-date-nav {
+            gap: 13px;
+            flex-wrap: wrap;
+            justify-content: start;
+            align-items: center;
+        }
+
+        .comp-details-select, .comp-dropdown, .comp-date-input {
+            flex-direction: column;
+            justify-content: center;
+            align-items: start;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .comp-btn {
+            font-size: 15px;
+            padding: 9px 12px;
+            width: 100%;
+        }
+
+        .comp-date-inputs {
+            flex-direction: row;
+            gap: 5px;
+        }
+
+        .comp-date-input {
+            width: 100%;
+        }
+
+        .comp-date-nav {
+            justify-content: start;
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .comp-section-2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-summary {
+            flex-direction: column;
+            gap: 12px;
+            max-width: 99vw;
+        }
+
+        .summary-item {
+            min-width: 90px;
+            width: 90vw;
+            margin: 0 auto;
+        }
+
+        .summary-value {
+            width: 78vw;
+            font-size: 13px;
+            height: 29px;
+        }
+
+        .summary-label {
+            font-size: 12px;
+        }
+    }
+
+    @@media (min-width: 426px) and (max-width: 768px) {
+        .comp-wrap {
+            padding: 20px 28px;
+        }
+
+        .comp-header, .comp-actions {
+            flex-direction: row;
+            gap: 16px;
+        }
+
+        .comp-details, .comp-date-nav {
+            flex-wrap: wrap;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .comp-details-select, .comp-dropdown, .comp-date-input {
+            min-width: 150px;
+            font-size: 16px;
+            padding: 6px 18px;
+        }
+
+        .comp-btn {
+            font-size: 16px;
+            padding: 9px 16px;
+            width: auto;
+        }
+
+        .comp-date-inputs {
+            flex-direction: row;
+            gap: 6px;
+        }
+
+        .dashboard-summary {
+            flex-wrap: wrap;
+            gap: 11px;
+            justify-content: center;
+            max-width: 99vw;
+        }
+
+        .summary-item {
+            min-width: 80px;
+            width: 41vw;
+            margin: 0 4px;
+        }
+
+        .summary-value {
+            width: 93%;
+            font-size: 14px;
+            height: 30px;
+        }
+
+        .summary-label {
+            font-size: 13px;
+        }
+    }
+
+    @@media (min-width: 769px) and (max-width: 1024px) {
+        .comp-header, .comp-actions, .comp-details, .comp-date-nav {
+            flex-direction: row;
+            gap: 20px;
+        }
+
+        .comp-details-select, .comp-dropdown, .comp-date-input {
+            min-width: 170px;
+            font-size: 16px;
+            padding: 8px 22px;
+        }
+
+        .comp-btn {
+            font-size: 16px;
+            padding: 11px 22px;
+            width: auto;
+        }
+
+        .comp-date-inputs {
+            flex-direction: row;
+            gap: 8px;
+        }
+
+        .dashboard-summary {
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            max-width: 960px;
+        }
+
+        .summary-item {
+            min-width: 110px;
+            width: 24vw;
+            margin: 0 6px;
+        }
+
+        .summary-value {
+            width: 92px;
+            font-size: 15px;
+            height: 32px;
+        }
+
+        .summary-label {
+            font-size: 14px;
+        }
+
+        .comp-section-2 {
+            display: flex;
+        }
+
+        .comp-date-nav {
+            flex-direction: column;
+            align-items: self-start;
+        }
+    }
+
+    @@media (min-width: 1440px) {
+        .comp-wrap {
+            max-width: none;
+        }
+
+        .comp-header, .comp-actions {
+            gap: 32px;
+        }
+
+        .comp-details, .comp-date-nav {
+            gap: 30px;
+        }
+
+        .comp-details-select, .comp-dropdown, .comp-date-input {
+            min-width: 230px;
+            font-size: 18px;
+            padding: 12px 32px;
+        }
+
+        .comp-btn {
+            font-size: 18px;
+            padding: 13px 38px;
+            width: auto;
+        }
+
+        .comp-date-inputs {
+            gap: 18px;
+        }
+
+        .dashboard-summary {
+            gap: 18px;
+            max-width: 1200px;
+            justify-content: center;
+        }
+
+        .summary-item {
+            min-width: 130px;
+            margin: 0 10px;
+        }
+
+        .summary-value {
+            width: 110px;
+            font-size: 16px;
+            height: 34px;
+        }
+
+        .summary-label {
+            font-size: 15px;
+        }
+    }
+
+    /* أنماط الطباعة */
+    @@media print {
+        .no-print, .btn, .btn-add, .btn-add-new, .btn-print, .btn-Stoggle, .filter-cont, #pnlSearch, .margin-container, .pagination-container, button, .swal2-container, .modal {
+            display: none !important;
+        }
+
+        .table-responsive {
+            overflow: visible !important;
+        }
+
+        table {
+            width: 100% !important;
+            border-collapse: collapse !important;
+        }
+
+        th, td {
+            border: 1px solid #000 !important;
+            padding: 10px !important;
+            text-align: center !important;
+            vertical-align: middle !important;
+        }
+
+        body {
+            margin: 1cm;
+            padding: 0;
+        }
+
+        .title-print {
+            font-size: 18pt !important;
+            margin-bottom: 20px !important;
+            text-align: center !important;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        @@page {
+            size: A4;
+            margin: 1.5cm;
+        }
+    }
+
+    .table th, .table td {
+        text-align: center !important;
+        vertical-align: middle !important;
+    }
+</style>
+
+<div class="container-fluid @(width < 700 ? "pt-1 px-1" : "pt-4 px-4")">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class="h-6 p-3">
+                <div class="head d-flex justify-content-between">
+                    <h4 class="Calibiri title-print">@Messages.DeliveryAccounts (<span id="delieveryName">@ViewBag.DelieveryName</span>)</h4>
+                    <p class="no-print">
+                        <a href="@Url.Action("Index")" class="btn btn-add Calibiri">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="totalToggle()">
+                            <span>&#8721;</span>
+                        </a>
+                        <a class="btn btn-print" href="/Reports/DeliveryAccountReport_View" target="_blank"><i class="fa-solid fa-print"></i></a>
+                    </p>
+                </div>
+
+                <form class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="page" type="text" hidden value="" />
+                    <input type="hidden" name="DeliveryId" id="hiddenDeliveryId" value="@ViewBag.DeliveryId" />
+                    <div class="container-fluid pt-0" id="pnlSearch" style="display:none;">
+                        <div class="row align-items-center justify-content-between mb-3">
+                            <!-- اسم الطيار -->
+                            <div class="col-lg-6 col-md-8 Calibiri col-sm-12 px-1 d-flex flex-lg-row flex-column align-items-center gap-2">
+                                <label class="mb-lg-0 mb-2 me-lg-2" style="min-width: 75px; color: var(--secondary); font-weight: 700;">@Messages.DriverName</label>
+                                <select id="deliveryDropdown" name="DeliveryId" class="bg-white fil-input text-center form-control form-control-sm Calibiri">
+                                    <option value="" disabled hidden selected>@Messages.SelectDriver</option>
+                                    @foreach (var item in (ViewBag.AllDeliveries as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                    {
+                                        <option value="@item.Value" @(item.Value == ViewBag.DeliveryId?.ToString() ? "selected" : "")>@item.Text</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="main-container-menustrip Calibiri">
+                            <ul class="menustrip d-flex flex-column flex-md-row" id="menustrip">
+                                <li class="menustrip-tab active" data-content="content1">@Messages.SearchBySession</li>
+                                <li class="menustrip-tab" data-content="content2">@Messages.SearchByDateRange</li>
+                            </ul>
+
+                            <div id="content1" class="tab-content">
+                                <div class="container-fluid pt-0" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); box-shadow: 0 2px 10px rgba(0,0,0,0.05); color: #333; width: 100%; max-width: 100%; border-radius: 12px; margin-bottom: 15px;">
+                                    <div class="row filter-cont Calibiri mb-3 gy-2 gx-2 flex-wrap" style="padding: 14px 12px;">
+
+                                        <div class="col-lg-4 col-md-6 col-sm-12">
+                                            <div class="row align-items-center g-1 h-100">
+                                                <label class="col-4 col-form-label mb-0 px-2 py-1 fw-medium fs-14">@Messages.SelectSession</label>
+                                                <div class="col-8 mb-0 px-2 py-1">
+                                                    <select id="sessionsDropdown" name="SessionId" class="fil-input form-select form-select-sm pe-4 Calibiri w-100">
+                                                        <option value="" disabled hidden selected>@Messages.SelectSession</option>
+                                                        @foreach (var item in ViewBag.AllSessions ?? new List<dynamic>())
+                                                        {
+                                                            <option value="@item.Id" selected="@(item.Id.ToString() == ViewBag.SessionId?.ToString())">@item.Name</option>
+                                                        }
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="content2" class="tab-content" style="display:none;">
+                                <div class="container-fluid pt-0" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); box-shadow: 0 2px 10px rgba(0,0,0,0.05); color: #333; width: 100%; max-width: 100%; border-radius: 12px; margin-bottom: 15px;">
+                                    <div class="row filter-cont Calibiri mb-3 gy-2 gx-2 flex-wrap" style="padding: 14px 12px;">
+
+                                        <div class="col-lg-4 col-md-6 col-sm-12">
+                                            <div class="row align-items-center g-1 h-100">
+                                                <label class="col-4 col-form-label mb-0 px-2 py-1 fw-medium fs-14">@Messages.SalesPeriodFrom</label>
+                                                <div class="col-8 mb-0 px-2 py-1">
+                                                    <input type="datetime-local" class="fil-in form-control form-control-sm text-center w-100"
+                                                           id="DateFromInput"
+                                                           name="FromDate"
+                                                           value="@ViewBag.DateFrom" />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-6 col-sm-12">
+                                            <div class="row align-items-center g-1 h-100">
+                                                <label class="col-4 col-form-label mb-0 px-2 py-1 fw-medium fs-14 en-text-right">@Messages.To</label>
+                                                <div class="col-8 mb-0 px-2 py-1">
+                                                    <input type="datetime-local" class="fil-in form-control form-control-sm text-center w-100"
+                                                           id="DateToInput"
+                                                           name="ToDate"
+                                                           value="@ViewBag.DateTo" />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-4 col-md-12 col-sm-12 d-flex align-items-end justify-content-center justify-content-lg-end mt-2 mt-lg-0">
+                                            <button type="button" class="btn btn-search Calibiri px-4 py-2" id="btnOpen" onclick="window.searchFilters()">
+                                                @Messages.Search <i class="fa-solid fa-magnifying-glass ms-2"></i>
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive table-wrapper ">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="deliveryAccounts">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col">@Messages.InvoiceNumber</th>
+                                    <th scope="col">@Messages.InvoiceDate</th>
+                                    <th scope="col">@Messages.InvoiceTime</th>
+                                    <th scope="col">@Messages.ClientName</th>
+                                    <th scope="col">@Messages.DriverName</th>
+                                    <th scope="col">@Messages.Address</th>
+                                    <th scope="col">@Messages.DeliveryService</th>
+                                    <th scope="col" style="white-space: nowrap; min-width: 160px;">
+                                        @Messages.TotalWithoutDelivery
+                                    </th>
+                                    <th scope="col">@Messages.InvoiceTotal</th>
+                                    <th scope="col">@Messages.CashPaid</th>
+                                    <th scope="col">@Messages.VisaPaid</th>
+                                    <th scope="col">@Messages.Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="user-row" id="pnlTotal" style="display:none;">
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>@Messages.Total : @(Model.Summary?.DeliveryTotals ?? "0")</td>
+                                    <td>@Messages.Total : @(Model.Summary?.TotalWithoutDelivery ?? "0")</td>
+                                    <td>@Messages.Total : @(Model.Summary?.BillTotals ?? "0")</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data.ToList())
+                                    {
+                                       <tr class="user-row">
+                                           <td style="min-width:160px;">@item.Count</td>
+                                           <td style="min-width:160px;">@(DateTime.TryParse(item.Date, out var date) ? date.ToString("dd-MM-yyyy") : "")</td>
+                                           <td style="min-width:160px;">@item.BillTime</td>
+                                           <td style="min-width:160px;">@item.ClientName</td>
+                                           <td style="min-width:160px;">@item.DeliveryName</td>
+                                           <td style="min-width:160px;">@item.ClientAddress</td>
+                                           <td style="min-width:160px;">@item.ChargingCost</td>
+                                           <td style="min-width:160px;">@item.BillWithoutDelivery</td>
+                                           <td style="min-width:160px;">@item.FinalValue</td>
+                                           <td style="min-width:160px;">@item.CashPaid</td>
+                                           <td style="min-width:160px;">@item.VisaPaid</td>
+                                           <td style="min-width:160px;"
+                                               class="@(item.CollectedFromDeliver == true ? "status-success" : "status-not-success")">
+                                               @(item.CollectedFromDeliver == true ? Messages.Collected : Messages.NotCollectedYet)
+                                           </td>
+                                       </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="12">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    @Html.Partial("_PaginationView")
+                </form>
+
+                <!-- Dashboard Summary Section -->
+                <div class="dashboard-summary Calibiri">
+                    <!-- اجمالي الفواتير المحصلة Section -->
+                    <div class="summary-item">
+                        <div class="summary-label">@Messages.TotalCollectedInvoices</div>
+                        <div class="summary-value summary-light-green" id="Collected">
+                            @(Model.Summary?.Collected ?? "0")
+                        </div>
+                    </div>
+                    <!-- اجمالي الفواتير الغير محصلة Section -->
+                    <div class="summary-item">
+                        <div class="summary-label">@Messages.TotalUncollectedInvoices</div>
+                        <div class="summary-value summary-red" id="UnCollected">
+                            @(Model.Summary?.UnCollected ?? "0")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    // تحديد اللغة الحالية
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    // رسائل الترجمة للـ JavaScript
+    var deliveryAccountsMessages = {
+        ar: {
+            noData: 'لا توجد بيانات للطباعة',
+            printError: 'حدث خطأ في جلب البيانات',
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            total: 'الإجمالي',
+            collected: 'تم التحصيل',
+            notCollected: 'لم يتم التحصيل'
+        },
+        en: {
+            noData: 'No data to print',
+            printError: 'Error fetching data',
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            total: 'Total',
+            collected: 'Collected',
+            notCollected: 'Not Collected'
+        }
+    };
+
+    function getDeliveryAccountsMessage(key) {
+        return deliveryAccountsMessages[currentLang][key] || deliveryAccountsMessages['ar'][key];
+    }
+
+    window.updateDashboardSummary = function (summary) {
+        $('#Collected').text(summary?.Collected ?? '0');
+        $('#UnCollected').text(summary?.UnCollected ?? '0');
+    };
+
+    window.paginationSearch = function (page, event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    window.currentPage = page || 1;
+    $.ajax({
+        url: '@Url.Action("Search", "DeliveryAccounts")',
+        type: 'GET',
+        data: { pageIndex: window.currentPage },
+        beforeSend: function () {
+            $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+        },
+        success: function (response) {
+            if (response && response.success) {
+                window.totalPages = response.totalPages || 1;
+                window.currentPage = response.page || window.currentPage;
+                window.updateTable(response.data || [], response.summary || null);
+                window.updateDashboardSummary(response.summary || null);
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(window.currentPage, window.totalPages);
+                }
+                $('.count-rows-value b').text(response.totalCount || 0);
+            } else {
+                window.updateTable([], null);
+                window.updateDashboardSummary(null);
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(1, 1);
+                }
+                $('.count-rows-value b').text(0);
+            }
+        },
+        error: function (xhr) {
+            console.log(xhr.responseText);
+            window.updateTable([], null);
+            if (typeof renderPaginationLikeRazor === 'function') {
+                renderPaginationLikeRazor(1, 1);
+            }
+            $('.count-rows-value b').text(0);
+        },
+        complete: function () {
+            $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+        }
+    });
+};
+
+    window.renderDeliveryAccountsRows = function (data, summary) {
+        let html = '';
+        if (data && data.length > 0) {
+
+            if (summary) {
+                html += window.renderDeliveryAccountsSummary(summary);
+            }
+
+            data.forEach(function (item) {
+                    html += `<tr class="user-row">
+                                <td style="min-width:160px;">${item.Count ?? ''}</td>
+                                <td style="min-width:160px;">${item.Date ?? ''}</td>
+                                <td style="min-width:160px;">${item.BillTime ?? ''}</td>
+                                <td style="min-width:160px;">${item.ClientName ?? ''}</td>
+                                <td style="min-width:160px;">${item.DeliveryName ?? ''}</td>
+                                <td style="min-width:160px;">${item.ClientAddress ?? ''}</td>
+                                <td style="min-width:160px;">${item.ChargingCost ?? ''}</td>
+                                <td style="min-width:160px;">${item.BillWithoutDelivery ?? ''}</td>
+                                <td style="min-width:160px;">${item.FinalValue ?? ''}</td>
+                                <td style="min-width:160px;">${item.CashPaid ?? ''}</td>
+                                <td style="min-width:160px;">${item.VisaPaid ?? ''}</td>
+                                <td style="min-width:160px;"
+                                    class="${item.CollectedFromDeliver === true ? 'status-success' : 'status-not-success'}">
+                                    ${item.CollectedFromDeliver === true ? '@Messages.Collected' : '@Messages.NotCollectedYet'}
+                                </td>
+                             </tr>`;
+            });
+
+        } else {
+            html = `<tr><td colspan="12">@Messages.NoData</td></tr>`;
+        }
+        return html;
+    };
+
+    window.renderDeliveryAccountsSummary = function (summary) {
+    if (!summary) return '';
+        return `<tr class="user-row" id="pnlTotal" style="display:none;">
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>${getDeliveryAccountsMessage('total')} : ${summary.DeliveryTotals ?? ''}</td>
+            <td>${getDeliveryAccountsMessage('total')} : ${summary.TotalWithoutDelivery ?? ''}</td>
+            <td>${getDeliveryAccountsMessage('total')} : ${summary.BillTotals ?? ''}</td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>`;
+};
+
+    window.updateTable = function (data, summary) {
+    const $table = $('table[data-table-type="deliveryAccounts"]');
+    const tbody = $table.find('tbody');
+    let html = '';
+    if (typeof window.renderDeliveryAccountsRows === 'function') {
+        html = window.renderDeliveryAccountsRows(data);
+        if (typeof window.renderDeliveryAccountsSummary === 'function' && summary) {
+            html += window.renderDeliveryAccountsSummary(summary);
+        }
+    } else {
+        html = `<tr><td colspan="12">@Messages.NoData</td></tr>`;
+    }
+    tbody.html(html);
+};
+
+    let pageIndexElement = document.getElementById("pageIndex");
+
+    function search(pageindex) {
+        pageIndexElement.value = pageindex;
+        document.getElementById('btnOpen').click();
+        document.getElementById("pageIndex").value = pageindex;
+        document.getElementById("hiddenDeliveryId").value = document.getElementById("DeliveryId").value;
+    };
+
+    $("#cmbSearchGovernment").on("change", function () {
+        var selectedValue = $(this).val();
+        LoadSearchCities(selectedValue);
+    });
+
+    function LoadSearchCities(value) {
+        var url = '/Villages/GetCities/' + value;
+        $.ajax({
+            type: "GET",
+            url: url,
+            data: { Id: value },
+            success: function (data) {
+                PopulateValueForSearhCitiesDropdown(data);
+            }
+        });
+    }
+
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        x.style.display = (x.style.display === "none") ? "table-row" : "none";
+    }
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+    function PopulateValueForSearhCitiesDropdown(data) {
+        $('#cmbSearchCities').empty();
+        data.forEach(function (item) {
+            $('#cmbSearchCities').append('<option value="' + item.Value + '">' + item.Text + '</option>');
+        });
+    };
+
+    const tabs = document.querySelectorAll('.menustrip-tab');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.style.display = 'none');
+
+            tab.classList.add('active');
+            const contentId = tab.getAttribute('data-content');
+            document.getElementById(contentId).style.display = 'block';
+        });
+    });
+
+    $("#deliveryDropdown").on("change", function () {
+        let selectedName = $("#deliveryDropdown option:selected").text();
+        $("#delieveryName").text(selectedName);
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const slider = document.querySelector('.table-wrapper');
+        if (!slider) return;
+
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        slider.addEventListener('mousedown', function (e) {
+            isDown = true;
+            slider.classList.add('dragging');
+            startX = e.pageX - slider.offsetLeft;
+            scrollLeft = slider.scrollLeft;
+        });
+
+        slider.addEventListener('mouseleave', function () {
+            isDown = false;
+            slider.classList.remove('dragging');
+        });
+
+        slider.addEventListener('mouseup', function () {
+            isDown = false;
+            slider.classList.remove('dragging');
+        });
+
+        slider.addEventListener('mousemove', function (e) {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - slider.offsetLeft;
+            const walk = (x - startX) * 1.2;
+            slider.scrollLeft = scrollLeft - walk;
+        });
+    });
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+</script>

@@ -1,0 +1,416 @@
+﻿@using System.Text.Json
+@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model CategoryGroupVM
+
+<style>
+    .swal2-container {
+        z-index: 999999 !important;
+    }
+
+    .table-scroll-wrapper {
+        overflow: visible !important;
+    }
+
+    #additionsTable {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+        #additionsTable thead {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        #additionsTable tbody {
+            display: block;
+            max-height: 165px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+        }
+
+            #additionsTable tbody tr {
+                display: table;
+                width: 100%;
+                table-layout: fixed;
+            }
+</style>
+
+<form id="categoryGroupForm">
+    <input type="hidden" id="" name="Id"
+           value="@(Model?.Id ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black; font-weight: 600;">@Messages.Name</label>
+        <input type="text" style="border-color: #86b7fe; border-radius: 6px; padding: 10px;"
+               class="text-center form-control shadow-sm"
+               name="CategoryGroupName"
+               value="@(Model?.Name ?? "")"
+               placeholder="@Messages.EnterCategoryGroupName"
+               required />
+    </div>
+
+    <div class="mb-4">
+        <label class="form-label" style="color:black; font-weight: 600;">@Messages.KitchenScreenNumber</label>
+        <input type="number" style="border-color: #86b7fe; width: 100% !important; border-radius: 6px; padding: 10px; text-align: center "
+               class="form-control shadow-sm"
+               name="KitchenScreenIndex"
+               value="@(Model?.KitchenScreenIndex ?? 0)"
+               step="1"
+               placeholder="@Messages.EnterScreenNumber" />
+    </div>
+
+    <div id="parentFields">
+        <div class="mb-4">
+            <div class="row align-items-end g-2">
+                <div class="col-md-9">
+                    <div class="mb-3">
+                        <label class="form-label" style="color:black; font-weight: 600;">@Messages.CategoryName</label>
+                        <select name="CategoryId" class="text-center form-control shadow-sm" id="additionsSelect"
+                                style="background: white; border-color: #ced4da; border-radius: 0px; padding: 5px; height: 35px;">
+                            <option value="" selected disabled hidden>@Messages.SelectCategoryFromList</option>
+                            @if (ViewBag.allCategory != null)
+                            {
+                                foreach (DropDownVM<string> unit in (List<DropDownVM<string>>)ViewBag.allCategory)
+                                {
+                                    <option value="@unit.Id" data-name="@unit.Name">@unit.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label class="form-label" style="visibility: hidden; height: 24px;">@Messages.AddButton</label>
+                        <button type="button" class="btn btn-success w-100 shadow-sm" onclick="addToListBox()"
+                                style="height: 35px; border-radius: 0px; background: #3763b7;">
+                            <i class="fas fa-plus-circle me-1"></i> @Messages.Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <div class="border rounded shadow-sm" style="background: white; border-color: #e9ecef !important; min-height: 200px;">
+                    <div class="table-scroll-wrapper">
+                        <table class="table table-hover table-borderless mb-0" id="additionsTable" style="border-collapse: separate; border-spacing: 0;">
+                            <thead style="background: #3763b7; color: white;">
+                                <tr>
+                                    <th style="width: 70px; text-align: center; padding: 2px;">#</th>
+                                    <th style="text-align: right; padding: 2px;">@Messages.CategoryName</th>
+                                    <th style="width: 100px; text-align: center; padding: 2px;">@Messages.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="additionsTableBody" style="border: 1px solid #e9ecef;">
+                                @{
+                                    var counter = 1;
+                                    var parentNames = ViewBag.ParentNames as List<string> ?? new List<string>();
+                                    var parentIds = ViewBag.ParentIds as List<string> ?? new List<string>();
+
+                                    for (int i = 0; i < parentNames.Count; i++)
+                                    {
+                                        <tr data-id="@counter" data-category-id="@parentIds[i]"
+                                            style="border-bottom: 1px solid #f8f9fa; transition: all 0.2s;">
+                                            <td style="text-align: center; vertical-align: middle; padding: 2px; font-weight: 500; color: #495057; background-color: #f8f9fa;">
+                                                @counter
+                                            </td>
+                                            <td style="text-align: right; vertical-align: middle; padding: 2px; font-size: 15px;">
+                                              @parentNames[i]
+                                            </td>
+                                            <td style="text-align: center; vertical-align: middle; padding: 2px;">
+                                                <button type="button" class="btn btn-outline-danger btn-sm shadow-sm"
+                                                        onclick="removeListItem(@counter)"
+                                                        style="border-radius: 4px; padding: 5px 10px; border-width: 1px;">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        counter++;
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="emptyListMessage" class="text-center py-5"
+                         style="height: 100px; @(parentNames.Count > 0 ? "display: none;" : "")">
+                        <div class="mb-3">
+                            <i class="fas fa-clipboard-list fa-3x text-light" style="color: #e9ecef !important;"></i>
+                        </div>
+                        <h6 class="text-muted mb-2" style="font-weight: 500;">@Messages.NoCategoriesAdded</h6>
+                    </div>
+                </div>
+
+                <input type="hidden" id="addtionIdsHidden" name="CategoryIds" />
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    // تحديد اللغة الحالية
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    // رسائل الترجمة للـ JavaScript
+    var categoryGroupFormMessages = {
+        ar: {
+            alreadyAdded: 'هذا القسم مضاف بالفعل!',
+            selectCategoryFirst: 'يرجى اختيار قسم أولاً',
+            noCategoriesToClear: 'لا توجد أقسام مضافة للمسح',
+            categoryAdded: 'تم إضافة القسم بنجاح',
+            listCleared: 'تم مسح القائمة بنجاح',
+            item: 'عنصر',
+            items: 'عناصر'
+        },
+        en: {
+            alreadyAdded: 'This category is already added!',
+            selectCategoryFirst: 'Please select a category first',
+            noCategoriesToClear: 'No categories to clear',
+            categoryAdded: 'Category added successfully',
+            listCleared: 'List cleared successfully',
+            item: 'item',
+            items: 'items'
+        }
+    };
+
+    function getCategoryGroupFormMessage(key) {
+        return categoryGroupFormMessages[currentLang][key] || categoryGroupFormMessages['ar'][key];
+    }
+
+    window.selectedNames = [];
+    window.selectedIds = [];
+    window.counter = 1;
+
+    window.initializeListBox = function () {
+        window.selectedNames = [];
+        window.selectedIds = [];
+        window.counter = 1;
+
+        const rows = document.querySelectorAll('#additionsTableBody tr');
+
+        rows.forEach((row) => {
+            const categoryId = row.getAttribute('data-category-id');
+            const nameCell = row.querySelector('td:nth-child(2)');
+            const name = nameCell ? nameCell.textContent.trim() : '';
+
+            if (categoryId) {
+                window.selectedIds.push(categoryId);
+                window.selectedNames.push(name);
+            }
+
+            const deleteButton = row.querySelector('button');
+            if (deleteButton) {
+                deleteButton.setAttribute('onclick', `removeListItem(${window.counter})`);
+            }
+
+            window.counter++;
+        });
+
+        const hiddenInput = document.getElementById('addtionIdsHidden');
+        if (hiddenInput) {
+            hiddenInput.value = JSON.stringify(window.selectedIds);
+        }
+
+        updateItemsCount();
+    };
+
+    function generateId() {
+        return 'ps_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+    }
+
+    function addToListBox() {
+        const select = document.getElementById('additionsSelect');
+        const tableBody = document.getElementById('additionsTableBody');
+        const emptyMessage = document.getElementById('emptyListMessage');
+        const hiddenInput = document.getElementById('addtionIdsHidden');
+
+        if (select && select.value && select.selectedIndex > 0) {
+            const selectedOption = select.options[select.selectedIndex];
+            const id = selectedOption.value;
+            const name = selectedOption.getAttribute('data-name') || selectedOption.text;
+
+            if (window.selectedIds.includes(id)) {
+                Swal.fire({
+                    text: getCategoryGroupFormMessage('alreadyAdded'),
+                    icon: 'warning',
+                    iconColor:'#2c5282',
+                    timer: 1250,
+                    timerProgressBar: true,
+                    showConfirmButton: false,
+                    customClass: {
+                        popup: 'swal-on-top'
+                    }
+                });
+                return;
+            }
+
+            window.selectedIds.push(id);
+            window.selectedNames.push(name);
+
+            emptyMessage.style.display = 'none';
+
+            const newRow = document.createElement('tr');
+            newRow.setAttribute('data-id', window.counter);
+            newRow.setAttribute('data-category-id', id);
+            newRow.style.cssText = 'border-bottom: 1px solid #f8f9fa; transition: all 0.2s;';
+            newRow.innerHTML = `
+                <td style="text-align: center; vertical-align: middle; padding: 12px; font-weight: 500; color: #495057; background-color: #f8f9fa;">${window.counter}</td>
+                <td style="text-align: right; vertical-align: middle; padding: 12px; font-size: 15px;">
+                    ${escapeHtml(name)}
+                </td>
+                <td style="text-align: center; vertical-align: middle; padding: 12px;">
+                    <button type="button" class="btn btn-outline-danger btn-sm shadow-sm"
+                            onclick="removeListItem(${window.counter})"
+                            style="border-radius: 4px; padding: 5px 10px; border-width: 1px;">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </td>
+            `;
+
+            newRow.style.opacity = '0';
+            newRow.style.transform = 'translateY(-10px)';
+            tableBody.appendChild(newRow);
+
+            setTimeout(() => {
+                newRow.style.transition = 'all 0.3s ease';
+                newRow.style.opacity = '1';
+                newRow.style.transform = 'translateY(0)';
+            }, 10);
+
+            window.counter++;
+
+            hiddenInput.value = JSON.stringify(window.selectedIds);
+
+            updateItemsCount();
+
+            select.selectedIndex = 0;
+        } else {
+            Swal.fire({
+                text: getCategoryGroupFormMessage('selectCategoryFirst'),
+                icon: 'warning',
+                iconColor: '#2c5282',
+                timer: 1300,
+                timerProgressBar: true,
+                showConfirmButton: false,
+                customClass: {
+                    popup: 'swal-on-top'
+                }
+            });
+        }
+    }
+
+    function removeListItem(itemIndex) {
+        const row = document.querySelector(`tr[data-id="${itemIndex}"]`);
+        if (!row) return;
+
+        const categoryId = row.getAttribute('data-category-id');
+
+        row.style.transition = 'all 0.3s ease';
+        row.style.opacity = '0';
+        row.style.transform = 'translateX(-20px)';
+
+        setTimeout(() => {
+            const idIndex = window.selectedIds.indexOf(categoryId);
+            if (idIndex > -1) {
+                window.selectedIds.splice(idIndex, 1);
+                window.selectedNames.splice(idIndex, 1);
+            }
+
+            row.remove();
+            updateRowNumbers();
+
+            const hiddenInput = document.getElementById('addtionIdsHidden');
+            if (hiddenInput) hiddenInput.value = JSON.stringify(window.selectedIds);
+
+            updateItemsCount();
+
+            if (window.selectedIds.length === 0) {
+                document.getElementById('emptyListMessage').style.display = 'block';
+            }
+        }, 300);
+    }
+
+    function updateRowNumbers() {
+        const rows = document.querySelectorAll('#additionsTableBody tr');
+        window.counter = 1;
+
+        rows.forEach((row) => {
+            row.setAttribute('data-id', window.counter);
+
+            const numberCell = row.querySelector('td:first-child');
+            if (numberCell) {
+                numberCell.textContent = window.counter;
+            }
+
+            const deleteButton = row.querySelector('button');
+            if (deleteButton) {
+                deleteButton.setAttribute('onclick', `removeListItem(${window.counter})`);
+            }
+
+            window.counter++;
+        });
+    }
+
+    function updateItemsCount() {
+        const countElement = document.getElementById('itemsCount');
+        if (countElement) {
+            const count = window.selectedIds.length;
+            const itemText = count === 1 ? getCategoryGroupFormMessage('item') : getCategoryGroupFormMessage('items');
+            countElement.textContent = count + ' ' + itemText;
+            countElement.className = count > 0 ? 'badge bg-success' : 'badge bg-secondary';
+        }
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/[&<>]/g, function (m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        console.log('🚀 UnitForm loaded, initializing ListBox...');
+
+        setTimeout(() => {
+            window.initializeListBox();
+        }, 100);
+
+        const tableBody = document.getElementById('additionsTableBody');
+        if (tableBody) {
+            tableBody.addEventListener('mouseover', function (e) {
+                if (e.target.closest('tr')) {
+                    const row = e.target.closest('tr');
+                    if (!row.classList.contains('table-active')) {
+                        row.style.backgroundColor = '#f8fdf9';
+                        row.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+                    }
+                }
+            });
+
+            tableBody.addEventListener('mouseout', function (e) {
+                if (e.target.closest('tr')) {
+                    const row = e.target.closest('tr');
+                    if (!row.classList.contains('table-active')) {
+                        row.style.backgroundColor = '';
+                        row.style.boxShadow = '';
+                    }
+                }
+            });
+        }
+
+        const selectElement = document.getElementById('additionsSelect');
+        if (selectElement) {
+            selectElement.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addToListBox();
+                }
+            });
+        }
+    });
+</script>

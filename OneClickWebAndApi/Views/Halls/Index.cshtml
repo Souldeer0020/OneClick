@@ -1,0 +1,653 @@
+@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.TableCategoriesVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.Halls;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["search"] ?? Request["Search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+    var currentBranchId = Request["BranchId"] ?? "";
+}
+@{ var width = 800; }
+
+<style>
+    .btn-secondary {
+        color: #fff;
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+
+        .btn-secondary:hover {
+            color: #fff;
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+</style>
+
+<!-- Hall Modal (AddUpdate) -->
+<div class="modal fade Calibiri" id="hallModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle" style="color:black;"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="submit" form="hallForm"
+                        class="btn btn-primary"
+                        style="background-color: #3763b7; border-color: #3763b7; color: white;"
+                        onmouseover="this.style.backgroundColor='#4a7bd9'; this.style.borderColor='#4a7bd9';"
+                        onmouseout="this.style.backgroundColor='#3763b7'; this.style.borderColor='#3763b7';">
+                    @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "Halls", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="PaddingFprmate">
+
+                <div class="head d-flex justify-content-between" style="margin-bottom: -7px">
+                    <h4 class="Calibiri title-print">@Messages.Halls</h4>
+                    <p class="no-print">
+                        <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-add-new" onclick="addNew()">
+                            <i class="fa fa-plus"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                    <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                    <div class="container-fluid pt-0" style="display: none; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); color: #333; width: 100%; padding: 0px 5px !important; max-width: 100%; border-radius: 5px;" id="pnlSearch">
+                        <div class="row filter-cont Calibiri gy-2 gx-2 justify-content-start align-items-center">
+
+                            <div class="col-auto d-flex align-items-center gap-2 mt-0">
+                                <label class="col-form-label mb-0 fw-bold fs-14 text-start" style="color: var(--secondary); white-space: nowrap;">
+                                    @Messages.BranchName
+                                </label>
+                                <select id="branchDropdown" name="BranchId" class="fil-input form-select form-select-sm text-center Calibiri" style="min-width: 200px;">
+                                    <option value="" disabled hidden>@Messages.SelectBranch</option>
+                                    @foreach (dynamic item in ViewBag.Branches ?? new List<dynamic>())
+                                    {
+                                        <option value="@item.Id" @(item.Id.ToString() == currentBranchId?.ToString() ? "selected" : "")>@item.Name</option>
+                                    }
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="halls">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="No"
+                                        style="cursor: pointer; user-select: none; width: 100px;">
+                                        @Messages.Number
+                                        @if (string.Equals(currentSortCol, "No", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="Name"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.HallName
+                                        @if (string.Equals(currentSortCol, "Name", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="BranchName"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.BranchName
+                                        @if (string.Equals(currentSortCol, "BranchName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col">@Messages.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data.ToList())
+                                    {
+                                        <tr class="user-row">
+                                            <td>@item.No</td>
+                                            <td style="min-width:160px;">@item.Name</td>
+                                            <td style="min-width:160px;">@item.BranchName</td>
+                                            @Html.Partial("_ActionsColumn", item)
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                @Html.Partial("_PaginationView")
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var hallMessages = {
+        ar: {
+            addTitle: 'إضافة الصالة',
+            editTitle: 'تعديل الصالة',
+            deleteConfirm: 'هل أنت متأكد من حذف هذه الصالة؟',
+            deleteSuccess: 'تم حذف الصالة بنجاح',
+            deleteError: 'حدث خطأ أثناء الحذف',
+            saveSuccess: 'تم حفظ الصالة بنجاح',
+            saveError: 'حدث خطأ أثناء الحفظ',
+            serverError: 'حدث خطأ في الاتصال بالسيرفر',
+            loadError: 'خطأ في التحميل',
+            confirmDelete: 'نعم، احذفها',
+            cancel: 'إلغاء',
+            ok: 'Ok',
+            noData: 'لا توجد بيانات',
+            printError: 'حدث خطأ في جلب البيانات',
+            hallName: 'الإسم',
+            branch: 'الفرع',
+            actions: 'العمليات',
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            totalHalls: 'إجمالي الصالات',
+            hall: 'صالة'
+        },
+        en: {
+            addTitle: 'Add Hall',
+            editTitle: 'Edit Hall',
+            deleteConfirm: 'Are you sure you want to delete this hall?',
+            deleteSuccess: 'Hall deleted successfully',
+            deleteError: 'An error occurred while deleting',
+            saveSuccess: 'Hall saved successfully',
+            saveError: 'An error occurred while saving',
+            serverError: 'Server connection error',
+            loadError: 'Loading error',
+            confirmDelete: 'Yes, delete it!',
+            cancel: 'Cancel',
+            ok: 'Ok',
+            noData: 'No data to print',
+            printError: 'Error fetching data',
+            hallName: 'Hall Name',
+            branch: 'Branch',
+            actions: 'Actions',
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            totalHalls: 'Total Halls',
+            hall: 'Hall'
+        }
+    };
+
+    function getHallMessage(key) {
+        return hallMessages[currentLang][key] || hallMessages['ar'][key];
+    }
+
+    function showError(message) {
+        Swal.fire({
+            text: message || getHallMessage('serverError'),
+            icon: 'error',
+            iconColor: '#2c5282',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#2c5282'
+        });
+    }
+
+    function showWarning(message) {
+        Swal.fire({
+            text: message || getHallMessage("serverError"),
+            icon: "warning",
+            iconColor: "#2c5282",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#2c5282",
+        });
+    }
+
+    function showSuccess(message) {
+        Swal.fire({
+            text: message || getHallMessage('saveSuccess'),
+            icon: 'success',
+            iconColor: '#2c5282',
+            showConfirmButton: false,
+            timer: 1500
+        });
+    }
+
+    function showConfirmDelete(message, onConfirm) {
+        Swal.fire({
+            text: message,
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: getHallMessage('confirmDelete'),
+            cancelButtonText: getHallMessage('cancel'),
+        }).then((result) => {
+            if (result.isConfirmed && onConfirm) {
+                onConfirm();
+            }
+        });
+    }
+
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+        $('#pageIndex').val('1');
+
+        var $search = $('#txtSearch, #searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+        $search.val('');
+        window.currentSearch = '';
+
+        window.location.href = '@Url.Action("Index", "Halls")';
+    }
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x) {
+            x.style.display = (x.style.display === "none") ? "block" : "none";
+        }
+    }
+
+    function emptyData(formSelector) {
+        const $form = $(formSelector);
+        $form[0].reset();
+        $form.find('input[type="hidden"]').val('');
+
+        if ($form.find('select').data('select2')) {
+            $form.find('select').val('').trigger('change');
+        }
+    }
+
+    function attachFormHandler() {
+        $('#hallForm').off('submit').on('submit', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const $form = $(this);
+            const formData = {
+                Id: $form.find('input[name="Id"]').val(),
+                Name: $form.find('input[name="Name"]').val(),
+                BranchId: $form.find('select[name="BranchId"]').val(),
+            };
+
+            const isEdit = formData.Id && formData.Id !== '0' && formData.Id !== '00000000-0000-0000-0000-000000000000';
+
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            $.post('@Url.Action("SaveHall", "Halls")', formData)
+                .done(function (response) {
+                    loadingSwal.close();
+
+                    if (response.success) {
+                        showToast(response.message || getHallMessage('saveSuccess'), "success");
+                        window.paginationSearch(1);
+
+                        if (isEdit) {
+                            $('#hallModal').modal('hide');
+                        } else {
+                            emptyData('#hallForm');
+                        }
+                    } else {
+                        showWarning(response.message || getHallMessage('saveError'));
+                    }
+                })
+                .fail(function (xhr) {
+                    loadingSwal.close();
+                    showError(xhr.responseJSON?.message || getHallMessage('serverError'));
+                });
+        });
+    }
+
+    function addNew() {
+        $('#modalTitle').text(getHallMessage('addTitle'));
+
+        $.get('@Url.Action("HallForm", "Halls")')
+            .done(function (data) {
+                $('#modalBody').html(data);
+                $('#hallModal').modal('show');
+                attachFormHandler();
+            })
+            .fail(function () {
+                showError(getHallMessage('loadError'));
+            });
+    }
+
+    function editHall(id) {
+        $('#modalTitle').text(getHallMessage('editTitle'));
+
+        $.get('@Url.Action("HallForm", "Halls")?id=' + id)
+            .done(function (data) {
+                $('#modalBody').html(data);
+                $('#hallModal').modal('show');
+                attachFormHandler();
+            })
+            .fail(function () {
+                showError(getHallMessage('loadError'));
+            });
+    }
+
+    function deleteHall(id) {
+        showConfirmDelete(getHallMessage('deleteConfirm'), function () {
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: '@Url.Action("Delete", "Halls")',
+                type: 'POST',
+                data: { id: id },
+                dataType: 'json'
+            })
+            .done(function (response) {
+                loadingSwal.close();
+
+                if (response.success) {
+                    showToast(response.message || getHallMessage('deleteSuccess'), "success");
+                    window.paginationSearch(1);
+                } else {
+                    showWarning(response.message || getHallMessage('deleteError'));
+                }
+            })
+            .fail(function (xhr) {
+                loadingSwal.close();
+                showError(xhr.responseJSON?.message || getHallMessage('serverError'));
+            });
+        });
+    }
+
+    var hallsDebounceTimer = null;
+    var hallsAjaxReq = null;
+    window.paginationSearch = function (page, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        clearTimeout(hallsDebounceTimer);
+        hallsDebounceTimer = setTimeout(function () {
+            const pageNum = page || $('#pageIndex').val() || 1;
+            $('#pageIndex').val(pageNum);
+
+            const $search = $('#txtSearch, #searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+            const searchVal = $search.length ? ($search.val() || '') : (window.currentSearch || '');
+            const branchIdVal = $('#branchDropdown').val() || '';
+            const sortColumnVal = $('#sortColumn').val() || '';
+            const sortDirVal = $('#sortDir').val() || 'true';
+
+            const requestParams = {
+                pageIndex: pageNum,
+                search: searchVal,
+                BranchId: branchIdVal
+            };
+
+            if (sortColumnVal && sortColumnVal.trim() !== '') {
+                requestParams["sortingDto.ColumnName"] = sortColumnVal;
+                requestParams["sortingDto.Dir"] = sortDirVal;
+            }
+
+            const queryParams = new URLSearchParams();
+            if (pageNum && parseInt(pageNum, 10) !== 1) queryParams.set("pageIndex", pageNum);
+            if (searchVal) queryParams.set("search", searchVal);
+            if (branchIdVal) queryParams.set("BranchId", branchIdVal);
+
+            if (sortColumnVal && sortColumnVal.trim() !== '') {
+                queryParams.set("sortingDto.ColumnName", sortColumnVal);
+                queryParams.set("sortingDto.Dir", sortDirVal);
+            }
+
+            const queryString = queryParams.toString();
+            const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({ path: newUrl }, '', newUrl);
+            }
+
+            if (hallsAjaxReq && hallsAjaxReq.readyState !== 4) {
+                hallsAjaxReq.abort();
+            }
+
+            hallsAjaxReq = $.ajax({
+                url: window.location.pathname,
+                type: 'GET',
+                data: requestParams,
+                beforeSend: function () {
+                    $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+                },
+                success: function (response) {
+                    const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+
+                    if (Array.isArray(items)) {
+                        window.updateTable(items);
+                    }
+
+                    const totalPages = response.totalPages || response.TotalPages || 1;
+                    const currentPage = response.page || response.Page || pageNum;
+
+                    if (typeof renderPaginationLikeRazor === 'function') {
+                        renderPaginationLikeRazor(currentPage, totalPages);
+                    }
+
+                    const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                    $('.count-rows-value b').text(totalCount);
+                },
+                error: function (xhr, status) {
+                    if (status === 'abort') return;
+                    showError(getHallMessage('serverError'));
+                },
+                complete: function () {
+                    $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+                }
+            });
+        }, 60);
+    };
+
+    window.renderHallsRows = function (data) {
+        let html = '';
+
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                html += `
+                    <tr class="user-row">
+                        <td>${item.No}</td>
+                        <td style="min-width:160px;">${item.Name ?? ''}</td>
+                        <td style="min-width:160px;">${item.BranchName ?? ''}</td>
+                        <td>
+                            <a href="javascript:void(0);" onclick="editHall('${item.Id}');"
+                               class="btn btn-secondary btn-sm me-1" title="تعديل">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a href="javascript:void(0);"
+                               onclick="deleteHall('${item.Id}')"
+                               class="btn btn-danger btn-sm" title="حذف">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>`;
+            });
+        } else {
+            html = `
+                <tr>
+                    <td colspan="4">${getHallMessage('noData')}</td>
+                </tr>`;
+        }
+
+        return html;
+    };
+
+    window.updateTable = function (data) {
+        const $table = $('table[data-table-type="halls"]');
+        const tbody = $table.find('tbody');
+        let html = '';
+
+        if (typeof window.renderHallsRows === 'function') {
+            html = window.renderHallsRows(data);
+        } else {
+            html = `
+                <tr>
+                    <td colspan="4">${getHallMessage('noData')}</td>
+                </tr>`;
+        }
+
+        tbody.html(html);
+    };
+
+    var hallsSearchDebounceTimer = null;
+    window.searchWithKeyword = function (keyword) {
+        window.currentSearch = keyword ? keyword.trim() : '';
+        clearTimeout(hallsSearchDebounceTimer);
+        hallsSearchDebounceTimer = setTimeout(function () {
+            window.paginationSearch(1);
+        }, 250);
+    };
+
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+
+        var savedSearch = urlParams.get('search') || urlParams.get('Search') || '@Html.Raw(HttpUtility.JavaScriptStringEncode(currentSearch))';
+        if (savedSearch) {
+            $('#txtSearch, #searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control').val(savedSearch);
+            window.currentSearch = savedSearch;
+        }
+
+        var hasBranchInUrl = urlParams.has('BranchId') && urlParams.get('BranchId') !== '';
+
+        if (hasBranchInUrl) {
+            $('#branchDropdown').val(urlParams.get('BranchId'));
+        } else {
+            // اختيار أول فرع فعلي متاح تلقائياً وتثبيته في الـ URL
+            if ($('#branchDropdown').length && $('#branchDropdown option').length > 0) {
+                var $firstValidBranch = $('#branchDropdown option:not([disabled]):not([value=""]):first');
+                if ($firstValidBranch.length > 0) {
+                    $firstValidBranch.prop('selected', true);
+                    var autoBranchId = $firstValidBranch.val();
+
+                    var initParams = new URLSearchParams(window.location.search);
+                    initParams.set('BranchId', autoBranchId);
+
+                    var newUrl = window.location.pathname + '?' + initParams.toString();
+                    if (window.history && window.history.replaceState) {
+                        window.history.replaceState({ path: newUrl }, '', newUrl);
+                    }
+
+                    // تم ضبط الفرع الافتراضي بدون إعادة جلب مكررة لأن الصفحة محملة بالفعل بالبيانات
+                }
+            }
+        }
+
+        $('#pnlSearch').hide();
+
+        window.currentPage = window.initialPage || 1;
+        window.totalPages = window.initialTotalPages || 1;
+
+        if (typeof renderPaginationLikeRazor === 'function') {
+            renderPaginationLikeRazor(window.currentPage, window.totalPages);
+        }
+
+        $(document).on('shown.bs.modal', '#hallModal', function () {
+            setTimeout(attachFormHandler, 100);
+        });
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+</script>
+
+<script>
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        if (x) {
+            x.style.display = (x.style.display === "none") ? "table-row" : "none";
+        }
+    };
+</script>

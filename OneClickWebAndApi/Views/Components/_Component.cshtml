@@ -1,0 +1,544 @@
+@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model ComponentVM
+
+<style>
+    input[type=number] {
+        width: 100% !important;
+    }
+
+    .table-scroll-wrapper {
+        max-height: 165px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+        .table-scroll-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+    #storesTable {
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+        #storesTable thead th {
+            white-space: nowrap;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #3763b7;
+            color: white;
+            font-weight: 600;
+            border: none;
+            padding: 4px 0px;
+            box-sizing: border-box;
+        }
+
+        #storesTable tbody tr {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+            #storesTable tbody tr:hover {
+                background-color: #f1f3f9;
+            }
+
+        #storesTable tbody td {
+            padding: 4px 0px;
+            vertical-align: middle;
+            border-top: 1px solid #dee2e6;
+            box-sizing: border-box;
+            white-space: nowrap;
+            text-align: center !important;
+        }
+
+    #unitModal .btn-sm,
+    #storesTable .btn-sm {
+        padding: 2px 8px;
+        font-size: 12px;
+    }
+
+    table[data-table-type="components"] .btn-sm {
+        padding: .25rem .5rem !important;
+        font-size: .875rem !important;
+    }
+
+    @@media (max-width: 568px) {
+        #unitForm {
+            display: flex !important;
+            flex-direction: column !important;
+            max-height:95% !important;
+            overflow: hidden !important;
+        }
+
+        #unitForm .modal-header {
+            flex-shrink: 0 !important;
+            background: #ffffff !important;
+            padding: 12px 14px !important;
+            border-bottom: 1px solid #dee2e6 !important;
+            margin: 0 !important;
+        }
+
+        #unitForm .modal-header .modal-title {
+            font-size: 14.5px !important;
+            font-weight: 700 !important;
+        }
+
+        #unitForm .modal-header .btn-close {
+            padding: 6px !important;
+            font-size: 11px !important;
+        }
+
+        .component-modal-body-scroll {
+            flex: 1 1 auto !important;
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch;
+            padding: 12px 14px !important;
+        }
+
+        #unitForm .modal-footer {
+            flex-shrink: 0 !important;
+            background: #ffffff !important;
+            border-top: 1px solid #dee2e6 !important;
+            padding: 10px 12px 14px 12px !important;
+            margin: 0 !important;
+            display: flex !important;
+            flex-direction: row !important;
+            gap: 8px !important;
+            box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.08) !important;
+            z-index: 1030 !important;
+        }
+
+        #unitForm .modal-footer .btn {
+            flex: 1 !important;
+            padding: 9px 12px !important;
+            font-size: 13.5px !important;
+            font-weight: 700 !important;
+            margin: 0 !important;
+        }
+
+        #unitForm .form-label {
+            margin-bottom: 4px;
+            font-size: 12.5px;
+        }
+
+        #unitForm .row.mb-3.g-2 {
+            margin-bottom: 0.5rem !important;
+        }
+
+        .btn-add-store {
+            margin-top: 10px;
+        }
+
+        .table-scroll-wrapper {
+            max-height: 130px;
+        }
+    }
+</style>
+
+<form id="unitForm" enctype="multipart/form-data">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+    <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle" style="color:black;">@Messages.addMaterial</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@Messages.Close"></button>
+    </div>
+
+    <div class="component-modal-body-scroll">
+        <!-- اسم الخامة والباركود جنب بعض -->
+    <div class="row mb-3">
+        <div class="col-md-6 mb-2 mb-md-0">
+            <label class="form-label" style="color:black;">@Messages.ComponentName</label>
+            <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="ComponentName" value="@(Model?.ComponentName ?? "")" placeholder="@Messages.EnterComponentName" required />
+        </div>
+
+        <div class="col-md-6 mb-2 mb-md-0">
+            <label class="form-label" style="color:black;">@Messages.Barcode</label>
+            <div class="input-group">
+                <input type="text" style="border-color: #86b7fe;" class="form-control text-center"
+                       name="Barcode" value="@(Model?.Barcode ?? "")" id="barcodeInput" required />
+                <button type="button" class="btn btn-outline-secondary"
+                        onclick="generateBarcode()" style="border-color: #86b7fe;">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- القسم والوحدة جنب بعض -->
+    <div class="row mb-3">
+        <div class="col-md-6 mb-2 mb-md-0">
+            <label class="form-label" style="color:black;">@Messages.Category</label>
+            <select class="form-control text-center" name="CategoryId"
+                    style="background: white; border-color: #86b7fe;" required>
+                <option value="" selected disabled hidden>@Messages.SelectCategory</option>
+                @if (ViewBag.allComponentCategory != null)
+                {
+                    foreach (DropDownVM<string> menue in (List<DropDownVM<string>>)ViewBag.allComponentCategory)
+                    {
+                        <option value="@menue.Id">@menue.Name</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="col-md-6 mb-2 mb-md-0">
+            <label class="form-label" style="color:black;">@Messages.Unit</label>
+            <select class="form-control text-center" name="UnitId"
+                    style="background: white; border-color: #86b7fe;" required>
+                <option value="" selected disabled hidden>@Messages.SelectUnit</option>
+                @if (ViewBag.allUnits != null)
+                {
+                    foreach (DropDownVM<string> menue in (List<DropDownVM<string>>)ViewBag.allUnits)
+                    {
+                        <option value="@menue.Id">@menue.Name</option>
+                    }
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-2">
+            <label class="form-label" style="color:black;">@Messages.SellingPrice</label>
+            <input type="number" step="0.01" style="border-color: #86b7fe; text-align: center;" class="form-control"
+                   name="Price" value="@(Model?.Price ?? 0)" min="0" />
+        </div>
+
+        <div class="col-md-4 mb-2">
+            <label class="form-label" style="color:black;">@Messages.PurchasePrice</label>
+            <input type="number" step="0.01" style="border-color: #86b7fe; text-align: center;" class="form-control"
+                   name="PurchasePrice" value="@(Model?.PurchasePrice ?? 0)" min="0" />
+        </div>
+
+        <div class="col-md-4 mb-2">
+            <label class="form-label" style="color:black;">@Messages.ReorderLevel</label>
+            <input type="number" style="border-color: #86b7fe; text-align: center;" class="form-control"
+                   step="0.01" name="MinQuantity" value="@(Model?.MinQuantity ?? 0)" min="0" />
+        </div>
+    </div>
+
+    <hr />
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="form-label" style="color:black;">@Messages.Stores</label>
+            <select class="form-control text-center" name="StoreId" id="storeSelect" style="background: white; border-color: #86b7fe;">
+                <option value="" selected disabled hidden>@Messages.SelectStore</option>
+                @if (ViewBag.allStores != null)
+                {
+                    foreach (DropDownVM<string> menue in (List<DropDownVM<string>>)ViewBag.allStores)
+                    {
+                        <option value="@menue.Id">@menue.Name</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label" style="color:black;">@Messages.OpeningBalance</label>
+            <input type="number" step="0.01"
+                   style="border-color: #86b7fe; text-align: center;"
+                   class="form-control"
+                   id="openBalanceInput"
+                   name="OpenBalance"
+                   value="0"
+                   min="0" />
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="button" class="btn btn-primary w-100 btn-add-store" onclick="addStoreBalance()"
+                    style="background-color: #3763b7; border-color: #3763b7;">
+                <i class="fas fa-plus me-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <div class="border rounded" style="min-height: 150px; background-color: #f8f9fa;">
+            <div class="table-scroll-wrapper">
+                <table class="table table-hover mb-0" id="storesTable">
+                    <thead>
+                        <tr>
+                            <th>@Messages.Store</th>
+                            <th>@Messages.OpeningBalance</th>
+                            <th>@Messages.Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="storesList"></tbody>
+                </table>
+            </div>
+
+            <div id="emptyMessage" class="text-center p-4 text-muted" style="display: block;">
+                <i class="fas fa-inbox fa-2x mb-2"></i>
+                <p>@Messages.NoStoresAdded</p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="modal-footer" style="justify-content: center;">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Messages.Close</button>
+        <button type="submit" form="unitForm"
+                class="btn btn-primary"
+                style="background-color: #3763b7; border-color: #3763b7; color: white;"
+                onmouseover="this.style.backgroundColor='#4a7bd9'; this.style.borderColor='#4a7bd9';"
+                onmouseout="this.style.backgroundColor='#3763b7'; this.style.borderColor='#3763b7';">
+            @Messages.Save
+        </button>
+    </div>
+
+    <input type="hidden" name="OpenBalances" id="openBalancesData" value="[]" />
+</form>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var componentFormMessages = {
+        ar: {
+            selectStoreFirst: 'الرجاء اختيار مخزن أولاً',
+            storeAlreadyAdded: 'هذا المخزن مضاف بالفعل إلى القائمة',
+            openingBalanceRequired: 'الرجاء إدخال رصيد افتتاحي أكبر من صفر',
+            noStoresAdded: 'لم يتم إضافة أي مخازن بعد',
+            confirmRemove: 'هل أنت متأكد من حذف هذا المخزن؟',
+            removed: 'تم الحذف',
+            yes: 'نعم',
+            cancel: 'إلغاء',
+            ok: 'Ok'
+        },
+        en: {
+            selectStoreFirst: 'Please select a store first',
+            storeAlreadyAdded: 'This store is already added to the list',
+            openingBalanceRequired: 'Please enter an opening balance greater than zero',
+            noStoresAdded: 'No stores added yet',
+            confirmRemove: 'Are you sure you want to remove this store?',
+            removed: 'Removed',
+            yes: 'Yes',
+            cancel: 'Cancel',
+            ok: 'Ok'
+        }
+    };
+
+    function getComponentFormMessage(key) {
+        return componentFormMessages[currentLang][key] || componentFormMessages['ar'][key];
+    }
+
+    let storesList = [];
+
+    function addStoreBalance() {
+        const storeSelect = document.getElementById('storeSelect');
+        const balanceInput = document.getElementById('openBalanceInput');
+        const storeId = storeSelect.value;
+        const storeName = storeSelect.options[storeSelect.selectedIndex]?.text || '';
+        const balance = parseFloat(balanceInput.value) || 0;
+
+        if (!storeId) {
+            Swal.fire({
+                target: document.getElementById('unitModal'),
+                icon: 'warning',
+                iconColor: '#2c5282',
+                text: getComponentFormMessage('selectStoreFirst'),
+                confirmButtonText: 'Ok',
+                confirmButtonColor: '#2c5282'
+            });
+            return;
+        }
+
+        if (balance <= 0) {
+            Swal.fire({
+                target: document.getElementById('unitModal'),
+                icon: 'warning',
+                iconColor: '#2c5282',
+                text: getComponentFormMessage('openingBalanceRequired'),
+                confirmButtonText: getComponentFormMessage('ok'),
+                confirmButtonColor: '#2c5282'
+            });
+            balanceInput.focus();
+            return;
+        }
+
+        const existingStore = storesList.find(store => store.StoreId === storeId);
+
+        if (existingStore) {
+            existingStore.OpenBalance = balance;
+            existingStore.StoreName = storeName;
+        } else {
+            storesList.push({
+                StoreId: storeId,
+                StoreName: storeName,
+                OpenBalance: balance
+            });
+        }
+
+        updateStoresListUI();
+        updateHiddenField();
+
+        storeSelect.value = '';
+        balanceInput.value = '0';
+        storeSelect.focus();
+    }
+
+    function updateStoresListUI() {
+        const tbody = document.getElementById('storesList');
+        const emptyMessage = document.getElementById('emptyMessage');
+
+        if (storesList.length === 0) {
+            tbody.innerHTML = '';
+            emptyMessage.style.display = 'block';
+            return;
+        }
+
+        emptyMessage.style.display = 'none';
+
+        let rowsHtml = '';
+        storesList.forEach((store, index) => {
+            rowsHtml += `
+            <tr id="storeRow_${index}">
+                <td>${escapeHtml(store.StoreName)}</td>
+                <td class="text-end">${(store.OpenBalance || 0).toLocaleString()}</td>
+                <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-danger" onclick="removeStore(${index})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        `;
+        });
+
+        tbody.innerHTML = rowsHtml;
+    }
+
+    function updateHiddenField() {
+        const openBalances = storesList.map(item => ({
+            StoreId: item.StoreId,
+            OpenBalance: item.OpenBalance
+        }));
+        document.getElementById('openBalancesData').value = JSON.stringify(openBalances);
+    }
+
+    function removeStore(index) {
+        storesList.splice(index, 1);
+        updateStoresListUI();
+        updateHiddenField();
+    }
+
+    function clearStoresList() {
+        storesList = [];
+        updateStoresListUI();
+        updateHiddenField();
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/[&<>]/g, function (m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+</script>
+
+<script>
+    $(document).ready(function() {
+        @if (ViewBag.Category != null)
+        {
+            <text>
+            var categoryId = '@ViewBag.Category';
+            if (categoryId && categoryId.trim() !== '' && categoryId !== 'null') {
+                $('select[name="CategoryId"]').val(categoryId);
+            }
+            </text>
+        }
+
+        @if (ViewBag.unit != null)
+        {
+            <text>
+            var unitId = '@ViewBag.unit';
+            if (unitId && unitId.trim() !== '' && unitId !== 'null') {
+                $('select[name="UnitId"]').val(unitId);
+            }
+            </text>
+        }
+
+        @if (Model != null && Model.addOpenBalances != null)
+        {
+            <text>
+            try {
+                storesList = [];
+                var initialData = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.addOpenBalances));
+
+                if (initialData && initialData.length > 0) {
+                    initialData.forEach(function(item, index) {
+
+                        var storeName = '';
+                        var storeSelect = document.getElementById('storeSelect');
+
+                        if (storeSelect) {
+                            for (var i = 0; i < storeSelect.options.length; i++) {
+                                if (storeSelect.options[i].value === item.StoreId) {
+                                    storeName = storeSelect.options[i].text;
+                                    break;
+                                }
+                            }
+                        }
+
+                        var finalStoreName = item.StoreName || storeName || 'مخزن';
+
+                        if (item.StoreId && item.StoreId.trim() !== '') {
+                            storesList.push({
+                                StoreId: item.StoreId,
+                                StoreName: finalStoreName,
+                                OpenBalance: item.OpenBalance || 0
+                            });
+                        }
+                    });
+
+                    updateStoresListUI();
+                    updateHiddenField();
+                } else {
+                    storesList = [];
+                    updateStoresListUI();
+                    updateHiddenField();
+                }
+            } catch (e) {
+
+                storesList = [];
+                updateStoresListUI();
+            }
+            </text>
+        }
+        else
+        {
+            <text>
+            storesList = [];
+            updateStoresListUI();
+            updateHiddenField();
+            </text>
+        }
+
+        setTimeout(function() {
+
+        }, 1000);
+    });
+</script>
+
+<script>
+    function generateBarcode() {
+        const randomBarcode = Math.floor(1000000000 + Math.random() * 9000000000);
+        document.getElementById('barcodeInput').value = randomBarcode;
+    }
+    $(document).ready(function () {
+        const barcodeField = $('#barcodeInput');
+        const idField = $('input[name="Id"]').val();
+
+        if (!idField) {
+            if (!barcodeField.val().trim()) {
+                generateBarcode();
+            }
+        }
+    });
+</script>

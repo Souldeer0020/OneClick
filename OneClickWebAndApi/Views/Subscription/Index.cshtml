@@ -1,0 +1,773 @@
+@model IEnumerable<OneClickWebAndApi.Controllers.ServicePricingDto>
+@using OneClickBusiness.Resources;
+@{
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var isArabic = string.IsNullOrEmpty(currentLang) || currentLang.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    var dir = isArabic ? "rtl" : "ltr";
+
+    ViewBag.Title = Messages.Subscriptions;
+    Layout = null;
+
+    // حساب السعر الشهري الأساسي لحساب نسبة التوفير تلقائياً في الباقات الأخرى
+    var monthlyPlan = Model?.FirstOrDefault(x => x.LicenseTypeId == 1);
+    decimal baseMonthlyPrice = monthlyPlan?.Price ?? 0;
+}
+@{ var width = 800; }
+
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title</title>
+    <link rel="icon" type="image/png" href="@Url.Content("~/Images/logo.ico")" />
+    @if (isArabic)
+    {
+        <link href="@Url.Content("~/Design/darkpan/css/bootstrap.rtl.min.css")" rel="stylesheet" />
+    }
+    else
+    {
+        <link href="@Url.Content("~/Design/darkpan/css/bootstrap.min.css")" rel="stylesheet" />
+    }
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            background-color: #f1f5f9;
+            font-family: Calibri, 'Segoe UI', Tahoma, sans-serif;
+            direction: @dir;
+        }
+
+        .form-control:focus {
+            background-color: white;
+            border-color: white;
+            box-shadow: 0 0 0 1px #3763b7;
+        }
+            .subscription-outer {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px;
+        }
+
+        .subscription-wrapper {
+            width: 100%;
+            max-width: 1240px;
+            background-color: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
+            padding: 32px 26px 36px;
+        }
+
+        /* رسائل التنبيه أعلى الصفحة */
+        .subscription-alerts {
+            max-width: 820px;
+            margin: 0 auto 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sub-alert {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+            line-height: 1.5;
+        }
+
+            .sub-alert svg {
+                width: 20px;
+                height: 20px;
+                flex-shrink: 0;
+            }
+
+        .sub-alert-warning {
+            background-color: #fffbeb;
+            border: 1.5px solid #fcd34d;
+            color: #92400e;
+        }
+
+            .sub-alert-warning svg {
+                color: #d97706;
+            }
+
+        .sub-alert-danger {
+            background-color: #fef2f2;
+            border: 1.5px solid #fca5a5;
+            color: #991b1b;
+        }
+
+            .sub-alert-danger svg {
+                color: #dc2626;
+            }
+
+        /* عنوان الشاشة */
+        .subscription-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .subscription-title {
+            font-size: 30px;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin: 0 0 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+            .subscription-title svg {
+                width: 26px;
+                height: 26px;
+                color: #3763b7;
+                flex-shrink: 0;
+            }
+
+        .subscription-subtitle {
+            font-size: 16px;
+            color: #64748b;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* شبكة الباقات: 4 أعمدة على الشاشات الكبيرة */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px 18px;
+            width: 100%;
+            padding-top: 10px;
+        }
+
+        .package-card {
+            position: relative;
+            min-width: 0;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 28px 18px 22px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+            .package-card:hover {
+                transform: translateY(-4px);
+                border-color: #3763b7;
+                box-shadow: 0 12px 28px rgba(55, 99, 183, 0.14);
+            }
+
+            .package-card.featured {
+                border: 2px solid #3763b7;
+                background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+                box-shadow: 0 8px 24px rgba(55, 99, 183, 0.12);
+            }
+
+        .package-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #3763b7;
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 3px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(55, 99, 183, 0.3);
+            z-index: 2;
+        }
+
+        .package-card.featured .package-badge {
+            background: #1e3a8a;
+        }
+
+        .package-icon-wrap {
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 14px;
+            border-radius: 12px;
+            background-color: #eff6ff;
+            color: #3763b7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .package-icon-wrap svg {
+                width: 26px;
+                height: 26px;
+                flex-shrink: 0;
+            }
+
+        .package-card.featured .package-icon-wrap {
+            background-color: #3763b7;
+            color: #ffffff;
+        }
+
+        .package-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0 0 4px;
+        }
+
+        .package-duration {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 18px;
+        }
+
+        .package-price-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px 10px;
+            margin-bottom: 20px;
+        }
+
+        .package-card.featured .package-price-box {
+            background-color: #eff6ff;
+            border-color: #bfdbfe;
+        }
+
+        .package-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: #3763b7;
+            line-height: 1.1;
+        }
+
+        .package-currency {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-inline-start: 4px;
+        }
+
+        .package-cycle {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .btn-subscribe {
+            width: 100%;
+            height: 42px;
+            border-radius: 8px;
+            font-size: 15.5px;
+            font-weight: 700;
+            background-color: #3763b7;
+            color: #ffffff;
+            border: 1px solid #3763b7;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+            .btn-subscribe svg {
+                width: 17px;
+                height: 17px;
+                flex-shrink: 0;
+            }
+
+            .btn-subscribe:hover {
+                background-color: #295090;
+                border-color: #295090;
+                color: #ffffff;
+            }
+
+            .btn-subscribe:active {
+                transform: scale(0.98);
+            }
+
+        .swal2-popup {
+            font-family: Calibri, 'Segoe UI', Tahoma, sans-serif !important;
+        }
+
+        .form-control {
+            border: 1px solid #DDD;
+            background-color: white;
+            text-align: center !important;
+        }
+
+        @@media (max-width: 1199.98px) {
+            .subscription-outer {
+                padding: 20px 14px;
+            }
+
+            .subscription-wrapper {
+                padding: 24px 18px 28px;
+            }
+
+            .subscription-header {
+                margin-bottom: 22px;
+            }
+
+            .packages-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 26px 18px;
+                max-width: 820px;
+                margin: 0 auto;
+            }
+        }
+
+        @@media (max-width: 1024px) {
+            .subscription-title {
+                font-size: 26px;
+            }
+
+            .packages-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 24px 16px;
+                max-width: 100%;
+            }
+
+            .package-card {
+                padding: 24px 16px 20px;
+            }
+
+            .package-price {
+                font-size: 29px;
+            }
+        }
+
+        @@media (max-width: 767.98px) {
+            .subscription-outer {
+                align-items: flex-start;
+                padding: 12px 10px;
+            }
+
+            .subscription-wrapper {
+                padding: 18px 14px 22px;
+                border-radius: 10px;
+            }
+
+            .packages-grid {
+                gap: 22px 12px;
+            }
+        }
+
+        @@media (max-width: 575.98px) {
+            .subscription-outer {
+                padding: 10px 8px;
+            }
+
+            .subscription-wrapper {
+                padding: 16px 12px 20px;
+            }
+
+            .subscription-alerts {
+                margin-bottom: 16px;
+                gap: 8px;
+            }
+
+            .sub-alert {
+                padding: 10px 12px;
+                font-size: 14px;
+                gap: 8px;
+                text-align: start;
+                justify-content: flex-start;
+            }
+
+                .sub-alert svg {
+                    width: 18px;
+                    height: 18px;
+                }
+
+            .subscription-header {
+                margin-bottom: 18px;
+            }
+
+            .subscription-title {
+                font-size: 23px;
+                gap: 8px;
+            }
+
+                .subscription-title svg {
+                    width: 22px;
+                    height: 22px;
+                }
+
+            .subscription-subtitle {
+                font-size: 14px;
+            }
+
+            .packages-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+                padding-top: 8px;
+            }
+
+            .package-card {
+                padding: 24px 16px 18px;
+            }
+
+                .package-card:hover {
+                    transform: none;
+                }
+
+            .package-icon-wrap {
+                width: 48px;
+                height: 48px;
+                margin-bottom: 10px;
+            }
+
+                .package-icon-wrap svg {
+                    width: 22px;
+                    height: 22px;
+                }
+
+            .package-name {
+                font-size: 19px;
+            }
+
+            .package-duration {
+                font-size: 13.5px;
+                margin-bottom: 14px;
+            }
+
+            .package-price-box {
+                padding: 12px 10px;
+                margin-bottom: 16px;
+            }
+
+            .package-price {
+                font-size: 28px;
+            }
+
+            .btn-subscribe {
+                height: 40px;
+                font-size: 14.5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="subscription-outer">
+        <div class="subscription-wrapper">
+            <div class="subscription-alerts">
+                @if (ViewBag.Error != null)
+                {
+                    <div class="sub-alert sub-alert-danger" role="alert">
+                        <span>@ViewBag.Error</span>
+                    </div>
+                }
+            </div>
+            <!-- عنوان الشاشة -->
+            <div class="subscription-header">
+                <h2 class="subscription-title">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zm0 9.2L4.2 7.3 2 8.4l10 5 10-5-2.2-1.1L12 11.2zm0 4.6L4.2 11.9 2 13l10 5 10-5-2.2-1.1-7.8 3.9z" />
+                    </svg>
+                    <span>@Messages.Subscriptions</span>
+                </h2>
+                <p class="subscription-subtitle">@Messages.ChooseSubscriptionPlan</p>
+            </div>
+
+            <!-- باقات الاشتراك الديناميكية -->
+            @if (Model != null && Model.Any())
+            {
+                <div class="packages-grid">
+                    @foreach (var pkg in Model)
+                    {
+                        // ربط كل LicenseTypeId ببيانات العرض المناسبة له
+                        int monthsCount = 1;
+                        string durationText = Messages.DurationOneMonth;
+                        string cycleText = Messages.PerMonth;
+                        bool isFeatured = false;
+
+                        switch (pkg.LicenseTypeId)
+                        {
+                            case 1:
+                                monthsCount = 1;
+                                durationText = Messages.DurationOneMonth;
+                                cycleText = Messages.PerMonth;
+                                break;
+                            case 2:
+                                monthsCount = 3;
+                                durationText = Messages.DurationThreeMonths;
+                                cycleText = Messages.PerThreeMonths;
+                                break;
+                            case 3:
+                                monthsCount = 6;
+                                durationText = Messages.DurationSixMonths;
+                                cycleText = Messages.PerSixMonths;
+                                break;
+                            case 4:
+                                monthsCount = 12;
+                                durationText = Messages.DurationOneYear;
+                                cycleText = Messages.PerYear;
+                                isFeatured = true;
+                                break;
+                        }
+
+                        // حساب الشارة (Badge) ونسبة التوفير تلقائياً بناءً على السعر القادم من الـ API
+                        string badgeText = "";
+                        if (isFeatured)
+                        {
+                            badgeText = Messages.BestValue;
+                        }
+                        else if (monthsCount > 1 && baseMonthlyPrice > 0)
+                        {
+                            decimal expectedTotal = baseMonthlyPrice * monthsCount;
+                            if (expectedTotal > pkg.Price)
+                            {
+                                int discountPercent = (int)Math.Round(((expectedTotal - pkg.Price) / expectedTotal) * 100);
+                                if (discountPercent > 0)
+                                {
+                                    badgeText = $"{Messages.SaveDiscount} {discountPercent}%";
+                                }
+                            }
+                        }
+
+                        string formattedPrice = pkg.Price.ToString("N0");
+                        string fullTitle = $"اشتراك {pkg.LicenseTypeName}";
+
+                        <div class="package-card @(isFeatured ? "featured" : "")">
+                            @if (!string.IsNullOrEmpty(badgeText))
+                            {
+                                <span class="package-badge">@badgeText</span>
+                            }
+
+                            <div>
+                                <div class="package-icon-wrap">
+                                    @if (pkg.LicenseTypeId == 1)
+                                    {
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zM7 12h5v5H7v-5z" />
+                                        </svg>
+                                    }
+                                    else if (pkg.LicenseTypeId == 2)
+                                    {
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM7 12h3v3H7v-3zm4 0h3v3h-3v-3zm4 0h2v3h-2v-3z" />
+                                        </svg>
+                                    }
+                                    else if (pkg.LicenseTypeId == 3)
+                                    {
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM7 12h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-8 4h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z" />
+                                        </svg>
+                                    }
+                                    else
+                                    {
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
+                                        </svg>
+                                    }
+                                </div>
+
+                                <h4 class="package-name">@fullTitle</h4>
+                                <div class="package-duration">@durationText</div>
+
+                                <div class="package-price-box">
+                                    <div>
+                                        <span class="package-price">@formattedPrice</span>
+                                        <span class="package-currency">@Messages.EGP</span>
+                                    </div>
+                                    <span class="package-cycle">@cycleText</span>
+                                </div>
+                            </div>
+
+                            <button type="button"
+                                    class="btn-subscribe"
+                                    onclick="subscribePackage(@pkg.Id, @pkg.LicenseTypeId, '@fullTitle', '@formattedPrice @Messages.EGP')">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                                </svg>
+                                <span>@Messages.SubscribeNow</span>
+                            </button>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info text-center">@Messages.NoPackagesAvailable</div>
+            }
+
+        </div>
+    </div>
+
+    <script src="@Url.Content("~/Design/lib/sweetalert2/sweetalert2.all.min.js")"></script>
+    <script>
+        var currentLang = '@(isArabic ? "ar" : "en")';
+        var isArabic = currentLang === 'ar';
+
+        var subscriptionMessages = {
+            ar: {
+                swalMissing: 'يرجى تفعيل مكتبة التنبيهات لإتمام الاشتراك.',
+                requestTitle: 'إرسال طلب اشتراك',
+                fullNameLabel: 'الاسم بالكامل',
+                fullNamePlaceholder: 'أدخل الاسم بالكامل',
+                phoneLabel: 'رقم الهاتف',
+                phonePlaceholder: 'أدخل رقم الهاتف',
+                sendRequest: 'إرسال الطلب',
+                cancel: 'إلغاء',
+                fullNameRequired: 'يرجى إدخال الاسم بالكامل',
+                phoneRequired: 'يرجى إدخال رقم الهاتف',
+                serverConnectionError: 'تعذر الاتصال بالخادم',
+                requestFailed: 'فشل إرسال طلب الاشتراك',
+                unexpectedError: 'حدث خطأ غير متوقع',
+                requestSuccessTitle: 'تم إرسال الطلب بنجاح',
+                alertTitle: 'تنبيه',
+                redirectingStatus: 'جاري تحويلك لمتابعة حالة طلبك...',
+                redirectingDetails: 'جاري تحويلك لشاشة تفاصيل الطلب...',
+                ok: 'حسناً'
+            },
+            en: {
+                swalMissing: 'Please enable the alerts library to complete the subscription.',
+                requestTitle: 'Send Subscription Request',
+                fullNameLabel: 'Full Name',
+                fullNamePlaceholder: 'Enter full name',
+                phoneLabel: 'Phone Number',
+                phonePlaceholder: 'Enter phone number',
+                sendRequest: 'Send Request',
+                cancel: 'Cancel',
+                fullNameRequired: 'Please enter your full name',
+                phoneRequired: 'Please enter your phone number',
+                serverConnectionError: 'Unable to connect to the server',
+                requestFailed: 'Failed to send subscription request',
+                unexpectedError: 'An unexpected error occurred',
+                requestSuccessTitle: 'Request sent successfully',
+                alertTitle: 'Notice',
+                redirectingStatus: 'Redirecting you to track your request status...',
+                redirectingDetails: 'Redirecting you to the request details page...',
+                ok: 'OK'
+            }
+        };
+
+        function getSubscriptionMessage(key) {
+            return subscriptionMessages[currentLang][key] || subscriptionMessages['ar'][key];
+        }
+
+        function subscribePackage(pricingId, licenseTypeId, planTitle, planPrice) {
+            if (typeof Swal === 'undefined') {
+                alert(getSubscriptionMessage('swalMissing'));
+                return;
+            }
+
+            var textAlign = isArabic ? 'right' : 'left';
+            var dir = isArabic ? 'rtl' : 'ltr';
+
+            Swal.fire({
+                title: getSubscriptionMessage('requestTitle'),
+                html:
+                    '<div style="text-align:' + textAlign + '; direction:' + dir + '; font-family:Calibri, sans-serif;">' +
+                        '<div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 12px; margin-bottom:14px; text-align:center;">' +
+                            '<div style="font-weight:800; color:#1e3a8a; font-size:16px;">' + planTitle + '</div>' +
+                            '<div style="font-weight:700; color:#3763b7; font-size:15px;">' + planPrice + '</div>' +
+                        '</div>' +
+                        '<div class="mb-3">' +
+                            '<label for="subUserFullName" style="display:block; font-weight:700; color:#1e293b; margin-bottom:5px;">' + getSubscriptionMessage('fullNameLabel') + '</label>' +
+                            '<input id="subUserFullName" type="text" class="form-control" placeholder="' + getSubscriptionMessage('fullNamePlaceholder') + '" style="text-align:' + textAlign + ';" />' +
+                        '</div>' +
+                        '<div>' +
+                            '<label for="subUserPhone" style="display:block; font-weight:700; color:#1e293b; margin-bottom:5px;">' + getSubscriptionMessage('phoneLabel') + '</label>' +
+                            '<input id="subUserPhone" type="tel" class="form-control" placeholder="' + getSubscriptionMessage('phonePlaceholder') + '" style="text-align:' + textAlign + '; direction:ltr;" />' +
+                        '</div>' +
+                    '</div>',
+                showCancelButton: true,
+                confirmButtonText: getSubscriptionMessage('sendRequest'),
+                cancelButtonText: getSubscriptionMessage('cancel'),
+                confirmButtonColor: '#3763b7',
+                focusConfirm: false,
+                showLoaderOnConfirm: true,
+                preConfirm: function () {
+                    var fullName = (document.getElementById('subUserFullName').value || '').trim();
+                    var phone = (document.getElementById('subUserPhone').value || '').trim();
+
+                    if (!fullName) {
+                        Swal.showValidationMessage(getSubscriptionMessage('fullNameRequired'));
+                        return false;
+                    }
+                    if (!phone) {
+                        Swal.showValidationMessage(getSubscriptionMessage('phoneRequired'));
+                        return false;
+                    }
+
+                    return fetch('@Url.Action("RequestSubscription", "Subscription")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        body: JSON.stringify({
+                            Id: 0,
+                            LicenseTypeId: licenseTypeId,
+                            PricingId: pricingId,
+                            UserId: 0,
+                            UserFullName: fullName,
+                            UserPhone: phone
+                        })
+                    })
+                    .then(function (res) {
+                        if (!res.ok) {
+                            throw new Error(getSubscriptionMessage('serverConnectionError') + ' (' + res.status + ')');
+                        }
+                        return res.json();
+                    })
+                    .then(function (data) {
+                        if (!data || !data.success) {
+                            if (data && data.redirectUrl) {
+                                return data;
+                            }
+                            throw new Error((data && data.message) ? data.message : getSubscriptionMessage('requestFailed'));
+                        }
+                        return data;
+                    })
+                    .catch(function (err) {
+                        Swal.showValidationMessage(err.message || getSubscriptionMessage('unexpectedError'));
+                    });
+                },
+                allowOutsideClick: function () { return !Swal.isLoading(); }
+            }).then(function (result) {
+                if (result.isConfirmed && result.value) {
+                    var targetUrl = result.value.redirectUrl || '@Url.Action("GetRequestInfo", "Subscription")';
+                    var isSuccess = result.value.success === true;
+                    Swal.fire({
+                        icon: isSuccess ? 'success' : 'info',
+                        title: isSuccess ? getSubscriptionMessage('requestSuccessTitle') : getSubscriptionMessage('alertTitle'),
+                        text: isSuccess ? getSubscriptionMessage('redirectingStatus') : (result.value.message || getSubscriptionMessage('redirectingDetails')),
+                        confirmButtonText: getSubscriptionMessage('ok'),
+                        confirmButtonColor: '#3763b7',
+                        timer: 1800,
+                        timerProgressBar: true
+                    }).then(function () {
+                        window.location.href = targetUrl;
+                    });
+                }
+            });
+        }
+    </script>
+</body>
+</html>

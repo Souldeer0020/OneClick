@@ -1,0 +1,115 @@
+@model OneClickBusiness.DTOS.PartnerDTO
+@using OneClickBusiness.Resources;
+
+
+<style>
+    input, textarea {
+        background-color: white !important;
+        font-size: 13px !important;
+        border: 1px solid #DDD !important;
+        text-align:center;
+    }
+</style>
+
+<form id="partnerForm" autocomplete="off" class="needs-validation" novalidate>
+    @Html.HiddenFor(m => m.Id, new { id = "partnerId" })
+
+    <div class="row g-3">
+        <!-- كود الشريك -->
+        <div class="col-md-6">
+            <label for="partnerCode" class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                @Messages.PartnerCode
+            </label>
+            <input type="text"
+                   id="partnerCode"
+                   name="PartnerCode"
+                   class="form-control fw-bold text-center"
+                   value="@(!string.IsNullOrWhiteSpace(Model?.PartnerCode) ? Model.PartnerCode : "P-01")"
+                   placeholder="P-01"
+                   style="border-color: #86b7fe; font-size: 13px;" />
+        </div>
+
+        <!-- اسم الشريك -->
+        <div class="col-md-6">
+            <label for="partnerName" class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                @Messages.PartnerName <span class="text-danger">*</span>
+            </label>
+            <input type="text"
+                   id="partnerName"
+                   name="PartnerName"
+                   class="form-control fw-bold"
+                   required
+                   value="@Model.PartnerName"/>
+        </div>
+
+        <!-- الهاتف -->
+        <div class="col-md-6">
+            <label for="partnerPhone" class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                @Messages.Phone
+            </label>
+            <input type="tel"
+                   id="partnerPhone"
+                   name="Phone"
+                   class="form-control text-center"
+                   value="@Model.Phone"/>
+        </div>
+
+        <!-- العنوان -->
+        <div class="col-md-6">
+            <label for="partnerAddress" class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                @Messages.TheAddress
+            </label>
+            <input type="text"
+                   id="partnerAddress"
+                   name="Address"
+                   class="form-control"
+                   value="@Model.Address" />
+        </div>
+
+        <!-- نسبة الشراكة % -->
+        <div class="col-md-6">
+            <label for="partnerSharePercentage" class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                @Messages.partnershipRatio (%) <span class="text-danger">*</span>
+            </label>
+            <div class="input-group">
+                <input type="number"
+                       step="0.01"
+                       min="0"
+                       max="100"
+                       id="partnerSharePercentage"
+                       name="SharePercentage"
+                       class="form-control fw-bold text-center"
+                       required
+                       value="@(Model.SharePercentage > 0 ? Model.SharePercentage.ToString("G29") : "")"
+                       placeholder="0.00"/>
+                <span class="input-group-text bg-light fw-bold" style=" background-color: #eee !important; padding: 0px 8px;">%</span>
+            </div>
+        </div>
+
+        <!-- رصيد أول المدة -->
+        <div class="col-md-6">
+            <label for="partnerOpenBalance" class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                @Messages.OpenBalance
+            </label>
+            <input type="number"
+                   step="0.01"
+                   id="partnerOpenBalance"
+                   name="OpenBalance"
+                   class="form-control fw-bold text-center"
+                   value="@(Model.OpenBalance != 0 ? Model.OpenBalance.ToString("G29") : "0")"
+                   placeholder="0.00"/>
+        </div>
+
+        <!-- ملاحظات -->
+        <div class="col-12">
+            <label for="partnerNotes" class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                @Messages.Notes
+            </label>
+            <textarea id="partnerNotes"
+                      name="Notes"
+                      class="form-control"
+                      rows="1"
+                      placeholder="@Messages.NotesAboutPartner...">@Model.Notes</textarea>
+        </div>
+    </div>
+</form>

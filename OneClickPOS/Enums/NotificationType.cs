@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OneClickPOS.Enums
+{
+    public enum NotificationAction
+    {
+        wait,
+        start,
+        close
+    }
+
+    public enum NotificationType
+    {
+        Success,
+        Info,
+        Warning,
+        Erorr
+    }
+}

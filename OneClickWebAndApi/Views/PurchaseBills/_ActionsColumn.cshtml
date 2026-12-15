@@ -1,0 +1,24 @@
+﻿@model OneClickBusiness.VM.PurchaseBillsVM
+
+<td scope="col">
+    <a href="@Url.Action("GetDetailsBillPurchase", "PurchaseBills")?BillId=@Model.BillId"
+       class="btn btn-sm me-1"
+       title="عرض التفاصيل" 
+       style="
+           background-color: #e8eef9;
+           color: #3763b7;
+           border-radius: 3px;
+           border: none;
+           font-size: 15px;
+           transition: background-color 0.2s ease;
+       ">
+        <i class="fa-regular fa-eye"></i>
+    </a>
+
+    <a href="javascript:void(0);"
+       onclick="deleteUnit('@Model.BillId')"
+       class="btn btn-danger btn-sm" title="حذف">
+        <i class="fa fa-trash"></i>
+    </a>
+</td>
+

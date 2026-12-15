@@ -1,0 +1,14 @@
+﻿@model OneClickBusiness.VM.ProductsVM
+
+<td>
+    <a href="javascript:void(0);" onclick="editProducts('@Model.Id');"
+       class="btn btn-secondary btn-sm me-1" title="تعديل">
+        <i class="fa fa-edit"></i>
+    </a>
+    <a href="javascript:void(0);"
+       onclick="deleteProducts('@Model.Id')"
+       class="btn btn-danger btn-sm" title="حذف">
+        <i class="fa fa-trash"></i>
+    </a>
+</td>
+

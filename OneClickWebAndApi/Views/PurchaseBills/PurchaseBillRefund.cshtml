@@ -1,0 +1,366 @@
+﻿@using OneClickBusiness.Resources;
+@{
+    Layout = null;
+    var currentLang = Request.Cookies["lang"]?.Value == "en" ? "en" : "ar";
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+}
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>@Messages.SaleSystemTitle</title>
+    <link rel="icon" type="image/png" href="@Url.Content("~/Images/logo.ico")" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="~/Design/PurchaseBill/PurchaseBillRefundStyle.css">
+</head>
+
+<body>
+    <!-- ===== موديل إضافة مورد جديد (نسخة محسنة) ===== -->
+    <div id="vendorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>@Messages.AddNewVendor</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+
+            <form id="vendorForm">
+                <input type="hidden" name="BranchId" value="1" />
+                <input type="hidden" name="Id" value="" />
+                <input type="hidden" name="VendorNo" value="0" />
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i> @Messages.VendorNameLabel <span class="required-star">*</span>
+                        </label>
+                        <input type="text" class="form-control modern-input" name="Name" placeholder="@Messages.EnterVendorName" required />
+                        <span class="input-focus-border"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-phone"></i> @Messages.PhoneNumberLabel <span class="required-star">*</span>
+                        </label>
+                        <input type="tel" class="form-control modern-input" name="Phone" placeholder="@Messages.EnterPhoneNumber" required />
+                        <span class="input-focus-border"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-chart-line"></i> @Messages.OpeningBalance
+                        </label>
+                        <input type="number" step="0.01" class="form-control modern-input" name="OpenBalance" value="0" placeholder="0.00" />
+                        <span class="input-focus-border"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user-friends"></i> @Messages.ContactPerson
+                        </label>
+                        <input type="text" class="form-control modern-input" name="Resident" placeholder="@Messages.EnterContactPerson" />
+                        <span class="input-focus-border"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-id-card"></i> @Messages.TaxNumber
+                        </label>
+                        <input type="text" class="form-control modern-input" name="TradeNo" placeholder="@Messages.EnterTaxNumber" />
+                        <span class="input-focus-border"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-map-marker-alt"></i> @Messages.AddressLabel
+                    </label>
+                    <textarea name="Address" class="form-control modern-textarea" rows="3" placeholder="@Messages.EnterAddress"></textarea>
+                    <span class="input-focus-border"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-pen"></i> @Messages.NotesLabel
+                    </label>
+                    <textarea name="Notes" class="form-control modern-textarea" rows="2" placeholder="@Messages.EnterNotes"></textarea>
+                    <span class="input-focus-border"></span>
+                </div>
+            </form>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-modal-cancel" id="closeModalBtn">
+                    <i class="fas fa-times"></i> @Messages.Cancel
+                </button>
+                <button type="button" class="btn-modal-save" id="saveVendorBtn">
+                    <i class="fas fa-save"></i> @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== الشريط العلوي ===== -->
+    <div class="header-bar">
+        <div class="header-left">
+            <span style="font-size:12px;">@Messages.OrderNumberLabel</span>
+            <div class="order-number" id="currentOrderNumber" style="margin-right: -6px;">@ViewBag.GetCurrentCount</div>
+            <input type="date" class="date-input" id="todayDate" value="" style="margin-right: 45px;" disabled>
+
+            <span style="font-size:12px; margin-right: 45px;">@Messages.StoreLabel</span>
+            <div class="select-row">
+                <select class="custom-select enhanced" name="StoreLisId">
+                    @if (ViewBag.allStores != null)
+                    {
+                        var firstItem = true;
+                        foreach (var item in ViewBag.allStores)
+                        {
+                            if (firstItem)
+                            {
+                                <option value="@item.Id" selected>@item.Name</option>
+                                firstItem = false;
+                            }
+                            else
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+                        }
+                    }
+                </select>
+                <span style="font-size:12px; margin-right: 5px;">@Messages.MenuName</span>
+                <select class="custom-select enhanced" name="MenusLisId" id="MenusLisId">
+                    @if (ViewBag.allMenue != null)
+                    {
+                        var firstItem = true;
+                        foreach (var item in ViewBag.allMenue)
+                        {
+                            if (firstItem)
+                            {
+                                <option value="@item.Id" selected>@item.Name</option>
+                                firstItem = false;
+                            }
+                            else
+                            {
+                                <option value="@item.Id">@item.Name</option>
+                            }
+
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="safes-section" style="display: inline-flex; align-items: center; gap: 10px; margin-left: 50px; padding: 0px 9px; border-radius: 8px; ">
+                <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; margin: 0;">
+                    <input type="checkbox" id="useSafeCheckbox" style=" width: 13px; height: 12px; cursor: pointer;">
+                    <span style="font-size: 13px; font-weight: 500; color: #2d3748;">استخدام الخزائن</span>
+                </label>
+
+                <select id="safeSelect" class="safe-dropdown" style="padding: 5px 10px; border-radius: 6px; border: 1px solid #cbd5e0; background: white; font-size: 13px; min-width: 150px;" disabled>
+                    <option value="" selected disabled hidden>اختر الخزينة...</option>
+                    @if (ViewBag.AlllMoneySafes != null)
+                    {
+                        foreach (var item in ViewBag.AlllMoneySafes)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+
+        <!-- ===== دروب داون وزرار الموردين الجديد ===== -->
+        <div class="supplier-section" style="display: flex; align-items: center; gap: 8px; margin-right: 20px;">
+            <select class="supplier-select" name="supplierDropdown" id="supplierDropdown">
+                <option value="" selected disabled hidden>@Messages.SelectVendorLabel</option>
+                @if (ViewBag.AllVendors != null)
+                {
+                    foreach (var item in ViewBag.AllVendors)
+                    {
+                        <option value="@item.Id">@item.Name</option>
+                    }
+                }
+            </select>
+            <button class="add-supplier-btn" id="addSupplierBtn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 20px; padding: 5px 15px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; box-shadow: 0 4px 6px rgba(102, 126, 234, 0.25); transition: all 0.3s ease;">
+                <i class="fas fa-plus-circle" style="font-size: 12px;"></i>
+                @Messages.AddVendorButton
+            </button>
+        </div>
+
+        <!-- ===== نهاية قسم الموردين ===== -->
+        <div class="header-right">
+            <div class="barcode-search" style="margin-right:10px;">
+                <input name="NavBarSearchModel" type="text" class="search-box" placeholder="@Messages.SearchPlaceholder">
+                <i class="fas fa-search" id="searchIcon"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== الأقسام + الأصناف ===== -->
+    <div class="top-area" style="height: 180px;">
+        <div class="categories-panel" id="categoriesPanel" style="display: none;"></div>
+        <div class="items-panel">
+            <div class="items-grid" id="itemsGrid"></div>
+        </div>
+    </div>
+
+    <!-- ===== الآلة الحاسبة + تفاصيل الطلب + الطلبات الحالية ===== -->
+    <hr style="height: 2px; border-width: 0; color: gray; background-color: gray; margin-bottom: -3px; margin-top: 374px;">
+    <div class="three-tables-section" style=" height: 248px; margin-left: 3px; margin-right: 3px;">
+        <!-- الآلة الحاسبة -->
+        <div class="keypad-col">
+            <div class="fraction-toggle">
+                <input type="checkbox" id="showFractions">
+                <label for="showFractions" style="color: black;">@Messages.ShowFractions</label>
+            </div>
+            <div class="keypad-grid" id="keypadGrid"></div>
+            <div class="calc-display">0.00</div>
+        </div>
+
+        <!-- تفاصيل الطلب الحالي -->
+        <div class="order-details-col">
+            <div class="barcode-search">
+                <i class="fas fa-barcode" id="barcodeIcon"></i>
+                <input type="text" id="barcodeInput" placeholder="@Messages.BarcodeSearchPlaceholder">
+                <i class="fas fa-search" id="searchIcon"></i>
+            </div>
+
+            <div class="order-table">
+                <table class="order-details-table">
+                    <thead>
+                        <tr>
+                            <th>@Messages.ItemColumn</th>
+                            <th>@Messages.QuantityColumn</th>
+                            <th>@Messages.UnitColumn</th>
+                            <th>@Messages.PriceColumn</th>
+                            <th>@Messages.TotalColumn</th>
+                            <th>@Messages.TotalAfterDiscountColumn</th>
+                            <th>@Messages.TaxColumn</th>
+                            <th>@Messages.TotalAfterTaxColumn</th>
+                            <th>@Messages.ActionsColumn</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderDetailsBody">
+                        <!-- سيتم إضافة الصفوف ديناميكياً هنا -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== الأزرار المربعة بشكل أزواج ===== -->
+        <div class="order-actions-pairs">
+            <!-- الزوج الأول: حفظ وإلغاء -->
+            <div class="action-pair">
+                <button class="action-btn-square btn-save-2" id="saveOrderBtn" style="margin-top: 8px;">
+                    <i class="fas fa-save"></i>
+                    <span>@Messages.Save</span>
+                </button>
+
+                <button class="action-btn-square btn-new-2" id="cancelOrderBtn">
+                    <i class="fas fa-times-circle"></i>
+                    <span>@Messages.Cancel</span>
+                </button>
+            </div>
+
+            <!-- الزوج الثاني: الأقسام وإضافة -->
+            <div class="action-pair">
+                <button class="action-btn-square btn-categories-square" id="showCategoriesBtn" style="margin-top: 8px;">
+                    <i class="fas fa-th-large"></i>
+                    <span>@Messages.CategoriesButton</span>
+                </button>
+                <button class="action-btn-square btn-add-square btn-materials" id="addItemBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>@Messages.MaterialsButton</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== القيم السفلية ===== -->
+    <div class="footer-totals">
+        <!-- العمود الأول: الاجمالي -->
+        <div class="total-column">
+            <div class="total-box">
+                <span class="total-label"> @Messages.TotalLabel</span>
+                <input type="number" class="total-value-input" id="footerTotal1" value="0" step="0.01" disabled>
+            </div>
+        </div>
+
+        <!-- العمود الثاني: الخصومات -->
+        <div class="total-column total-discount">
+            <div class="total-box">
+                <span class="total-label"> @Messages.DiscountPercentLabel <i class="fas fa-percent"></i></span>
+                <input type="number" class="total-value-input DiscountPercent" id="footerDiscountPercent" value="0" step="0.01">
+            </div>
+        </div>
+        <div class="total-column total-discount">
+            <div class="total-box">
+                <span class="total-label"> @Messages.DiscountAmountLabel <i class="fas fa-dollar-sign"></i></span>
+                <input type="number" class="total-value-input DiscountValue" id="footerDiscountAmount" value="0" step="0.01">
+            </div>
+        </div>
+
+        <!-- العمود الثالث: الضرائب -->
+        <div class="total-column total-vat">
+            <div class="total-box">
+                <span class="total-label"> @Messages.TaxPercentLabel <i class="fas fa-percent"></i></span>
+                <input type="number" class="total-value-input" id="footerVatPercent" value="0" step="0.01">
+            </div>
+        </div>
+
+        <div class="total-column total-vat">
+            <div class="total-box">
+                <span class="total-label"><i class="fas fa-dollar-sign"></i> @Messages.TaxAmountLabel <i class="fas fa-dollar-sign"></i></span>
+                <input type="number" class="total-value-input" id="footerVatAmount" value="0" step="0.01">
+            </div>
+        </div>
+
+        <div class="total-column total-final">
+            <div class="total-box">
+                <span class="total-label"> @Messages.NetLabel</span>
+                <input type="number" class="total-value-input" id="footerNet" value="0" step="0.01" disabled>
+            </div>
+        </div>
+        <div class="total-column total-final" style=" margin-left: 59px;">
+            <div class="total-box">
+                <span class="total-label"> @Messages.PaidLabel</span>
+                <input type="number" class="total-value-input" id="footerPaid" value="0" step="0.01">
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        var currentLang = 'ar'; 
+        var purchaseRefundMessages = {
+            ar: {
+            },
+            en: {
+            }
+        };
+        function getPurchaseRefundMessage(key) {
+            return purchaseRefundMessages[currentLang] ? purchaseRefundMessages[currentLang][key] : purchaseRefundMessages['ar'][key];
+        }
+
+        // تحديث اللغة من سمة html
+        (function() {
+            var htmlLang = document.documentElement.getAttribute('lang') || 'ar';
+            currentLang = htmlLang;
+        })();
+
+        window.unitOptions = @Html.Raw(Json.Encode(ViewBag.AllUnits));
+        window.categoryOptions = @Html.Raw(Json.Encode(ViewBag.allCategory));
+        window.additionsOptions = @Html.Raw(Json.Encode(ViewBag.AllAdditions));
+        window.componentsOptions = @Html.Raw(Json.Encode(ViewBag.AllComponent));
+    </script>
+
+    <script src="~/Design/PurchaseBill/PurchaseBillRefundJS.js"></script>
+</body>
+</html>

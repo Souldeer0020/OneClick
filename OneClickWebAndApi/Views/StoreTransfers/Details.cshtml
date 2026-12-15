@@ -1,0 +1,441 @@
+﻿@model OneClickBusiness.VM.StockTransferDetailsVM
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.StockTransferDetails;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+}
+
+<style>
+    html[lang="en"] .en-dir-content {
+        direction: ltr;
+    }
+
+    .btn-print-summary {
+        background: linear-gradient(135deg, #3763b7 0%, #2c4f93 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 20px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(55, 99, 183, 0.2);
+        cursor: pointer;
+        margin: 0 auto; 
+    }
+
+    .btn-print-summary:hover {
+            background: linear-gradient(135deg, #2c4f93 0%, #1e366a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(55, 99, 183, 0.35);
+            color: #ffffff;
+        }
+
+    .btn-print-summary i {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+
+    @@media (min-width: 768px) {
+        .btn-print-summary {
+            width: auto; /* ياخد مساحة على قد الكلام بس */
+            min-width: 180px; /* حد أدنى للعرض عشان ميبقاش صغير أوي */
+            padding: 12px 30px; /* مسافة أوسع من الجنبين تدي شياكة */
+        }
+    }
+
+    .summary-row {
+        row-gap: 10px;
+        column-gap: 10px;
+    }
+
+    .summary-box {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 10px;
+        padding: 8px 12px;
+        min-height: 42px;
+        min-width: 220px;
+        max-width: 260px;
+        gap: 12px;
+    }
+
+    .summary-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--secondary);
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .summary-value {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #3763b7;
+        background: #fff;
+        border-radius: 20px;
+        padding: 4px 12px;
+        min-width: 70px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    html[lang="en"] .summary-box {
+        direction: ltr;
+    }
+
+    @@media (max-width: 767.98px) {
+        .summary-box {
+            min-width: 200px;
+            max-width: 230px;
+            padding: 7px 10px;
+        }
+
+        .summary-label {
+            font-size: 0.85rem;
+        }
+
+        .summary-value {
+            font-size: 0.85rem;
+            min-width: 58px;
+            padding: 3px 10px;
+        }
+    }
+
+    @@media (max-width: 575.98px) {
+        .summary-box {
+            min-width: 160px;
+            max-width: 180px;
+            padding: 6px 8px;
+        }
+
+        .summary-label {
+            font-size: 0.8rem;
+        }
+
+        .summary-value {
+            font-size: 0.8rem;
+            min-width: 52px;
+            padding: 3px 8px;
+        }
+    }
+
+    .count-rows-label {
+        color: #3763b7;
+        font-weight: 600;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        margin-right: 60px;
+    }
+
+    .count-rows-value {
+        background: #fff;
+        color: #3763b7;
+        font-weight: 545;
+        font-size: 1rem;
+        padding: 8px 18px;
+        border-radius: 50px;
+        min-width: 70px;
+        text-align: center;
+        margin-left: -34px;
+    }
+
+    .count-rows-container {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+        border-radius: 12px;
+        padding: 3px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-width: 220px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .form-label {
+        margin-bottom: 0.15rem;
+    }
+
+    .card.shadow-sm {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .form-control[readonly] {
+        background-color: #f8f9fa;
+        border-color: #dee2e6;
+        font-weight: 600;
+    }
+
+    .form-control-sm {
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+        font-size: 0.85rem;
+    }
+
+    .table th, .table td {
+        text-align: center !important;
+        vertical-align: middle !important;
+    }
+</style>
+
+@{ var width = 800; }
+<div class="container-fluid @(width < 700 ? "pt-1 px-1" : "pt-4 px-4")">
+    @using (Html.BeginForm("DetailReceiptPermissionss", "Stores", FormMethod.Get))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class="h-6 p-3">
+                <div class="head d-flex justify-content-between">
+                    <h4 class="Calibiri title-print">@Messages.StockTransferDetails</h4>
+                </div>
+                <form class="Calibiri text-center Calibiri">
+                    <div class="row g-3 justify-content-center Calibiri" dir="rtl" style="margin-bottom:30px;">
+                        <div class="col-12 col-md-10 col-lg-8">
+                            <div class="card border-0 shadow-sm rounded-3">
+                                <div class="card-body en-dir-content py-3 px-4">
+                                    <div class="row g-3 align-items-center mb-2 justify-content-center">
+                                        <div class="col-12 col-md-6 col-lg-4">
+                                            <label class="form-label mb-1 small fw-bold" style="color:var(--secondary)">@Messages.TransferNumber</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   value="@Model.No"
+                                                   name="No"
+                                                   readonly />
+                                        </div>
+
+                                        <div class="col-12 col-md-6 col-lg-4">
+                                            <label class="form-label mb-1 small fw-bold" style="color:var(--secondary)">@Messages.FromStore</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   value="@Model.StoreFromName"
+                                                   name="Date"
+                                                   readonly />
+                                        </div>
+
+                                        <div class="col-12 col-md-6 col-lg-4">
+                                            <label class="form-label mb-1 small fw-bold" style="color:var(--secondary)">@Messages.StoreKeeper</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   name="Time"
+                                                   value="@Model.ManagerFrom"
+                                                   readonly />
+                                        </div>
+
+                                        <div class="col-12 col-md-6 col-lg-4">
+                                            <label class="form-label mb-1 small fw-bold" style="color:var(--secondary)">@Messages.TransferDate</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   name="Time"
+                                                   value="@Model.Date"
+                                                   readonly />
+                                        </div>
+
+                                        <div class="col-12 col-md-6 col-lg-4">
+                                            <label class="form-label mb-1 small fw-bold" style="color:var(--secondary)">@Messages.ToStore</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   name="Customer"
+                                                   value="@Model.StoreToName"
+                                                   readonly />
+                                        </div>
+
+                                        <div class="col-12 col-md-6 col-lg-4">
+                                            <label class="form-label mb-1 small fw-bold" style="color:var(--secondary)">@Messages.StoreKeeper</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   name="Time"
+                                                   value="@Model.ManagerTo"
+                                                   readonly />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4 mb-3">
+                        <button type="button"
+                                class="btn btn-print-summary px-4 py-2 rounded-3 shadow-sm"
+                                onclick="printReport('@Model.Id')">
+                            <i class="fas fa-print me-2"></i> @Messages.PrintReport
+                        </button>
+                    </div>
+                    <hr />
+
+                    <div class="table-responsive" style="margin-top:30px;">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col">@Messages.Barcode</th>
+                                    <th scope="col">@Messages.ItemName</th>
+                                    <th scope="col">@Messages.Unit</th>
+                                    <th scope="col">@Messages.Quantity</th>
+                                    <th scope="col">@Messages.UnitPrice</th>
+                                    <th scope="col">@Messages.Total</th>
+                                    <th scope="col">@Messages.Type</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Items != null && Model.Items.Any())
+                                {
+                                    foreach (var item in Model.Items)
+                                    {
+                                        var displayType = currentLang.StartsWith("ar") ? item.ItemType : (item.ItemType == "صنف" ? "Item" : "Material");
+                                        <tr class="user-row">
+                                            <td style="min-width:160px;">@item.Barcode</td>
+                                            <td style="min-width:160px;">@item.ItemName</td>
+                                            <td style="min-width:160px;">@item.UnitName</td>
+                                            <td style="min-width:160px;">@item.Quantity</td>
+                                            <td style="min-width:160px;">@string.Format("{0:0.000}", item.UnitPrice)</td>
+                                            <td style="min-width:160px;">@string.Format("{0:0.000}", item.TotalPrice)</td>
+                                            <td style="min-width:160px;">@displayType</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="7">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row g-2 mt-3 justify-content-center summary-row Calibiri">
+                        <div class="col-auto">
+                            <div class="summary-box d-flex align-items-center justify-content-between">
+                                <span class="summary-label">@Messages.ComponentsCount</span>
+                                <span class="summary-value">@Model.ComponentsCount</span>
+                            </div>
+                        </div>
+
+                        <div class="col-auto">
+                            <div class="summary-box d-flex align-items-center justify-content-between">
+                                <span class="summary-label">@Messages.Total</span>
+                                <span class="summary-value">@string.Format("{0:0.000}", Model.Total ?? 0)</span>
+                            </div>
+                        </div>
+
+                        <div class="col-auto">
+                            <div class="summary-box d-flex align-items-center justify-content-between">
+                                <span class="summary-label">@Messages.ProductsCount</span>
+                                <span class="summary-value">@Model.ProductsCount</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    function getStoreTransferDetailsMessage(key) {
+        var messages = {
+             ar: {
+                 noTransferId: 'لا يوجد معرف للتقرير!',
+                 printSuccess: 'تم إرسال أمر الطباعة بنجاح',
+                 printError: 'حدث خطأ أثناء الطباعة',
+                 alertTitle: 'تنبيه',
+                 successTitle: 'تم بنجاح',
+                 errorTitle: 'خطأ',
+                 okButton: 'OK'
+             },
+             en: {
+                 noTransferId: 'No transfer ID found!',
+                 printSuccess: 'Print command sent successfully',
+                 printError: 'An error occurred during printing',
+                 alertTitle: 'Alert',
+                 successTitle: 'Success',
+                 errorTitle: 'Error',
+                 okButton: 'OK'
+             }
+         };
+
+        var lang = '@currentLang'.split('-')[0];
+
+        if (!messages[lang]) {
+            lang = 'ar';
+        }
+
+        return messages[lang][key] || messages['ar'][key] || '';
+    }
+
+
+function printReport(transferId) {
+    if (!transferId) {
+        Swal.fire({
+            icon: 'warning',
+            iconColor: '#2c5282',
+            title: getStoreTransferDetailsMessage('alertTitle'),
+            text: getStoreTransferDetailsMessage('noTransferId'),
+            confirmButtonText: getStoreTransferDetailsMessage('okButton'),
+            confirmButtonColor: '#2c5282'
+        });
+        return;
+    }
+
+    const printUrl = '@Url.Action("PrintStockTransferDetails", "StoreTransfers")?transferId=' + encodeURIComponent(transferId);
+
+    const loadingSwal = Swal.fire({
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        showConfirmButton: false,
+        didOpen: function () {
+            Swal.showLoading();
+        }
+    });
+
+    fetch(printUrl)
+        .then(response => response.json())
+        .then(data => {
+            Swal.close();
+
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    iconColor: '#2c5282',
+                    title: getStoreTransferDetailsMessage('successTitle'),
+                    text: getStoreTransferDetailsMessage('printSuccess'),
+                    confirmButtonText: getStoreTransferDetailsMessage('okButton'),
+                    confirmButtonColor: '#2c5282'
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    iconColor: '#2c5282',
+                    title: getStoreTransferDetailsMessage('errorTitle'),
+                    text: data.message || getStoreTransferDetailsMessage('printError'),
+                    confirmButtonText: getStoreTransferDetailsMessage('okButton'),
+                    confirmButtonColor: '#2c5282'
+                });
+            }
+        })
+        .catch(error => {
+            Swal.close();
+
+            Swal.fire({
+                icon: 'error',
+                iconColor: '#2c5282',
+                title: getStoreTransferDetailsMessage('errorTitle'),
+                text: getStoreTransferDetailsMessage('printError') + ': ' + error.message,
+                confirmButtonText: getStoreTransferDetailsMessage('okButton'),
+                confirmButtonColor: '#2c5282'
+            });
+        });
+}
+
+</script>

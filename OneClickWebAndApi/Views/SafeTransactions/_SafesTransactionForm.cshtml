@@ -1,0 +1,240 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model OneClickBusiness.VM.MoneySafesTrxsVM
+
+<style>
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+
+<form id="unitForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label" style="color:black;">@Messages.TransactionNumber</label>
+            <input type="number" style="border-color: #86b7fe; text-align:center" class="form-control" name="No" value="@Model.No" disabled />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label" style="color:black;">@Messages.TransactionDate</label>
+            <input type="datetime-local"
+                   style="border-color: #86b7fe; text-align:center"
+                   class="form-control"
+                   name="Date"
+                   value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.SafeName</label>
+        <select class="text-center form-control" id="safeSelect" name="SafeId" style="background: white; border-color: #86b7fe;" required>
+            @if (ViewBag.MoneySafe != null)
+            {
+                var safeId = ViewBag.MonySafeId;
+                foreach (var unit in (List<DropDownVM<string>>)ViewBag.MoneySafe)
+                {
+                    if (safeId != null && safeId == unit.Id)
+                    {
+                        <option value="@unit.Id" selected>@unit.Name</option>
+                    }
+                    else
+                    {
+                        <option value="@unit.Id">@unit.Name</option>
+                    }
+                }
+            }
+        </select>
+    </div>
+
+    <div class="mb-3" id="targetSafeDiv" style="display: none;">
+        <label class="form-label" style="color:black;">@Messages.TargetSafeName</label>
+        <select class="form-control text-center" id="targetSafeSelect" name="SecondarySafeId" style="background: white; border-color: #86b7fe;">
+            <option value="" selected disabled hidden>@Messages.SelectSafe</option>
+            @if (ViewBag.MoneySafe != null)
+            {
+                var targetSafeId = ViewBag.TargetSafeId;
+                foreach (var unit in (List<DropDownVM<string>>)ViewBag.MoneySafe)
+                {
+                    if (targetSafeId != null && targetSafeId == unit.Id)
+                    {
+                        <option value="@unit.Id" selected>@unit.Name</option>
+                    }
+                    else
+                    {
+                        <option value="@unit.Id">@unit.Name</option>
+                    }
+                }
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.CashBox</label>
+        <input type="text"
+               class="form-control"
+               value="@(Model != null ? Model.MachineName : "")"
+               style="background-color:#e9ecef !important; border-color:#86b7fe; cursor:not-allowed;" disabled
+               readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color: black; text-wrap: nowrap;">@Messages.CashierSession</label>
+
+        <select class="form-control"
+                id="sessionSelect"
+                name="Sessions"
+                style="background-color:#e9ecef; border-color:#86b7fe; cursor:not-allowed;"
+                disabled>
+            @if (ViewBag.Sessions != null)
+            {
+                var sessionId = ViewBag.SessionId;
+                foreach (var unit in (List<DropDownVM<string>>)ViewBag.Sessions)
+                {
+                    if (sessionId != null && sessionId == unit.Id)
+                    {
+                        <option value="@unit.Id" selected>@unit.Name</option>
+                    }
+                    else
+                    {
+                        <option value="@unit.Id">@unit.Name</option>
+                    }
+                }
+            }
+        </select>
+
+        <div id="sessionLoading" style="display: none; color: #86b7fe; font-size: 12px;">
+            <i class="fas fa-spinner fa-spin"></i> @Messages.Loading
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-9 mb-3">
+            <label class="form-label" style="color:black;">@Messages.TransactionType</label>
+            <select class="form-control" id="operationSelect" name="OperationId" style="background: white; border-color: #86b7fe;" required>
+                <option value="" selected disabled hidden>@Messages.Select</option>
+                @if (ViewBag.OperationType != null)
+                {
+                    var Type = ViewBag.OperationId;
+                    foreach (var unit in (List<DropDownVM<string>>)ViewBag.OperationType)
+                    {
+                        if (Type != null && Type == unit.Id)
+                        {
+                            <option value="@unit.Id" selected>@unit.Name</option>
+                        }
+                        else
+                        {
+                            <option value="@unit.Id">@unit.Name</option>
+                        }
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-3 mb-3">
+            <label class="form-label" style="color:black;">@Messages.Amount</label>
+            <input type="number" style="border-color: #86b7fe; text-align:center" class="form-control" name="Price" value="@(Model.MoneyIn == 0 ? Model.MoneyOut : Model.MoneyIn)" required />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Notes</label>
+        <textarea rows="1" style="border-color: #86b7fe; background-color:white" class="form-control" name="Notes">@(Model.Notes ?? "")</textarea>
+    </div>
+</form>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var safeTrxFormMessages = {
+        ar: {
+            selectBoxFirst: 'اختر الصندوق أولاً',
+            noSessions: 'لا توجد جلسات',
+            loadingError: 'خطأ في التحميل',
+            loading: 'جاري التحميل...'
+        },
+        en: {
+            selectBoxFirst: 'Select a box first',
+            noSessions: 'No sessions available',
+            loadingError: 'Loading error',
+            loading: 'Loading...'
+        }
+    };
+
+    function getSafeTrxFormMessage(key) {
+        return safeTrxFormMessages[currentLang][key] || safeTrxFormMessages['ar'][key];
+    }
+
+    function loadSessions(boxId) {
+        if (!boxId) {
+            $('#sessionSelect').html('<option value="" selected disabled hidden>' + getSafeTrxFormMessage('selectBoxFirst') + '</option>');
+            return;
+        }
+
+        $('#sessionLoading').show();
+        $('#sessionSelect').prop('disabled', true);
+
+        $.ajax({
+            url: '/SafeTransactions/GetBoxSessions',
+            type: 'GET',
+            data: { boxId: boxId },
+            dataType: 'json',
+            success: function (response) {
+                $('#sessionLoading').hide();
+                $('#sessionSelect').prop('disabled', false);
+
+                if (response.success && response.sessions && response.sessions.length > 0) {
+                    var options = '<option value="" selected disabled hidden>' + getSafeTrxFormMessage('select') + '</option>';
+
+                    response.sessions.forEach(function (session) {
+                        options += '<option value="' + session.Id + '">' + session.Name + '</option>';
+                    });
+
+                    $('#sessionSelect').html(options);
+                } else {
+                    $('#sessionSelect').html('<option value="" selected disabled hidden>' + getSafeTrxFormMessage('noSessions') + '</option>');
+                }
+            },
+            error: function () {
+                $('#sessionLoading').hide();
+                $('#sessionSelect').prop('disabled', false);
+                $('#sessionSelect').html('<option value="" selected disabled hidden>' + getSafeTrxFormMessage('loadingError') + '</option>');
+            }
+        });
+    }
+
+    function toggleTargetSafe() {
+        var operationVal = $('#operationSelect').val();
+
+        if (operationVal === "7") {
+            $('#targetSafeDiv').slideDown(300);
+        } else {
+            $('#targetSafeDiv').slideUp(300, function () {
+                $('#targetSafeSelect').val('');
+            });
+        }
+    }
+
+    $(document).ready(function () {
+        var initialBoxId = $('#boxSelect').val();
+        if (initialBoxId) {
+            loadSessions(initialBoxId);
+        }
+
+        $('#operationSelect').change(function () {
+            toggleTargetSafe();
+        });
+
+        toggleTargetSafe();
+    });
+</script>
+
+<style>
+    .fa-spin {
+        margin-right: 5px;
+    }
+
+    .loading {
+        opacity: 0.7;
+        pointer-events: none;
+    }
+</style>

@@ -1,0 +1,12 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model MenuVM
+
+<form id="menuForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? 0)" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Name</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Name" value="@(Model?.Name ?? "")" placeholder="@Messages.EnterName" required />
+    </div>
+</form>

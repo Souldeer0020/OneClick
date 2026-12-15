@@ -1,0 +1,489 @@
+﻿@using OneClickBusiness.Resources;
+@model OneClickWebAndApi.Models.UserWIthAnnotations
+@{ Layout = null;
+                var currentLang = "ar";
+                var dir = "rtl"; }
+
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="utf-8">
+    <title>@Messages.Login - ZITS </title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+    <link rel="icon" type="image/png" href="@Url.Content("~/Images/logo.ico")" />
+    <link rel="preconnect" href="~/Design/darkpan/css/all.min.css">
+    <link href="~/Design/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+    <link href="~/Design/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="~/Design/npm/bootstrap-icons%401.4.1/font/bootstrap-icons.css" rel="stylesheet">    <link href="~/Design/darkpan/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="~/Design/darkpan/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet">
+    <link href="@(currentLang == "ar" ? Url.Content("~/Design/darkpan/css/bootstrap.rtl.min.css") : Url.Content("~/Design/darkpan/css/bootstrap.min.css"))" rel="stylesheet">
+    <link href="~/Design/darkpan/css/style.css" rel="stylesheet">
+    
+    <style>
+             .swal2-popup {
+                 font-family: Calibri, sans-serif;
+             }
+
+             .fixed-logo {
+                 position: fixed !important;
+                 bottom: 50px !important;
+                 left: 50px !important;
+                 right: auto !important;
+                 top: auto !important;
+                 z-index: 9999 !important;
+                 display: flex !important;
+                 flex-direction: column;
+                 align-items: center;
+                 justify-content: center;
+                 gap: 10px;
+                 opacity: 0 !important;
+                 visibility: hidden !important;
+                 transform: translateY(20px) !important;
+                 transition: all 1s ease-in-out !important;
+             }
+
+                 .fixed-logo.show-fixed-logo {
+                     opacity: 1 !important;
+                     visibility: visible !important;
+                     transform: translateY(0) !important;
+                 }
+
+                 .fixed-logo p {
+                     margin: 0;
+                     padding: 0;
+                     font-size: 15px;
+                     font-weight: 700;
+                     color: #2c5282;
+                     text-align: center;
+                     text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.1);
+                     max-width: 200px;
+                     line-height: 1.4;
+                 }
+
+                 .fixed-logo img {
+                     width: 50px !important;
+                 }
+
+             @@media (max-width: 1199px) {
+                 .fixed-logo {
+                     bottom: 50px !important;
+                     left: 50px !important;
+                 }
+
+                     .fixed-logo img {
+                         width: 85px !important;
+                     }
+
+                     .fixed-logo p {
+                         font-size: 13px;
+                         max-width: 170px;
+                     }
+             }
+
+             @@media (max-width: 991px) {
+                 .fixed-logo {
+                     bottom: 35px !important;
+                     left: 35px !important;
+                     gap: 8px;
+                 }
+
+                     .fixed-logo img {
+                         width: 75px !important;
+                     }
+
+                     .fixed-logo p {
+                         font-size: 12px;
+                         max-width: 150px;
+                         line-height: 1.3;
+                     }
+             }
+
+             @@media (max-width: 767px) {
+                 .fixed-logo {
+                     bottom: 20px !important;
+                     left: 20px !important;
+                     top: auto !important;
+                     right: auto !important;
+                     gap: 6px !important;
+                 }
+
+                     .fixed-logo img {
+                         width: 60px !important;
+                     }
+
+                     .fixed-logo p {
+                         font-size: 10px;
+                         max-width: 120px;
+                         line-height: 1.2;
+                     }
+             }
+
+             @@media (max-width: 480px) {
+                 .fixed-logo {
+                     bottom: 15px !important;
+                     left: 15px !important;
+                     gap: 5px !important;
+                 }
+
+                     .fixed-logo img {
+                         width: 50px !important;
+                     }
+
+                     .fixed-logo p {
+                         font-size: 9px;
+                         max-width: 100px;
+                     }
+             }
+
+             @@media (max-width: 360px) {
+                 .fixed-logo {
+                     bottom: 10px !important;
+                     left: 10px !important;
+                 }
+
+                     .fixed-logo img {
+                         width: 40px !important;
+                     }
+
+                     .fixed-logo p {
+                         font-size: 8px;
+                         max-width: 90px;
+                     }
+             }
+
+             .form-check-input {
+                 background-color: white;
+             }
+
+                 .form-check-input:checked {
+                     background-color: #0d6efd;
+                     border-color: #0d6efd;
+                 }
+
+             html[dir="ltr"] .login-body .label-form-check {
+                 display: block !important;
+                 padding-left: 0 !important;
+             }
+
+             html[dir="ltr"] .login-form .position-relative input {
+                 padding-left: 15px;
+                 padding-right: 40px;
+                 text-align: left;
+             }
+
+             html[dir="ltr"] .login-form .icon-login {
+                 right: 12px;
+                 left: auto;
+             }
+
+             html[dir="ltr"] .login-form .eye-icon {
+                 left: 12px;
+                 right: auto;
+             }
+
+             html[dir="ltr"] .label-form-check {
+                 direction: ltr;
+                 text-align: left;
+             }
+
+                 html[dir="ltr"] .label-form-check .form-check-input {
+                     float: left;
+                     margin-left: 0;
+                     margin-right: 8px;
+                 }
+
+                 html[dir="ltr"] .label-form-check .form-check-label {
+                     margin-right: 0;
+                     margin-left: 0;
+                 }
+
+             html[dir="ltr"] #eyeIcon {
+                 left: auto !important;
+                 right: 12px !important;
+             }
+
+             html[dir="ltr"] #floatingPassword {
+                 padding-right: 70px !important;
+             }
+
+             html[dir="ltr"] .login-body .icon-login {
+                 right: auto !important;
+                 left: 15px !important;
+             }
+
+             html[dir="ltr"] .login-form .input-1 {
+                 padding-left: 40px !important;
+                 padding-right: 15px !important;
+             }
+
+             .login-divider {
+                 display: flex;
+                 align-items: center;
+                 text-align: center;
+                 margin: 18px 0 14px 0;
+                 color: #6c757d;
+                 font-size: 12px;
+                 font-weight: 600;
+             }
+
+                 .login-divider::before,
+                 .login-divider::after {
+                     content: "";
+                     flex: 1;
+                     height: 1px;
+                     background: #e4e9ee;
+                 }
+
+                 .login-divider span {
+                     padding: 0 14px;
+                     color: #94a3b8;
+                     letter-spacing: 1px;
+                 }
+
+             .btn-register {
+                 display: flex;
+                 align-items: center;
+                 justify-content: center;
+                 gap: 8px;
+                 width: 100%;
+                 padding: 12px 16px;
+                 background: #ffffff;
+                 color: #2c5282;
+                 border: 1.5px solid #2c5282;
+                 border-radius: 8px;
+                 font-size: 14px;
+                 font-weight: 700;
+                 text-decoration: none;
+                 transition: all 0.22s ease;
+                 cursor: pointer;
+                 letter-spacing: 0.3px;
+             }
+
+                 .btn-register:hover {
+                     background: #2c5282;
+                     color: #ffffff;
+                     border-color: #2c5282;
+                     transform: translateY(-1px);
+                     box-shadow: 0 6px 14px rgba(44, 82, 130, 0.25);
+                 }
+
+                 .btn-register:active {
+                     transform: translateY(0);
+                 }
+
+                 .btn-register i {
+                     font-size: 13px;
+                 }
+
+             .register-hint {
+                 text-align: center;
+                 margin-top: 14px;
+                 font-size: 12px;
+                 color: #94a3b8;
+                 font-weight: 500;
+             }
+
+                 .register-hint a {
+                     color: #0d6efd;
+                     font-weight: bold;
+                     text-decoration: none;
+                     font-size:14px;
+                 }
+
+                     .register-hint a:hover {
+                         text-decoration: underline;
+                     }
+    </style>
+
+</head>
+<body class="login-body">
+
+    @using (Html.BeginForm("Index", "Login", FormMethod.Post))
+    {
+<div class="container-fluid position-relative d-flex p-0">
+    <!-- Spinner Start -->
+    <div id="spinner" class="show position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border" style="width: 3rem; height: 3rem; color: var(--secondary);" role="status">
+            <span class="sr-only">@Messages.Loading</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+    <div class="login-container">
+        <div class="login-form">
+            <div class="text-center mb-4">
+
+                <img src="@Url.Content("~/Images/NewOneClickLogo.png")" alt="OneClick Logo" width="140" />
+
+                <p class="Cairo mb-3" style="color: #6c757d; font-size: 14px; font-weight: 600;">
+                    لإدارة المطاعم والكافيهات
+                </p>
+
+                <hr style="width: 60%; margin: 0 auto; border-color: #2c5282; opacity: 0.15;">
+            </div>
+            <div class="position-relative  mb-2">
+                @Html.TextBoxFor(m => m.CompanyPhone, new
+                {
+                    id = "CompanyPhone",
+                    @class = "form-control input-1 Calibiri",
+                    placeholder = Messages.PhoneNumber,
+                    autocomplete = "off"
+                })
+                <i class="fa-solid fa-mobile icon-login"></i>
+            </div>
+            <div class="position-relative  mb-2">
+                @Html.TextBoxFor(m => m.Username, new
+                {
+                    id = "Username",
+                    @class = "form-control input-1 Calibiri",
+                    placeholder = Messages.UserName,
+                    autocomplete = "off"
+                })
+                <i class="fa-solid fa-user icon-login"></i>
+            </div>
+            <div class="position-relative">
+                @Html.TextBoxFor(m => m.Password, new
+                {
+                    type = "password",
+                    id = "floatingPassword",
+                    @class = "form-control input-1 Calibiri",
+                    placeholder = Messages.Password,
+                    autocomplete = "new-password"
+                })
+                <i class="fa-solid fa-lock icon-login"></i>
+                <span id="eyeIcon" class="eye-icon">
+                    <i class="fas fa-eye-slash icon-pass"></i>
+                    <i class="fas fa-eye icon-pass"></i>
+                </span>
+            </div>
+            @Html.HiddenFor(m => m.ForceLogin, new { id = "ForceLogin" })
+            <div class="form-check label-form-check">
+                @Html.CheckBoxFor(m => m.RememberMe, new { @class = "form-check-input", id = "exampleCheck1" })
+
+                <label class="form-check-label Calibiri" for="exampleCheck1">@Messages.RememberMe</label>
+            </div>
+            <button type="submit" class="btn btn-login Cairo">@Messages.Login</button>
+
+            <!-- ========== NEW: Divider + Create Account Button ========== -->
+            <div class="login-divider">
+                <span>أو</span>
+            </div>
+
+            <div class="register-hint">
+                ليس لديك حساب؟ <a href="@Url.Action("WelcomeScreen", "FirstInstall")">سجّل الآن </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="logo fixed-logo">
+        <img src="~/Design/darkpan/img/logo.png" alt="" width="100">
+
+        <p>شركة زهران للبرمجيات والأنظمة المتقدمة</p>
+    </div>
+
+    <!-- Sign In End -->
+</div>}
+    <!-- JavaScript Libraries -->
+    <script src="~/Design/darkpan/js/all.min.js"></script>
+    <script src="~/Design/jquery-3.4.1.min.js"></script>
+    <script src="~/Design/npm/bootstrap%405.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/Design/darkpan/lib/chart/chart.min.js"></script>
+    <script src="~/Design/darkpan/lib/easing/easing.min.js"></script>
+    <script src="~/Design/darkpan/lib/waypoints/waypoints.min.js"></script>
+    <script src="~/Design/darkpan/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="~/Design/darkpan/lib/tempusdominus/js/moment.min.js"></script>
+    <script src="~/Design/darkpan/lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="~/Design/darkpan/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    @*<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>*@
+    <script src="~/Design/lib/sweetalert2/sweetalert2.all.min.js"></script>
+    <!-- Template Javascript -->
+    <script src="~/Design/darkpan/js/main.js"></script>
+    @if (@ViewBag.Message != null)
+    {
+        if (@ViewBag.Message == "true")
+        {
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+    var loginMessages = {
+        ar: {
+            warning: 'تنبيه',
+            userExists: 'يوجد مستخدم آخر يعمل حالياً، هل تريد تسجيل خروجه؟',
+            yes: 'نعم',
+            no: 'لا'
+        },
+        en: {
+            warning: 'Warning',
+            userExists: 'Another user is currently logged in. Do you want to log them out?',
+            yes: 'Yes',
+            no: 'No'
+        }
+    };
+    function getLoginMessage(key) {
+        return loginMessages[currentLang] ? loginMessages[currentLang][key] : loginMessages['ar'][key];
+    }
+
+    Swal.fire({
+        title: getLoginMessage('warning'),
+        text: getLoginMessage('userExists'),
+        icon: 'warning',
+        iconColor: '#2c5282',
+        showCancelButton: true,
+        confirmButtonText: getLoginMessage('yes'),
+        cancelButtonText: getLoginMessage('no'),
+        confirmButtonColor: '#2c5282',
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $("#ForceLogin").val("true");
+            $("form").submit();
+        }
+    });
+</script> }
+                else
+                {
+<script type="text/javascript">
+                 $(function () {
+                     Swal.fire({
+                            text: "@ViewBag.Message",
+                            icon: "warning",
+                            iconColor: "#2c5282",
+                            showConfirmButton: true,
+                             confirmButtonText: 'Ok',
+                             confirmButtonColor: '#2c5282',
+                        });
+                 });
+</script>}
+            }
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.querySelector('.login-form');
+            const fixedLogo = document.querySelector('.fixed-logo');
+
+            setTimeout(() => {
+                if (form) form.classList.add('show-form');
+                if (fixedLogo) fixedLogo.classList.add('show-fixed-logo');
+            }, 250);
+        });
+    </script>
+</body>
+</html>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        let eye = document.getElementById('eyeIcon');
+        let password = document.getElementById('floatingPassword');
+
+        eye.onclick = function () {
+            if (password.type === 'password') {
+                password.type = "text";
+                eye.classList.add('show');
+            } else {
+                password.type = "password";
+                eye.classList.remove('show');
+            }
+        }
+    });
+</script>

@@ -1,0 +1,17 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model ComponentCategoryVM
+
+<form id="unitForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.CategoryName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Name" value="@(Model?.Name ?? "")" placeholder="@Messages.EnterCategoryName" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.CategoryDescription</label>
+        <textarea style="border-color: #86b7fe; background-color:white" class="form-control" name="Description" rows="3" placeholder="@Messages.EnterCategoryDescription">@(Model?.Description ?? "")</textarea>
+    </div>
+</form>

@@ -1,0 +1,523 @@
+@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.ProductOfferVM>
+@using OneClickBusiness.Resources;
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = Messages.Offers;
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["search"] ?? Request["Search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+}
+@{ var width = 800; }
+
+<style>
+    .btn-secondary {
+        color: #fff;
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+
+        .btn-secondary:hover {
+            color: #fff;
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+
+    #employeeModal .modal-body {
+        max-height: 70vh;
+        overflow-y: auto !important;
+        overflow-x: auto !important;
+        padding: 0px 0px ;
+
+    }
+    @@media (max-width: 568px) {
+        .Calibiri .show {
+            width: auto;
+        }
+    }
+
+</style>
+
+<div class="modal fade Calibiri" id="employeeModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle" style="color:black;"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body" id="modalBody"></div>
+
+            <div class="modal-footer" style="text-align: center; display: block;">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="button" id="savePriceBtn"
+                        class="btn btn-primary"
+                        style="background-color: #3763b7; border-color: #3763b7; color: white;"
+                        onmouseover="this.style.backgroundColor='#4a7bd9'; this.style.borderColor='#4a7bd9';"
+                        onmouseout="this.style.backgroundColor='#3763b7'; this.style.borderColor='#3763b7';">
+                    @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("OffersForm", "Products", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="PaddingFprmate">
+                <div class="head d-flex justify-content-between" style="margin-bottom: -7px">
+                    <h4 class="Calibiri title-print">@Messages.OffersLog</h4>
+                    <p class="no-print">
+                        <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-add-new" onclick="addNew()">
+                            <i class="fa fa-plus"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                    <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                    <div class="table-responsive" id="tableContainer">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="offers">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="No"
+                                        style="cursor: pointer; user-select: none; width: 100px;">
+                                        @Messages.Serial
+                                        @if (string.Equals(currentSortCol, "No", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="Name"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.Name
+                                        @if (string.Equals(currentSortCol, "Name", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="Price"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.Price
+                                        @if (string.Equals(currentSortCol, "Price", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col">@Messages.Category</th>
+                                    <th scope="col">@Messages.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data.ToList())
+                                    {
+                                        <tr class="user-row">
+                                            <th hidden value="">@item.Id</th>
+                                            <th scope="row" style="min-width:50px;">@item.No</th>
+                                            <td style="min-width:160px;">@item.Name</td>
+                                            <td style="min-width:160px;">@item.Price.ToString("0.00")</td>
+                                            <td style="min-width:160px;">
+                                                @(item.Categories != null && item.Categories.Any()
+                                                    ? string.Join(", ", item.Categories)
+                                                    : "-")
+                                            </td>
+                                            @Html.Partial("_ActionsColumnPriceList", item)
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="5">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                @Html.Partial("_PaginationView")
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+        $('#pageIndex').val('1');
+
+        var $search = $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+        $search.val('');
+
+        window.location.href = '@Url.Action("OffersForm", "Products")';
+    }
+
+    var offersDebounceTimer = null;
+    var offersAjaxReq = null;
+    window.paginationSearch = function (page, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        clearTimeout(offersDebounceTimer);
+        offersDebounceTimer = setTimeout(function () {
+            const pageNum = page || $('#pageIndex').val() || 1;
+            $('#pageIndex').val(pageNum);
+
+            const $search = $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+            const searchVal = $search.length ? ($search.val() || '') : '';
+            const sortColumnVal = $('#sortColumn').val() || '';
+            const sortDirVal = $('#sortDir').val() || 'true';
+
+            const requestParams = {
+                pageIndex: pageNum,
+                search: searchVal,
+                "sortingDto.ColumnName": sortColumnVal,
+                "sortingDto.Dir": sortDirVal
+            };
+
+            const queryParams = new URLSearchParams();
+            if (pageNum && parseInt(pageNum, 10) !== 1) queryParams.set("pageIndex", pageNum);
+            if (searchVal) queryParams.set("search", searchVal);
+            if (sortColumnVal) {
+                queryParams.set("sortingDto.ColumnName", sortColumnVal);
+                queryParams.set("sortingDto.Dir", sortDirVal);
+            }
+
+            const queryString = queryParams.toString();
+            const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({ path: newUrl }, '', newUrl);
+            }
+
+            if (offersAjaxReq && offersAjaxReq.readyState !== 4) {
+                offersAjaxReq.abort();
+            }
+
+            offersAjaxReq = $.ajax({
+                url: '@Url.Action("OffersForm", "Products")',
+                type: 'GET',
+                data: requestParams,
+                beforeSend: function () {
+                    $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+                },
+                success: function (response) {
+                    const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+
+                    if (Array.isArray(items)) {
+                        window.updateTable(items);
+                    }
+
+                    const totalPages = response.totalPages || response.TotalPages || 1;
+                    const currentPage = response.page || response.Page || pageNum;
+
+                    if (typeof renderPaginationLikeRazor === 'function') {
+                        renderPaginationLikeRazor(currentPage, totalPages);
+                    }
+
+                    const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                    $('.count-rows-value b').text(totalCount);
+                },
+                error: function (xhr, status) {
+                    if (status === 'abort') return;
+                    console.log(xhr.responseText);
+                    window.updateTable([]);
+                    if (typeof renderPaginationLikeRazor === 'function') {
+                        renderPaginationLikeRazor(1, 1);
+                    }
+                    $('.count-rows-value b').text(0);
+                },
+                complete: function () {
+                    $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+                }
+            });
+        }, 60);
+    };
+
+    window.renderOffersRows = function (data) {
+        let html = '';
+
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                const categories = item.Categories || item.categories;
+                let categoriesDisplay = (Array.isArray(categories) && categories.length > 0)
+                    ? categories.join(', ')
+                    : (item.CategoryName || item.categoryName || '-');
+
+                let rawPrice = item.Price ?? item.price;
+                let priceDisplay = rawPrice != null ? Number(rawPrice).toFixed(2) : '0.00';
+
+                let id = item.Id ?? item.id ?? '';
+                let no = item.No ?? item.no ?? '';
+                let name = item.Name || item.name || '';
+
+                html += `
+                    <tr class="user-row">
+                        <th hidden value="">${id}</th>
+                        <th scope="row" style="min-width:50px;">${no}</th>
+                        <td style="min-width:160px;">${name}</td>
+                        <td style="min-width:160px;">${priceDisplay}</td>
+                        <td style="min-width:160px;">${categoriesDisplay}</td>
+                        <td>
+                            <a href="javascript:void(0);"
+                               onclick="editProducts('${id}')"
+                               class="btn btn-secondary btn-sm me-1"
+                               title="تعديل">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a href="javascript:void(0);"
+                               onclick="deleteProducts('${id}')"
+                               class="btn btn-danger btn-sm"
+                               title="حذف">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>`;
+            });
+        } else {
+            html = `
+                <tr>
+                    <td colspan="5">@Messages.NoData</td>
+                </tr>`;
+        }
+
+        return html;
+    };
+
+    window.updateTable = function (data) {
+        const $table = $('table[data-table-type="offers"]');
+        const tbody = $table.find('tbody');
+        tbody.html(window.renderOffersRows(data));
+    };
+
+    function deleteProducts(id) {
+        Swal.fire({
+            title: '@Messages.DeleteConfirmationTitle',
+            text: '@Messages.DeleteOfferConfirmation',
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: '@Messages.YesDelete',
+            cancelButtonText: '@Messages.Cancel',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $('#employeeModal').modal('hide');
+                Swal.fire({
+                    title: '@Messages.Deleting',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    showConfirmButton: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+
+                $.ajax({
+                    url: '@Url.Action("DeleteOffers", "Products")',
+                    type: 'POST',
+                    data: { ProductOfferId: id },
+                    dataType: 'json'
+                })
+                .done((response) => {
+                    Swal.close();
+                    if (response.success) {
+                        $('#employeeModal').modal('hide');
+                        showToast(response.message || '@Messages.OfferDeletedSuccess', 'success');
+                        window.paginationSearch(window.currentPage || 1);
+                    } else {
+                        Swal.fire({
+                            text: response.message || '@Messages.DeleteError',
+                            icon: 'error',
+                            confirmButtonText: '@Messages.Ok',
+                            confirmButtonColor: '#2c5282'
+                        });
+                    }
+                })
+                .fail((xhr, status, error) => {
+                    Swal.close();
+                    Swal.fire({
+                        text: xhr.responseJSON?.message || '@Messages.ServerConnectionError',
+                        icon: 'error',
+                        confirmButtonText: '@Messages.Ok',
+                        confirmButtonColor: '#2c5282'
+                    });
+                });
+            }
+        });
+    }
+
+    function addNew() {
+        $('#employeeModal').modal('show');
+        $('#modalTitle').text('@Messages.AddNewOffer');
+        $('#modalBody').html('<div style="text-align: center; padding: 50px;"><i class="fa-solid fa-spinner fa-spin fa-2x"></i><br>@Messages.Loading</div>');
+
+        $.ajax({
+            url: '@Url.Action("AddEditProductOffersForm", "Products")',
+            type: 'GET',
+            success: function (response) {
+                $('#modalBody').html(response);
+                attachFormHandler();
+            },
+            error: function () {
+                $('#modalBody').html('<div style="text-align: center; padding: 50px; color: red;"><i class="fa-solid fa-circle-exclamation fa-2x"></i><br>@Messages.LoadingError</div>');
+            }
+        });
+    }
+
+    function editProducts(id) {
+        $('#employeeModal').modal('show');
+        $('#modalTitle').text('@Messages.EditOffer');
+        $('#modalBody').html('<div style="text-align: center; padding: 50px;"><i class="fa-solid fa-spinner fa-spin fa-2x"></i><br>@Messages.Loading</div>');
+
+        $.ajax({
+            url: '@Url.Action("AddEditProductOffersForm", "Products")?id=' + id,
+            type: 'GET',
+            success: function (response) {
+                $('#modalBody').html(response);
+                attachFormHandler();
+            },
+            error: function () {
+                $('#modalBody').html('<div style="text-align: center; padding: 50px; color: red;"><i class="fa-solid fa-circle-exclamation fa-2x"></i><br>@Messages.LoadingError</div>');
+            }
+        });
+    }
+
+    function attachFormHandler() {
+        $('#employeeForm').off('submit').on('submit', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const $form = $(this);
+            const formData = $form.serialize();
+
+            $('#employeeModal').modal('hide');
+
+            Swal.fire({
+                title: '@Messages.Saving',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false
+            });
+
+            $.ajax({
+                url: $form.attr('action'),
+                type: 'POST',
+                data: formData,
+                headers: {
+                    "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val()
+                },
+                success: function (response) {
+                    Swal.close();
+                    if (response.success) {
+                        showToast(response.message || '@Messages.SaveSuccess', 'success');
+                        window.paginationSearch(1);
+                    } else {
+                        $('#employeeModal').modal('hide');
+                        Swal.fire({
+                            title: '@Messages.Error',
+                            text: response.message || '@Messages.SaveError',
+                            icon: 'warning',
+                            iconColor: "#2c5282",
+                            confirmButtonText: '@Messages.Ok',
+                            confirmButtonColor: '#2c5282'
+                        });
+                    }
+                },
+                error: function (xhr) {
+                    Swal.close();
+                    $('#employeeModal').modal('hide');
+                    let errorMessage = '@Messages.ServerConnectionError';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    }
+                    Swal.fire({
+                        title: '@Messages.Error',
+                        text: errorMessage,
+                        icon: 'warning',
+                        iconColor: "#2c5282",
+                        confirmButtonText: '@Messages.Ok',
+                        confirmButtonColor: '#2c5282'
+                    });
+                }
+            });
+        });
+    }
+
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+        var savedSearch = urlParams.get('search') || urlParams.get('Search') || '@Html.Raw(HttpUtility.JavaScriptStringEncode(currentSearch))';
+
+        if (savedSearch) {
+            $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control').val(savedSearch);
+        }
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+</script>

@@ -1,0 +1,348 @@
+@model OneClickBusiness.DTOS.AssetDTO
+@using OneClickBusiness.Resources;
+
+<style>
+    input, select, textarea {
+        text-align: center;
+        border: 1px solid #DDD !important;
+        color: #6C7293;
+    }
+    label {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    @@media (max-width: 568px) {
+        label {
+            font-size: 12px !important;
+            margin-bottom: 2px !important;
+        }
+        input, select, textarea {
+            font-size: 12px !important;
+            padding: 4px 6px !important;
+            height: auto !important;
+            min-height: 32px !important;
+        }
+        .col-md-6, .col-md-4, .col-12 {
+            margin-bottom: 5px !important;
+        }
+        .rounded-3 {
+            padding: 8px 6px !important;
+            margin-top: 4px !important;
+        }
+        .row {
+            --bs-gutter-x: 6px !important;
+        }
+    }
+</style>
+
+<form id="assetForm" autocomplete="off" class="needs-validation" novalidate>
+    @Html.HiddenFor(m => m.Id, new { id = "assetId" })
+    <input type="hidden" id="assetDepreciationMethod" name="DepreciationMethod" value="@(Model.DepreciationMethod > 0 ? Model.DepreciationMethod : 1)" />
+
+    <div class="row">
+        <div class="col-md-6">
+            <label for="assetCode" class="form-label fw-semibold text-secondary small">
+                @Messages.assetCode
+            </label>
+            <div class="input-group">
+                <input type="text"
+                       id="assetCode"
+                       name="AssetCode"
+                       class="form-control fw-bold text-center bg-light border-primary-subtle"
+                       readonly
+                       value="@Model.AssetCode" />
+            </div>
+        </div>
+
+        <!-- اسم الأصل -->
+        <div class="col-md-6">
+            <label for="assetName" class="form-label fw-semibold text-secondary small">
+                @Messages.assetName <span class="text-danger">*</span>
+            </label>
+            <input type="text"
+                   id="assetName"
+                   name="AssetName"
+                   class="form-control fw-bold border-primary-subtle shadow-none"
+                   required
+                   value="@Model.AssetName"/>
+        </div>
+
+        <!-- التصنيف -->
+        <div class="col-md-6">
+            <label for="assetCategoryId" class="form-label fw-semibold text-secondary small">
+                @Messages.classification <span class="text-danger">*</span>
+            </label>
+            <select id="assetCategoryId"
+                    name="CategoryId"
+                    class="form-select border-primary-subtle shadow-none"
+                    required
+                    onchange="onCategoryChanged(this.value);">
+                <option value="">-- @Messages.chooseClassification --</option>
+                @if (ViewBag.Categories is SelectList categories)
+                {
+                    foreach (var cat in categories)
+                    {
+                        <option value="@cat.Value" @(cat.Selected || cat.Value == Model.CategoryId ? "selected" : "")>@cat.Text</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <!-- الفرع -->
+        <div class="col-md-6">
+            <label for="assetBranchId" class="form-label fw-semibold text-secondary small">
+                @Messages.BranchLabel
+            </label>
+            <select id="assetBranchId"
+                    name="BranchId"
+                    class="form-select border-primary-subtle shadow-none">
+                <option value="">-- @Messages.chooseBranch --</option>
+                @if (ViewBag.Branches is SelectList branches)
+                {
+                    foreach (var b in branches)
+                    {
+                        <option value="@b.Value" @(b.Selected || b.Value == Model.BranchId?.ToString() ? "selected" : "")>@b.Text</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <!-- تاريخ الشراء -->
+        <div class="col-md-6">
+            <label for="assetPurchaseDate" class="form-label fw-semibold text-secondary small">
+                @Messages.purchaseDate <span class="text-danger">*</span>
+            </label>
+            <input type="date"
+                   id="assetPurchaseDate"
+                   name="PurchaseDate"
+                   class="form-control border-primary-subtle shadow-none"
+                   required
+                   value="@(Model.PurchaseDate != default(DateTime) ? Model.PurchaseDate.ToString("yyyy-MM-dd") : DateTime.Now.ToString("yyyy-MM-dd"))"
+                   onchange="onPurchaseDateChanged(this.value);" />
+        </div>
+
+        <!-- بدأ الإهلاك -->
+        <div class="col-md-6">
+            <label for="assetServiceStartDate" class="form-label fw-semibold text-secondary small">
+               @Messages.depreciationStartDate <span class="text-danger">*</span>
+            </label>
+            <input type="date"
+                   id="assetServiceStartDate"
+                   name="ServiceStartDate"
+                   class="form-control border-primary-subtle shadow-none"
+                   required
+                   value="@(Model.ServiceStartDate != default(DateTime) ? Model.ServiceStartDate.ToString("yyyy-MM-dd") : DateTime.Now.ToString("yyyy-MM-dd"))" />
+        </div>
+
+        <div class="col-12" style="margin-top: 5px; ">
+            <div class="p-3 rounded-3 border border-light-subtle" style=" background: aliceblue;">
+                <div class="row">
+
+                    <div class="col-md-4">
+                        <label for="assetPurchaseCost" class="form-label fw-semibold text-secondary small">@Messages.PurchasePrice</label>
+                        <input type="number" step="0.01" min="0"
+                               id="assetPurchaseCost" name="PurchaseCost"
+                               class="form-control fw-bold border-primary-subtle shadow-none"
+                               value="@Model.PurchaseCost" placeholder="0.00"
+                               oninput="calculateAssetTotals();"
+                               onchange="calculateAssetTotals();"
+                               onkeyup="calculateAssetTotals();" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="assetAdditionalCosts" class="form-label fw-semibold text-secondary small">@Messages.extraExpenses</label>
+                        <input type="number" step="0.01" min="0"
+                               id="assetAdditionalCosts" name="AdditionalCosts"
+                               class="form-control fw-bold border-primary-subtle shadow-none"
+                               value="@Model.AdditionalCosts" placeholder="0.00"
+                               oninput="calculateAssetTotals();"
+                               onchange="calculateAssetTotals();"
+                               onkeyup="calculateAssetTotals();" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="assetTotalCost" class="form-label fw-semibold text-secondary small">@Messages.TotalCost</label>
+                        <input type="number" step="0.01"
+                               id="assetTotalCost"
+                               class="form-control fw-bold text-primary border-primary-subtle shadow-none"
+                               disabled
+                               style="cursor: not-allowed; background-color: #f1f5f9 !important;"
+                               value="@(Model.TotalCost > 0 ? Model.TotalCost.ToString("F2") : (Model.PurchaseCost + Model.AdditionalCosts).ToString("F2"))" />
+                        <input type="hidden" id="hiddenTotalCost" name="TotalCost"
+                               value="@(Model.TotalCost > 0 ? Model.TotalCost : (Model.PurchaseCost + Model.AdditionalCosts))" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="assetSalvageValue" class="form-label fw-semibold text-secondary small">@Messages.scrapValue</label>
+                        <input type="number" step="0.01" min="0"
+                               id="assetSalvageValue" name="SalvageValue"
+                               class="form-control fw-bold border-primary-subtle shadow-none"
+                               value="@Model.SalvageValue" placeholder="0.00" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="assetLifeMonths" class="form-label fw-semibold text-secondary small">@Messages.ageMonth</label>
+                        <input type="number" min="0"
+                               id="assetLifeMonths" name="LifeMonths"
+                               class="form-control fw-bold border-primary-subtle shadow-none"
+                               value="@(Model.LifeMonths > 0 ? Model.LifeMonths.ToString() : "")" placeholder="0"
+                               oninput="onLifeMonthsChanged(this.value);" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="assetDepreciationRate" class="form-label fw-semibold text-secondary small">@Messages.Depreciatiorate %</label>
+                        <input type="number" step="0.01" min="0"
+                               id="assetDepreciationRate" name="DepreciationRate"
+                               class="form-control fw-bold border-primary-subtle shadow-none"
+                               value="@(Model.DepreciationRate > 0 ? Model.DepreciationRate.ToString() : "")" placeholder="0.00"
+                               oninput="onDepreciationRateChanged(this.value);" />
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <label for="assetStatus" class="form-label fw-semibold text-secondary small">
+                @Messages.Status <span class="text-danger">*</span>
+            </label>
+            <select id="assetStatus"
+                    name="Status"
+                    class="form-select fw-bold border-primary-subtle shadow-none"
+                    required>
+                <option value="1" @(Model.Status == 1 ? "selected" : "")>@Messages.Working</option>
+                <option value="2" @(Model.Status == 2 ? "selected" : "")>@Messages.underMaintainance</option>
+                <option value="3" @(Model.Status == 3 ? "selected" : "")>@Messages.excludedSold</option>
+                <option value="4" @(Model.Status == 4 ? "selected" : "")>@Messages.malfunctioned</option>
+            </select>
+        </div>
+
+        <div class="col-md-6">
+            <label for="assetSafeId" class="form-label fw-semibold text-secondary small">
+                @Messages.safeForCostPayment
+            </label>
+            <select id="assetSafeId"
+                    name="SafeId"
+                    class="form-select border-primary-subtle shadow-none">
+                <option value="">-- @Messages.withoutSafeDeduction --</option>
+                @if (ViewBag.Safes is SelectList assetSafes)
+                {
+                    var selectedSafe = ViewBag.SelectedSafeId as string;
+                    foreach (var safe in assetSafes)
+                    {
+                        <option value="@safe.Value" @(safe.Selected || safe.Value == selectedSafe ? "selected" : "")>@safe.Text</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="col-12">
+            <label for="assetNotes" class="form-label fw-semibold text-secondary small"> @Messages.Notes </label>
+            <textarea id="assetNotes" name="Notes" class="form-control border-primary-subtle shadow-none" rows="1" style="background-color:white" placeholder="@Messages.notesAboutAsset...">@Model.Notes</textarea>
+        </div>
+
+    </div>
+</form>
+
+<script>
+    function calculateAssetTotals() {
+        var p = parseFloat($('#assetPurchaseCost').val()) || 0;
+        var a = parseFloat($('#assetAdditionalCosts').val()) || 0;
+        var total = (p + a).toFixed(2);
+        $('#assetTotalCost').val(total);
+        $('#hiddenTotalCost').val(total);
+    }
+
+    function onLifeMonthsChanged(months) {
+        var m = parseFloat(months);
+        if (!isNaN(m) && m > 0) {
+            var annualRate = (12.0 / m) * 100.0;
+            var rounded = Math.round(annualRate * 100) / 100;
+            $('#assetDepreciationRate').val(rounded);
+        } else {
+            $('#assetDepreciationRate').val('');
+        }
+    }
+
+    function onDepreciationRateChanged(rate) {
+        var r = parseFloat(rate);
+        if (!isNaN(r) && r > 0) {
+            var months = (12.0 / r) * 100.0;
+            var roundedMonths = Math.round(months);
+            $('#assetLifeMonths').val(roundedMonths);
+        } else {
+            $('#assetLifeMonths').val('');
+        }
+    }
+
+    function onPurchaseDateChanged(pDate) {
+        var $startDate = $('#assetServiceStartDate');
+        if (!$startDate.val() || $startDate.val() === $('#assetPurchaseDate').data('prev')) {
+            $startDate.val(pDate);
+        }
+        $('#assetPurchaseDate').data('prev', pDate);
+    }
+
+    function onCategoryChanged(catId) {
+        if (!catId) {
+            $('#assetDepreciationRate').val('');
+            $('#assetLifeMonths').val('');
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("GetCategoryDefaults", "AssetsManager")',
+            type: 'GET',
+            data: { categoryId: catId },
+            dataType: 'json',
+            success: function (res) {
+                if (res && res.success) {
+                    var rate = parseFloat(res.rate);
+                    var months = parseInt(res.months, 10);
+
+                    var hasRate = !isNaN(rate) && rate > 0;
+                    var hasMonths = !isNaN(months) && months > 0;
+
+                    if (hasMonths && !hasRate) {
+                        rate = Math.round(((12.0 / months) * 100.0) * 100) / 100;
+                        hasRate = true;
+                    } else if (hasRate && !hasMonths) {
+                        months = Math.round((12.0 / rate) * 100.0);
+                        hasMonths = true;
+                    }
+
+                    if (hasRate) {
+                        $('#assetDepreciationRate').val(Math.round(rate * 100) / 100);
+                    }
+                    if (hasMonths) {
+                        $('#assetLifeMonths').val(months);
+                    }
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error fetching category defaults:', error);
+            }
+        });
+    }
+
+    // Direct event bindings
+    $(document).ready(function () {
+        $('#assetCategoryId').off('change.catDef').on('change.catDef', function () {
+            onCategoryChanged($(this).val());
+        });
+        $('#assetLifeMonths').off('input.calc change.calc').on('input.calc change.calc', function () {
+            onLifeMonthsChanged($(this).val());
+        });
+        $('#assetDepreciationRate').off('input.calc change.calc').on('input.calc change.calc', function () {
+            onDepreciationRateChanged($(this).val());
+        });
+        $('#assetPurchaseCost, #assetAdditionalCosts').off('input.tot change.tot keyup.tot').on('input.tot change.tot keyup.tot', function () {
+            calculateAssetTotals();
+        });
+        $('#assetPurchaseDate').off('change.sync').on('change.sync', function () {
+            onPurchaseDateChanged($(this).val());
+        });
+        calculateAssetTotals();
+    });
+</script>

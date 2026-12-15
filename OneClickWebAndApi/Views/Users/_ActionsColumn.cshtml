@@ -1,0 +1,19 @@
+﻿@model OneClickBusiness.VM.UserVM
+
+<td>
+    <a class=" Calibiri btn btn-sm btn-emergency emergency-btn-@Model.Id"
+       onclick="setEmergencyPassword('@Model.Id', '@Model.Name')"
+       title="تعيين كلمة سر الأوامر العاجلة"
+       style="display: @(Model.IsAdmin == true ? "inline-block" : "none");">
+        <i class="fa fa-key"></i> @OneClickBusiness.Resources.Messages.Password
+    </a>
+    <a href="javascript:void(0);" onclick="editUser('@Model.Id');"
+       class="btn btn-secondary btn-sm me-1" title="تعديل">
+        <i class="fa fa-edit"></i>
+    </a>
+    <a href="javascript:void(0);"
+       onclick="deleteUser('@Model.Id')"
+       class="btn btn-danger btn-sm" title="حذف">
+        <i class="fa fa-trash"></i>
+    </a>
+</td>

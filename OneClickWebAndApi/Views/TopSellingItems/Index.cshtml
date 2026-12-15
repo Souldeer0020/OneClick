@@ -1,0 +1,475 @@
+@model List<OneClickBusiness.DTOS.MostSaleReportDTO>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.TopSellingItems;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{ var width = 800; }
+
+<style>
+    .table-responsive.scrollable-table {
+        max-height: 565px;
+        overflow-y: auto;
+    }
+
+        .table-responsive.scrollable-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background-color: #3763b7;
+            color: #fff;
+        }
+
+    
+    .filter-cont {
+        background-color: #E9ECEF;
+    }
+
+    html[lang="en"] label {
+        width: 120px !important;
+    }
+
+    label {
+        width: 70px !important;
+    }
+    #pnlSearch .filter-cont input,
+    #pnlSearch .filter-cont select {
+        width: 200px !important;
+        max-width: 100% !important;
+        height: 28px !important;
+        font-size: 11px !important;
+        padding: 2px !important;
+    }
+    @@media (max-width: 768px) {
+        #pnlSearch .filter-cont {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 6px !important;
+            padding: 6px !important;
+        }
+
+        #pnlSearch .filter-cont > .col-12,
+        #pnlSearch .filter-cont > .col-sm-auto {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        #pnlSearch .filter-cont > div > .row {
+            display: grid !important;
+            grid-template-columns: auto 1fr !important;
+            column-gap: 6px !important;
+            row-gap: 6px !important;
+            width: 100% !important;
+            margin: 0 !important;
+            align-items: center !important;
+        }
+
+            #pnlSearch .filter-cont label {
+                max-width: 50px !important;
+                flex: 0 0 auto !important;
+                font-size: 12px !important;
+                font-weight: 600 !important;
+                padding: 0 4px !important;
+                margin: 0 !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                display: flex !important;
+                align-items: center !important;
+                text-align: start !important;
+            }
+
+        #pnlSearch .filter-cont .col-auto.mb-0 {
+            flex: 1 1 auto !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        #pnlSearch .filter-cont input,
+        #pnlSearch .filter-cont select {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: 32px !important;
+            font-size: 12px !important;
+            padding: 2px 6px !important;
+            margin: 0 !important;
+            border-radius: 4px !important;
+            box-sizing: border-box !important;
+        }
+
+        .inputs {
+            margin: 0 !important;
+        }
+    }
+
+</style>
+
+<div class="container-fluid">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class="PaddingFprmate">
+                <div class="head d-flex justify-content-between" style="margin-bottom: -7px">
+                    <h4 class="Calibiri title-print">@Messages.TopSellingItems</h4>
+                    <p class="no-print">
+                        <a href="@Url.Action("Index")" class="btn btn-add Calibiri">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                        <a href="javascript:void(0);" onclick="goToTopSellingPrint();" class="btn btn-Stoggle" title="@Messages.Print">
+                            <i class="fa fa-print"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <input id="pageIndex" name="page" type="text" hidden value="" style="padding-top: 13px;" />
+                <div class="container-fluid pt-0" style="display: none; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); color: #333; width: 100%; max-width: 100%; border-radius: 5px;" id="pnlSearch">
+
+                    <div class="row filter-cont Calibiri gy-2 gx-2 flex-wrap justify-content-start align-items-center" style="margin-bottom:2px">
+
+                        <!-- Column 2: Branch & Category -->
+                        <div class="col-12 col-sm-auto">
+                            <div class="row align-items-center g-1 h-100 flex-nowrap">
+
+                                <label class="col-auto col-form-label mb-0 px-2 py-1 fw-medium fs-14 text-nowrap">@Messages.BranchName</label>
+                                <div class="col-auto mb-0 px-2 py-1">
+                                    <select id="branchDropdown" name="BranchId" class=" inputs text-center fil-input form-select form-select-sm Calibiri">
+                                        <option value="" disabled hidden>@Messages.SelectBranch</option>
+                                        @foreach (dynamic item in ViewBag.Branches ?? new List<dynamic>())
+                                        {
+                                            <option value="@item.Id" @(item.Id.ToString() == ViewBag.SelectedBranchId?.ToString() ? "selected" : "")>
+                                                @item.Name
+                                            </option>
+                                        }
+                                    </select>
+                                </div>
+
+                                <label class="col-auto col-form-label mb-0 px-2 py-1 fw-medium fs-14 text-nowrap">@Messages.CategoryName</label>
+                                <div class="col-auto mb-0 px-2 py-1">
+                                    <select name="CategoryId" id="categoriesDropdown" class=" inputs fil-input form-select form-select-sm text-center Calibiri">
+                                        <option value="" disabled hidden selected>@Messages.SelectCategory</option>
+                                        @foreach (var item in (ViewBag.GetAllCategory as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                        {
+                                            <option value="@item.Value" @(item.Value == ViewBag.CategoryId?.ToString() ? "selected" : "")>@item.Text</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 1: Dates -->
+                        <div class="col-12 col-sm-auto">
+                            <div class="row align-items-center g-1 h-100 flex-nowrap">
+
+                                <label class="col-auto col-form-label mb-0 px-2 py-1 fw-medium fs-14 text-nowrap">@Messages.FromDate</label>
+                                <div class="col-auto mb-0 px-2 py-1">
+                                    <input type="date"
+                                           class=" inputs fil-in form-control form-control-sm text-center"
+                                           id="DateFromInput"
+                                           name="FromDate"
+                                           value="@ViewBag.DateFrom" />
+                                </div>
+
+                                <label class="col-auto col-form-label mb-0 px-2 py-1 fw-medium fs-14 text-nowrap">@Messages.ToDate</label>
+                                <div class="col-auto mb-0 px-2 py-1">
+                                    <input type="date"
+                                           class=" inputs fil-in form-control form-control-sm text-center"
+                                           id="DateToInput"
+                                           name="ToDate"
+                                           value="@ViewBag.DateTo" />
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="topSellingItems">
+                        <thead>
+                            <tr class="main-row">
+                                <th scope="col">@Messages.Barcode</th>
+                                <th scope="col">@Messages.ItemName</th>
+                                <th scope="col">@Messages.Unit</th>
+                                <th scope="col">@Messages.Quantity</th>
+                                <th scope="col">@Messages.Total</th>
+                                <th scope="col">@Messages.AveragePrice</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var item in Model)
+                                {
+                                    <tr class="user-row">
+                                        <td>@item.Barcode</td>
+                                        <td>@item.Name</td>
+                                        <td>@item.UnitName</td>
+                                        <td>@item.Quantity</td>
+                                        <td>@item.Total</td>
+                                        <td>@item.AvgPrice</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6">@Messages.NoData</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    let pageIndexElement = document.getElementById("pageIndex");
+
+    function search(pageIndex) {
+        if (pageIndexElement) {
+            pageIndexElement.value = pageIndex;
+        }
+
+        window.paginationSearch(pageIndex);
+    }
+
+    function searchToggle() {
+        var panel = document.getElementById("pnlSearch");
+
+        if (panel) {
+            panel.style.display = panel.style.display === "none" ? "block" : "none";
+        }
+    }
+
+    function updateBrowserUrl(paramsObj) {
+        if (!window.history || !window.history.replaceState) return;
+
+        var searchParams = new URLSearchParams();
+
+        Object.keys(paramsObj).forEach(function (key) {
+            var val = paramsObj[key];
+
+            if (val !== '' && val !== null && val !== undefined) {
+                if (key === 'pageIndex' && parseInt(val, 10) === 1) return;
+                searchParams.set(key, val);
+            }
+        });
+
+        var queryString = searchParams.toString();
+        var newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+
+        window.history.replaceState({ path: newUrl }, '', newUrl);
+    }
+
+    function restoreFiltersFromUrl() {
+        var urlParams = new URLSearchParams(window.location.search);
+
+        var filterKeys = ['BranchId', 'CategoryId', 'FromDate', 'ToDate', 'pageIndex'];
+
+        var hasParams = filterKeys.some(function (key) {
+            return urlParams.has(key);
+        });
+
+        if (!hasParams) return false;
+
+        if (urlParams.has('BranchId')) {
+            $('#branchDropdown').val(urlParams.get('BranchId'));
+        }
+
+        if (urlParams.has('CategoryId')) {
+            $('#categoriesDropdown').val(urlParams.get('CategoryId'));
+        }
+
+        if (urlParams.has('FromDate')) {
+            $('#DateFromInput').val(urlParams.get('FromDate'));
+        }
+
+        if (urlParams.has('ToDate')) {
+            $('#DateToInput').val(urlParams.get('ToDate'));
+        }
+
+        if (urlParams.has('pageIndex')) {
+            var page = parseInt(urlParams.get('pageIndex'), 10);
+            window.currentPage = Number.isNaN(page) || page < 1 ? 1 : page;
+        } else {
+            window.currentPage = 1;
+        }
+
+        $('#pnlSearch').show();
+
+        return true;
+    }
+
+    window.searchFilters = function () {
+        window.currentBranchId = $('#branchDropdown').val() || '';
+        window.currentCategoryId = $('#categoriesDropdown').val() || '';
+        window.currentDateFrom = $('#DateFromInput').val() || '';
+        window.currentDateTo = $('#DateToInput').val() || '';
+        window.currentPage = 1;
+
+        if (pageIndexElement) {
+            pageIndexElement.value = 1;
+        }
+
+        window.paginationSearch(1);
+    };
+
+    window.paginationSearchTimer = null;
+    window.activePaginationXHR = null;
+
+    window.paginationSearch = function (page) {
+        clearTimeout(window.paginationSearchTimer);
+        window.paginationSearchTimer = setTimeout(function () {
+            _executePaginationSearch(page);
+        }, 60);
+    };
+
+    function _executePaginationSearch(page) {
+        if (window.activePaginationXHR && window.activePaginationXHR.readyState !== 4) {
+            window.activePaginationXHR.abort();
+        }
+
+        window.currentPage = page || window.currentPage || 1;
+
+        if (pageIndexElement) {
+            pageIndexElement.value = window.currentPage;
+        }
+
+        var requestData = {
+            BranchId: window.currentBranchId || '',
+            CategoryId: window.currentCategoryId || '',
+            FromDate: window.currentDateFrom || '',
+            ToDate: window.currentDateTo || '',
+            pageIndex: window.currentPage
+        };
+
+        updateBrowserUrl(requestData);
+
+        window.activePaginationXHR = $.ajax({
+            url: '@Url.Action("Search")',
+            type: 'GET',
+            data: requestData,
+            success: function (response) {
+                if (response && response.success) {
+                    window.updateTable(response.data);
+
+                    if (typeof renderPaginationLikeRazor === 'function') {
+                        renderPaginationLikeRazor(window.currentPage, window.totalPages);
+                    }
+
+                    $('.count-rows-value b').text(response.totalCount || 0);
+
+                    if (response.totalPages !== undefined) {
+                        window.totalPages = response.totalPages;
+                    }
+                }
+            },
+            error: function (xhr, status) {
+                if (status === 'abort') return;
+                console.log(xhr.responseText);
+            },
+            complete: function () {
+                window.activePaginationXHR = null;
+            }
+        });
+    }
+
+    window.updateTable = function (data) {
+        var $table = $('table[data-table-type="topSellingItems"]');
+        var $tbody = $table.find('tbody');
+        var html = '';
+
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                html += `
+                    <tr class="user-row">
+                        <td>${item.Barcode ?? ''}</td>
+                        <td>${item.Name ?? ''}</td>
+                        <td>${item.UnitName ?? ''}</td>
+                        <td>${item.Quantity ?? ''}</td>
+                        <td>${item.Total ?? ''}</td>
+                        <td>${item.AvgPrice ?? ''}</td>
+                    </tr>`;
+            });
+        } else {
+            html = `
+                <tr>
+                    <td colspan="6">@Messages.NoData</td>
+                </tr>`;
+        }
+
+        $tbody.html(html);
+
+        var $wrapper = $table.closest('.table-responsive');
+        var rowCount = $tbody.find('tr.user-row').length;
+
+        $wrapper.toggleClass('scrollable-table', rowCount > 10);
+    };
+
+    $(document).ready(function () {
+        $('#pnlSearch').show();
+        var hasParamsInUrl = restoreFiltersFromUrl();
+
+        if (!hasParamsInUrl) {
+            if (
+                $('#branchDropdown').length &&
+                !$('#branchDropdown').val() &&
+                $('#branchDropdown option').length > 0
+            ) {
+                $('#branchDropdown option:not([disabled]):first').prop('selected', true);
+            }
+
+            window.currentPage = 1;
+        }
+
+        window.currentBranchId = $('#branchDropdown').val() || '';
+        window.currentCategoryId = $('#categoriesDropdown').val() || '';
+        window.currentDateFrom = $('#DateFromInput').val() || '';
+        window.currentDateTo = $('#DateToInput').val() || '';
+
+        // لو الصفحة فتحت لأول مرة بدون معلمات، يتم تحديث الرابط بالفرع المحدد فوراً
+        if (!hasParamsInUrl && window.currentBranchId) {
+            updateBrowserUrl({
+                BranchId: window.currentBranchId,
+                CategoryId: window.currentCategoryId,
+                FromDate: window.currentDateFrom,
+                ToDate: window.currentDateTo
+            });
+        }
+
+        $('#branchDropdown, #categoriesDropdown, #DateFromInput, #DateToInput').off('change').on('change', function () {
+            window.searchFilters();
+        });
+
+        $('.table-responsive .table-layout').each(function () {
+            var $table = $(this);
+            var rowCount = $table.find('tbody tr.user-row').length;
+
+            $table.closest('.table-responsive').toggleClass('scrollable-table', rowCount > 10);
+        });
+    });
+    function goToTopSellingPrint() {
+    const params = new URLSearchParams();
+    const branchId = $('#branchDropdown').val();
+    const categoryId = $('#categoriesDropdown').val();
+    const fromDate = $('#DateFromInput').val();
+    const toDate = $('#DateToInput').val();
+
+    if (branchId) params.set('BranchId', branchId);
+    if (categoryId) params.set('CategoryId', categoryId);
+    if (fromDate) params.set('FromDate', fromDate);
+    if (toDate) params.set('ToDate', toDate);
+
+    const baseUrl = '@Url.Action("TopSellingItemsReport", "TopSellingItems")';
+    window.location.href = baseUrl + (params.toString() ? '?' + params.toString() : '');
+}
+</script>

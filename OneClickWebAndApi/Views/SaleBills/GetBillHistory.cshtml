@@ -1,0 +1,711 @@
+@model List<OneClickBusiness.DTOS.BillVersionListItemDto>
+@using OneClickBusiness.Resources
+@{
+    ViewBag.Title = "سجل تعديلات الفاتورة";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var versions = Model ?? new List<OneClickBusiness.DTOS.BillVersionListItemDto>();
+}
+
+<style>
+    html, body {
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    .history-page-wrapper {
+        padding: 10px;
+    }
+
+    /* Header Bar */
+    .history-header-bar {
+        background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        padding: 8px 14px;
+        margin-bottom: 3px;
+    }
+
+    .history-title {
+        color: #1e3a8a;
+        font-weight: 800;
+        font-size: 1.25rem;
+        margin: 0;
+    }
+
+    .section-banner {
+        background: linear-gradient(135deg, #f0f4f9 0%, #e2e8f0 100%);
+        color: #1e3a8a;
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 6px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px 5px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .history-card {
+        background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        box-shadow: 0 3px 12px rgba(13, 110, 253, 0.06);
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .invoice-meta-body {
+        display: none;
+        background-color: #f8fafc;
+        padding: 10px 12px;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .meta-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 3px;
+        width: 100%;
+        gap: 6px;
+    }
+
+    .meta-label {
+        flex: 0 0 75px;
+        max-width: 75px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #1e3a8a;
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .meta-input {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+        height: 28px !important;
+        padding: 2px 6px !important;
+        font-size: 0.83rem !important;
+        font-weight: 700 !important;
+        color: #212529 !important;
+        background-color: #ffffff !important;
+        border: 1px solid #ced4da !important;
+        border-radius: 4px !important;
+        text-align: center;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .meta-address-input {
+        text-align: right;
+    }
+
+    .lastBar {
+        gap: 4px;
+        flex-wrap: wrap;
+    }
+
+    .btn-toggle-details, .btn-back-bills {
+        border: 1px solid transparent;
+        border-radius: 5px;
+        font-weight: 700;
+        padding: 4px 12px;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        text-decoration: none !important;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .btn-toggle-details {
+        background-color: #f1f5f9;
+        color: #1e3a8a;
+        border-color: #cbd5e1;
+    }
+
+        .btn-toggle-details:hover, .btn-toggle-details.active {
+            background-color: #e0edff;
+            color: #1e3a8a;
+            border-color: #3763b7 !important;
+            opacity: 0.95;
+        }
+
+    .btn-back-bills {
+        background-color: #2563eb;
+        color: #ffffff !important;
+        border-color: #1d4ed8;
+    }
+
+        .btn-back-bills:hover {
+            background-color: #1d4ed8;
+            color: #ffffff !important;
+            opacity: 0.95;
+        }
+
+        .btn-toggle-details .toggle-chevron {
+            transition: transform 0.25s ease;
+        }
+
+        .btn-toggle-details.active .toggle-chevron {
+            transform: rotate(180deg);
+        }
+
+    .table tbody tr.user-row {
+        cursor: pointer;
+    }
+
+    .table tbody tr.selected-row td {
+        background-color: #bfd9ff !important;
+    }
+
+    .table td, .table th {
+        white-space: nowrap;
+    }
+
+    .single-line-header {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 150px;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+        cursor: grab;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+        .table-responsive.active-drag {
+            cursor: grabbing !important;
+        }
+
+        .table-responsive a, .table-responsive button {
+            cursor: pointer !important;
+        }
+
+    .table-scroll-container {
+        position: relative;
+        width: 100%;
+    }
+
+    .version-sidebar-list {
+        list-style: none;
+        padding: 6px;
+        margin: 0;
+        max-height: calc(100vh - 170px);
+        overflow-y: auto;
+        background-color: #f8fafc;
+    }
+
+    .version-item {
+        padding: 8px 10px;
+        margin-bottom: 5px;
+        border-radius: 5px;
+        border: 1px solid #cbd5e1;
+        background-color: #ffffff;
+        color: #1e293b;
+        font-size: 0.83rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s ease;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+        .version-item:hover:not(.active) {
+            background-color: #e0edff;
+            border-color: #93c5fd;
+            color: #1e3a8a;
+        }
+
+        .version-item.active {
+            background: linear-gradient(135deg, #1e3a8a, #3763b7);
+            color: #ffffff;
+            border-color: #1e3a8a;
+            box-shadow: 0 2px 6px rgba(55, 99, 183, 0.3);
+        }
+
+    @@media (max-width: 767.98px) {
+
+        .history-header-bar {
+            padding: 8px 10px !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 8px !important;
+        }
+
+        .history-header-bar > .d-flex:first-child {
+            justify-content: center !important;
+        }
+
+        .history-title {
+            font-size: 1.05rem !important;
+            text-align: center !important;
+        }
+
+        .lastBar {
+            width: 100% !important;
+            justify-content: center !important;
+            display: flex !important;
+            gap: 6px !important;
+        }
+
+        .btn-toggle-details, .btn-back-bills {
+            flex: 1 1 auto !important;
+            padding: 6px 8px !important;
+            font-size: 0.8rem !important;
+            justify-content: center !important;
+        }
+
+        .invoice-meta-body {
+            padding: 8px 6px !important;
+        }
+
+        .meta-label {
+            flex: 0 0 70px !important;
+            max-width: 70px !important;
+            font-size: 0.78rem !important;
+        }
+
+        .meta-input {
+            font-size: 0.78rem !important;
+            height: 26px !important;
+            padding: 2px 4px !important;
+        }
+
+        /* Show version list as smooth horizontal scrollable pill bar on mobile */
+        .version-sidebar-list {
+            display: flex !important;
+            flex-direction: row !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            white-space: nowrap !important;
+            gap: 6px !important;
+            padding: 6px 8px !important;
+            max-height: none !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+
+        .version-item {
+            flex: 0 0 auto !important;
+            margin-bottom: 0 !important;
+            padding: 6px 12px !important;
+            border-radius: 20px !important;
+            font-size: 0.78rem !important;
+        }
+
+        .table-customize {
+            padding: 0 !important;
+        }
+
+        .table-customize > div {
+            padding: 4px 2px !important;
+        }
+
+        .table th, .table td {
+            font-size: 0.78rem !important;
+            padding: 5px 4px !important;
+        }
+
+        .single-line-header {
+            min-width: 100px !important;
+        }
+    }
+
+    /* Mobile Responsive Optimizations */
+    @@media (max-width: 767.98px) {
+
+        .history-header-bar {
+            padding: 8px 10px !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 8px !important;
+        }
+
+        .history-header-bar > .d-flex:first-child {
+            justify-content: center !important;
+        }
+
+        .history-title {
+            font-size: 1.05rem !important;
+            text-align: center !important;
+        }
+
+        .lastBar {
+            width: 100% !important;
+            justify-content: center !important;
+            display: flex !important;
+            gap: 6px !important;
+        }
+
+        .btn-toggle-details, .btn-back-bills {
+            flex: 1 1 auto !important;
+            padding: 6px 8px !important;
+            font-size: 0.8rem !important;
+            justify-content: center !important;
+        }
+
+        .invoice-meta-body {
+            padding: 8px 6px !important;
+        }
+
+        .meta-label {
+            flex: 0 0 70px !important;
+            max-width: 70px !important;
+            font-size: 0.78rem !important;
+        }
+
+        .meta-input {
+            font-size: 0.78rem !important;
+            height: 26px !important;
+            padding: 2px 4px !important;
+        }
+
+        /* Show version list as smooth horizontal scrollable pill bar on mobile */
+        .version-sidebar-list {
+            display: flex !important;
+            flex-direction: row !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            white-space: nowrap !important;
+            gap: 6px !important;
+            padding: 6px 8px !important;
+            max-height: none !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+
+        .version-item {
+            flex: 0 0 auto !important;
+            margin-bottom: 0 !important;
+            padding: 6px 12px !important;
+            border-radius: 20px !important;
+            font-size: 0.78rem !important;
+        }
+
+        .table-customize {
+            padding: 0 !important;
+        }
+
+        .table-customize > div {
+            padding: 4px 2px !important;
+        }
+
+        .table th, .table td {
+            font-size: 0.78rem !important;
+            padding: 5px 4px !important;
+        }
+
+        .single-line-header {
+            min-width: 100px !important;
+        }
+    }
+</style>
+
+<div class="container-fluid history-page-wrapper Calibiri">
+    <!-- Top Header -->
+    <div class="history-header-bar d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left" style="color: #3763b7; font-size: 1.2rem;"></i>
+            <h4 class="history-title">فاتورة بيع - سجل التعديلات</h4>
+        </div>
+
+        <div class="lastBar d-flex align-items-center gap-2">
+            <button type="button" id="btnToggleInvoiceDetails" class="btn btn-Stoggle btn-toggle-details Calibiri" onclick="toggleInvoiceDetails()">
+                <i class="fa-solid fa-file-invoice"></i>
+                <span>تفاصيل الفاتورة</span>
+                <i class="fa-solid fa-chevron-down toggle-chevron"></i>
+            </button>
+            <a href="@Url.Action("Index", "SaleBills")" class="btn btn-add btn-back-bills Calibiri">
+                <i class="fa-solid fa-arrow-right"></i>
+                <span>رجوع لفواتير البيع</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-2">
+        <!-- Main Content Area: Invoice Details + Sold Items -->
+        <div class="col-lg-9 col-md-8 order-2 order-md-1">
+            <div class="history-card">
+                <div class="section-banner" style="cursor: pointer;" onclick="toggleInvoiceDetails()">
+                    <span><i class="fa-solid fa-file-invoice me-1"></i> بيانات فاتورة</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-chevron-down toggle-chevron" id="bannerChevron"></i>
+                    </div>
+                </div>
+
+                <div class="invoice-meta-body" id="invoiceDetailsContainer">
+                    <div class="row g-2">
+                        <!-- Column 1 -->
+                        <div class="col-xl-4 col-lg-6 col-md-12">
+                            <div class="meta-row"><label class="meta-label">رقم الفاتورة</label><input type="text" id="hist_No" class="form-control meta-input" readonly value="" /></div>
+                            <div class="meta-row"><label class="meta-label">إسم العميل</label><input type="text" id="hist_ClientName" class="form-control meta-input" readonly value="" /></div>
+                            <div class="meta-row"><label class="meta-label">رقم العميل</label><input type="text" id="hist_ClientCode" class="form-control meta-input" readonly value="" /></div>
+                            <div class="meta-row"><label class="meta-label">هاتف العميل</label><input type="text" id="hist_ClientPhone" class="form-control meta-input" readonly value="" /></div>
+                            <div class="meta-row"><label class="meta-label">تاريخ الفاتورة</label><input type="text" id="hist_Date" class="form-control meta-input" readonly value="" /></div>
+                            <div class="meta-row"><label class="meta-label">وقت الفاتورة</label><input type="text" id="hist_Time" class="form-control meta-input" readonly value="" /></div>
+                            <div class="meta-row"><label class="meta-label">الفرع</label><input type="text" id="hist_BranchName" class="form-control meta-input" readonly value="" /></div>
+                            <div class="meta-row"><label class="meta-label">المخزن</label><input type="text" id="hist_StoreName" class="form-control meta-input" readonly value="" /></div>
+                            <div class="meta-row"><label class="meta-label">نوع الأوردر</label><input type="text" id="hist_OrderType" class="form-control meta-input" readonly value="" /></div>
+                            <div class="meta-row mb-0"><label class="meta-label">اجمالى الفاتورة</label><input type="text" id="hist_Total" class="form-control meta-input" readonly value="0.00" /></div>
+                        </div>
+
+                        <!-- Column 2 -->
+                        <div class="col-xl-4 col-lg-6 col-md-12">
+                            <div class="meta-row"><label class="meta-label">نسبة الخصم</label><input type="text" id="hist_DiscountPercent" class="form-control meta-input" readonly value="0" /></div>
+                            <div class="meta-row"><label class="meta-label">قيمة الخصم</label><input type="text" id="hist_DiscountValue" class="form-control meta-input" readonly value="0.00" /></div>
+                            <div class="meta-row"><label class="meta-label">بعد الخصم</label><input type="text" id="hist_TotalAfterDiscount" class="form-control meta-input" readonly value="0.00" /></div>
+                            <div class="meta-row"><label class="meta-label">قيمة الخدمة</label><input type="text" id="hist_ServiceValue" class="form-control meta-input" readonly value="0.00" /></div>
+                            <div class="meta-row"><label class="meta-label">بعد الخدمة</label><input type="text" id="hist_TotalAfterService" class="form-control meta-input" readonly value="0.00" /></div>
+                            <div class="meta-row"><label class="meta-label">نسبة الضريبة</label><input type="text" id="hist_TaxPercent" class="form-control meta-input" readonly value="0" /></div>
+                            <div class="meta-row"><label class="meta-label">قيمة الضريبة</label><input type="text" id="hist_TaxValue" class="form-control meta-input" readonly value="0.00" /></div>
+                            <div class="meta-row"><label class="meta-label">بعد الضريبة</label><input type="text" id="hist_TotalAfterTax" class="form-control meta-input" readonly value="0.00" /></div>
+                            <div class="meta-row"><label class="meta-label">خدمة التوصيل</label><input type="text" id="hist_DeliveryFee" class="form-control meta-input" readonly value="0.00" /></div>
+                            <div class="meta-row mb-0"><label class="meta-label">العنوان</label><input type="text" id="hist_ClientAddress" class="form-control meta-input meta-address-input" readonly value="" /></div>
+                        </div>
+
+                        <!-- Column 3 -->
+                        <div class="col-xl-4 col-lg-12 col-md-12">
+                            <div class="meta-row"><label class="meta-label">المدفوع</label><input type="text" id="hist_PaidAmount" class="form-control meta-input meta-input-paid" readonly value="0.00" /></div>
+                            <div class="meta-row"><label class="meta-label">المتبقى</label><input type="text" id="hist_RemainingAmount" class="form-control meta-input meta-input-rest" readonly value="0.00" /></div>
+                            <div class="meta-row"><label class="meta-label">المدفوع كاش</label><input type="text" id="hist_PaidCash" class="form-control meta-input" readonly value="0.00" /></div>
+                            <div class="meta-row"><label class="meta-label">المدفوع فيزا</label><input type="text" id="hist_PaidVisa" class="form-control meta-input" readonly value="0.00" /></div>
+                            <div class="meta-row"><label class="meta-label">رقم الطاولة</label><input type="text" id="hist_TableNo" class="form-control meta-input" readonly value="" /></div>
+                            <div class="meta-row"><label class="meta-label">كابتن الصالة</label><input type="text" id="hist_CaptainName" class="form-control meta-input" readonly value="غير مسجل" /></div>
+                            <div class="meta-row"><label class="meta-label">إسم الطيار</label><input type="text" id="hist_DeliveryManName" class="form-control meta-input" readonly value="غير مسجل" /></div>
+                            <div class="meta-row"><label class="meta-label">إسم الكاشير</label><input type="text" id="hist_CashierName" class="form-control meta-input" readonly value="" /></div>
+                            <div class="meta-row mb-0">
+                                <label class="meta-label">نوع الدفع</label>
+                                <div class="d-flex gap-1" style="flex: 1 1 auto; min-width: 0;">
+                                    <input type="text" id="hist_PaymentType1" class="form-control meta-input meta-input-paytype" readonly value="" />
+                                    <input type="text" id="hist_PaymentType2" class="form-control meta-input meta-input-paytype" readonly value="" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sold Items Section -->
+                <div class="section-banner rounded-0 border-start-0 border-end-0">
+                    <span><i class="fa-solid fa-boxes-stacked me-1"></i> الأصناف المباعة</span>
+                </div>
+
+                <div class="col-sm-12 col-xl-12 table-customize">
+                    <div style="padding:10px 10px">
+                        <div class="table-scroll-container position-relative">
+                            <div class="table-wrapper table-responsive">
+                                <table class="table table-bordered Calibiri text-center align-middle table-layout">
+                                    <thead>
+                                        <tr class="main-row">
+                                            <th scope="col">#</th>
+                                            <th scope="col">الباركود</th>
+                                            <th scope="col">اسم الصنف</th>
+                                            <th scope="col">الوحدة</th>
+                                            <th scope="col">الكمية</th>
+                                            <th scope="col">سعر الوحدة</th>
+                                            <th scope="col">قيمة الخصم</th>
+                                            <th scope="col">الإجمالي</th>
+                                            <th scope="col" class="single-line-header">ملاحظات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="historyItemsBody">
+                                        <tr class="user-row"><td colspan="9">لا توجد بيانات</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar: Invoice Modification Log -->
+        <div class="col-lg-3 col-md-4 order-1 order-md-2">
+            <div class="history-card">
+                <div class="section-banner">
+                    <span><i class="fa-solid fa-history me-1"></i> سجل تعديلات الفاتورة</span>
+                </div>
+
+                <ul class="version-sidebar-list" id="versionHistoryList">
+                    @if (versions.Any())
+                    {
+                        for (int i = 0; i < versions.Count; i++)
+                        {
+                            var v = versions[i];
+                            string badgeClass = v.ActionType == "INSERT" ? "bg-success" :
+                                                v.ActionType == "UPDATE" ? "bg-warning text-dark" :
+                                                v.ActionType == "DELETE" ? "bg-danger" : "bg-secondary";
+
+                    <li class="version-item @(i == 0 ? "active" : "")"
+                        data-version-id="@v.VersionId"
+                        data-version-no="@v.VersionNo">
+                        <span>@v.DisplayText</span>
+                        <span class="badge @badgeClass">V@(v.VersionNo)</span>
+                    </li>
+                        }
+                    }
+                    else
+                    {
+                    <li class="text-center text-muted py-3">لا توجد بيانات</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.toggleInvoiceDetails = function () {
+        const $panel = $('#invoiceDetailsContainer');
+        const $btn = $('#btnToggleInvoiceDetails');
+        const $bannerChevron = $('#bannerChevron');
+        $panel.stop(true, true).slideToggle(250, function () {
+            const isVisible = $panel.is(':visible');
+            $btn.toggleClass('active', isVisible);
+            $bannerChevron.css('transform', isVisible ? 'rotate(180deg)' : 'rotate(0deg)');
+        });
+    };
+
+    function formatNum(val) {
+        if (val === null || val === undefined || val === '') return '0.00';
+        const num = Number(val);
+        return isNaN(num) ? val : parseFloat(num.toFixed(2));
+    }
+
+    // Helper to read property regardless of PascalCase or camelCase JSON serialization
+    function prop(obj, pascalKey) {
+        if (!obj) return undefined;
+        if (obj[pascalKey] !== undefined) return obj[pascalKey];
+        const camelKey = pascalKey.charAt(0).toLowerCase() + pascalKey.slice(1);
+        return obj[camelKey];
+    }
+
+    function populateVersionDetails(dto) {
+        if (!dto) return;
+
+        const versionNo = prop(dto, 'VersionNo');
+        const stateText = prop(dto, 'StateText') || '';
+
+        // Column 1
+        $('#hist_No').val(prop(dto, 'BillNo') ?? '');
+        $('#hist_ClientName').val(prop(dto, 'ClientName') ?? '');
+        $('#hist_ClientCode').val(prop(dto, 'ClientNo') ?? '');
+        $('#hist_ClientPhone').val(prop(dto, 'ClientPhone') ?? '');
+        $('#hist_Date').val(prop(dto, 'BillDateFormatted') ?? '');
+        $('#hist_Time').val(prop(dto, 'BillTimeFormatted') ?? '');
+        $('#hist_BranchName').val(prop(dto, 'BranchName') ?? '');
+        $('#hist_StoreName').val(prop(dto, 'StoreName') ?? '');
+        $('#hist_OrderType').val(prop(dto, 'Type') ?? '');
+        $('#hist_Total').val(formatNum(prop(dto, 'Total')));
+
+        // Column 2
+        $('#hist_DiscountPercent').val(formatNum(prop(dto, 'DiscountPercent')));
+        $('#hist_DiscountValue').val(formatNum(prop(dto, 'DiscountValue')));
+        $('#hist_TotalAfterDiscount').val(formatNum(prop(dto, 'TotalAfterDiscount')));
+        $('#hist_ServiceValue').val(formatNum(prop(dto, 'Service')));
+        $('#hist_TotalAfterService').val(formatNum(prop(dto, 'TotalAfterService')));
+        $('#hist_TaxPercent').val(formatNum(prop(dto, 'VatPercent')));
+        $('#hist_TaxValue').val(formatNum(prop(dto, 'VatValue')));
+        $('#hist_TotalAfterTax').val(formatNum(prop(dto, 'TotalAfterVat')));
+        $('#hist_DeliveryFee').val(formatNum(prop(dto, 'ChargingCost')));
+        $('#hist_ClientAddress').val(prop(dto, 'ClientAddress') ?? '');
+
+        // Column 3
+        $('#hist_PaidAmount').val(formatNum(prop(dto, 'Paid')));
+        $('#hist_RemainingAmount').val(formatNum(prop(dto, 'Rest')));
+        $('#hist_PaidCash').val(formatNum(prop(dto, 'CashPaid')));
+        $('#hist_PaidVisa').val(formatNum(prop(dto, 'VisaPaid')));
+        $('#hist_TableNo').val(prop(dto, 'TableName') ?? '');
+        $('#hist_CaptainName').val(prop(dto, 'CaptainName') ?? 'غير مسجل');
+        $('#hist_DeliveryManName').val(prop(dto, 'DeliveryManName') ?? 'غير مسجل');
+        $('#hist_CashierName').val(prop(dto, 'CashierName') ?? '');
+        $('#hist_PaymentType1').val(prop(dto, 'PaymentType') ?? '');
+        $('#hist_PaymentType2').val(prop(dto, 'PaymentMethod') ?? '');
+
+        // Items Table
+        const items = prop(dto, 'Items') || [];
+        $('#itemsCountBadge').text(items.length);
+
+        let rowsHtml = '';
+        if (items.length > 0) {
+            items.forEach(function (item, idx) {
+                rowsHtml += `<tr class="user-row" data-id="${prop(item, 'VersionLineId') ?? ''}">
+                                <td>${prop(item, 'No') ?? (idx + 1)}</td>
+                                <td>${prop(item, 'Barcode') ?? ''}</td>
+                                <td class="fw-bold">${prop(item, 'Name') ?? ''}</td>
+                                <td>${prop(item, 'UnitName') ?? ''}</td>
+                                <td>${formatNum(prop(item, 'Quantity'))}</td>
+                                <td>${formatNum(prop(item, 'UnitPrice'))}</td>
+                                <td>${formatNum(prop(item, 'DiscountValue'))}</td>
+                                <td>${formatNum(prop(item, 'TotalPrice'))}</td>
+                                <td class="single-line-header">${prop(item, 'Notes') ?? ''}</td>
+                             </tr>`;
+            });
+        } else {
+            rowsHtml = `<tr class="user-row"><td colspan="9">لا توجد بيانات</td></tr>`;
+        }
+        $('#historyItemsBody').html(rowsHtml);
+    }
+
+    function loadBillVersion(versionId) {
+
+        $.ajax({
+            url: '@Url.Action("GetBillVersionDetails", "SaleBills")',
+            type: 'GET',
+            data: { versionId: versionId },
+            beforeSend: function () {
+                $('#historyItemsBody').css('opacity', '0.5');
+            },
+            success: function (response) {
+                console.log('GetBillVersionDetails response:', response);
+                const isSuccess = response && (response.success === true || response.Success === true);
+                const payload = response ? (response.data || response.Data) : null;
+
+                if (isSuccess && payload) {
+                    populateVersionDetails(payload);
+                } else {
+                    if (typeof Swal !== 'undefined') {
+                        Swal.fire('تنبيه', response?.message || 'تعذر تحميل تفاصيل هذه النسخة', 'warning');
+                    }
+                }
+            },
+            error: function (xhr) {
+                console.error('GetBillVersionDetails error:', xhr.status, xhr.responseText);
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire('خطأ', 'حدث خطأ أثناء تحميل بيانات النسخة', 'error');
+                }
+            },
+            complete: function () {
+                $('#historyItemsBody').css('opacity', '1');
+            }
+        });
+    }
+
+    window.addEventListener('load', function () {
+        const $firstVersion = $('#versionHistoryList .version-item').first();
+        if ($firstVersion.length) {
+            const firstVersionId = $firstVersion.attr('data-version-id');
+            loadBillVersion(firstVersionId);
+        } else {
+        }
+
+        $(document).on('click', '.version-item', function () {
+            if ($(this).hasClass('active')) return;
+            $('.version-item').removeClass('active');
+            $(this).addClass('active');
+            loadBillVersion($(this).attr('data-version-id'));
+        });
+
+        $(document).on('click', '.table tbody tr.user-row', function (e) {
+            if ($(e.target).closest('a, button').length) return;
+            $('.table tbody tr').removeClass('selected-row');
+            $(this).addClass('selected-row');
+        });
+    });
+</script>

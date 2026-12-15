@@ -1,0 +1,692 @@
+﻿@using OneClickBusiness.Resources
+@{
+    Layout = null;
+    var currentLang = Request.Cookies["lang"]?.Value == "en" ? "en" : "ar";
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="legacy-alert-wrapper">
+        <div class="legacy-alert-modern">
+            <i class="fa-solid fa-circle-info fa-lg"></i>
+            <span>@TempData["ErrorMessage"]</span>
+        </div>
+    </div>
+}
+
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>@Messages.AdvancedSearch | @Messages.Clients</title>
+    <link rel="icon" type="image/png" href="@Url.Content("~/Images/logo.ico")" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Calibri', 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f4f7fc 0%, #eef2f6 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            font-family: 'Calibri', 'Segoe UI', sans-serif;
+            color: #1a2c3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #5b6e8c;
+            }
+
+        @@keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: fadeSlideUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2.2rem;
+        }
+
+            .page-header .badge-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(74, 101, 114, 0.12);
+                backdrop-filter: blur(2px);
+                padding: 0.5rem 1.2rem;
+                font-size: 0.85rem;
+                font-weight: 500;
+                color: #2c5368;
+                margin-bottom: 1rem;
+                gap: 8px;
+                font-family: 'Calibri', sans-serif;
+                border-radius: 0;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+                font-weight: 700;
+                background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                letter-spacing: -0.3px;
+                margin-bottom: 0.5rem;
+                font-family: 'Calibri', sans-serif;
+            }
+
+            .page-header p {
+                color: #546e7a;
+                font-weight: 400;
+                font-size: 1.5rem;
+                max-width: 520px;
+                margin: 0 auto;
+                font-family: 'Calibri', sans-serif;
+            }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            border-radius: 0;
+        }
+
+            .glass-card:hover {
+                box-shadow: 0 28px 40px -16px rgba(0, 32, 64, 0.12);
+            }
+
+        .card-inner {
+            padding: 2.2rem 2rem 2.5rem 2rem;
+        }
+
+        .field-group {
+            margin-bottom: 2rem;
+        }
+
+        .row-custom {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .field-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7c9eb2;
+            font-size: 1.1rem;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            z-index: 2;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 45px 14px 18px;
+            font-size: 1rem;
+            font-family: 'Calibri', 'Segoe UI', sans-serif;
+            font-weight: 500;
+            color: #1e2f3a;
+            background-color: #ffffff;
+            border: 2px solid #e2edf2;
+            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.4, 1);
+            outline: none;
+            line-height: 1.4;
+            border-radius: 0;
+        }
+
+            .input-field:hover {
+                border-color: #bdd3de;
+                background-color: #fefefe;
+            }
+
+            .input-field:focus {
+                border-color: #4a6572;
+                box-shadow: 0 0 0 4px rgba(74, 101, 114, 0.12);
+                background-color: #ffffff;
+            }
+
+        input[type="date"].input-field {
+            position: relative;
+            direction: ltr;
+            text-align: right;
+            padding: 14px 45px 14px 18px;
+        }
+
+            input[type="date"].input-field::-webkit-calendar-picker-indicator {
+                position: absolute;
+                left: 12px;
+                right: auto;
+                opacity: 0.6;
+                cursor: pointer;
+                background-position: center;
+                width: 20px;
+                height: 20px;
+            }
+
+                input[type="date"].input-field::-webkit-calendar-picker-indicator:hover {
+                    opacity: 1;
+                }
+
+        select.input-field {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237c9eb2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 18px center;
+            background-size: 14px;
+            padding: 14px 45px 14px 40px;
+        }
+
+            select.input-field option {
+                font-family: 'Calibri', sans-serif;
+                padding: 10px;
+            }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: #4f6f8a;
+            margin-bottom: 0.65rem;
+            margin-right: 6px;
+            font-family: 'Calibri', sans-serif;
+        }
+
+            label i {
+                margin-left: 6px;
+                font-size: 0.9rem;
+                color: #7c9eb2;
+            }
+
+        .btn-elegant {
+            background: linear-gradient(105deg, #2c5a6e 0%, #1f3f4f 100%);
+            border: none;
+            padding: 0.9rem 2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.25s;
+            box-shadow: 0 6px 14px rgba(33, 78, 94, 0.25);
+            width: 100%;
+            max-width: 260px;
+            margin-top: 0.8rem;
+            font-family: 'Calibri', sans-serif;
+            cursor: pointer;
+            border-radius: 0;
+        }
+
+            .btn-elegant:hover {
+                transform: translateY(-2px);
+                background: linear-gradient(105deg, #1f4a5e, #14333f);
+                box-shadow: 0 12px 22px rgba(31, 74, 94, 0.3);
+            }
+
+            .btn-elegant:active {
+                transform: translateY(1px);
+            }
+
+            .btn-elegant:disabled {
+                opacity: 0.7;
+                transform: none;
+                cursor: wait;
+            }
+
+        .custom-toast-alert {
+            position: fixed;
+            top: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #fff5f0;
+            border-right: 5px solid #e26d5c;
+            padding: 1rem 1.8rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #aa4e3e;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            pointer-events: none;
+            font-family: 'Calibri', sans-serif;
+            border-radius: 0;
+        }
+
+            .custom-toast-alert.show {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+
+        .toast-icon {
+            font-size: 1.3rem;
+        }
+
+        @@media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .card-inner {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.9rem;
+            }
+
+            .btn-elegant {
+                width: 100%;
+                max-width: 100%;
+                padding: 0.8rem;
+            }
+
+            .input-field {
+                padding: 12px 40px 12px 15px;
+                font-size: 0.95rem;
+            }
+
+            .input-icon {
+                right: 14px;
+                font-size: 1rem;
+            }
+        }
+
+        .ripple-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-note {
+            font-size: 0.75rem;
+            text-align: center;
+            color: #7f8c8d;
+            margin-top: 1.8rem;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-family: 'Calibri', sans-serif;
+        }
+
+            .info-note span i {
+                margin-left: 5px;
+            }
+
+        .legacy-alert-wrapper {
+            max-width: 1100px;
+            margin: 0 auto 1rem auto;
+        }
+
+        .legacy-alert-modern {
+            background: #fff8e7;
+            border-right: 6px solid #f5a97f;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            color: #b45f3b;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+            backdrop-filter: blur(2px);
+            font-family: 'Calibri', sans-serif;
+            border-radius: 0;
+        }
+
+        select.input-field option {
+            font-family: 'Calibri', sans-serif;
+        }
+
+        .input-field:focus + .input-icon,
+        .input-field:not(:placeholder-shown) + .input-icon {
+            color: #2c5a6e;
+        }
+
+        .input-field:valid {
+            border-color: #c8dfe8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="page-header">
+            <p>@Messages.AdvancedSearchDescription</p>
+        </div>
+
+        <div class="glass-card">
+            <div class="card-inner">
+                <div class="field-group">
+                    <div class="row-custom">
+                        <div class="field-col">
+                            <label><i class="fa-regular fa-calendar-alt"></i> @Messages.FromDate</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-calendar input-icon"></i>
+                                <input type="date" id="DateFromInput" name="sm.FromDate" class="text-center input-field" value="@ViewBag.DateFrom" placeholder="@Messages.SelectDate">
+                            </div>
+                        </div>
+                        <div class="field-col">
+                            <label><i class="fa-regular fa-calendar-check"></i> @Messages.ToDate</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-calendar-circle input-icon"></i>
+                                <input type="date" id="DateToInput" name="sm.ToDate" class="text-center input-field" value="@ViewBag.DateTo" placeholder="@Messages.SelectDate">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label><i class="fa-solid fa-user"></i> @Messages.ClientName</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user-tie input-icon"></i>
+                        <select id="clientsDropdown" name="sm.ClientId" class="text-center input-field">
+                            <option value="" disabled hidden selected>-- @Messages.SelectClient --</option>
+                            @foreach (var item in (ViewBag.AllClients as IEnumerable<SelectListItem>) ?? Enumerable.Empty<SelectListItem>())
+                            {
+                                <option value="@item.Value" @(item.Value == ViewBag.SelectedClientId?.ToString() ? "selected" : "")>
+                                    @item.Text
+                                </option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-center mt-4">
+                    <button type="button" class="btn-elegant ripple-effect" id="btnSearch">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>@Messages.AdvancedSearch</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="customToastAlert" class="custom-toast-alert">
+        <i class="fa-solid fa-triangle-exclamation toast-icon"></i>
+        <span id="toastMessage">@Messages.PleaseSelectClient</span>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    (function() {
+        // Get current language from html lang attribute
+        const currentLang = document.documentElement.getAttribute('lang') || 'ar';
+
+        // Messages for JavaScript based on language
+        const jsMessages = {
+            ar: {
+                pleaseSelectClient: '⚠️ يرجى اختيار العميل قبل إجراء البحث',
+                fromDateGreaterThanTo: '❌ تاريخ "من" لا يمكن أن يكون أكبر من تاريخ "إلى"',
+                redirecting: 'جاري التوجيه...'
+            },
+            en: {
+                pleaseSelectClient: '⚠️ Please select a client before searching',
+                fromDateGreaterThanTo: '❌ "From" date cannot be greater than "To" date',
+                redirecting: 'Redirecting...'
+            }
+        };
+
+        function getMessage(key) {
+            return jsMessages[currentLang] ? jsMessages[currentLang][key] : jsMessages['ar'][key];
+        }
+
+        const clientsSelect = document.getElementById('clientsDropdown');
+        const dateFrom = document.getElementById('DateFromInput');
+        const dateTo = document.getElementById('DateToInput');
+        let searchBtn = document.getElementById('btnSearch');
+        const toastEl = document.getElementById('customToastAlert');
+        const toastMessageSpan = document.getElementById('toastMessage');
+
+        function showGentleAlert(message) {
+            if (!toastEl || !toastMessageSpan) return;
+            toastMessageSpan.innerText = message;
+            toastEl.classList.add('show');
+            setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, 2800);
+        }
+
+        function validateInputs() {
+            const clientValue = clientsSelect ? clientsSelect.value : '';
+            if (!clientValue) {
+                showGentleAlert(getMessage('pleaseSelectClient'));
+                return false;
+            }
+
+            const fromDate = dateFrom ? dateFrom.value : '';
+            const toDate = dateTo ? dateTo.value : '';
+
+            if (fromDate && toDate && fromDate > toDate) {
+                showGentleAlert(getMessage('fromDateGreaterThanTo'));
+                return false;
+            }
+            return true;
+        }
+
+        function performRedirect() {
+            if (!validateInputs()) return false;
+
+            const clientId = clientsSelect.value;
+            const fromDateVal = dateFrom ? dateFrom.value : '';
+            const toDateVal = dateTo ? dateTo.value : '';
+
+            let baseUrl = '@Url.Action("ClientsReports", "CustomerStatement")';
+            if (!baseUrl || baseUrl === '') {
+                baseUrl = '/CustomerStatement/ClientsReports';
+            }
+
+            const params = new URLSearchParams();
+            params.append('sm.ClientId', clientId);
+            if (fromDateVal) params.append('sm.FromDate', fromDateVal);
+            if (toDateVal) params.append('sm.ToDate', toDateVal);
+            params.append('isClient', 'true');
+
+            let finalUrl = baseUrl + '?' + params.toString();
+
+            const originalContent = searchBtn.innerHTML;
+            searchBtn.disabled = true;
+            searchBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> ' + getMessage('redirecting');
+
+            window.location.href = finalUrl;
+
+            setTimeout(() => {
+                if (searchBtn) {
+                    searchBtn.disabled = false;
+                    searchBtn.innerHTML = originalContent;
+                }
+            }, 3000);
+            return true;
+        }
+
+        function addRippleEffect(btn) {
+            btn.addEventListener('click', function(e) {
+                const rippleSpan = document.createElement('span');
+                rippleSpan.classList.add('ripple-temp');
+                const rect = btn.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                rippleSpan.style.width = rippleSpan.style.height = size + 'px';
+                rippleSpan.style.left = x + 'px';
+                rippleSpan.style.top = y + 'px';
+                rippleSpan.style.position = 'absolute';
+                rippleSpan.style.backgroundColor = 'rgba(255,255,240,0.5)';
+                rippleSpan.style.transform = 'scale(0)';
+                rippleSpan.style.transition = 'transform 0.4s ease-out, opacity 0.5s';
+                rippleSpan.style.pointerEvents = 'none';
+                btn.style.position = 'relative';
+                btn.style.overflow = 'hidden';
+                rippleSpan.style.zIndex = '5';
+                rippleSpan.style.borderRadius = '0';
+                btn.appendChild(rippleSpan);
+                requestAnimationFrame(() => {
+                    rippleSpan.style.transform = 'scale(4)';
+                    rippleSpan.style.opacity = '0';
+                });
+                setTimeout(() => {
+                    if (rippleSpan && rippleSpan.remove) rippleSpan.remove();
+                }, 500);
+            });
+        }
+
+        function enhanceInputInteractions() {
+            const inputs = document.querySelectorAll('.input-field');
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.style.borderColor = '#4a6572';
+                    const icon = input.parentElement?.querySelector('.input-icon');
+                    if (icon) icon.style.color = '#2c5a6e';
+                });
+                input.addEventListener('blur', () => {
+                    input.style.borderColor = '#e2edf2';
+                    const icon = input.parentElement?.querySelector('.input-icon');
+                    if (icon) icon.style.color = '#7c9eb2';
+                });
+            });
+        }
+
+        function handleEnterKey() {
+            const interactiveFields = ['#DateFromInput', '#DateToInput', '#clientsDropdown'];
+            interactiveFields.forEach(sel => {
+                const el = document.querySelector(sel);
+                if (el) {
+                    el.addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter' || e.which === 13) {
+                            e.preventDefault();
+                            if (searchBtn && !searchBtn.disabled) {
+                                searchBtn.click();
+                            }
+                        }
+                    });
+                }
+            });
+        }
+
+        function enhanceSelectFeedback() {
+            if (clientsSelect) {
+                clientsSelect.addEventListener('change', function() {
+                    if (this.value) {
+                        this.style.borderColor = '#bdd3de';
+                    } else {
+                        this.style.borderColor = '#e2edf2';
+                    }
+                });
+            }
+        }
+
+        function init() {
+            if (searchBtn) {
+                const newBtn = searchBtn.cloneNode(true);
+                if (searchBtn.parentNode) {
+                    searchBtn.parentNode.replaceChild(newBtn, searchBtn);
+                    searchBtn = newBtn;
+                    window.searchBtnRef = searchBtn;
+                    searchBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        performRedirect();
+                    });
+                    addRippleEffect(searchBtn);
+                }
+            }
+
+            enhanceInputInteractions();
+            handleEnterKey();
+            enhanceSelectFeedback();
+
+            const dateInputs = document.querySelectorAll('input[type="date"]');
+            dateInputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.setAttribute('dir', 'ltr');
+                });
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $('.input-field').hover(function () {
+                if (!$(this).is(':focus')) {
+                    $(this).css('border-color', '#cbdbe2');
+                }
+            }, function () {
+                if (!$(this).is(':focus')) {
+                    $(this).css('border-color', '#e2edf2');
+                }
+            });
+
+            if ($('.legacy-alert-modern').length) {
+                setTimeout(function () {
+                    $('.legacy-alert-modern').fadeOut(400, function () {
+                        $(this).remove();
+                    });
+                }, 5000);
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+﻿@model OneClickBusiness.VM.VoucherDetailsVM
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.ExchangePermissions;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    html[lang="en"] .en-dir-content {
+        direction: ltr;
+    }
+
+   
+    .form-label {
+        white-space:nowrap;
+        margin-bottom:0px !important;
+    }
+
+    .card.shadow-sm {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .form-control[readonly] {
+        background-color: #f8f9fa;
+        border-color: #dee2e6;
+        font-weight: 600;
+    }
+
+    .form-control-sm {
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+        font-size: 0.85rem;
+    }
+    .card-body-row {
+        align-items: center;
+        gap: 5px
+    }
+    @@media(max-width:568px) {
+        .card-body .row {
+            gap: 0px !important;
+        }
+        .form-label {
+            min-width: 74px;
+            text-align:center;
+        }
+        .col-lg-3 {
+            width: 100%;
+        }
+    }
+    @@media (max-width: 1024px) {
+        .col-lg-3 {
+            width: 47%;
+        }
+        .form-label {
+            min-width: 80px;
+            text-align: center;
+        }
+    }
+    
+    @@media (min-width: 992px) {
+        .col-lg-3 {
+            flex-direction: row;
+            display: flex;
+        }
+    }
+    
+</style>
+
+@{ var width = 800; }
+<div class="container-fluid @(width < 700 ? "pt-1 px-1" : "pt-4 px-4")">
+    @using (Html.BeginForm("DetailsExchangePermissions", "Stores", FormMethod.Get))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class="h-6 p-3">
+
+                <form class="Calibiri text-center Calibiri">
+                    <div class="row g-3 justify-content-center Calibiri" dir="rtl">
+                        <div class="col-12 col-md-10 col-lg-8">
+                            <div class="card border-0 shadow-sm rounded-3">
+                                <div class="card-body en-dir-content py-1 px-1">
+                                    <div class="row g-lg-3 g-md-3 g-sm-2 g-xs-2 align-items-center">
+                                        <!-- رقم الإذن -->
+                                        <div class="col-12 col-md-6 col-lg-3 card-body-row">
+                                            <label class="form-label small fw-bold" style="color:var(--secondary)">@Messages.PermissionNumber</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   value="@Model.Data.No"
+                                                   name="No"
+                                                   readonly />
+                                        </div>
+                                        <!-- تاريخ الإذن -->
+                                        <div class="col-12 col-md-6 col-lg-3 card-body-row">
+                                            <label class="form-label small fw-bold" style="color:var(--secondary)">@Messages.PermissionDate</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   value="@Model.Data.Date"
+                                                   name="Date"
+                                                   readonly />
+                                        </div>
+                                        <!-- اسم أمين المخزن -->
+                                        <div class="col-12 col-md-6 col-lg-3 card-body-row">
+                                            <label class="form-label small fw-bold" style="color:var(--secondary)">@Messages.StoreKeeperName</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   name="Customer"
+                                                   value="@Model.Data.Customer"
+                                                   readonly />
+                                        </div>
+
+                                        <!-- وقت الإذن -->
+                                        <div class="col-12 col-md-6 col-lg-3 card-body-row">
+                                            <label class="form-label small fw-bold" style="color:var(--secondary)">@Messages.PermissionTime</label>
+                                            <input type="text"
+                                                   class="form-control form-control-sm text-center"
+                                                   name="Time"
+                                                   value="@Model.Data.Time"
+                                                   readonly />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="detailsExchangePermissions">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col">@Messages.Barcode</th>
+                                    <th scope="col">@Messages.ItemName</th>
+                                    <th scope="col">@Messages.StockIn</th>
+                                    <th scope="col">@Messages.StockOut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Details != null && Model.Details.Any())
+                                {
+                                    foreach (var item in Model.Details)
+                                    {
+                                        <tr class="user-row">
+                                            <td style="min-width:160px;">@item.Barcode</td>
+                                            <td style="min-width:160px;">@item.ProductName</td>
+                                            <td style="min-width:160px;">@item.StockIn</td>
+                                            <td style="min-width:160px;">@item.StockOut</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var permissionDetailsMessages = {
+        ar: {
+            noData: 'لا توجد بيانات للطباعة',
+            printError: 'حدث خطأ في جلب البيانات',
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            totalRecords: 'إجمالي السجلات',
+            record: 'سجل'
+        },
+        en: {
+            noData: 'No data to print',
+            printError: 'Error fetching data',
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            totalRecords: 'Total Records',
+            record: 'Record'
+        }
+    };
+
+    function getPermissionDetailsMessage(key) {
+        return permissionDetailsMessages[currentLang][key] || permissionDetailsMessages['ar'][key];
+    }
+
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        x.style.display = (x.style.display === "none") ? "table-row" : "none";
+    }
+</script>

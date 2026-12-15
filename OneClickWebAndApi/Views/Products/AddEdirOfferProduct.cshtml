@@ -1,0 +1,361 @@
+@model OneClickWebAndApi.Controllers.AddEditOffersModel
+@using OneClickBusiness.Resources;
+@{
+    Layout = null;
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+}
+
+<style>
+    html[lang="en"] .en-dir-ltr {
+        direction: ltr !important;
+    }
+
+    .offers-container {
+        display: flex;
+        gap: 10px;
+        direction: rtl;
+    }
+
+    .product-info-panel {
+        flex: 1;
+        background: #f8f9fa;
+        border-radius: 5px;
+        padding: 6px;
+        border: 1px solid #e9ecef;
+    }
+
+    .product-info-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: #3763b7;
+        padding: 5px;
+    }
+
+    .form-group-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 5px;
+    }
+
+        .form-group-row label {
+            font-weight: 600;
+            color: #333;
+            min-width: 50px;
+            font-size: 0.9rem;
+            justify-content: center;
+            display: flex;
+        }
+
+        .form-group-row input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+            .form-group-row input:focus {
+                border-color: #3763b7;
+                outline: none;
+                box-shadow: 0 0 0 2px rgba(55, 99, 183, 0.1);
+            }
+
+            .form-group-row input[readonly] {
+                background-color: #e9ecef;
+                cursor: not-allowed;
+            }
+
+    .categories-panel {
+        flex: 1;
+        background: #fff;
+        border-radius: 5px;
+        padding: 6px;
+        border: 1px solid #e9ecef;
+    }
+
+    .categories-title {
+        font-size: 15px;
+        padding: 5px;
+        font-weight: 600;
+        color: #3763b7;
+    }
+
+    .categories-list {
+        max-height: 400px;
+        overflow-y: auto;
+        padding: 5px;
+    }
+
+    .category-item {
+        display: flex;
+        align-items: center;
+        padding: 3px 0px;
+        margin-bottom: 4px;
+        background: #f8f9fa;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+        .category-item:hover {
+            background: #e9ecef;
+            border-color: #3763b7;
+        }
+
+        .category-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-left: 15px;
+            cursor: pointer;
+            accent-color: #3763b7;
+        }
+
+        .category-item label {
+            flex: 1;
+            margin: 0;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .category-item .category-id {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-right: 10px;
+        }
+
+    .no-data-message {
+        text-align: center;
+        padding: 40px;
+        color: #6c757d;
+        font-size: 1rem;
+    }
+
+    .required-field::after {
+        content: "*";
+        color: red;
+        margin-right: 5px;
+    }
+
+    @@media (max-width: 768px) {
+        .offers-container {
+            flex-direction: column;
+        }
+
+        .product-info-panel,
+        .categories-panel {
+            width: 100%;
+        }
+    }
+
+    @@media (max-width: 568px) {
+        .modal-body {
+            padding: 0px;
+        }
+
+            .form-group-row input {
+                height: 30px;
+            }
+
+        .category-item {
+            padding: 3px;
+        }
+
+        .offers-container {
+            gap: 0;
+        }
+    }
+    @@media (max-width: 1024px) {
+            .form-group-row input {
+                padding: 5px 8px;
+            }
+    }
+</style>
+
+<form id="offerForm" action="/Products/SaveOffer" method="post">
+    <input type="hidden" name="ProductId" value="@Model.ProductId" />
+
+    <div class="offers-container en-dir-ltr">
+        <div class="product-info-panel">
+            <div class="product-info-title">
+                <i class="fa-solid fa-box"></i> @Messages.ProductData
+            </div>
+
+            <div class="form-group-row">
+                <label>@Messages.NumberLabel</label>
+                <input type="text" name="No" value="@(Model.No ?? ViewBag.No )" readonly class="form-control" />
+            </div>
+
+            <div class="form-group-row">
+                <label class="required-field">@Messages.NameLabel</label>
+                <input type="text" name="Name" value="@Model.Name" class="form-control" required />
+            </div>
+
+            <div class="form-group-row">
+                <label class="required-field">@Messages.PriceLabel</label>
+                <input type="number" name="Price" value="@Model.Price" style="" step="0.01" class="form-control" required />
+            </div>
+        </div>
+
+        <!-- الجزء الأيسر: الأقسام -->
+        <div class="categories-panel">
+            <div class="categories-title">
+                <i class="fa-solid fa-folder-tree"></i> @Messages.SupportedCategories
+            </div>
+
+            <div class="categories-list ">
+                @{
+                    var categories = ViewBag.AllCategory as List<OneClickWebAndApi.Controllers.Item>;
+                    if (categories != null && categories.Any())
+                    {
+                        foreach (var cat in categories)
+                        {
+                            <div class="category-item">
+                                <input type="checkbox"
+                                       name="SelectedCategories"
+                                       value="@cat.Id"
+                                       id="cat_@cat.Id"
+                                       @(cat.IsChecked == true ? "checked" : "") />
+                                <label for="cat_@cat.Id">
+                                    @cat.Text
+                                </label>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="no-data-message">
+                            <i class="fa-solid fa-folder-open"></i><br />
+                            @Messages.NoCategoriesAvailable
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    // كائن الترجمة للـ JavaScript
+    var currentLang = document.documentElement.getAttribute('lang') || 'ar';
+    var offerFormMessages = {
+        ar: {
+            saving: 'جاري الحفظ...',
+            saveSuccess: 'تم حفظ العرض بنجاح',
+            saveError: 'حدث خطأ أثناء الحفظ',
+            serverError: 'حدث خطأ في الاتصال بالخادم',
+            ok: 'Ok'
+        },
+        en: {
+            saving: 'Saving...',
+            saveSuccess: 'Offer saved successfully',
+            saveError: 'An error occurred while saving',
+            serverError: 'Server connection error',
+            ok: 'OK'
+        }
+    };
+    function getOfferFormMessage(key) {
+        return offerFormMessages[currentLang] ? offerFormMessages[currentLang][key] : offerFormMessages['ar'][key];
+    }
+
+    // دالة لحفظ البيانات (يتم استدعاؤها من زر الحفظ في المودال)
+    function saveOffer() {
+        var form = $('#offerForm');
+
+        // التحقق من صحة البيانات
+        if (!form[0].checkValidity()) {
+            form[0].reportValidity();
+            return false;
+        }
+
+        // جمع بيانات الأقسام (كل الأقسام مع حالة الـ CheckBox)
+        var categories = [];
+        $('.category-item').each(function () {
+            var checkbox = $(this).find('input[type="checkbox"]');
+            var label = $(this).find('label').text().trim();
+            var id = checkbox.val();
+            var isChecked = checkbox.is(':checked');
+
+            categories.push({
+                Id: id,
+                Text: label,
+                IsChecked: isChecked
+            });
+        });
+
+        // جمع بيانات المنتج
+        var productData = {
+            ProductId: $('input[name="ProductId"]').val(),
+            No: $('input[name="No"]').val(),
+            Name: $('input[name="Name"]').val(),
+            Price: parseFloat($('input[name="Price"]').val()) || 0
+        };
+
+
+
+        // إظهار loader
+        Swal.fire({
+            title: getOfferFormMessage('saving'),
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        $.ajax({
+            url: '/Products/SaveOffer',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                items: categories,
+                model: productData
+            }),
+            headers: {
+                "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val()
+            },
+            success: function (response) {
+                Swal.close();
+                if (response.success) {
+                    $('#employeeModal').modal('hide');
+
+                    showToast(response.message || getOfferFormMessage('saveSuccess'), 'success');
+
+                    if (typeof window.paginationSearch === 'function') {
+                        window.paginationSearch(1);
+                    }
+                } else {
+                    Swal.fire({
+                        text: response.message || getOfferFormMessage('saveError'),
+                        icon: 'warning',
+                        iconColor: "#2c5282",
+                        confirmButtonText: getOfferFormMessage('ok'),
+                        confirmButtonColor: '#2c5282'
+                    });
+                }
+            },
+            error: function (xhr, status, error) {
+                Swal.close();
+                console.error('Error:', xhr);
+                Swal.fire({
+                    text: xhr.responseJSON?.message || getOfferFormMessage('serverError'),
+                    icon: 'error',
+                    confirmButtonText: getOfferFormMessage('ok'),
+                    confirmButtonColor: '#2c5282'
+                });
+            }
+        });
+    }
+
+    // ربط زر الحفظ من المودال
+    $(document).ready(function () {
+        $('#savePriceBtn').off('click').on('click', function (e) {
+            e.preventDefault();
+            saveOffer();
+        });
+    });
+</script>

@@ -1,0 +1,1212 @@
+@model OneClickData.ModelsMenue.ComponentCycleVM
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.ComponentMovement;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    #componentsDropdown + .select2-container {
+        width: 200px !important;
+        margin-bottom: 0 !important;
+    }
+
+        #componentsDropdown + .select2-container .select2-selection--single {
+            height: 31px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            padding: .375rem .75rem !important;
+            border-radius: 5px !important;
+            background-color: #fff !important;
+            box-shadow: none !important;
+        }
+
+        #componentsDropdown + .select2-container .select2-selection__rendered {
+            height: 24px !important;
+            padding: 0 !important;
+            line-height: 18px !important;
+            text-align: center !important;
+            color: #6C7293 !important;
+            font-family: Calibri, sans-serif !important;
+            font-size: 1rem !important;
+            font-weight: 400 !important;
+        }
+
+        #componentsDropdown + .select2-container .select2-selection__arrow {
+            height: 30px !important;
+        }
+
+    .scrollable-table {
+        max-height: 400px;
+        overflow-y: auto;
+        direction: ltr;
+    }
+
+        .scrollable-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+    .input-border-color {
+        border-color: rgb(73 114 193 / 50%);
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .btn-search {
+        background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-weight: 700;
+        box-shadow: 0 2px 8px 0 rgba(55,99,183,0.1);
+        transition: background 0.3s, transform 0.2s;
+    }
+
+        .btn-search:hover, .btn-search:focus {
+            background: linear-gradient(90deg, #295090 0%, #3763b7 100%);
+            color: #fff;
+        }
+
+        .btn-search i {
+            color: #fff;
+            font-size: 1em;
+            vertical-align: middle;
+        }
+
+    .btn-view-store {
+        background: #3763b7 !important;
+        color: #fff !important;
+        border-radius: 5px !important;
+        padding: 0px 14px !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        border: none !important;
+        box-shadow: 0 2px 4px rgba(55, 99, 183, 0.25) !important;
+        transition: all 0.2s ease !important;
+    }
+
+    /* تنسيقات بانل تفاصيل المكون الاحترافية */
+    .component-details-card {
+        background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+        border: 1px solid #e2e8f0;
+        border-radius: 5px;
+        padding: 7px 14px;
+        height: 100%;
+    }
+
+    .component-field-label {
+        font-size: 12.5px !important;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: auto !important;
+    }
+
+        .component-field-label i {
+            color: #3763b7;
+            font-size: 12.5px;
+        }
+
+    .component-readonly-input {
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 7px !important;
+        font-size: 13px !important;
+        font-weight: 700;
+        color: #1e293b;
+        background-color: #f1f5f9 !important;
+        padding: 5px 10px !important;
+        min-height: 30px;
+        text-align: center;
+        transition: all 0.2s ease-in-out;
+    }
+
+        .component-readonly-input:hover {
+            border-color: #94a3b8 !important;
+            background-color: #e9eff7 !important;
+        }
+
+    .menustrip {
+        display: inline-flex;
+        background-color: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 5px;
+        padding: 1px;
+        gap: 1px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        flex-wrap: wrap;
+        margin-bottom: 3px;
+        margin-right: 0;
+    }
+
+    .menustrip-tab {
+        list-style: none;
+        padding: 7px 18px;
+        cursor: pointer;
+        color: #475569;
+        border: none;
+        border-radius: 5px;
+        user-select: none;
+        font-size: 13.5px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .menustrip-tab:last-child {
+            border-right: none;
+        }
+
+        .menustrip-tab.active {
+            background-color: #3763b7;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(55, 99, 183, 0.3);
+        }
+
+        .menustrip-tab:hover:not(.active) {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+
+    .tab-content {
+        border-top: none;
+        margin-top: 0;
+        max-width: 100%;
+        border-radius: 0 0 5px 5px;
+        color: #333;
+    }
+
+    @@media (max-width: 768px) {
+        .menustrip {
+            display: flex !important;
+            width: 100% !important;
+            overflow-x: auto !important;
+            flex-wrap: nowrap !important;
+            -webkit-overflow-scrolling: touch;
+            padding: 4px !important;
+            gap: 4px !important;
+            margin-right: 0 !important;
+            margin-left: 0 !important;
+        }
+
+        .menustrip-tab {
+            flex: 1 0 auto !important;
+            padding: 0px 12px !important;
+            font-size: 12.5px !important;
+            white-space: nowrap !important;
+            text-align: center !important;
+            border-right: none !important;
+        }
+    }
+
+    @@media (min-width: 569px) and (max-width: 991px) {
+        .menustrip {
+            flex-wrap: nowrap !important;
+            margin-right: 0 !important;
+            margin-left: 0 !important;
+            overflow-x: auto !important;
+        }
+
+        .menustrip-tab {
+            flex: 1 1 0 !important;
+            padding: 6px 0px !important;
+            font-size: 13px !important;
+            text-align: center !important;
+            white-space: nowrap !important;
+        }
+
+            .menustrip-tab:last-child {
+                border-right: none !important;
+                border-left: none !important;
+            }
+    }
+
+    @@media(max-width:568px) {
+        .mt-xs-3px {
+            margin-top: 3px !important;
+        }
+
+        .custom-summary-table {
+            overflow-x: auto !important;
+            white-space: nowrap !important;
+        }
+
+            .custom-summary-table th,
+            .custom-summary-table td {
+                white-space: nowrap !important;
+            }
+    }
+
+    .summary-card {
+        border-radius: 5px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.08);
+        width: 100% !important;
+    }
+
+    .bg-light-blue {
+        background-color: #f0f4f9 !important;
+    }
+
+    .custom-summary-table {
+        width: 100% !important;
+        table-layout: fixed;
+    }
+
+    .custom-summary-table th {
+        font-weight: bold;
+        color: #fff !important;
+        font-size: 13.5px;
+        border-bottom-width: 2px;
+    }
+
+    .custom-summary-table td {
+        vertical-align: middle;
+    }
+
+    .summary-badge {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        min-width: 60px;
+    }
+</style>
+
+<div class="container-fluid Calibiri">
+    @using (Html.BeginForm("Index", "ComponentCycle", FormMethod.Get, new { id = "searchForm" }))
+    {
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="h-6 p-3">
+                <div class="head d-flex justify-content-between" style="margin-bottom:-7px">
+                    <h4 class="Calibiri title-print">@Messages.ComponentMovement (@ViewBag.ItemName)</h4>
+                    <p class="no-print mb-2">
+                        <a href="@Url.Action("Index")" class="btn btn-add Calibiri">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="toggleDetails()" title="@Messages.ShowDetails" style="cursor: pointer;">
+                            <i class="fa fa-info-circle"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <form class="Calibiri text-center">
+                    <input id="pageIndex" name="page" type="hidden" value="" />
+                    <div class="container-fluid pt-0 mb-3" style="display: none;
+              background-color: rgb(233, 236, 239); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+               color: #333; width: 100%;
+               border-radius: 5px;
+               max-width: 100%;" id="pnlSearch">
+                        <div class="row filter-cont align-items-center Calibiri gx-3" style="padding:5px; gap:5px">
+
+                            <div class="col-12 col-sm-6 col-md-auto">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="mb-0 text-nowrap" style="color: var(--secondary); font-weight: 700; min-width: 70px;">@Messages.Barcode</label>
+                                    <input type="text" class="fil-in form-control form-control-sm text-center bg-white Calibiri w-200px"
+                                           id="SearchBarcodeInput" name="barcode" value="@ViewBag.Barcode"
+                                           list="barcodeSuggestions" autocomplete="off" />
+                                    <datalist id="barcodeSuggestions"></datalist>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6 col-md-auto">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="mb-0 text-nowrap" style="color: var(--secondary); font-weight: 700; min-width: 70px;">@Messages.ComponentName</label>
+                                    <select id="componentsDropdown" name="ComponentId" class="fil-in form-select form-select-sm text-center bg-white Calibiri">
+                                        <option value="" disabled hidden selected>@Messages.SelectComponent</option>
+                                        @foreach (var item in (ViewBag.GetAllComponents as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                        {
+                                            <option value="@item.Value" @(item.Value == ViewBag.ComponentId?.ToString() ? "selected" : "")>@item.Text</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6 col-md-auto">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="mb-0 text-nowrap" style="color: var(--secondary); font-weight: 700; min-width: 70px;">@Messages.FromDate</label>
+                                    <input type="date" class="fil-in form-control form-control-sm text-center bg-white Calibiri w-200px"
+                                           id="DateFromInput" name="FromDate" value="@ViewBag.DateFrom" />
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6 col-md-auto">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="mb-0 text-nowrap" style="color: var(--secondary); font-weight: 700; min-width: 70px;">@Messages.ToDate</label>
+                                    <input type="date" class="fil-in form-control form-control-sm text-center bg-white Calibiri w-200px"
+                                           id="DateToInput" name="ToDate" value="@ViewBag.DateTo" />
+                                </div>
+                            </div>
+
+                            <div class="mt-xs-3px col-12 col-md-auto d-flex justify-content-center justify-content-md-start">
+                                <button type="submit" class="btn btn-search Calibiri px-3 py-1" id="btnOpen">
+                                    @Messages.Search <i class="fa-solid fa-magnifying-glass ms-2"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row g-3 align-items-stretch">
+                        <!-- الجزء الأول - كارت تفاصيل المكون -->
+                        <div class="col-12 col-md-5" id="pnlDetailsCard">
+                            <div class="component-details-card">
+                                <div class="row g-2 text-start">
+                                    <div class="col-12 col-sm-6">
+                                        <label for="ItemBarcodeInput" class="component-field-label">
+                                            <i class="fa-solid fa-barcode"></i> @Messages.Barcode
+                                        </label>
+                                        <input type="text" class="form-control form-control-sm component-readonly-input" id="ItemBarcodeInput" value="@ViewBag.Barcode" readonly />
+                                    </div>
+
+                                    <div class="col-12 col-sm-6">
+                                        <label class="component-field-label">
+                                            <i class="fa-solid fa-layer-group"></i> @Messages.Category
+                                        </label>
+                                        <input type="text" class="form-control form-control-sm component-readonly-input" value="@ViewBag.CategoryName" readonly />
+                                    </div>
+
+                                    <div class="col-12 col-sm-4">
+                                        <label class="component-field-label">
+                                            <i class="fa-solid fa-box-open"></i> @Messages.Unit
+                                        </label>
+                                        <input type="text" class="form-control form-control-sm component-readonly-input" value="@ViewBag.UnitName" readonly />
+                                    </div>
+
+                                    <div class="col-12 col-sm-4">
+                                        <label class="component-field-label">
+                                            <i class="fa-solid fa-tag"></i> @Messages.SellingPrice
+                                        </label>
+                                        <input type="number" class="form-control form-control-sm component-readonly-input" min="0" value="@ViewBag.SalePrice" step="0.01" readonly />
+                                    </div>
+
+                                    <div class="col-12 col-sm-4">
+                                        <label class="component-field-label">
+                                            <i class="fa-solid fa-cart-shopping"></i> @Messages.PurchasePrice
+                                        </label>
+                                        <input type="number" class="form-control form-control-sm component-readonly-input" value="@ViewBag.PurchasePrice" min="0" step="0.01" readonly />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- الجزء الثاني - جدول بيانات المخزون -->
+                        <div class="col-12 col-md-7" id="pnlStockCol">
+                            <div class="table-responsive">
+                                <table id="stockInfoTable" class="table table-striped table-hover text-center align-middle table-layout table-bordered mb-0">
+                                    <thead class="text-white" style="background-color: #3763b7">
+                                        <tr>
+                                            <th>@Messages.StoreName</th>
+                                            <th>@Messages.OpeningBalance</th>
+                                            <th>@Messages.StockIn</th>
+                                            <th>@Messages.StockOut</th>
+                                            <th>@Messages.CurrentBalance</th>
+                                            <th>@Messages.ShowDetails</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model.StockInfo != null && Model.StockInfo.Any())
+                                        {
+                                            foreach (var item in Model.StockInfo)
+                                            {
+                                                <tr class="user-row">
+                                                    <td>@item.StoreName</td>
+                                                    <td>@((item.OpenBalance).ToString("0.00"))</td>
+                                                    <td>@item.StockIn</td>
+                                                    <td>@item.StockOut</td>
+                                                    <td>@((item.Balance).ToString("0.00"))</td>
+                                                    <td>
+                                                        <div class="row">
+                                                            <div class="col-12 d-flex justify-content-center">
+                                                                <button type="button" class="btn btn-search Calibiri px-3 py-1 btn-view-store" data-store="@item.StoreId">
+                                                                    @Messages.Show
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="6">@Messages.NoData</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="main-container-menustrip Calibiri" style="margin-top: 18px !important;">
+                        <ul class="menustrip" id="menustrip">
+                            <li class="menustrip-tab active" data-content="content1">@Messages.Sales</li>
+                            <li class="menustrip-tab" data-content="content2">@Messages.Purchases</li>
+                            <li class="menustrip-tab" data-content="content3">@Messages.InventorySettlement</li>
+                            <li class="menustrip-tab" data-content="content4">@Messages.StockTransfer</li>
+                            <li class="menustrip-tab" data-content="content5">@Messages.Manufacturing</li>
+                            <li class="menustrip-tab" data-content="content6">@Messages.Report</li>
+                        </ul>
+
+                        <div id="content1" class="tab-content">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover text-center align-middle table-layout table-bordered">
+                                    <thead class="text-white" style="background-color: #3763b7">
+                                        <tr>
+                                            <th>@Messages.InvoiceNumber</th>
+                                            <th>@Messages.Date</th>
+                                            <th>@Messages.ClientName</th>
+                                            <th>@Messages.OperationType</th>
+                                            <th>@Messages.QuantitySold</th>
+                                            <th>@Messages.QuantityReturned</th>
+                                            <th>@Messages.Unit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model.Sales != null && Model.Sales.Any())
+                                        {
+                                            foreach (var item in Model.Sales)
+                                            {
+                                                <tr class="user-row">
+                                                    <td>@item.BillNo</td>
+                                                    <td>@DateTime.Parse(item.Date).ToString("dd/MM/yyyy hh:mm tt")</td>
+                                                    <td>@item.Name</td>
+                                                    <td>@item.OperationType</td>
+                                                    <td>@item.Quantity</td>
+                                                    <td>@item.ReturnQuantity</td>
+                                                    <td>@item.UnitName</td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="7">@Messages.NoData</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="content2" class="tab-content" style="display:none;">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover text-center align-middle table-layout table-bordered">
+                                    <thead class="text-white" style="background-color: #3763b7">
+                                        <tr>
+                                            <th>@Messages.InvoiceNumber</th>
+                                            <th>@Messages.Date</th>
+                                            <th>@Messages.VendorName</th>
+                                            <th>@Messages.OperationType</th>
+                                            <th>@Messages.QuantityPurchased</th>
+                                            <th>@Messages.QuantityReturned</th>
+                                            <th>@Messages.Unit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model.Purchases != null && Model.Purchases.Any())
+                                        {
+                                            foreach (var item in Model.Purchases)
+                                            {
+                                                <tr class="user-row">
+                                                    <td>@item.BillNo</td>
+                                                    <td>@DateTime.Parse(item.Date).ToString("dd/MM/yyyy hh:mm tt")</td>
+                                                    <td>@item.Name</td>
+                                                    <td>@item.OperationType</td>
+                                                    <td>@item.Quantity</td>
+                                                    <td>@item.ReturnQuantity</td>
+                                                    <td>@item.UnitName</td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="7">@Messages.NoData</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="content3" class="tab-content" style="display:none;">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover text-center align-middle table-layout table-bordered">
+                                    <thead class="text-white" style="background-color: #3763b7">
+                                        <tr>
+                                            <th>@Messages.InventoryNumber</th>
+                                            <th>@Messages.Date</th>
+                                            <th>@Messages.StoreName</th>
+                                            <th>@Messages.Increase</th>
+                                            <th>@Messages.Decrease</th>
+                                            <th>@Messages.Unit</th>
+                                            <th>@Messages.UserName</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model.InventorySettlement != null && Model.InventorySettlement.Any())
+                                        {
+                                            foreach (var item in Model.InventorySettlement)
+                                            {
+                                                <tr class="user-row">
+                                                    <td>@item.No</td>
+                                                    <td>@DateTime.Parse(item.Date).ToString("dd/MM/yyyy")</td>
+                                                    <td>@item.StoreName</td>
+                                                    <td>@item.StockIn</td>
+                                                    <td>@item.StockOut</td>
+                                                    <td>@item.UnitName</td>
+                                                    <td>@item.CasherName</td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="7">@Messages.NoData</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="content4" class="tab-content" style="display:none;">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover text-center align-middle table-layout table-bordered">
+                                    <thead class="text-white" style="background-color: #3763b7">
+                                        <tr>
+                                            <th>@Messages.TransferNumber</th>
+                                            <th>@Messages.Date</th>
+                                            <th>@Messages.StoreName</th>
+                                            <th>@Messages.OperationType</th>
+                                            <th>@Messages.Incoming</th>
+                                            <th>@Messages.Outgoing</th>
+                                            <th>@Messages.Unit</th>
+                                            <th>@Messages.UserName</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model.StockTransfers != null && Model.StockTransfers.Any())
+                                        {
+                                            foreach (var item in Model.StockTransfers)
+                                            {
+                                                <tr class="user-row">
+                                                    <td>@item.No</td>
+                                                    <td>@DateTime.Parse(item.Date).ToString("dd/MM/yyyy hh:mm tt")</td>
+                                                    <td>@item.StoreName</td>
+                                                    <td>@item.Type</td>
+                                                    <td>@item.StockIn</td>
+                                                    <td>@item.StockOut</td>
+                                                    <td>@item.UnitName</td>
+                                                    <td>@item.CasherName</td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="8">@Messages.NoData</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="content5" class="tab-content" style="display:none;">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover text-center align-middle table-layout table-bordered">
+                                    <thead class="text-white" style="background-color: #3763b7">
+                                        <tr>
+                                            <th>@Messages.OrderNumber</th>
+                                            <th>@Messages.Date</th>
+                                            <th>@Messages.StoreName</th>
+                                            <th>@Messages.ProducedQuantity</th>
+                                            <th>@Messages.UsedQuantity</th>
+                                            <th>@Messages.Unit</th>
+                                            <th>@Messages.UserName</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model.Manufacturing != null && Model.Manufacturing.Any())
+                                        {
+                                            foreach (var item in Model.Manufacturing)
+                                            {
+                                                <tr class="user-row">
+                                                    <td>@item.No</td>
+                                                    <td>@DateTime.Parse(item.Date).ToString("dd/MM/yyyy hh:mm tt")</td>
+                                                    <td>@item.StoreName</td>
+                                                    <td>@item.Import</td>
+                                                    <td>@item.Export</td>
+                                                    <td>@item.UnitName</td>
+                                                    <td>@item.UserName</td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="7">@Messages.NoData</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="content6" class="tab-content" style="display: none; ">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover text-center align-middle table-layout table-bordered" style="direction: rtl;">
+                                    <thead class="text-white" style="background-color: #3763b7">
+                                        <tr>
+                                            <th>@Messages.OperationNumber</th>
+                                            <th>@Messages.OperationType</th>
+                                            <th>@Messages.Date</th>
+                                            <th>@Messages.Unit</th>
+                                            <th>@Messages.Incoming</th>
+                                            <th>@Messages.Outgoing</th>
+                                            <th>@Messages.Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model.Reporting != null && Model.Reporting.Any())
+                                        {
+                                            foreach (var item in Model.Reporting)
+                                            {
+                                                <tr class="user-row">
+                                                    <td>@item.OperationNo</td>
+                                                    <td>@item.OperationName</td>
+                                                    <td>
+                                                        @(item.Date.TimeOfDay == TimeSpan.Zero
+                                                            ? item.Date.ToString("dd/MM/yyyy")
+                                                            : item.Date.ToString("dd/MM/yyyy hh:mm tt"))
+                                                    </td>
+                                                    <td>@item.UnitName</td>
+                                                    <td>@item.Incoming</td>
+                                                    <td>@item.Outgoing</td>
+                                                    <td>@string.Format("{0:0.00}", item.Balance)</td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="7">@Messages.NoData</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    @{
+                        decimal totalSalesQty = 0;
+                        decimal totalRefundSalesQty = 0;
+                        if (Model?.Sales != null)
+                        {
+                            foreach (var s in Model.Sales)
+                            {
+                                decimal q = 0, rq = 0;
+                                if (!string.IsNullOrEmpty(s.Quantity) && decimal.TryParse(s.Quantity, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out q)) { totalSalesQty += q; }
+                                else if (!string.IsNullOrEmpty(s.Quantity) && decimal.TryParse(s.Quantity, out q)) { totalSalesQty += q; }
+
+                                if (!string.IsNullOrEmpty(s.ReturnQuantity) && decimal.TryParse(s.ReturnQuantity, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out rq)) { totalRefundSalesQty += rq; }
+                                else if (!string.IsNullOrEmpty(s.ReturnQuantity) && decimal.TryParse(s.ReturnQuantity, out rq)) { totalRefundSalesQty += rq; }
+                            }
+                        }
+                        decimal netSalesQty = totalSalesQty - totalRefundSalesQty;
+
+                        decimal totalPurchasesQty = 0;
+                        decimal totalRefundPurchasesQty = 0;
+                        if (Model?.Purchases != null)
+                        {
+                            foreach (var p in Model.Purchases)
+                            {
+                                decimal q = 0, rq = 0;
+                                if (!string.IsNullOrEmpty(p.Quantity) && decimal.TryParse(p.Quantity, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out q)) { totalPurchasesQty += q; }
+                                else if (!string.IsNullOrEmpty(p.Quantity) && decimal.TryParse(p.Quantity, out q)) { totalPurchasesQty += q; }
+
+                                if (!string.IsNullOrEmpty(p.ReturnQuantity) && decimal.TryParse(p.ReturnQuantity, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out rq)) { totalRefundPurchasesQty += rq; }
+                                else if (!string.IsNullOrEmpty(p.ReturnQuantity) && decimal.TryParse(p.ReturnQuantity, out rq)) { totalRefundPurchasesQty += rq; }
+                            }
+                        }
+                        decimal netPurchasesQty = totalPurchasesQty - totalRefundPurchasesQty;
+                    }
+
+                    <div class="row Calibiri mt-2">
+                        <!-- ملخص كميات المبيعات -->
+                        <div class="col-12 col-md-6 d-flex justify-content-center">
+                            <div class="card summary-card shadow-sm border-0 w-100">
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0 text-center custom-summary-table w-100">
+                                            <thead class="text-dark border-bottom" style="background-color: #3763b7e0;">
+                                                <tr>
+                                                    <th style="color : white">@Messages.QuantitySold</th>
+                                                    <th style="color : white">@Messages.QuantityReturned</th>
+                                                    <th style="color : white">@Messages.NetQuantitySold</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <span class="summary-badge text-primary-emphasis">
+                                                            @totalSalesQty.ToString("0.##")
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="summary-badge text-primary-emphasis">
+                                                            @totalRefundSalesQty.ToString("0.##")
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="summary-badge text-primary-emphasis">
+                                                            @netSalesQty.ToString("0.##")
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ملخص كميات المشتريات -->
+                        <div class="col-12 col-md-6 d-flex justify-content-center mt-2 mt-md-0">
+                            <div class="card summary-card shadow-sm border-0 w-100">
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle mb-0 text-center custom-summary-table w-100">
+                                            <thead class="text-dark border-bottom" style="background-color: #3763b7e0;">
+                                                <tr>
+                                                    <th style="color : white">@Messages.QuantityPurchased</th>
+                                                    <th style="color : white">@Messages.QuantityReturned</th>
+                                                    <th style="color : white">@Messages.NetQuantityPurchased</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <span class="summary-badge text-primary-emphasis">
+                                                            @totalPurchasesQty.ToString("0.##")
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="summary-badge text-primary-emphasis">
+                                                            @totalRefundPurchasesQty.ToString("0.##")
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <span class="summary-badge text-primary-emphasis">
+                                                            @netPurchasesQty.ToString("0.##")
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    // تحديد اللغة الحالية
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    // رسائل الترجمة للـ JavaScript
+    var componentCycleMessages = {
+        ar: {
+            noData: 'لا توجد بيانات للطباعة',
+            printError: 'حدث خطأ في جلب البيانات',
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            totalRecords: 'إجمالي السجلات',
+            record: 'سجل'
+        },
+        en: {
+            noData: 'No data to print',
+            printError: 'Error fetching data',
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            totalRecords: 'Total Records',
+            record: 'Record'
+        }
+    };
+
+    function getComponentCycleMessage(key) {
+        return componentCycleMessages[currentLang][key] || componentCycleMessages['ar'][key];
+    }
+
+    window.totalToggle = function () {
+        const x1 = document.getElementById("pnlTotal1");
+        const x2 = document.getElementById("pnlTotal2");
+        x1.style.display = (x1.style.display === "none") ? "table-row" : "none";
+        x2.style.display = (x2.style.display === "none") ? "table-row" : "none";
+    }
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
+    const tabs = document.querySelectorAll('.menustrip-tab');
+    const contents = document.querySelectorAll('.tab-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.style.display = 'none');
+
+            tab.classList.add('active');
+            const contentId = tab.getAttribute('data-content');
+            document.getElementById(contentId).style.display = 'block';
+        });
+    });
+</script>
+
+<script>
+    let barcodeTimer;
+
+    $('#SearchBarcodeInput').on('input', function () {
+        clearTimeout(barcodeTimer);
+        let term = $(this).val().trim();
+
+        if (term.length >= 1) {
+            barcodeTimer = setTimeout(function () {
+                $.get('/ComponentCycle/GetBarcodeComponentsSuggestions', { term: term }, function (data) {
+                    let datalist = $('#barcodeSuggestions');
+                    datalist.empty();
+                    data.forEach(function (item) {
+                        datalist.append('<option value="' + escapeHtml(item.Name) + '">');
+                    });
+                });
+            }, 300);
+        }
+    });
+
+    $('#SearchBarcodeInput').on('change', function () {
+        let barcodeVal = $(this).val().trim();
+
+        if (barcodeVal !== "") {
+            $.get('/ComponentCycle/GetComponentIdByBarcode', { barcode: barcodeVal }, function (res) {
+                if (res.success) {
+                    $('#componentsDropdown').val(res.componentId);
+                } else {
+                    $('#componentsDropdown').val('');
+                }
+            });
+        } else {
+            $('#componentsDropdown').val('');
+        }
+    });
+
+    $('#componentsDropdown').on('change', function () {
+        const componentId = $(this).val();
+
+        if (!componentId) {
+            $('#SearchBarcodeInput').val('');
+            return;
+        }
+
+        $.get('@Url.Action("GetBarcodeByComponentId", "ComponentCycle")',
+            { componentId: componentId },
+            function (res) {
+                if (res.success && res.barcode) {
+                    $('#SearchBarcodeInput').val(res.barcode);
+                } else {
+                    $('#SearchBarcodeInput').val('');
+                }
+            });
+    });
+
+    $('#searchForm').on('submit', function () {
+        $(this).find('input, select').each(function () {
+            if (!$(this).val()) {
+                $(this).prop('disabled', true);
+            }
+        });
+    });
+
+    $(document).ready(function () {
+        $('.tab-content table').each(function () {
+            var $table = $(this);
+            var rowCount = $table.find('tbody tr').length;
+            if (rowCount > 10) {
+                $table.closest('.table-responsive').addClass('scrollable-table');
+            }
+        });
+
+        $('.btn-view-store').on('click', function (e) {
+            e.preventDefault();
+            var selectedStoreId = $(this).attr('data-store');
+            $('#storesDropdown').val(selectedStoreId);
+            if ($('#storesDropdown').val() !== selectedStoreId) {
+                $('#searchForm').append('<input type="hidden" name="StoreId" value="' + selectedStoreId + '" />');
+            }
+            $('#searchForm').submit();
+        });
+    });
+
+    // ========== دوال الطباعة ==========
+    function printAllPages() {
+        Swal.fire({
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        let currentPage = 1;
+        let allData = [];
+        let totalPages = 1;
+
+        function fetchData() {
+            let stockTableRows = '';
+            $('#stockInfoTable tbody tr').each(function () {
+                const cells = $(this).find('td');
+                if (cells.length >= 6) {
+                    stockTableRows += `
+                        <tr>
+                            <td>${escapeHtml($(cells[0]).text())}</td>
+                            <td>${escapeHtml($(cells[1]).text())}</td>
+                            <td>${escapeHtml($(cells[2]).text())}</td>
+                            <td>${escapeHtml($(cells[3]).text())}</td>
+                            <td>${escapeHtml($(cells[4]).text())}</td>
+                            <td>${escapeHtml($(cells[5]).text())}</td>
+                        </tr>
+                    `;
+                }
+            });
+
+            buildAndPrintTable({ stockTableRows: stockTableRows });
+        }
+
+        fetchData();
+    }
+
+    function buildAndPrintTable(data) {
+        const printDate = new Date().toLocaleString(currentLang === 'ar' ? 'ar-EG' : 'en-US');
+        const pageTitle = '@Messages.ComponentMovement';
+
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html dir="${currentLang === 'ar' ? 'rtl' : 'ltr'}" lang="${currentLang}">
+            <head>
+                <meta charset="UTF-8">
+                <title>${pageTitle}</title>
+                <style>
+                    * {
+                        font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+                        margin: 0;
+                        padding: 0;
+                        box-sizing: border-box;
+                    }
+                    body {
+                        margin: 1.5cm;
+                        padding: 0;
+                        background: white;
+                    }
+                    .print-header {
+                        text-align: center;
+                        margin-bottom: 30px;
+                        border-bottom: 2px solid #3763b7;
+                        padding-bottom: 15px;
+                    }
+                    .print-header h1 {
+                        color: #3763b7;
+                        font-size: 24pt;
+                        margin-bottom: 10px;
+                    }
+                    .print-header .print-date-info {
+                        color: #666;
+                        font-size: 10pt;
+                        margin-top: 5px;
+                    }
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin: 20px 0;
+                        font-size: 11pt;
+                    }
+                    th, td {
+                        text-align: center !important;
+                        vertical-align: middle !important;
+                        padding: 10px !important;
+                        border: 1px solid #ddd;
+                    }
+                    th {
+                        background-color: #3763b7;
+                        color: white;
+                        padding: 12px;
+                        font-weight: bold;
+                    }
+                    tr:nth-child(even) {
+                        background-color: #f9f9f9;
+                    }
+                    tr {
+                        page-break-inside: avoid;
+                    }
+                    thead {
+                        display: table-header-group;
+                    }
+                    .print-footer {
+                        margin-top: 30px;
+                        text-align: center;
+                        font-size: 9pt;
+                        color: #999;
+                        border-top: 1px solid #ddd;
+                        padding-top: 10px;
+                        position: fixed;
+                        bottom: 0;
+                        left: 0;
+                        right: 0;
+                        background: white;
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="print-header">
+                    <h1>${pageTitle}</h1>
+                    <div class="print-date-info">${getComponentCycleMessage('printDate')}: ${printDate}</div>
+                    <div class="company-name">${document.title || '@Messages.AppName'}</div>
+                </div>
+                <h3>@Messages.StockInformation</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>@Messages.StoreName</th>
+                            <th>@Messages.OpeningBalance</th>
+                            <th>@Messages.StockIn</th>
+                            <th>@Messages.StockOut</th>
+                            <th>@Messages.CurrentBalance</th>
+                            <th>@Messages.ShowDetails</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${data.stockTableRows}
+                    </tbody>
+                </table>
+                <div class="print-footer">
+                    ${getComponentCycleMessage('printedBy')}: ${localStorage.getItem('userName') || '@Messages.User'}
+                </div>
+                <script>
+                    window.onload = function() {
+                        setTimeout(function() {
+                            window.print();
+                            setTimeout(function() {
+                                window.close();
+                            }, 1000);
+                        }, 500);
+                    };
+                <\/script>
+            </body>
+            </html>
+        `);
+
+        printWindow.document.close();
+    }
+
+    $(document).ready(function () {
+        $('#componentsDropdown').select2({
+            placeholder: '@Messages.SelectComponent',
+            width: '200px',
+            dir: $('html').attr('dir') || 'rtl',
+            allowClear: false
+        });
+
+        $('#componentsDropdown').on('select2:open', function () {
+            setTimeout(function () {
+                $('.select2-container--open .select2-search__field')
+                    .attr('placeholder', '@Messages.SearchDropdown')
+                    .focus();
+            }, 0);
+        });
+
+        $('#componentsDropdown').on('change', function () {
+            const componentId = $(this).val();
+
+            console.log('Component ID:', componentId);
+
+            if (!componentId) {
+                $('#SearchBarcodeInput').val('');
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("GetBarcodeByComponentId", "ComponentCycle")',
+                type: 'GET',
+                data: { componentId: componentId },
+                success: function (response) {
+                    console.log('Response:', response);
+
+                    if (response.success && response.barcode) {
+                        $('#SearchBarcodeInput').val(response.barcode);
+                    } else {
+                        $('#SearchBarcodeInput').val('');
+                    }
+                },
+                error: function (xhr) {
+                    console.error('Error:', xhr.responseText);
+                    $('#SearchBarcodeInput').val('');
+                }
+            });
+        });
+    });
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function printComponentCycle() {
+        printAllPages();
+    }
+
+    function toggleDetails() {
+        var $details = $('#pnlDetailsCard');
+        var $stockCol = $('#pnlStockCol');
+        $details.slideToggle(200, function () {
+            if ($details.is(':visible')) {
+                $stockCol.removeClass('col-md-12').addClass('col-md-7');
+            } else {
+                $stockCol.removeClass('col-md-7').addClass('col-md-12');
+            }
+        });
+    }
+</script>

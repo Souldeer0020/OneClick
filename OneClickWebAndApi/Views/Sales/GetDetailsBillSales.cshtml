@@ -1,0 +1,421 @@
+﻿@model List<OneClickWeb.Models.ViewModels.tbl_sale_bill_transactionsVM>
+@{
+    ViewBag.Title = "GetDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{ var width = 800; }
+
+<style>
+
+    .margin-container {
+        width: 100%;
+        max-width: 320px;
+        margin: 40px auto;
+        padding: 15px 20px;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(13, 110, 253, 0.15);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .margin-label {
+        font-weight: 600;
+        font-size: 1rem;
+        color: #0d6efd;
+        white-space: nowrap;
+    }
+
+    .margin-value {
+        background-color: #0d6efd;
+        color: white;
+        font-weight: 600;
+        font-size: 1.2rem;
+        padding: 6px 14px;
+        border-radius: 24px;
+        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.35);
+        min-width: 70px;
+        text-align: center;
+        user-select: none;
+    }
+
+
+    .input-box {
+        border-color: rgb(73 114 193 / 50%);
+    }
+</style>
+
+<div class="container-fluid @(width < 700 ? "pt-1 px-1" : "pt-4 px-4")">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()<div class="col-sm-12 col-xl-12 table-customize ">
+            <div class=" h-6 p-3">
+
+
+                <div class="container-fluid Calibiri" style="font-weight:700;">
+
+                    <!-- تفاصيل الفاتورة الرئيسية -->
+                    <div class="row g-3">
+                        <!-- العمود الأول - تفاصيل الفاتورة -->
+                        <div class="col-lg-4">
+                            <div class="card border-0 shadow-lg h-100">
+                                <div class="card-header" style="background-color: #3763b7; color: white; border: 0;">
+                                    <h6 class="mb-0 fw-bold">
+                                        <i class="fas fa-receipt me-2"></i>تفاصيل الفاتورة
+                                    </h6>
+                                </div>
+                                <div class="card-body p-3">
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">رقم الفاتورة</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@ViewBag.BillNo" readonly />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">وقت الفاتورة</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@ViewBag.BillTime" readonly />
+                                        </div>
+
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">نوع الأوردر</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@ViewBag.Type" readonly />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">رقم الطاولة</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@ViewBag.TableNo" readonly />
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold small text-muted mb-1">تاريخ الفاتورة</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@ViewBag.BillDate" readonly />
+                                        </div>
+
+                                        <hr>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">نسبة الخصم</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" value="@ViewBag.DisPercent" readonly />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">قيمة الخصم</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" value="@ViewBag.DisValue" readonly />
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold small text-muted mb-1">إجمالي بعد الخصم</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@ViewBag.TotalAfterDiscount" readonly />
+                                        </div>
+
+                                        <!-- نوع الدفع -->
+                                        <div class="mb-3">
+                                            <label class="form-label fw-semibold small text-muted mb-2 d-block">نوع الدفع</label>
+                                            <div class="row g-2">
+                                                @if (ViewBag.PaymentType == "نقدي")
+                                                {
+                                                    <div class="col-12 col-sm-4">
+                                                        <button type="button" class="btn btn-outline-primary btn-sm w-100 payment-btn active" disabled>
+                                                            <i class="fas fa-money-bill-wave me-1"></i>نقدي
+                                                        </button>
+                                                    </div>
+                                                }
+
+                                                @if (ViewBag.PaymentType == "اجل")
+                                                {
+                                                    <div class="col-12 col-sm-4">
+                                                        <button type="button" class="btn btn-outline-warning btn-sm w-100 payment-btn active" disabled>
+                                                            <i class="fas fa-calendar-alt me-1"></i>آجل
+                                                        </button>
+                                                    </div>
+                                                }
+
+                                                @if (ViewBag.PaymentMethod == "كاش")
+                                                {
+                                                    <div class="col-12 col-sm-4">
+                                                        <button type="button" class="btn btn-outline-success btn-sm w-100 payment-btn active" disabled>
+                                                            <i class="fas fa-wallet me-1"></i>كاش
+                                                        </button>
+                                                    </div>
+                                                }
+                                                @if (ViewBag.PaymentMethod == "فيزا")
+                                                {
+                                                    <div class="col-12 col-sm-4">
+                                                        <button type="button" class="btn btn-outline-info btn-sm w-100 payment-btn active" disabled>
+                                                            <i class="fas fa-credit-card me-1"></i>فيزا
+                                                        </button>
+                                                    </div>
+                                                }
+                                                @if (ViewBag.PaymentMethod == "فيزا وكاش")
+                                                {
+                                                    <div class="col-12 col-sm-4">
+                                                        <button type="button" class="btn btn-outline-secondary btn-sm w-100 payment-btn active" disabled>
+                                                            <i class="fas fa-credit-card me-1"></i>فيزا وكاش
+                                                        </button>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- العمود الثالث - الدفع والضرائب -->
+                        <div class="col-lg-4">
+                            <div class="card border-0 shadow-lg h-100">
+                                <div class="card-header" style="background-color: #3763b7; color: white; border: 0;">
+                                    <h6 class="mb-0 fw-bold">
+                                        <i class="fas fa-credit-card me-2"></i>متابعه تفاصيل الفاتور
+                                    </h6>
+                                </div>
+                                <div class="card-body p-3">
+
+
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">نسبة الضريبة</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" value="@ViewBag.VatPercent" readonly />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">قيمة الضريبة</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" value="@ViewBag.VatValue" readonly />
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold small text-muted mb-1">الإجمالي بعد الضريبة</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" value="@ViewBag.TotalAfterVat" readonly />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">خدمة التوصيل</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" value="@ViewBag.DeliveryService" readonly />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">قيمة الخدمة</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" value="@ViewBag.Service" readonly />
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold small text-muted mb-1">إجمالي بعد الخدمة</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" value="@ViewBag.TotalAfterService" readonly />
+                                        </div>
+
+
+                                        <div class="col-12">
+                                            <div class="row g-2 text-center">
+
+                                                <div class="col-6">
+                                                    <div class=" p-3 rounded-3 shadow-sm border">
+                                                        <small class="text-muted d-block mb-1">المدفوع</small>
+                                                        <strong class="fs-4 fw-bold text-success d-block" id="paidAmount">@ViewBag.lPaid</strong>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="p-3 rounded-3 shadow-sm border bg-gradient" style="background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);">
+                                                        <small class="text-muted d-block mb-1">المتبقي</small>
+                                                        <strong class="fs-4 fw-bold text-danger d-block" id="paidAmount">@ViewBag.Rest</strong>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-12">
+                                                    <hr class="my-2">
+                                                    <div class="d-flex justify-content-between align-items-center fs-5 fw-bold" style="color: #3763b7;">
+                                                        <span>إجمالي الفاتوره</span>
+                                                        <span id="subtotal">@ViewBag.BillTotal</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- العمود الثاني - بيانات العميل وموظفي الصالة -->
+                        <div class="col-lg-4">
+                            <div class="card border-0 shadow-lg h-100">
+                                <div class="card-header" style="background-color: #3763b7; color: white; border: 0;">
+                                    <h6 class="mb-0 fw-bold">
+                                        <i class="fas fa-user-circle me-2"></i>بيانات العميل
+                                    </h6>
+                                </div>
+                                <div class="card-body p-3">
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">رقم العميل</label>
+                                            <input type="text" value="@ViewBag.ClientNo" class="form-control input-box form-control-sm" readonly />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">هاتف العميل</label>
+                                            <input type="tel" value="@ViewBag.ClientPhone" class="form-control input-box form-control-sm" readonly />
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold small text-muted mb-1">اسم العميل</label>
+                                            <input type="text" value="@ViewBag.Client" class="form-control input-box form-control-sm" readonly />
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold small text-muted mb-1">العنوان</label>
+                                            <textarea class="form-control input-box form-control-sm" rows="2" readonly>@ViewBag.Addresse</textarea>
+                                        </div>
+                                        <!-- موظفي الصالة -->
+                                        <div class="col-12 mt-2">
+                                            <label class="form-label fw-semibold small text-muted mb-1">اسم كابتن الصالة</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@ViewBag.Captin" readonly />
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold small text-muted mb-1">اسم الطيار</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@ViewBag.DeliveryMan" readonly />
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold small text-muted mb-1">اسم الكاشير</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@ViewBag.Casher" readonly />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="head d-flex justify-content-between" style="margin-top:50px;">
+                    <h4 class="Calibiri title-print">الأصناف بالفاتورة</h4>
+                    <p class="no-print">
+                    </p>
+                </div>
+
+
+
+                <form class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="page" type="text" hidden value="" />
+
+                    <div class="container-fluid pt-0" style="display:none;" id="pnlSearch">
+                        <div class="row filter-cont align-items-center mb-3 Calibiri">
+                        </div>
+
+                        <div class="row">
+                            <div style="display:flex; justify-content:center;">
+                                <button type="submit" formaction="@Url.Action("GetDetailsBillSales", "Sales")"
+                                        style="margin-left:10px; width:300px;"
+                                        class="btn btn-block btn-success Calibiri" id="btnOpen">
+                                    بحث
+                                </button>
+                            </div>
+                        </div>
+                        <br />
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col">رقم الصنف</th>
+                                    <th scope="col">إسم الصنف</th>
+                                    <th scope="col">الكمية</th>
+                                    <th scope="col">سعر الوحدة</th>
+                                    <th scope="col">الإجمالي</th>
+                                    <th scope="col">نسبة الخصم</th>
+                                    <th scope="col">قيمة الخصم</th>
+                                    <th scope="col">السعر الكلي</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <tr class="user-row" id="pnlTotal" style="display:none;">
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="user-row">
+                                        <th scope="row" style="min-width:50px;">@item.No</th>
+                                        <td style="min-width:160px;">@item.ProductName</td>
+                                        <td style="min-width:160px;">@item.Quantity</td>
+                                        <td style="min-width:160px;">@item.UnitPrice</td>
+                                        <td style="min-width:160px;">@item.TotalBeforeDiscont</td>
+                                        <td style="min-width:160px;">@item.DiscountPercent</td>
+                                        <td style="min-width:160px;">@item.DiscountValue</td>
+                                        <td style="min-width:160px;">@item.TotalPrice</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="container-fluid">
+                        <div class="margin-container">
+                            <div class="margin-label">عدد الصفوف</div>
+                            <div class="margin-value" aria-label="">@ViewBag.CountRows</div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+
+
+
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    let pageIndexElement = document.getElementById("pageIndex");
+    function search(pageindex) {
+        pageIndexElement.value = pageindex;
+        document.getElementById('btnOpen').click();
+    };
+
+    $("#cmbSearchGovernment").on("change", function () {
+        var selectedValue = $(this).val();
+        LoadSearchCities(selectedValue);
+    });
+
+    function LoadSearchCities(value) {
+        var url = '/Villages/GetCities/' + value;
+        $.ajax({
+            type: "GET",
+            url: url,
+            data: { Id: value },
+            success: function (data) {
+                PopulateValueForSearhCitiesDropdown(data);
+            }
+        });
+
+    }
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        x.style.display = (x.style.display === "none") ? "table-row" : "none";
+    }
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+    function PopulateValueForSearhCitiesDropdown(data) {
+        $('#cmbSearchCities').empty();
+        data.forEach(function (item) {
+            $('#cmbSearchCities').append('<option value="' + item.Value + '">' + item.Text + '</option>');
+        });
+    };
+</script>
+
+

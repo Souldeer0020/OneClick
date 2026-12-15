@@ -1,0 +1,442 @@
+﻿@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.ManufactoringVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.ManufacturingOrders;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+}
+@{ var width = 800; }
+
+<style>
+   
+
+    .btn-secondary {
+        color: #fff;
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+
+        .btn-secondary:hover {
+            color: #fff;
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+
+  
+</style>
+
+<!-- Manufacturing Modal (Add/Edit) -->
+<div class="modal fade Calibiri" id="manufactoringModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle" style="color:black;"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="submit" form="manufactoringForm" class="btn btn-primary">@Messages.Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "ManufacturingOrders", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="PaddingFprmate">
+                <div class="head d-flex justify-content-between" style="margin-bottom: -27px;">
+                    <h4 class="Calibiri title-print">@Messages.ManufacturingOrders</h4>
+                    <p class="no-print">
+                        <a href="@Url.Action("Index")" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a href="/ManufacturingOrders/CreateEdit" class="btn btn-add-new">
+                            <i class="fa fa-plus"></i>
+                        </a>
+                        <a href="javascript:void(0);" onclick="goToManufactoringPrint();" class="btn btn-Stoggle" title="@Messages.Print">
+                            <i class="fa fa-print"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <div class="Calibiri text-center">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                    <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                    <div class="table-responsive mt-3">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="manufactoring">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col" class="sortable-header" data-column="No" style="cursor: pointer; user-select: none;">
+                                        #
+                                        @if (string.Equals(currentSortCol, "No", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="DateTime" style="cursor: pointer; user-select: none;">
+                                        @Messages.ManufacturingDate
+                                        @if (string.Equals(currentSortCol, "DateTime", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="EmployeeName" style="cursor: pointer; user-select: none;">
+                                        @Messages.EmployeeName
+                                        @if (string.Equals(currentSortCol, "EmployeeName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="BranchName" style="cursor: pointer; user-select: none;">
+                                        @Messages.BranchName
+                                        @if (string.Equals(currentSortCol, "BranchName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="UserName" style="cursor: pointer; user-select: none;">
+                                        @Messages.CashierName
+                                        @if (string.Equals(currentSortCol, "UserName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th>@Messages.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data)
+                                    {
+                                        <tr class="user-row">
+                                            <td>@item.No</td>
+                                            <td>@(item.DateTime?.ToString("dd/MM/yyyy hh:mm tt", System.Globalization.CultureInfo.InvariantCulture))</td>
+                                            <td>@item.EmployeeName</td>
+                                            <td>@item.BranchName</td>
+                                            <td>@item.UserName</td>
+                                            @Html.Partial("_ActionsColumn", item)
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="6">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                @Html.Partial("_PaginationView")
+            </div>
+        </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var manufacturingMessages = {
+        ar: {
+            addTitle: 'إضافة أوامر تصنيع جديد',
+            editTitle: 'تعديل أمر تصنيع',
+            deleteConfirm: 'هل أنت متأكد من حذف هذا الأمر؟',
+            deleteSuccess: 'تم حذف الأمر بنجاح',
+            deleteError: 'حدث خطأ أثناء الحذف',
+            saveSuccess: 'تم حفظ أمر التصنيع بنجاح',
+            saveError: 'حدث خطأ أثناء الحفظ',
+            serverError: 'حدث خطأ في الاتصال بالخادم',
+            loadError: 'خطأ في تحميل نموذج التحويل',
+            confirmDelete: 'نعم، احذف',
+            cancel: 'إلغاء',
+            ok: 'Ok',
+            noData: 'لا توجد بيانات للطباعة',
+            printError: 'حدث خطأ في جلب البيانات'
+        },
+        en: {
+            addTitle: 'Add New Manufacturing Order',
+            editTitle: 'Edit Manufacturing Order',
+            deleteConfirm: 'Are you sure you want to delete this order?',
+            deleteSuccess: 'Order deleted successfully',
+            deleteError: 'An error occurred while deleting',
+            saveSuccess: 'Manufacturing order saved successfully',
+            saveError: 'An error occurred while saving',
+            serverError: 'Server connection error',
+            loadError: 'Error loading form',
+            confirmDelete: 'Yes, delete',
+            cancel: 'Cancel',
+            ok: 'Ok',
+            noData: 'No data to print',
+            printError: 'Error fetching data'
+        }
+    };
+
+    function getManufacturingMessage(key) {
+        return manufacturingMessages[currentLang][key] || manufacturingMessages['ar'][key];
+    }
+
+    // 🌟 دالة البحث والترقيم والفرز والبحث العلوي وحفظ الحالة في الـ URL
+    window.paginationSearch = function (page, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        const pageNum = page || $('#pageIndex').val() || 1;
+        $('#pageIndex').val(pageNum);
+
+        const searchVal = $('#txtSearch').val() || window.currentSearch || '';
+        const sortColumnVal = $('#sortColumn').val() || '';
+        const sortDirVal = $('#sortDir').val() || 'true';
+
+        const requestParams = {
+            pageIndex: pageNum,
+            search: searchVal,
+            "sortingDto.ColumnName": sortColumnVal,
+            "sortingDto.Dir": sortDirVal
+        };
+
+        $.ajax({
+            url: window.location.pathname,
+            type: 'GET',
+            data: requestParams,
+            beforeSend: function () {
+                $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+            },
+            success: function (response) {
+                const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+
+                if (Array.isArray(items)) {
+                    window.updateTable(items);
+                }
+
+                const totalPages = response.totalPages || response.TotalPages || 1;
+                const currentPage = response.page || response.Page || pageNum;
+
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(currentPage, totalPages);
+                }
+
+                const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                $('.count-rows-value b').text(totalCount);
+
+                const queryParams = new URLSearchParams();
+                if (pageNum && pageNum !== 1) queryParams.set("pageIndex", pageNum);
+                if (searchVal) queryParams.set("search", searchVal);
+                if (sortColumnVal) {
+                    queryParams.set("sortingDto.ColumnName", sortColumnVal);
+                    queryParams.set("sortingDto.Dir", sortDirVal);
+                }
+
+                const queryString = queryParams.toString();
+                const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+                window.history.pushState({ path: newUrl }, '', newUrl);
+            },
+            error: function () {
+                window.updateTable([]);
+                $('.count-rows-value b').text(0);
+            },
+            complete: function () {
+                $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+            }
+        });
+    };
+
+    window.searchWithKeyword = function (keyword) {
+        window.currentSearch = keyword ? keyword.trim() : '';
+        window.paginationSearch(1);
+    };
+
+    window.renderManufactoringRows = function (data) {
+        let html = '';
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                html += `<tr class="user-row">
+                            <td>${item.No ?? ''}</td>
+                            <td>${item.DateTime || ''}</td>
+                            <td>${item.EmployeeName ?? ''}</td>
+                            <td>${item.BranchName ?? ''}</td>
+                            <td>${item.UserName ?? ''}</td>
+                            <td>
+                                <a href="javascript:void(0);" onclick="edit('${item.Id}');"
+                                    class="btn btn-secondary btn-sm me-1" title="تعديل">
+                                    <i class="fa fa-edit"></i>
+                                </a>
+                                <a href="javascript:void(0);"
+                                    onclick="deleteManufactoring('${item.Id}')"
+                                    class="btn btn-danger btn-sm" title="حذف">
+                                    <i class="fa fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>`;
+            });
+        } else {
+            html = `<tr><td colspan="6">@Messages.NoData</td></tr>`;
+        }
+        return html;
+    };
+
+    window.updateTable = function (data) {
+        const $table = $('table[data-table-type="manufactoring"]');
+        const tbody = $table.find('tbody');
+        tbody.html(window.renderManufactoringRows(data));
+    };
+
+    function edit(id) {
+        window.location.href = '@Url.Action("CreateEdit", "ManufacturingOrders")?id=' + id;
+    }
+
+    function deleteManufactoring(id) {
+        Swal.fire({
+            text: getManufacturingMessage('deleteConfirm'),
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: getManufacturingMessage('confirmDelete'),
+            cancelButtonText: getManufacturingMessage('cancel'),
+        }).then((result) => {
+            if (result.isConfirmed) {
+                const loadingSwal = Swal.fire({
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    showConfirmButton: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+
+                $.ajax({
+                    url: '@Url.Action("Delete", "ManufacturingOrders")',
+                    type: 'POST',
+                    data: { id: id },
+                    dataType: 'json'
+                })
+                .done((response) => {
+                    loadingSwal.close();
+                    if (response.success) {
+                        showToast(response.message || getManufacturingMessage('deleteSuccess'), "success");
+                        window.paginationSearch(window.currentPage || 1);
+                    } else {
+                        Swal.fire({
+                            text: response.message || getManufacturingMessage('deleteError'),
+                            icon: 'error',
+                            confirmButtonText: getManufacturingMessage('ok'),
+                            confirmButtonColor: '#2c5282'
+                        });
+                    }
+                })
+                .fail((xhr) => {
+                    loadingSwal.close();
+                    Swal.fire({
+                        text: xhr.responseJSON?.message || getManufacturingMessage('serverError'),
+                        icon: 'error',
+                        confirmButtonText: getManufacturingMessage('ok'),
+                        confirmButtonColor: '#2c5282'
+                    });
+                });
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('search')) {
+            var sVal = urlParams.get('search');
+            $('#txtSearch').val(sVal);
+            window.currentSearch = sVal;
+        }
+
+        window.currentPage = window.initialPage || 1;
+        window.totalPages = window.initialTotalPages || 1;
+
+        if (typeof renderPaginationLikeRazor === 'function') {
+            renderPaginationLikeRazor(window.currentPage, window.totalPages);
+        }
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+    function goToManufactoringPrint() {
+    const params = new URLSearchParams();
+    const $search = $('#searchInput, #txtSearch, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+    const searchVal = $search.length ? ($search.val() || '') : (window.currentSearch || '');
+    const sortCol = $('#sortColumn').val();
+    const sortDir = $('#sortDir').val();
+
+    if (searchVal) params.set('search', searchVal);
+    if (sortCol) {
+        params.set('sortingDto.ColumnName', sortCol);
+        params.set('sortingDto.Dir', sortDir || 'true');
+    }
+
+    const baseUrl = '@Url.Action("ManufactoringReport", "ManufacturingOrders")';
+    window.location.href = baseUrl + (params.toString() ? '?' + params.toString() : '');
+}
+</script>

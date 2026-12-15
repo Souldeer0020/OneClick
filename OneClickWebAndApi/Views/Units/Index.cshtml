@@ -1,0 +1,532 @@
+﻿@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.UnitVM>
+@using OneClickBusiness.Resources;
+@{
+    ViewBag.Title = Messages.Units;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["Search"] ?? Request["search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+}
+@{ var width = 800; }
+
+<div class="modal fade Calibiri" id="unitModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle" style="color:black;"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="submit" form="unitForm"
+                        class="btn btn-primary"
+                        style="background-color: #3763b7; border-color: #3763b7; color: white;"
+                        onmouseover="this.style.backgroundColor='#4a7bd9'; this.style.borderColor='#4a7bd9';"
+                        onmouseout="this.style.backgroundColor='#3763b7'; this.style.borderColor='#3763b7';">
+                    @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "Units", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="PaddingFprmate">
+                <div class="head d-flex justify-content-between" style="margin-bottom: -7px">
+                    <h4 class="Calibiri title-print"> @Messages.Units </h4>
+                    <p class="no-print">
+                        <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-add-new" onclick="addNew()"><i class="fa fa-plus"></i></a>
+                    </p>
+                </div>
+
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                    <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="units">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="Name"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.UnitName
+                                        @if (string.Equals(currentSortCol, "Name", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col">
+                                        @Messages.ParentUnitName
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="QuantityFromParent"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.QuantityFromParent
+                                        @if (string.Equals(currentSortCol, "QuantityFromParent", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col">@Messages.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data.ToList())
+                                    {
+                                        <tr class="user-row">
+                                            <td style="min-width:160px;">@item.Name</td>
+                                            <td style="min-width:160px;">@item.ParentUnitName</td>
+                                            <td style="min-width:160px;">@item.QuantityFromParent</td>
+                                            @Html.Partial("_ActionsColumn", item)
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                @Html.Partial("_PaginationView")
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    // زرار الـ Reload الخاص بالشاشة: يمسح كل الفلاتر ويعود للصفحة نقية
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+        $('#pageIndex').val('1');
+
+        var $search = $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+        $search.val('');
+
+        window.location.href = '@Url.Action("Index", "Units")';
+    }
+
+    window.renderUnitsRows = function (data) {
+        let html = '';
+
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                html += `
+                    <tr class="user-row">
+                        <td style="min-width:160px;">${item.Name || ''}</td>
+                        <td style="min-width:160px;">${item.ParentUnitName || ''}</td>
+                        <td style="min-width:160px;">${item.QuantityFromParent != null ? Number(item.QuantityFromParent).toFixed(2) : ''}</td>
+                        <td>
+                            <a href="javascript:void(0);"
+                               onclick="editUnit('${item.Id}')"
+                               class="btn btn-secondary btn-sm me-1"
+                               title="تعديل">
+                                <i class="fa fa-edit"></i>
+                            </a>
+
+                            <a href="javascript:void(0);"
+                               onclick="deleteUnit('${item.Id}')"
+                               class="btn btn-danger btn-sm"
+                               title="حذف">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>`;
+            });
+        } else {
+            html = `
+                <tr>
+                    <td colspan="4">@Messages.NoData</td>
+                </tr>`;
+        }
+
+        return html;
+    };
+
+    window.updateUnitsTable = function (data) {
+        const tbody = $('table[data-table-type="units"] tbody');
+        tbody.html(window.renderUnitsRows(data));
+    };
+
+    window.paginationSearch = function (page) {
+        const pageNum = page || $('#pageIndex').val() || 1;
+        $('#pageIndex').val(pageNum);
+
+        const $search = $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+        const searchVal = $search.length ? ($search.val() || '') : '';
+        const sortColumnVal = $('#sortColumn').val() || '';
+        const sortDirVal = $('#sortDir').val() || 'true';
+
+        const requestParams = {
+            pageIndex: pageNum,
+            search: searchVal,
+            "sortingDto.ColumnName": sortColumnVal,
+            "sortingDto.Dir": sortDirVal
+        };
+
+        const queryParams = new URLSearchParams();
+        if (pageNum && parseInt(pageNum, 10) !== 1) queryParams.set("pageIndex", pageNum);
+        if (searchVal) queryParams.set("search", searchVal);
+        if (sortColumnVal) {
+            queryParams.set("sortingDto.ColumnName", sortColumnVal);
+            queryParams.set("sortingDto.Dir", sortDirVal);
+        }
+
+        const queryString = queryParams.toString();
+        const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState({ path: newUrl }, '', newUrl);
+        }
+
+        $.ajax({
+            url: '@Url.Action("Index", "Units")',
+            type: 'GET',
+            data: requestParams,
+            beforeSend: function () {
+                $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+            },
+            success: function (response) {
+                const items = response.Data !== undefined ? response.Data : (response.data !== undefined ? response.data : response);
+
+                if (Array.isArray(items)) {
+                    window.updateUnitsTable(items);
+                }
+
+                if (response.TotalPages && typeof renderPaginationLikeRazor === 'function') {
+                    window.totalPages = response.TotalPages;
+                    window.currentPage = response.Page || pageNum;
+                    renderPaginationLikeRazor(window.currentPage, window.totalPages);
+                }
+
+                if (response.TotalCount !== undefined) {
+                    $('.count-rows-value b').text(response.TotalCount);
+                }
+            },
+            error: function () {
+                showError(getMessage('serverError'));
+            },
+            complete: function () {
+                $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+            }
+        });
+    };
+</script>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+    var messages = {
+        ar: {
+            addTitle: 'إضافة بيانات وحدة',
+            editTitle: 'تعديل بيانات وحدة',
+            deleteConfirm: 'هل أنت متأكد من حذف هذه الوحدة؟',
+            deleteSuccess: 'تم الحذف بنجاح',
+            deleteError: 'حدث خطأ أثناء الحذف',
+            saveSuccess: 'تم الحفظ بنجاح',
+            saveError: 'حدث خطأ أثناء الحفظ',
+            serverError: 'حدث خطأ في الاتصال بالسيرفر',
+            loadError: 'خطأ في التحميل',
+            confirmDelete: 'نعم، احذفها',
+            cancel: 'إلغاء',
+            ok: 'موافق',
+            noData: 'لا توجد بيانات للطباعة',
+            printError: 'حدث خطأ في جلب البيانات',
+            unitName: 'إسم الوحدة',
+            parentUnitName: 'إسم الوحدة الأساسية',
+            quantityFromParent: 'الكمية من الوحدة الأساسية',
+            actions: 'العمليات',
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            totalUnits: 'إجمالي الوحدات',
+            unit: 'وحدة'
+        },
+        en: {
+            addTitle: 'Add Unit',
+            editTitle: 'Edit Unit',
+            deleteConfirm: 'Are you sure you want to delete this unit?',
+            deleteSuccess: 'Deleted successfully',
+            deleteError: 'An error occurred while deleting',
+            saveSuccess: 'Saved successfully',
+            saveError: 'An error occurred while saving',
+            serverError: 'Server connection error',
+            loadError: 'Loading error',
+            confirmDelete: 'Yes, delete it',
+            cancel: 'Cancel',
+            ok: 'Ok',
+            noData: 'No data to print',
+            printError: 'Error fetching data',
+            unitName: 'Unit Name',
+            parentUnitName: 'Parent Unit Name',
+            quantityFromParent: 'Quantity From Parent',
+            actions: 'Actions',
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            totalUnits: 'Total Units',
+            unit: 'Unit'
+        }
+    };
+
+    function getMessage(key) {
+        return messages[currentLang][key] || messages['ar'][key];
+    }
+
+    function showError(message) {
+        Swal.fire({
+            text: message || getMessage('serverError'),
+            icon: 'error',
+            iconColor: '#2c5282',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#2c5282'
+        });
+    }
+
+    function showWarning(message) {
+        Swal.fire({
+            text: message || getMessage('serverError'),
+            icon: 'warning',
+            iconColor: '#2c5282',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#2c5282'
+        });
+    }
+
+    function showConfirm(message, onConfirm) {
+        Swal.fire({
+            text: message,
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: getMessage('confirmDelete'),
+            cancelButtonText: getMessage('cancel'),
+        }).then((result) => {
+            if (result.isConfirmed && onConfirm) {
+                onConfirm();
+            }
+        });
+    }
+
+    function addNew() {
+        $('#modalTitle').text(getMessage('addTitle'));
+        $.get('/Units/UnitForm')
+            .done(data => {
+                $('#modalBody').html(data);
+                $('#unitModal').modal('show');
+                attachFormHandler();
+            })
+            .fail(xhr => {
+                if (xhr.status === 403) {
+                    window.location.href = '/Home/UnAccessPermission';
+                } else {
+                    showError(getMessage('loadError'));
+                }
+            });
+    }
+
+    function editUnit(id) {
+        $('#modalTitle').text(getMessage('editTitle'));
+        $.get('/Units/UnitForm?id=' + id)
+            .done(data => {
+                $('#modalBody').html(data);
+                $('#unitModal').modal('show');
+                attachFormHandler();
+            })
+            .fail(() => {
+                showError(getMessage('loadError'));
+            });
+    }
+
+    function deleteUnit(id) {
+        showConfirm(getMessage('deleteConfirm'), function () {
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: '/Units/Delete',
+                type: 'POST',
+                data: { id: id },
+                dataType: 'json'
+            })
+                .done((response) => {
+                    loadingSwal.close();
+
+                    if (response.success) {
+                        showToast(getMessage('deleteSuccess'), 'success');
+                        window.paginationSearch(1);
+                    } else {
+                        showError(response.message || getMessage('deleteError'));
+                    }
+                })
+                .fail((xhr, status, error) => {
+                    loadingSwal.close();
+                    showError(xhr.responseJSON?.message || `${getMessage('deleteError')}: ${xhr.status}`);
+                });
+        });
+    }
+
+    function emptyData(formSelector) {
+        const $form = $(formSelector);
+        $form[0].reset();
+        $form.find('input[type="hidden"]').val('');
+
+        if ($form.find('select').data('select2')) {
+            $form.find('select').val('').trigger('change');
+        }
+
+        if (typeof toggleParentFields === 'function') {
+            toggleParentFields();
+        }
+    }
+
+    function attachFormHandler() {
+        $('#unitForm').off('submit').on('submit', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const $form = $(this);
+            const isMainUnitChecked = document.querySelector('input[name="IsMainUnit"]:checked');
+            const isMainUnit = isMainUnitChecked && isMainUnitChecked.value === 'true';
+
+            const formData = {
+                Id: $form.find('input[name="Id"]').val(),
+                Name: $form.find('input[name="Name"]').val(),
+                ParentUnitId: isMainUnit ? '' : ($form.find('select[name="ParentUnitId"]').val() || ''),
+                QuantityFromParent: isMainUnit ? 1 : (parseFloat($form.find('input[name="QuantityFromParent"]').val()) || 1)
+            };
+
+            const isEdit = !!formData.Id;
+
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: () => { Swal.showLoading(); }
+            });
+
+            $.post('/Units/SaveUnit', formData)
+                .done(response => {
+                    loadingSwal.close();
+
+                    if (response.success) {
+                        showToast(response.message, 'success');
+                        window.paginationSearch(1);
+
+                        if (isEdit) {
+                            $('#unitModal').modal('hide');
+                        } else {
+                            emptyData('#unitForm');
+                            refreshParentUnitsDropdown();
+                        }
+
+                    } else {
+                        showWarning(response.message || getMessage('saveError'));
+                    }
+                })
+                .fail(xhr => {
+                    loadingSwal.close();
+                    showError(xhr.responseJSON?.message || getMessage('serverError'));
+                });
+        });
+    }
+
+    function refreshParentUnitsDropdown() {
+        $.get('/Units/GetMainUnits')
+            .done(function (units) {
+                const $select = $('#unitForm select[name="ParentUnitId"]');
+                const currentValue = $select.val();
+
+                $select.empty();
+                $select.append(`<option value="" selected disabled hidden>${getMessage('selectUnit') || 'اختر الوحدة'}</option>`);
+
+                if (units && units.length > 0) {
+                    units.forEach(function (unit) {
+                        $select.append(`<option value="${unit.Id}">${unit.Name}</option>`);
+                    });
+                }
+                if (currentValue) {
+                    $select.val(currentValue);
+                }
+            });
+    }
+
+    $(document).ready(function () {
+        // عند حدوث Refresh كامل للمتصفح: يتم قراءة قيمة البحث الحالية من الرابط أو السيرفر وإعادتها لحقل البحث
+        var urlParams = new URLSearchParams(window.location.search);
+        var savedSearch = urlParams.get('search') || urlParams.get('Search') || '@Html.Raw(HttpUtility.JavaScriptStringEncode(currentSearch))';
+
+        if (savedSearch) {
+            $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control').val(savedSearch);
+        }
+
+        $(document).on('shown.bs.modal', '#unitModal', function () {
+            setTimeout(attachFormHandler, 100);
+        });
+
+        // حدث الضغط على رأس العمود للفرز
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+    });
+</script>

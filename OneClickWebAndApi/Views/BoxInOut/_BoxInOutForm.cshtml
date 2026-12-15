@@ -1,0 +1,280 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model BoxInOutVM
+
+@if (ViewBag.NoSession == true)
+{
+    <div class="no-session alert alert-warning text-center p-4">
+        <i class="fa fa-exclamation-triangle fa-3x mb-3 text-warning d-block"></i>
+        <h4>@Messages.OpenBoxFirstTitle</h4>
+        <p class="mb-0">@Messages.OpenBoxFirstMessage</p>
+    </div>
+}
+else
+{
+<form id="boxForm" class="Calibiri">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+    <input type="hidden" name="SessionId" value="@ViewBag.SessionId" />
+    <input type="hidden" name="BranchId" value="@ViewBag.BranchId" />
+
+    <div class="mb-4">
+        <label class="form-label fw-bold text-center d-block mb-3" style="color: #333;">@Messages.TransactionType</label>
+        <div class="d-flex justify-content-center gap-3 flex-wrap flex-md-nowrap">
+            <!-- سحب -->
+            <div class="form-check">
+                <input class="form-check-input" style="margin-top: 25px;" type="radio" name="IsIn" id="withdraw" value="false" required>
+                <label class="form-check-label en-label-deposit-withdraw p-3 border rounded-3 shadow-sm d-flex align-items-center gap-2 fw-semibold text-dark w-100 text-center"
+                       for="withdraw" style="border: 2px solid #dc3545; cursor: pointer; min-width: 180px; height: 70px;">
+                    <i class="fas fa-wallet fa-lg text-danger"></i>
+                    <div>@Messages.WithdrawFromBox</div>
+                </label>
+            </div>
+
+            <!-- إيداع -->
+            <div class="form-check">
+                <input class="form-check-input" style="margin-top: 25px;" type="radio" name="IsIn" id="deposit" value="true" required>
+                <label class="form-check-label en-label-deposit-withdraw p-3 border rounded-3 shadow-sm d-flex align-items-center gap-2 fw-semibold text-dark w-100 text-center"
+                       for="deposit" style="border: 2px solid #198754; cursor: pointer; min-width: 180px; height: 70px;">
+                    <i class="fas fa-piggy-bank fa-lg text-success"></i>
+                    <div>@Messages.DepositToBox</div>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <input type="hidden" id="originalSessionBalance" value="@((ViewBag.TotalAmount ?? 0).ToString("0.00"))" />
+
+        <label class="form-label" style="color:black;">@Messages.TotalBoxAmount</label>
+        <input type="number" style="border-color: #86b7fe;" class="form-control" id="totalAmountInput" name="TotalAmount" value="@((ViewBag.TotalAmount ?? 0).ToString("0.00"))" readonly required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.PartyName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Side" value="@(ViewBag.InsertSide ?? "")" placeholder="@Messages.EnterPartyName" required />
+    </div>
+
+    @if (ViewBag.UseMoneySafeWhileSaleing == true)
+    {
+        if (ViewBag.MustUseSafes)
+        {
+            <div class="mb-3">
+                <label class="form-label en-dir-ltr" style="color:black;">@Messages.Safe</label>
+                <select name="SafeId" id="safesDropdown" class="text-center form-control" disabled style="background-color: #e9ecef; border-color: #ccc; cursor: not-allowed; opacity: 1;">
+                    <option value="" disabled selected>@Messages.SelectSafe</option>
+                    @if (ViewBag.Safes != null)
+                    {
+                        foreach (SelectListItem safe in ViewBag.Safes)
+                        {
+                            <option value="@safe.Value"
+                                    @(ViewBag.SafeId?.ToString() == safe.Value ? "selected" : "")>
+                                @safe.Text
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="mb-3" dir="rtl">
+                <fieldset class="en-dir-ltr" style="border: 1px solid #ced4da; padding: 10px 15px; border-radius: 4px; margin-top: 15px;">
+                    <legend style="font-size: 14px; color: #1f4e78; font-weight: bold; width: auto; padding: 0 8px; margin-bottom: 0; float: none; display: inline-block;">@Messages.SafeType</legend>
+
+                    <div class="d-flex justify-content-around mt-2">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="SafeId" id="safeCash"
+                                   value="@ViewBag.CashSafe"
+                                   @(Model?.SafeId?.ToString() == (string)ViewBag.CashSafe || Model?.SafeId == null ? "checked" : "")>
+                            <label class="form-check-label" for="safeCash" style="color: #1f4e78; font-weight: bold;">@Messages.CashType</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="SafeId" id="safeInsta"
+                                   value="@ViewBag.InstaSafe"
+                                   @(Model?.SafeId?.ToString() == (string)ViewBag.InstaSafe ? "checked" : "")>
+                            <label class="form-check-label" for="safeInsta" style="color: #1f4e78; font-weight: bold;">@Messages.InstaPay</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="SafeId" id="safeVodafone"
+                                   value="@ViewBag.VodafoneCashSafe"
+                                   @(Model?.SafeId?.ToString() == (string)ViewBag.VodafoneCashSafe ? "checked" : "")>
+                            <label class="form-check-label" for="safeVodafone" style="color: #1f4e78; font-weight: bold;">@Messages.VodafoneCash</label>
+                        </div>
+
+                        <!-- خيار خزن أخرى -->
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="SafeId" id="safeOther" value="other"
+                                   @(Model?.SafeId != null && Model.SafeId.ToString() != (string)ViewBag.CashSafe && Model.SafeId.ToString() != (string)ViewBag.InstaSafe && Model.SafeId.ToString() != (string)ViewBag.VodafoneCashSafe ? "checked" : "")>
+                            <label class="form-check-label" for="safeOther" style="color: #1f4e78; font-weight: bold;">خزن أخرى</label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        else
+        {
+            <div>
+                <div class="mb-3">
+                    <label class="form-label" style="color:black;">@Messages.Safe</label>
+                    <select name="SafeId" id="safesDropdown" class="text-center form-control" style="background: white; border-color: #86b7fe;">
+                        <option value="" selected>@Messages.SelectSafe</option>
+                        @if (ViewBag.AllSafes != null)
+                        {
+                            foreach (var addition in ViewBag.AllSafes)
+                            {
+                                <option value="@addition.Id"
+                                        @(ViewBag.SafeId != null && addition.Id?.ToString() == ViewBag.SafeId?.ToString() ? "selected" : "")>
+                                    @addition.Name
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        }
+
+    }
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Amount</label>
+        <input type="number"
+               style="border-color: #86b7fe; text-align:center;"
+               class="form-control"
+               name="Value"
+               value="@(ViewBag.Value)"
+               placeholder="0" data-positive-only
+               required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Date</label>
+        <input type="datetime-local" style="border-color: #86b7fe; text-align: center;" class="form-control" name="Date"
+               value="@(ViewBag.InsertDate ?? DateTime.Now.ToString("yyyy-MM-ddTHH:mm"))" required />
+    </div>
+
+</form>
+}
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+    var boxFormMessages = {
+        ar: { withdrawTitle: 'سحب من الصندوق', depositTitle: 'إيداع في الصندوق', safeBalance: 'رصيد الخزينة' },
+        en: { withdrawTitle: 'Withdraw from Box', depositTitle: 'Deposit to Box', safeBalance: 'Safe Balance' }
+    };
+    function getBoxFormMessage(key) { return boxFormMessages[currentLang][key] || boxFormMessages['ar'][key]; }
+
+    $(document).ready(function () {
+        // --- Total Calculations ---
+        function getOriginalSessionBalance() {
+            return parseFloat(document.getElementById('originalSessionBalance')?.value) || 0;
+        }
+        var totalAmountInput = document.getElementById('totalAmountInput');
+
+        function updateTotal() {
+            if (!totalAmountInput) return;
+            let originalSessionBalance = getOriginalSessionBalance();
+            let enteredValue = parseFloat($('input[name="Value"]').val()) || 0;
+            let selectedTransaction = $('input[name="IsIn"]:checked').val();
+
+            if (selectedTransaction === undefined) {
+                totalAmountInput.value = originalSessionBalance.toFixed(2);
+                return;
+            }
+
+            let isDeposit = selectedTransaction === "true";
+            let newTotal = isDeposit
+                ? (originalSessionBalance + enteredValue)
+                : (originalSessionBalance - enteredValue);
+
+            totalAmountInput.value = newTotal.toFixed(2);
+        }
+
+        $(document).off('input.boxTotal change.boxTotal', 'input[name="Value"], input[name="IsIn"]')
+                   .on('input.boxTotal change.boxTotal', 'input[name="Value"], input[name="IsIn"]', updateTotal);
+
+        updateTotal();
+
+        // --- Safe Dropdown & Radio Synchronization ---
+        function getSafesSelect() {
+            return $('#safesDropdown').length ? $('#safesDropdown') : $('#additionsSelect');
+        }
+
+        function setDropdown(safeId, isOther = false) {
+            var $dropdown = getSafesSelect();
+            var $otherRadio = $('#safeOther');
+
+            if (!$dropdown.length) return;
+
+            if (isOther) {
+                $dropdown.prop('disabled', false).css({
+                    "background-color": "white",
+                    "cursor": "pointer",
+                    "opacity": "1"
+                });
+
+                if (safeId && safeId !== 'other') {
+                    $dropdown.val(safeId);
+                    $otherRadio.val(safeId);
+                } else if ($dropdown.val()) {
+                    $otherRadio.val($dropdown.val());
+                } else {
+                    var firstVal = $dropdown.find('option:not([value=""]):first').val();
+                    if (firstVal) {
+                        $dropdown.val(firstVal);
+                        $otherRadio.val(firstVal);
+                    }
+                }
+            } else {
+                if (safeId) {
+                    $dropdown.val(safeId);
+                } else {
+                    $dropdown.prop('selectedIndex', 0);
+                }
+
+                $dropdown.prop('disabled', true).css({
+                    "background-color": "#e9ecef",
+                    "cursor": "not-allowed",
+                    "opacity": "1"
+                });
+            }
+        }
+
+        // Keep #safeOther radio value in sync when the user changes dropdown selection
+        $(document).off('change.safeSelectSync', '#safesDropdown, #additionsSelect')
+            .on('change.safeSelectSync', '#safesDropdown, #additionsSelect', function () {
+                if ($('#safeOther').is(':checked')) {
+                    $('#safeOther').val($(this).val());
+                }
+            });
+
+        // Handle Safe Radio button changes
+        $(document).off('change.safeTypeRadio', '.safe-type-radio')
+            .on('change.safeTypeRadio', '.safe-type-radio', function () {
+                if ($(this).is(':checked')) {
+                    if ($(this).attr('id') === 'safeOther') {
+                        var $dropdown = getSafesSelect();
+                        var selectedVal = $dropdown.val() || $dropdown.find('option:not([value=""]):first').val();
+                        $('#safeOther').val(selectedVal);
+                        setDropdown(selectedVal, true);
+                    } else {
+                        setDropdown($(this).val(), false);
+                    }
+                }
+            });
+
+        // Initialize safe selection on load
+        var $checkedRadio = $('.safe-type-radio:checked');
+        if ($checkedRadio.length) {
+            if ($checkedRadio.attr('id') === 'safeOther') {
+                var currentSafeVal = '@(Model?.SafeId?.ToString() ?? ViewBag.ExistSafeId?.ToString() ?? ViewBag.SafeId?.ToString() ?? "")';
+                var $dropdown = getSafesSelect();
+                if (!currentSafeVal) {
+                    currentSafeVal = $dropdown.find('option:not([value=""]):first').val() || '';
+                }
+                $('#safeOther').val(currentSafeVal);
+                setDropdown(currentSafeVal, true);
+            } else {
+                setDropdown($checkedRadio.val(), false);
+            }
+        } else {
+            $('#safeCash').prop('checked', true).trigger('change');
+        }
+    });
+</script>

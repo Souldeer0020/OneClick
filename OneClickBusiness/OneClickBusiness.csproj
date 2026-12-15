@@ -1,0 +1,433 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>OneClickBusiness</RootNamespace>
+    <AssemblyName>OneClickBusiness</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\OneClickPOS\bin\OneClickFullSsytem\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AutoMapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.10.1.1\lib\net461\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Data.v18.2, Version=18.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.Utils.v18.2, Version=18.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.Xpo.v18.2, Version=18.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraEditors.v18.2, Version=18.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=7.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.7.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Auto_Mapper\AutoMapperConfig.cs" />
+    <Compile Include="Auto_Mapper\MyProfile.cs" />
+    <Compile Include="Base\BaseService.cs" />
+    <Compile Include="Base\ServiceResult.cs" />
+    <Compile Include="Base\UnitOfWork.cs" />
+    <Compile Include="Business\AccountsBusiness.cs" />
+    <Compile Include="Business\AdditionsBusiness.cs" />
+    <Compile Include="Business\AssetsBusiness.cs" />
+    <Compile Include="Business\AuthBusiness.cs" />
+    <Compile Include="Business\BillBusiness.cs" />
+    <Compile Include="Business\BoxInOutBusiness.cs" />
+    <Compile Include="Business\BranchBusiness.cs" />
+    <Compile Include="Business\CategoryBusiness.cs" />
+    <Compile Include="Business\CategoryGroupBusiness.cs" />
+    <Compile Include="Business\ClientsBusiness.cs" />
+    <Compile Include="Business\CollectionComponentsBusiness.cs" />
+    <Compile Include="Business\CollectionProductsBusiness.cs" />
+    <Compile Include="Business\CompanyBusiness.cs" />
+    <Compile Include="Business\ComponentBusiness.cs" />
+    <Compile Include="Business\ComponentCategoryBusiness.cs" />
+    <Compile Include="Business\DeliveryAccountBusiness.cs" />
+    <Compile Include="Business\DeliveryAreaCostsBusiness.cs" />
+    <Compile Include="Business\DeliveryBusiness.cs" />
+    <Compile Include="Business\DropDownBusiness.cs" />
+    <Compile Include="Business\EmployeesBusiness.cs" />
+    <Compile Include="Business\FirstInstallBusiness.cs" />
+    <Compile Include="Business\HomeBusiness.cs" />
+    <Compile Include="Business\InventorySettlementBusiness.cs" />
+    <Compile Include="Business\InventoryTransferBusiness.cs" />
+    <Compile Include="Business\LogBusiness.cs" />
+    <Compile Include="Business\MachineSettingBusiness.cs" />
+    <Compile Include="Business\ManufactoringBusiness.cs" />
+    <Compile Include="Business\MenuBusiness.cs" />
+    <Compile Include="Business\MergeTablesBusiness.cs" />
+    <Compile Include="Business\MoneySafesBusiness.cs" />
+    <Compile Include="Business\MoneySafeTransacionsBusiness.cs" />
+    <Compile Include="Business\MonthlyReportBusiness.cs" />
+    <Compile Include="Business\MortalsBusiness.cs" />
+    <Compile Include="Business\OfferBusiness.cs" />
+    <Compile Include="Business\ExpensesBusiness.cs" />
+    <Compile Include="Business\PartnersBusiness.cs" />
+    <Compile Include="Business\PermissionBusiness.cs" />
+    <Compile Include="Business\PlayStatyionBusiness.cs" />
+    <Compile Include="Business\ProductMultiSizeBusiness.cs" />
+    <Compile Include="Business\ProductBusiness.cs" />
+    <Compile Include="Business\ProductsPriceSegmentBusiness.cs" />
+    <Compile Include="Business\ProfitAndLossBusiness.cs" />
+    <Compile Include="Business\ProfitBusiness.cs" />
+    <Compile Include="Business\ProfitMarginBusiness.cs" />
+    <Compile Include="Business\PurchasesBusiness.cs" />
+    <Compile Include="Business\ReportsBusiness.cs" />
+    <Compile Include="Business\RevenuesExpensesBusiness.cs" />
+    <Compile Include="Business\SalaCaptainBusiness.cs" />
+    <Compile Include="Business\SessionBusiness.cs" />
+    <Compile Include="Business\SizeBusiness.cs" />
+    <Compile Include="Business\InventoryBusiness.cs" />
+    <Compile Include="Business\InventoryVoucherBusiness.cs" />
+    <Compile Include="Business\StoreBusiness.cs" />
+    <Compile Include="Business\TableBusiness.cs" />
+    <Compile Include="Business\TableCategoriesBusiness.cs" />
+    <Compile Include="Business\UnitBusiness.cs" />
+    <Compile Include="Business\UserBusiness.cs" />
+    <Compile Include="Business\VendorBusiness.cs" />
+    <Compile Include="Business\WBBusiness.cs" />
+    <Compile Include="Common\Enums\InventoryItemType.cs" />
+    <Compile Include="Common\Enums\OrderType.cs" />
+    <Compile Include="Common\Enums\VoucherType.cs" />
+    <Compile Include="Common\Helper.cs" />
+    <Compile Include="DataSeed.cs" />
+    <Compile Include="DeleteDBAsync.cs" />
+    <Compile Include="DTOS\AddMortalDto.cs" />
+    <Compile Include="DTOS\DailyProfitRowDTO.cs" />
+    <Compile Include="DTOS\ItemProfitRowDTO.cs" />
+    <Compile Include="DTOS\PartnerDTO.cs" />
+    <Compile Include="DTOS\AssetDTO.cs" />
+    <Compile Include="DTOS\BillsDTO.cs" />
+    <Compile Include="DTOS\BoxSymmaryDto.cs" />
+    <Compile Include="DTOS\CreateOrderRequest.cs" />
+    <Compile Include="DTOS\LoginRequest.cs" />
+    <Compile Include="DTOS\MortalDTO.cs" />
+    <Compile Include="DTOS\SortingDto.cs" />
+    <Compile Include="DTOS\SqlQueryDefinition.cs" />
+    <Compile Include="DTOS\ClientPaymentSymmaryDto.cs" />
+    <Compile Include="DTOS\DailySalesReportDTO.cs" />
+    <Compile Include="DTOS\EmployeeSymmaryDto.cs" />
+    <Compile Include="DTOS\ExpenseSummaryDto.cs" />
+    <Compile Include="DTOS\InventoryDTO.cs" />
+    <Compile Include="DTOS\BoxInOutDTO.cs" />
+    <Compile Include="DTOS\ClientsDTO.cs" />
+    <Compile Include="DTOS\EmployeesDTO.cs" />
+    <Compile Include="DTOS\ExpensesDTO.cs" />
+    <Compile Include="DTOS\InventoryAdjustmentDTO.cs" />
+    <Compile Include="DTOS\InventoryItemAdjustmentDTO.cs" />
+    <Compile Include="DTOS\MachineSettingsDTO.cs" />
+    <Compile Include="DTOS\ManufactoringDTO.cs" />
+    <Compile Include="DTOS\MoneySafesTrxs.cs" />
+    <Compile Include="DTOS\MostSaleReportDTO.cs" />
+    <Compile Include="DTOS\NotSalesItemsReportDTO.cs" />
+    <Compile Include="DTOS\OpenSaleBillDto.cs" />
+    <Compile Include="DTOS\PlayStationDTO.cs" />
+    <Compile Include="DTOS\ProductOfferDTO.cs" />
+    <Compile Include="DTOS\ProductOfferCategoryDto.cs" />
+    <Compile Include="DTOS\ProductSizeDTO.cs" />
+    <Compile Include="DTOS\ProductParentDTO.cs" />
+    <Compile Include="DTOS\AddtionDTO.cs" />
+    <Compile Include="DTOS\BranchDTO.cs" />
+    <Compile Include="DTOS\CategoriesGroupDTO.cs" />
+    <Compile Include="DTOS\CategoryDTO.cs" />
+    <Compile Include="DTOS\CommandPasswordDTO.cs" />
+    <Compile Include="DTOS\CompanyDTO.cs" />
+    <Compile Include="DTOS\ComponentCategoryDTO.cs" />
+    <Compile Include="DTOS\ComponentDTO.cs" />
+    <Compile Include="DTOS\DeliveryAreaCostDTO.cs" />
+    <Compile Include="DTOS\DeliveryDTO.cs" />
+    <Compile Include="DTOS\FirstInstallDTO.cs" />
+    <Compile Include="DTOS\LoginDTO.cs" />
+    <Compile Include="DTOS\MenuDTO.cs" />
+    <Compile Include="DTOS\MoneySafeDTO.cs" />
+    <Compile Include="DTOS\PaginationDTO.cs" />
+    <Compile Include="DTOS\ProductDTO.cs" />
+    <Compile Include="DTOS\ProductsPriceSegmentDTO.cs" />
+    <Compile Include="DTOS\PurchaseSummaryDto.cs" />
+    <Compile Include="DTOS\PurchasesDTO.cs" />
+    <Compile Include="DTOS\SafesDTO.cs" />
+    <Compile Include="DTOS\SalesSummaryDto.cs" />
+    <Compile Include="Exceptions\ForbiddenException.cs" />
+    <Compile Include="ExtensionMethods\GeneericSort.cs" />
+    <Compile Include="Helpers\DataExtensions.cs" />
+    <Compile Include="Helpers\DateFilterHelper.cs" />
+    <Compile Include="Helpers\ImageHelper.cs" />
+    <Compile Include="Helpers\LocalizationHelper.cs" />
+    <Compile Include="Helpers\QueryableExtensions.cs" />
+    <Compile Include="Helpers\ServerCs.cs" />
+    <Compile Include="MenuhatBusiness\Menuhat\ApiService.cs" />
+    <Compile Include="MenuhatBusiness\Menuhat\AuthServices.cs" />
+    <Compile Include="MenuhatBusiness\Menuhat\EMenuServices.cs" />
+    <Compile Include="MenuhatBusiness\Menuhat\MainCategoryServices.cs" />
+    <Compile Include="MenuhatBusiness\Menuhat\ProductServices.cs" />
+    <Compile Include="MenuhatBusiness\Menuhat\SubCategoryServices.cs" />
+    <Compile Include="Permissions\ClientPaymentValidator.cs" />
+    <Compile Include="Permissions\SaleBillPermissionValidator.cs" />
+    <Compile Include="Permissions\UpdateSaleBillPermissionValidator.cs" />
+    <Compile Include="ReportMaker\ReportFunctions.cs" />
+    <Compile Include="Resources\Messages.Designer.cs">
+      <DependentUpon>Messages.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="SearchModel\VendorDiscountsSM.cs" />
+    <Compile Include="SearchModel\OrderSM.cs" />
+    <Compile Include="SearchModel\DateNumberSM.cs" />
+    <Compile Include="SearchModel\MortalSM.cs" />
+    <Compile Include="SearchModel\SaleBillReport.cs" />
+    <Compile Include="SearchModel\MinQuantitySM.cs" />
+    <Compile Include="Services\InventoryService.cs" />
+    <Compile Include="Services\ReportsEmailService.cs" />
+    <Compile Include="SyncManager.cs" />
+    <Compile Include="VM\PartnerVM.cs" />
+    <Compile Include="VM\AssetVM.cs" />
+    <Compile Include="VM\DailyExpenseVM.cs" />
+    <Compile Include="VM\ItemProfitVM.cs" />
+    <Compile Include="VM\MonthlyReportVM.cs" />
+    <Compile Include="VM\ReportData.cs" />
+    <Compile Include="VM\VendorDiscountVM.cs" />
+    <Compile Include="VM\HomeDashboardResponse.cs" />
+    <Compile Include="VM\LoggedInMachineVM.cs" />
+    <Compile Include="VM\MinQuantityVM.cs" />
+    <Compile Include="VM\MortalVM.cs" />
+    <Compile Include="VM\OrderVM.cs" />
+    <Compile Include="VM\PermissionGroupVM.cs" />
+    <Compile Include="VM\PlayStatyionVM.cs" />
+    <Compile Include="VM\CategoryDropDownVM.cs" />
+    <Compile Include="VM\ClientDetailsVM.cs" />
+    <Compile Include="VM\ClientPhoneVM.cs" />
+    <Compile Include="VM\ItemDropDownVM.cs" />
+    <Compile Include="VM\ProductSaleScreenVM.cs" />
+    <Compile Include="VM\SettingsVM.cs" />
+    <Compile Include="SearchModel\SafeSettlementSM.cs" />
+    <Compile Include="VM\SafeSettlementVM.cs" />
+    <Compile Include="DTOS\SalaCaptainDTO.cs" />
+    <Compile Include="DTOS\ServerChangeDTO.cs" />
+    <Compile Include="DTOS\SizesDTO.cs" />
+    <Compile Include="DTOS\StockPermissionQueryDto.cs" />
+    <Compile Include="DTOS\StockTransferDto.cs" />
+    <Compile Include="DTOS\StoreDTO.cs" />
+    <Compile Include="DTOS\TablesCategoryDTO.cs" />
+    <Compile Include="DTOS\TableDTO.cs" />
+    <Compile Include="DTOS\UnitDTO.cs" />
+    <Compile Include="DTOS\UserDTO.cs" />
+    <Compile Include="DTOS\UserPermissionDto.cs" />
+    <Compile Include="DTOS\VendorDTO.cs" />
+    <Compile Include="Exceptions\BadRequestException.cs" />
+    <Compile Include="Exceptions\ConflictException.cs" />
+    <Compile Include="Exceptions\InternalServerErrorException.cs" />
+    <Compile Include="Exceptions\NotFoundException.cs" />
+    <Compile Include="Helpers\Guard.cs" />
+    <Compile Include="MenuhatBusiness\ClientBusiness.cs" />
+    <Compile Include="MenuhatBusiness\ComponentBusiness.cs" />
+    <Compile Include="MenuhatBusiness\ComponentCycleBusiness.cs" />
+    <Compile Include="MenuhatBusiness\ItemBusiness.cs" />
+    <Compile Include="VM\TablesResponseVM.cs" />
+    <Compile Include="Waiter\OrdersBusiness.cs" />
+    <Compile Include="MenuhatBusiness\SaleBillBusiness.cs" />
+    <Compile Include="MenuhatBusiness\SaleBillTransactionBusiness.cs" />
+    <Compile Include="MenuhatBusiness\StockPermissionBusiness.cs" />
+    <Compile Include="MenuhatBusiness\StockPermissionInfoBusiness.cs" />
+    <Compile Include="MenuhatBusiness\ItemCycleBusiness.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SearchModel\AdvanceSM.cs" />
+    <Compile Include="SearchModel\AttendanceSM.cs" />
+    <Compile Include="SearchModel\BillsSM.cs" />
+    <Compile Include="SearchModel\BoxInOuSM.cs" />
+    <Compile Include="SearchModel\CaptainAccountsSM.cs" />
+    <Compile Include="SearchModel\ClientConsolidationSM.cs" />
+    <Compile Include="SearchModel\ClientsDiscountsSM.cs" />
+    <Compile Include="SearchModel\ClientSM.cs" />
+    <Compile Include="SearchModel\ClientStatementSM.cs" />
+    <Compile Include="SearchModel\CollectionPurchaseComponents.cs" />
+    <Compile Include="SearchModel\CollectionPurchaseProductsSM.cs" />
+    <Compile Include="SearchModel\CollectionSaleComponentsSM.cs" />
+    <Compile Include="SearchModel\CollectionSaleProductsSM.cs" />
+    <Compile Include="SearchModel\ComponentSM.cs" />
+    <Compile Include="SearchModel\CustomerStatementSM.cs" />
+    <Compile Include="SearchModel\DateSM.cs" />
+    <Compile Include="SearchModel\DeliverSM.cs" />
+    <Compile Include="SearchModel\DeliveryAccountsSM.cs" />
+    <Compile Include="SearchModel\EmployeeConsumptionSM.cs" />
+    <Compile Include="SearchModel\ExpencesSM.cs" />
+    <Compile Include="SearchModel\InventorySettlementSM.cs" />
+    <Compile Include="SearchModel\ItemCycleSM.cs" />
+    <Compile Include="SearchModel\MoneySafeTRansactionSM.cs" />
+    <Compile Include="SearchModel\MostSaleReportSM.cs" />
+    <Compile Include="SearchModel\NotSalesItemsReportSM.cs" />
+    <Compile Include="SearchModel\PaymentCustomersSM.cs" />
+    <Compile Include="SearchModel\PrizesPunishmentSM.cs" />
+    <Compile Include="SearchModel\ProfitAndLossSM.cs" />
+    <Compile Include="SearchModel\SalarySM.cs" />
+    <Compile Include="SearchModel\SessionSM.cs" />
+    <Compile Include="SearchModel\ShortageSM.cs" />
+    <Compile Include="SearchModel\StockComponentSM.cs" />
+    <Compile Include="SearchModel\StockItemSM.cs" />
+    <Compile Include="SearchModel\LogSM.cs" />
+    <Compile Include="SearchModel\NumberSm.cs" />
+    <Compile Include="SearchModel\PurchaseBillsSM.cs" />
+    <Compile Include="SearchModel\RevenuesExpensesSM.cs" />
+    <Compile Include="SearchModel\SalaCaptainSM.cs" />
+    <Compile Include="SearchModel\StoreBalanceSM.cs" />
+    <Compile Include="SearchModel\StoreTransferSM.cs" />
+    <Compile Include="SearchModel\StoreValueSM.cs" />
+    <Compile Include="SearchModel\TableSM.cs" />
+    <Compile Include="SearchModel\VendorSM.cs" />
+    <Compile Include="SearchModel\VoucherSM.cs" />
+    <Compile Include="Sync\ChangeTracker.cs" />
+    <Compile Include="Sync\ServerChanges.cs" />
+    <Compile Include="ValidateFunctions.cs" />
+    <Compile Include="VM\AdditionVM.cs" />
+    <Compile Include="VM\BoxInOutVM.cs" />
+    <Compile Include="VM\CaptainAccountsVM.cs" />
+    <Compile Include="VM\CasherSessionsVM.cs" />
+    <Compile Include="VM\CategoriesGroupVM.cs" />
+    <Compile Include="VM\CategoryVM.cs" />
+    <Compile Include="VM\ClientAccountSummaryVM.cs" />
+    <Compile Include="VM\ClientPaymentsVM.cs" />
+    <Compile Include="VM\ClientsDiscountVM.cs" />
+    <Compile Include="VM\ClientVM.cs" />
+    <Compile Include="VM\CollectionPurchaseComponentsVM.cs" />
+    <Compile Include="VM\CollectionSaleComponentsVM.cs" />
+    <Compile Include="VM\CollectionProductsVM.cs" />
+    <Compile Include="VM\CollectionPurchaseProductsVM.cs" />
+    <Compile Include="VM\ComponentCategoryVM.cs" />
+    <Compile Include="VM\ComponentVM.cs" />
+    <Compile Include="VM\DeActiveClientVM.cs" />
+    <Compile Include="VM\DebtVM.cs" />
+    <Compile Include="VM\DeletedOrderVM.cs" />
+    <Compile Include="VM\DeliveryAccountsVM.cs" />
+    <Compile Include="VM\DeliveryAreaCostVM.cs" />
+    <Compile Include="VM\DeliveryVM.cs" />
+    <Compile Include="VM\DropDownVM.cs" />
+    <Compile Include="VM\DueVM.cs" />
+    <Compile Include="VM\EmpAttendancesVM.cs" />
+    <Compile Include="VM\EmployeeAdvanceVM.cs" />
+    <Compile Include="VM\EmployeePaymentVM.cs" />
+    <Compile Include="VM\EmployeeSalaryVM.cs" />
+    <Compile Include="VM\EmployeesConsumptionsVM.cs" />
+    <Compile Include="VM\EmployeeVM.cs" />
+    <Compile Include="VM\ExpencesVM.cs" />
+    <Compile Include="VM\IncomeExpensesSummaryVM.cs" />
+    <Compile Include="VM\InventorySettlementVM.cs" />
+    <Compile Include="VM\ItemUnitPriceVM.cs" />
+    <Compile Include="VM\LogVM.cs" />
+    <Compile Include="VM\ManufactoringVM.cs" />
+    <Compile Include="VM\MenuVM.cs" />
+    <Compile Include="VM\MoneySafeResponseVM.cs" />
+    <Compile Include="VM\MoneySafesTrxsVM.cs" />
+    <Compile Include="VM\MoneySafesVM.cs" />
+    <Compile Include="VM\MonthlySafeReportVM.cs" />
+    <Compile Include="VM\PagedResponse.cs" />
+    <Compile Include="VM\ProductDetailsVM.cs" />
+    <Compile Include="VM\ProductMultiSizeVM.cs" />
+    <Compile Include="VM\ProductOfferVM.cs" />
+    <Compile Include="VM\ProductsPriceSegmentVM.cs" />
+    <Compile Include="VM\ProductsVM.cs" />
+    <Compile Include="VM\ProfitAndLossVM.cs" />
+    <Compile Include="VM\PurchaseBillDetailsResponseVM.cs" />
+    <Compile Include="VM\PurchaseBillSummaryVM.cs" />
+    <Compile Include="VM\PurchaseBillsVM.cs" />
+    <Compile Include="VM\PurchaseBillTransactionsVM.cs" />
+    <Compile Include="VM\ResponseValue.cs" />
+    <Compile Include="VM\RevenuesExpensesVM.cs" />
+    <Compile Include="VM\SafesBalanceVM.cs" />
+    <Compile Include="VM\SalaCaptainDetailsVM.cs" />
+    <Compile Include="VM\SalaCaptainVM.cs" />
+    <Compile Include="VM\SalaryVM.cs" />
+    <Compile Include="VM\SaleBillDetailsResponseVM.cs" />
+    <Compile Include="VM\SaleBillDetailsVM.cs" />
+    <Compile Include="VM\SaleBillTransactionsVM.cs" />
+    <Compile Include="VM\SaleBillVM.cs" />
+    <Compile Include="VM\SessionDetailsVM.cs" />
+    <Compile Include="VM\ShortageVM.cs" />
+    <Compile Include="VM\SizesVM.cs" />
+    <Compile Include="VM\SizeVM.cs" />
+    <Compile Include="VM\StockBalanceVM.cs" />
+    <Compile Include="VM\StockComponentVM.cs" />
+    <Compile Include="VM\StockItemVM.cs" />
+    <Compile Include="VM\StockTransferDetailsVM.cs" />
+    <Compile Include="VM\StockTransfersVM.cs" />
+    <Compile Include="VM\StoreBalanceVM.cs" />
+    <Compile Include="VM\StoreValueVM.cs" />
+    <Compile Include="VM\StoreVM.cs" />
+    <Compile Include="VM\TableCategoriesVM.cs" />
+    <Compile Include="VM\TableVM.cs" />
+    <Compile Include="VM\UnitVM.cs" />
+    <Compile Include="VM\UserPermissionsVM.cs" />
+    <Compile Include="VM\UserVM.cs" />
+    <Compile Include="VM\VendorVM.cs" />
+    <Compile Include="VM\VoucherDetailsVM.cs" />
+    <Compile Include="VM\VoucherVM.cs" />
+    <Compile Include="Whatsapp_business.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\OneClickData\OneClickData.csproj">
+      <Project>{0f8ca4a6-75f2-46a9-b647-c41195aed890}</Project>
+      <Name>OneClickData</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Messages.ar.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Messages.resx">
+      <SubType>Designer</SubType>
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Messages.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="SubscribeBusiness\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

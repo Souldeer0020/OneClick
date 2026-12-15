@@ -1,0 +1,1175 @@
+@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.DeliveryAccountsVM, OneClickBusiness.VM.DeliveryAccountsSummaryVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.DeliveryAccount;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+    var currentDeliveryId = ViewBag.DeliveryId ?? "";
+    var currentSessionId = Request["SessionId"] ?? "";
+    var currentDateFrom = ViewBag.DateFrom ?? "";
+    var currentDateTo = ViewBag.DateTo ?? "";
+}
+@{ var width = 800; }
+
+<style>
+    html[lang="en"] .en-text-right {
+        text-align: right !important;
+    }
+
+    .status-success {
+        color: #198754 !important;
+        background-color: rgba(25, 135, 84, 0.12);
+        font-weight: 700;
+        border-radius: 6px;
+    }
+
+    .status-not-success {
+        color: #dc3545 !important;
+        background-color: rgba(220, 53, 69, 0.12);
+        font-weight: 700;
+        border-radius: 6px;
+    }
+
+    .btn-hover:hover {
+        background-color: #084298;
+    }
+
+    .table tbody tr.selected-row {
+        background-color: #bfd9ff;
+        color: white !important;
+    }
+
+    .table tbody tr {
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .table tbody tr:hover {
+            background-color: #e6f0ff !important;
+        }
+
+    .collection-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin: 30px 0 20px;
+    }
+
+    .btn-collect {
+        padding: 4px 15px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        color: white;
+        background-color: #3763b7;
+        border: none;
+    }
+
+    .summary-card {
+        border-radius: 5px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.08);
+    }
+
+    .bg-light-blue {
+        background-color: #f0f4f9 !important;
+    }
+
+    .custom-summary-table th {
+        font-weight: bold;
+        color: #1e3a8a;
+        padding: 5px 3px;
+        font-size: 13px;
+        border-bottom-width: 2px;
+    }
+
+    .custom-summary-table td {
+        vertical-align: middle;
+    }
+
+    .summary-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 5px;
+        font-weight: 700;
+        font-size: 1rem;
+        min-width: 60px;
+    }
+
+    .table th, .table td {
+        text-align: center !important;
+        vertical-align: middle !important;
+    }
+    @@media (max-width: 768px) {
+        .head {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-align: center !important;
+            gap: 10px !important;
+            width: 100% !important;
+            padding: 6px 0 !important;
+        }
+
+        .head-title-section {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-align: center !important;
+            width: 100% !important;
+            gap: 8px !important;
+        }
+
+        .title-print {
+            text-align: center !important;
+            font-size: 1.15rem !important;
+            font-weight: 800 !important;
+            color: #1e3a8a !important;
+            margin: 0 auto !important;
+            width: 100% !important;
+        }
+
+        .delivery-switch-wrapper {
+            display: inline-flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin: 0 auto !important;
+            padding: 5px 14px !important;
+            background: #f0f4f9;
+            border-radius: 20px;
+            border: 1px solid #d0dbe9;
+            gap: 8px !important;
+        }
+
+        .delivery-switch-wrapper .form-check-input {
+            float: none !important;
+            margin: 0 !important;
+        }
+
+        .delivery-switch-wrapper .form-check-label {
+            margin: 0 !important;
+            font-size: 12.5px !important;
+            text-align: center !important;
+        }
+
+        .buttons {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100% !important;
+            gap: 6px !important;
+            margin: 4px 0 !important;
+        }
+
+        .btn-collect {
+            flex: 1 1 auto !important;
+            min-width: 100px !important;
+            max-width: 100% !important;
+            padding: 6px 10px !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-align: center !important;
+            border-radius: 6px !important;
+            white-space: nowrap !important;
+        }
+
+        .head > p.no-print {
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            width: 100% !important;
+            gap: 6px !important;
+            margin: 2px 0 0 0 !important;
+        }
+
+        .head > p.no-print .btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-height: 34px !important;
+            min-width: 38px !important;
+            padding: 4px 10px !important;
+            border-radius: 6px !important;
+        }
+
+        #pnlSearch {
+            padding: 8px 6px !important;
+            margin: 6px 0 !important;
+        }
+
+        #pnlSearch .col-lg-6 {
+            flex-direction: row !important;
+            justify-content: center !important;
+            align-items: center !important;
+            width: 100% !important;
+            gap: 6px !important;
+        }
+
+        #pnlSearch label {
+            font-size: 12px !important;
+            margin: 0 !important;
+            white-space: nowrap !important;
+        }
+
+        #pnlSearch select {
+            flex: 1 1 auto !important;
+            max-width: 220px !important;
+            height: 32px !important;
+            font-size: 12px !important;
+        }
+
+        .table-responsive {
+            -webkit-overflow-scrolling: touch !important;
+        }
+
+        .table th, .table td {
+            font-size: 11.5px !important;
+            padding: 6px 4px !important;
+            white-space: nowrap !important;
+        }
+
+        .statTable {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 12px auto 0 auto !important;
+            padding: 0 !important;
+        }
+
+        .custom-summary-table th, .custom-summary-table td {
+            font-size: 12px !important;
+            padding: 6px 4px !important;
+        }
+
+        .summary-badge {
+            font-size: 14px !important;
+            padding: 2px 8px !important;
+        }
+    }
+</style>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("DelieversAccount", "DeliveryAccounts", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="PaddingFprmate">
+                <div class="head d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div class="head-title-section d-flex align-items-center gap-3 flex-wrap">
+                        <h4 class="Calibiri title-print mb-0">
+                            @Messages.DeliveryAccount (<span id="delieveryName">@ViewBag.DelieveryName</span>)
+                        </h4>
+                        <div class="form-check form-switch mb-0 delivery-switch-wrapper">
+                            <input class="form-check-input" type="checkbox" id="chkDiscountDelivery" style="cursor: pointer; width: 40px; height: 20px; margin-left: 6px;">
+                            <label class="form-check-label fw-semibold Calibiri" for="chkDiscountDelivery" style="cursor: pointer; color: #3763b7; font-weight: 600;">
+                                @Messages.DeductDeliveryFeeFromCurrentShift
+                            </label>
+                        </div>
+                    </div>
+                    <div class="buttons no-print d-flex gap-2 flex-wrap Calibiri">
+                        <button type="button" class="btn-collect btn-hover" onclick="collectSelectedInvoice()" id="btnCollectSelected">
+                            <i class="fas fa-money-bill-wave me-1"></i>
+                            @Messages.CollectSelectedInvoice
+                        </button>
+                        <button type="button" class="btn-collect btn-hover" onclick="collectAllInvoices()" id="btnCollectAll">
+                            <i class="fas fa-check-double me-1"></i>
+                            @Messages.CollectAll
+                        </button>
+                        <button type="button" class="btn-collect btn-hover" onclick="cancelCollectSelectedInvoice()" id="btnCancelCollectSelected">
+                            <i class="fas fa-times-circle me-1"></i>
+                            @Messages.CancelSelectedInvoiceCollection
+                        </button>
+                    </div>
+                    <p class="no-print mb-0 d-flex align-items-center gap-1">
+                        <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="totalToggle()">
+                            <span>&#8721;</span>
+                        </a>
+                        <a class="btn btn-print" href="/Reports/DeliveryAccountReport_View" target="_blank"><i class="fa-solid fa-print"></i></a>
+                    </p>
+                </div>
+
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                    <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                    <div class="container-fluid" id="pnlSearch" style="display:none; background-color: rgb(233, 236, 239); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); color: #333; width: 100%; border-radius: 5px; max-width: 100%;">
+                        <div class="row align-items-center justify-content-between p-1">
+                            <div class="col-lg-6 Calibiri col-md-8 col-sm-12 d-flex flex-lg-row flex-column align-items-center gap-2">
+                                <label class="mb-lg-0 me-lg-2" style="min-width: 75px; color: var(--secondary); font-weight: 700;">@Messages.DriverName</label>
+                                <select id="deliveryDropdown" name="DeliveryId" class="bg-white fil-input text-center form-control form-control-sm Calibiri">
+                                    <option value="" disabled hidden>@Messages.SelectDriver</option>
+                                    @foreach (var item in (ViewBag.AllDeliveries as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                    {
+                                    <option value="@item.Value" @(item.Value == currentDeliveryId?.ToString() ? "selected" : "")>@item.Text</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="delieversAccount">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="Count"
+                                        style="cursor: pointer; user-select: none; width:100px;">
+                                        @Messages.InvoiceNumber
+                                        @if (string.Equals(currentSortCol, "Count", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                        <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                        <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="Date"
+                                        style="cursor: pointer; user-select: none; width:100px;">
+                                        @Messages.InvoiceDate
+                                        @if (string.Equals(currentSortCol, "Date", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                        <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                        <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col">@Messages.InvoiceTime</th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="ClientName"
+                                        style="cursor: pointer; user-select: none; width:150px;">
+                                        @Messages.ClientName
+                                        @if (string.Equals(currentSortCol, "ClientName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                        <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                        <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="DeliveryName"
+                                        style="cursor: pointer; user-select: none; width:150px;">
+                                        @Messages.DriverName
+                                        @if (string.Equals(currentSortCol, "DeliveryName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                        <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                        <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col">@Messages.Address</th>
+                                    <th scope="col">@Messages.ServiceValue</th>
+                                    <th scope="col">@Messages.TotalWithoutDelivery</th>
+                                    <th scope="col">@Messages.InvoiceTotal</th>
+                                    <th scope="col">@Messages.CashPaid</th>
+                                    <th scope="col">@Messages.VisaPaid</th>
+                                    <th scope="col">@Messages.Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="user-row" id="pnlTotal" style="display:none;">
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td id="summaryDeliveryTotals">@Messages.Total : @(Model.Summary?.DeliveryTotals ?? "0")</td>
+                                    <td id="summaryTotalWithoutDelivery">@Messages.Total : @(Model.Summary?.TotalWithoutDelivery ?? "0")</td>
+                                    <td id="summaryBillTotals">@Messages.Total : @(Model.Summary?.BillTotals ?? "0")</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data)
+                                    {
+                                <tr class="user-row"
+                                    data-invoice-id="@item.Id"
+                                    data-collected="@item.CollectedFromDeliver.ToString().ToLower()"
+                                    data-delivery-cost-taken="@item.DeliveryCostTaken.ToString().ToLower()">
+                                    <td>@item.Count</td>
+                                    <td>
+                                        @(DateTime.TryParse(item.Date, out var parsedDate)
+                                                    ? parsedDate.ToString("dd-MM-yyyy")
+                                                    : "")
+                                    </td>
+                                    <td>@item.BillTime</td>
+                                    <td>@(item?.ClientName ?? "")</td>
+                                    <td>@(item?.DeliveryName ?? "")</td>
+                                    <td>@item.ClientAddress</td>
+                                    <td>@item.ChargingCost</td>
+                                    <td>@item.BillWithoutDelivery</td>
+                                    <td>@item.FinalValue</td>
+                                    <td>@item.CashPaid</td>
+                                    <td>@item.VisaPaid</td>
+                                    <td style="min-width:160px;"
+                                        class="@(item.CollectedFromDeliver == true ? "status-success" : "status-not-success")">
+                                        @(item.CollectedFromDeliver == true ? Messages.Collected : Messages.NotCollectedYet)
+                                    </td>
+                                </tr>
+                                    }
+                                }
+                                else
+                                {
+                                <tr>
+                                    <td colspan="12">@Messages.NoData</td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    @Html.Partial("_PaginationView")
+
+                    <div class="statTable col-12 col-xl-8 mt-3" style="max-width: 30.5%;">
+                        <div class="card summary-card shadow-sm border-0">
+                            <div class="card-header text-white d-flex align-items-center justify-content-center" style="background-color: #3763b7e0; font-size: 16px; padding: 5px 0px;">
+                                <h7 class="mb-0 fw-bold d-flex align-items-center justify-content-center gap-2 text-center w-100">
+                                    <i class="bi bi-bar-chart-line-fill"></i>
+                                    @Messages.Summary
+                                </h7>
+                            </div>
+                            <div class="card-body p-0">
+                                <table class="table table-hover align-middle mb-0 text-center custom-summary-table">
+                                    <thead class="bg-light-blue text-dark border-bottom">
+                                        <tr>
+                                            <th>@Messages.TotalCollectedInvoices</th>
+                                            <th>@Messages.TotalUncollectedInvoices</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <span class="summary-badge" id="Collected">
+                                                    @(Model.Summary?.Collected ?? "0")
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="summary-badge" id="UnCollected">
+                                                    @(Model.Summary?.UnCollected ?? "0")
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="Calibiri text-center Calibiri">
+                    <!-- dummy form tag for backward compatibility if needed -->
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    let selectedInvoiceId = null;
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var deliveryAccountMessages = {
+        ar: {
+            noData: 'لا توجد بيانات',
+            printError: 'حدث خطأ في جلب البيانات',
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            total: 'الإجمالي',
+            SelectInvoiceFirst: 'الرجاء تحديد فاتورة أولاً عن طريق الضغط عليها',
+            warning: 'تنبيه',
+            error: 'خطأ',
+            InvalidInvoiceNumber: 'رقم الفاتورة غير صحيح، يرجى إعادة تحديد الفاتورة',
+            Collecting: 'جاري التحصيل...',
+            PleaseWait: 'الرجاء الانتظار',
+            ConnectionError: 'خطأ في الاتصال',
+            CollectionError: 'حدث خطأ في عملية التحصيل',
+            ServerConnectionError: 'حدث خطأ في الاتصال بالسيرفر، يرجى المحاولة مرة أخرى',
+            CompletedSuccessfully: 'تم بنجاح',
+            InvoiceCollectedSuccessfully: 'تم تحصيل الفاتورة بنجاح',
+            NoUncollectedInvoices: 'لا توجد فواتير غير محصلة للتحصيل',
+            DeductDeliveryFeeFromCurrentShiftForAllInvoices: '\n\n⚠️ سيتم خصم قيمة التوصيل من الوردية الحالية لجميع الفواتير',
+            ConfirmCollectAll: 'تأكيد تحصيل الكل',
+            ConfirmCollectAllMsg: 'هل أنت متأكد من تحصيل جميع الفواتير غير المحصلة',
+            ForDeliveryMan: ' للمندوب "',
+            InShift: ' في الشفت "',
+            YesCollectAll: 'نعم، قم بتحصيل الكل',
+            Cancel: 'إلغاء',
+            CollectingInProgress: 'جاري تحصيل الفواتير...',
+            CollectingXInvoices: 'جاري تحصيل {0} فاتورة',
+            Success: 'تم بنجاح',
+            CollectionFailed: 'حدث خطأ في عملية تحصيل الفواتير',
+            ConnectionErrorTitle: 'خطأ في الاتصال',
+            PleaseSelectInvoiceFirst: 'الرجاء تحديد فاتورة أولاً عن طريق الضغط عليها',
+            InvalidInvoiceNumberError: 'رقم الفاتورة غير صحيح، يرجى إعادة تحديد الفاتورة',
+            InvoiceAlreadyCollected: 'هذه الفاتورة محصّلة بالفعل',
+            InvoiceAlreadyNotCollected: 'هذه الفاتورة غير محصلة بالفعل',
+            ConfirmCancelCollect: 'تأكيد إلغاء التحصيل',
+            YesCancelCollect: 'نعم، قم بإلغاء التحصيل',
+            CollectCancelledSuccess: 'تم إلغاء تحصيل الفاتورة بنجاح',
+            CancelCollectionFailed: 'حدث خطأ في عملية إلغاء التحصيل',
+            PrintReport: 'طباعة التقرير',
+            DoYouWantToPrintDeliveryAccountReport: 'هل تريد طباعة تقرير حساب الدليفري؟',
+            Yes: 'نعم',
+            No: 'لا'
+        },
+        en: {
+            noData: 'No data to print',
+            printError: 'Error fetching data',
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            total: 'Total',
+            SelectInvoiceFirst: 'Please select an invoice first by clicking on it',
+            warning: 'Warning',
+            error: 'Error',
+            InvalidInvoiceNumber: 'Invalid invoice number, please select the invoice again',
+            Collecting: 'Collecting...',
+            PleaseWait: 'Please wait',
+            ConnectionError: 'Connection error',
+            CollectionError: 'An error occurred during the collection process',
+            ServerConnectionError: 'A server connection error occurred, please try again',
+            CompletedSuccessfully: 'Completed Successfully',
+            InvoiceCollectedSuccessfully: 'Invoice collected successfully',
+            NoUncollectedInvoices: 'No uncollected invoices available for collection',
+            DeductDeliveryFeeFromCurrentShiftForAllInvoices: '\n\n⚠️ The delivery fee will be deducted from the current shift for all invoices',
+            ConfirmCollectAll: 'Confirm Collect All',
+            ConfirmCollectAllMsg: 'Are you sure you want to collect all uncollected invoices',
+            ForDeliveryMan: ' for the delivery man "',
+            InShift: ' in the shift "',
+            YesCollectAll: 'Yes, collect all',
+            Cancel: 'Cancel',
+            CollectingInProgress: 'Collecting invoices...',
+            CollectingXInvoices: 'Collecting {0} invoice(s)',
+            Success: 'Success',
+            CollectionFailed: 'An error occurred while collecting invoices',
+            ConnectionErrorTitle: 'Connection Error',
+            PleaseSelectInvoiceFirst: 'Please select an invoice first by clicking on it',
+            InvalidInvoiceNumberError: 'Invalid invoice number, please select the invoice again',
+            InvoiceAlreadyCollected: 'This invoice is already collected',
+            InvoiceAlreadyNotCollected: 'This invoice is not collected already',
+            ConfirmCancelCollect: 'Confirm Cancel Collection',
+            YesCancelCollect: 'Yes, cancel collection',
+            CollectCancelledSuccess: 'Invoice collection cancelled successfully',
+            CancelCollectionFailed: 'An error occurred while cancelling collection',
+            PrintReport: 'Print Report',
+            DoYouWantToPrintDeliveryAccountReport: 'Do you want to print the delivery account report?',
+            Yes: 'Yes',
+            No: 'No'
+        }
+    };
+
+    function getDeliveryAccountMessage(key) {
+        return deliveryAccountMessages[currentLang][key] || deliveryAccountMessages['ar'][key];
+    }
+
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+        $('#deliveryDropdown').val('');
+        $('#pageIndex').val('1');
+
+        window.location.href = '@Url.Action("DelieversAccount", "DeliveryAccounts")';
+    }
+
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        x.style.display = (x.style.display === "none") ? "table-row" : "none";
+    }
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        x.style.display = (x.style.display === "none") ? "block" : "none";
+    }
+
+    window.isInitialPageLoaded = false;
+    window.paginationSearchTimer = null;
+    window.activePaginationXHR = null;
+
+    window.paginationSearch = function (page, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        if (!window.isInitialPageLoaded) {
+            window.isInitialPageLoaded = true;
+            return;
+        }
+        clearTimeout(window.paginationSearchTimer);
+        window.paginationSearchTimer = setTimeout(function () {
+            _executePaginationSearch(page);
+        }, 60);
+    };
+
+    function _executePaginationSearch(page) {
+        if (window.activePaginationXHR && window.activePaginationXHR.readyState !== 4) {
+            window.activePaginationXHR.abort();
+        }
+
+        const pageNum = page || $('#pageIndex').val() || 1;
+        $('#pageIndex').val(pageNum);
+
+        const deliveryIdVal = $('#deliveryDropdown').val() || '@currentDeliveryId';
+        const sortColumnVal = $('#sortColumn').val() || '';
+        const sortDirVal = $('#sortDir').val() || 'true';
+
+        const requestParams = {
+            pageIndex: pageNum,
+            DeliveryId: deliveryIdVal,
+            "sortingDto.ColumnName": sortColumnVal,
+            "sortingDto.Dir": sortDirVal
+        };
+
+        window.activePaginationXHR = $.ajax({
+            url: '@Url.Action("DelieversAccount", "DeliveryAccounts")',
+            type: 'GET',
+            data: requestParams,
+            beforeSend: function () {
+                $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+            },
+            success: function (response) {
+                const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+                const summary = response.summary !== undefined ? response.summary : (response.Summary !== undefined ? response.Summary : null);
+
+                if (Array.isArray(items)) {
+                    window.updateTable(items, summary);
+                }
+
+                const totalPages = response.totalPages || response.TotalPages || 1;
+                const currentPage = response.page || response.Page || pageNum;
+
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(currentPage, totalPages);
+                }
+
+                const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                $('.count-rows-value b').text(totalCount);
+
+                const queryParams = new URLSearchParams();
+                if (pageNum && pageNum !== 1) queryParams.set("pageIndex", pageNum);
+                if (deliveryIdVal) queryParams.set("DeliveryId", deliveryIdVal);
+                if (sortColumnVal) {
+                    queryParams.set("sortingDto.ColumnName", sortColumnVal);
+                    queryParams.set("sortingDto.Dir", sortDirVal);
+                }
+
+                const queryString = queryParams.toString();
+                const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+                window.history.pushState({ path: newUrl }, '', newUrl);
+            },
+            error: function (xhr, status) {
+                if (status === 'abort') return;
+                window.updateTable([], null);
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(1, 1);
+                }
+                $('.count-rows-value b').text(0);
+            },
+            complete: function () {
+                window.activePaginationXHR = null;
+                $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+            }
+        });
+    }
+
+    window.renderDelieversAccountRows = function (data, summary) {
+        let html = '';
+        let totalText = getDeliveryAccountMessage('total');
+
+        let deliveryTotals = summary?.DeliveryTotals ?? summary?.deliveryTotals ?? "0";
+        let totalWithoutDelivery = summary?.TotalWithoutDelivery ?? summary?.totalWithoutDelivery ?? "0";
+        let billTotals = summary?.BillTotals ?? summary?.billTotals ?? "0";
+
+        const isVisible = $('#pnlTotal').css('display') !== 'none';
+        html += `<tr id="pnlTotal" style="${isVisible ? '' : 'display:none;'} background-color:#e9ecef;">
+            <td></td><td></td><td></td><td></td><td></td><td></td>
+            <td id="summaryDeliveryTotals" style="font-weight:bold;">${totalText} : ${deliveryTotals}</td>
+            <td id="summaryTotalWithoutDelivery" style="font-weight:bold;">${totalText} : ${totalWithoutDelivery}</td>
+            <td id="summaryBillTotals" style="font-weight:bold;">${totalText} : ${billTotals}</td>
+            <td></td><td></td><td></td>
+        </tr>`;
+
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+
+                html += `<tr class="user-row"
+                    data-invoice-id="${item.Id ?? ''}"
+                    data-collected="${(item.CollectedFromDeliver ?? false).toString()}"
+                    data-delivery-cost-taken="${(item.DeliveryCostTaken ?? false).toString()}">
+                        <td>${item.Count ?? ''}</td>
+                        <td>${item.Date}</td>
+                        <td>${item.BillTime ?? ''}</td>
+                        <td>${item.ClientName ?? ''}</td>
+                        <td>${item.DeliveryName ?? ''}</td>
+                        <td>${item.ClientAddress ?? ''}</td>
+                        <td>${item.ChargingCost != null ? Number(item.ChargingCost).toFixed(2) : '0.00'}</td>
+                        <td>${item.BillWithoutDelivery != null ? Number(item.BillWithoutDelivery).toFixed(2) : '0.00'}</td>
+                        <td>${item.FinalValue != null ? Number(item.FinalValue).toFixed(2) : '0.00'}</td>
+                        <td>${item.CashPaid != null ? Number(item.CashPaid).toFixed(2) : '0.00'}</td>
+                        <td>${item.VisaPaid != null ? Number(item.VisaPaid).toFixed(2) : '0.00'}</td>
+                        <td style="min-width:160px;"
+                            class="${item.CollectedFromDeliver === true ? 'status-success' : 'status-not-success'}">
+                            ${item.CollectedFromDeliver === true ? '@Messages.Collected' : '@Messages.NotCollectedYet'}
+                        </td>
+                    </tr>`;
+            });
+        } else {
+            html += `<tr><td colspan="12">${getDeliveryAccountMessage('noData')}</td></tr>`;
+        }
+
+        if (summary) {
+            var collected = summary.Collected ?? summary.collected ?? 0;
+            var uncollected = summary.UnCollected ?? summary.uncollected ?? 0;
+            var total = (parseInt(collected) || 0) + (parseInt(uncollected) || 0);
+
+            $('#Collected').text(collected);
+            $('#UnCollected').text(uncollected);
+            $('#TotalInvoices').text(summary.TotalInvoiceCount ?? summary.totalInvoiceCount ?? total);
+        }
+
+        return html;
+    };
+
+    window.updateTable = function (data, summary) {
+        const $table = $('table[data-table-type="delieversAccount"]');
+        const tbody = $table.find('tbody');
+        tbody.html(window.renderDelieversAccountRows(data, summary));
+    };
+
+   
+
+    $(document).on('click', '.user-row[data-invoice-id]', function () {
+        $('.user-row[data-invoice-id]').removeClass('selected-row');
+        $(this).addClass('selected-row');
+
+        selectedInvoiceId = $(this).attr('data-invoice-id');
+
+        const isCollected = $(this).attr('data-collected') === 'true';
+        const isDeliveryCostTaken = $(this).attr('data-delivery-cost-taken') === 'true';
+
+        document.getElementById('chkDiscountDelivery').checked = isDeliveryCostTaken;
+
+        $('#btnCollectSelected').prop('disabled', false);
+        $('#btnCancelCollectSelected').prop('disabled', false);
+    });
+
+    function hasDelieversAccountData() {
+        return $('table[data-table-type="delieversAccount"] tbody tr.user-row[data-invoice-id]').length > 0;
+    }
+
+    window.collectSelectedInvoice = function collectSelectedInvoice() {
+        window.isInitialPageLoaded = true;
+        if (!hasDelieversAccountData()) {
+            showToast(getDeliveryAccountMessage('noData'), 'info');
+            return;
+        }
+
+        if (!selectedInvoiceId || selectedInvoiceId === 'undefined' || selectedInvoiceId === 'null') {
+            Swal.fire({
+                title: getDeliveryAccountMessage('warning'),
+                text: getDeliveryAccountMessage('PleaseSelectInvoiceFirst'),
+                icon: 'warning',
+                iconColor: "#2c5282",
+                confirmButtonText: getDeliveryAccountMessage('ok') || 'Ok',
+                confirmButtonColor: '#2c5282'
+            });
+            return;
+        }
+
+        var selectedRow = $('.user-row[data-invoice-id].selected-row');
+        var isCollected = selectedRow.attr('data-collected') === 'true';
+
+        if (isCollected) {
+            Swal.fire({
+                title: getDeliveryAccountMessage('warning'),
+                text: getDeliveryAccountMessage('InvoiceAlreadyCollected'),
+                icon: 'info',
+                iconColor: '#2c5282',
+                confirmButtonText: 'Ok',
+                confirmButtonColor: '#2c5282'
+            });
+            return;
+        }
+
+        Swal.fire({
+            title: currentLang === 'ar' ? 'تأكيد التحصيل' : 'Confirm Collection',
+            text: currentLang === 'ar' ? 'هل تريد بالتأكيد تحصيل الفاتورة المحددة؟' : 'Are you sure you want to collect the selected invoice?',
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonText: currentLang === 'ar' ? 'نعم، تحصيل' : 'Yes, Collect',
+            cancelButtonText: currentLang === 'ar' ? 'إلغاء' : 'Cancel',
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d'
+        }).then((confirmCollect) => {
+            if (confirmCollect.isConfirmed) {
+                var isDiscountDelivery = document.getElementById('chkDiscountDelivery').checked;
+                var isDeliveryCost = isDiscountDelivery;
+
+                Swal.fire({
+                    title: getDeliveryAccountMessage('Collecting'),
+                    text: getDeliveryAccountMessage('PleaseWait'),
+                    icon: 'info',
+                    iconColor: '#2c5282',
+                    allowOutsideClick: false,
+                    showConfirmButton: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+
+                $.ajax({
+                    url: '@Url.Action("CollectSelectedBill", "DeliveryAccounts")',
+                    type: 'POST',
+                    data: {
+                        Id: selectedInvoiceId,
+                        IsDeliveryCost: isDeliveryCost
+                    },
+                    success: function (response) {
+                        Swal.close();
+
+                        if (response.success) {
+                            showToast(getDeliveryAccountMessage('InvoiceCollectedSuccessfully'), 'success');
+
+                            Swal.fire({
+                                title: getDeliveryAccountMessage('PrintReport'),
+                                text: getDeliveryAccountMessage('DoYouWantToPrintDeliveryAccountReport'),
+                                icon: 'question',
+                                iconColor: '#2c5282',
+                                showCancelButton: true,
+                                confirmButtonText: getDeliveryAccountMessage('Yes'),
+                                cancelButtonText: getDeliveryAccountMessage('No'),
+                                confirmButtonColor: '#2c5282',
+                                cancelButtonColor: '#6c757d'
+                            }).then((printResult) => {
+                                if (printResult.isConfirmed) {
+                                    Swal.fire({
+                                        allowOutsideClick: false,
+                                        allowEscapeKey: false,
+                                        showConfirmButton: false,
+                                        didOpen: function () {
+                                            Swal.showLoading();
+                                        }
+                                    });
+
+                                    $.ajax({
+                                        url: '@Url.Action("PrintDeliveryCollectingReport", "DeliveryAccounts")',
+                                        type: 'POST',
+                                        data: { billId: selectedInvoiceId },
+                                        success: function (printResponse) {
+                                            Swal.close();
+                                            if (printResponse.success) {
+                                                window.open(printResponse.pdfUrl, '_blank');
+                                            } else {
+                                                Swal.fire({
+                                                    title: getDeliveryAccountMessage('error'),
+                                                    text: printResponse.message || 'حدث خطأ في طباعة التقرير',
+                                                    icon: 'warning',
+                                                    confirmButtonText: 'Ok'
+                                                });
+                                            }
+                                            window.paginationSearch(window.currentPage || 1);
+                                        },
+                                        error: function () {
+                                            Swal.close();
+                                            Swal.fire({
+                                                title: getDeliveryAccountMessage('ConnectionError'),
+                                                text: getDeliveryAccountMessage('ServerConnectionError'),
+                                                icon: 'error',
+                                                confirmButtonText: 'Ok'
+                                            });
+                                            window.paginationSearch(window.currentPage || 1);
+                                        }
+                                    });
+                                } else {
+                                    window.paginationSearch(window.currentPage || 1);
+                                }
+                            });
+
+                        } else {
+                            Swal.fire({
+                                title: getDeliveryAccountMessage('error'),
+                                text: response.message || getDeliveryAccountMessage('CollectionError'),
+                                icon: 'warning',
+                                iconColor: '#2c5282',
+                                confirmButtonText: 'Ok'
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.close();
+                        Swal.fire({
+                            title: getDeliveryAccountMessage('ConnectionError'),
+                            text: getDeliveryAccountMessage('ServerConnectionError'),
+                            icon: 'error',
+                            confirmButtonText: 'Ok'
+                        });
+                    }
+                });
+            }
+        });
+    };
+
+    window.collectAllInvoices = function collectAllInvoices() {
+        window.isInitialPageLoaded = true;
+        if (!hasDelieversAccountData()) {
+            showToast(getDeliveryAccountMessage('noData'), 'info');
+            return;
+        }
+
+        const deliveryIdVal = $('#deliveryDropdown').val() || '@currentDeliveryId';
+        if (!deliveryIdVal) {
+            Swal.fire({
+                title: getDeliveryAccountMessage('warning'),
+                text: getDeliveryAccountMessage('SelectInvoiceFirst') || 'الرجاء اختيار طيار أولاً',
+                icon: 'warning',
+                iconColor: "#2c5282",
+                confirmButtonColor: '#2c5282'
+            });
+            return;
+        }
+
+        const deliveryName = $('#deliveryDropdown option:selected').text() || $('#delieveryName').text() || '';
+        let confirmText = (getDeliveryAccountMessage('ConfirmCollectAllMsg') || 'هل أنت متأكد من تحصيل جميع الفواتير غير المحصلة') +
+            (getDeliveryAccountMessage('ForDeliveryMan') || ' للمندوب "') + deliveryName + '"؟';
+
+        var isDiscountDelivery = document.getElementById('chkDiscountDelivery').checked;
+        if (isDiscountDelivery) {
+            confirmText += (getDeliveryAccountMessage('DeductDeliveryFeeFromCurrentShiftForAllInvoices') || '\n\n⚠️ سيتم خصم قيمة التوصيل من الوردية الحالية لجميع الفواتير');
+        }
+
+        Swal.fire({
+            title: getDeliveryAccountMessage('ConfirmCollectAll') || 'تأكيد تحصيل الكل',
+            text: confirmText,
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonText: getDeliveryAccountMessage('YesCollectAll') || 'نعم، قم بتحصيل الكل',
+            cancelButtonText: getDeliveryAccountMessage('Cancel') || 'إلغاء',
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: getDeliveryAccountMessage('CollectingInProgress') || 'جاري تحصيل الفواتير...',
+                    text: getDeliveryAccountMessage('PleaseWait') || 'الرجاء الانتظار',
+                    icon: 'info',
+                    iconColor: '#2c5282',
+                    allowOutsideClick: false,
+                    showConfirmButton: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+
+                $.ajax({
+                    url: '@Url.Action("CollectAllBill", "DeliveryAccounts")',
+                    type: 'POST',
+                    data: {
+                        Id: deliveryIdVal,
+                        IsDeliveryCost: isDiscountDelivery
+                    },
+                    success: function (response) {
+                        Swal.close();
+                        if (response.success) {
+                            showToast(getDeliveryAccountMessage('CompletedSuccessfully') || 'تم بنجاح', 'success');
+                            window.paginationSearch(window.currentPage || 1);
+                        } else {
+                            Swal.fire({
+                                title: getDeliveryAccountMessage('error') || 'خطأ',
+                                text: response.message || getDeliveryAccountMessage('CollectionFailed') || 'حدث خطأ في عملية تحصيل الفواتير',
+                                icon: 'warning',
+                                iconColor: '#2c5282',
+                                confirmButtonColor: '#2c5282'
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.close();
+                        Swal.fire({
+                            title: getDeliveryAccountMessage('ConnectionError') || 'خطأ في الاتصال',
+                            text: getDeliveryAccountMessage('ServerConnectionError') || 'حدث خطأ في الاتصال بالسيرفر',
+                            icon: 'error',
+                            confirmButtonColor: '#2c5282'
+                        });
+                    }
+                });
+            }
+        });
+    };
+
+    window.cancelCollectSelectedInvoice = function cancelCollectSelectedInvoice() {
+        window.isInitialPageLoaded = true;
+        if (!hasDelieversAccountData()) {
+            showToast(getDeliveryAccountMessage('noData'), 'info');
+            return;
+        }
+        console.log("selectedInvoiceId", selectedInvoiceId);
+        if (!selectedInvoiceId || selectedInvoiceId === 'undefined' || selectedInvoiceId === 'null') {
+            Swal.fire({
+                title: getDeliveryAccountMessage('warning'),
+                text: getDeliveryAccountMessage('PleaseSelectInvoiceFirst'),
+                icon: 'warning',
+                iconColor: "#2c5282",
+                confirmButtonText: getDeliveryAccountMessage('ok') || 'Ok',
+                confirmButtonColor: '#2c5282'
+            });
+            return;
+        }
+
+        var selectedRow = $('.user-row[data-invoice-id].selected-row');
+        var isCollected = selectedRow.attr('data-collected') === 'true';
+
+        if (!isCollected) {
+            Swal.fire({
+                title: getDeliveryAccountMessage('warning'),
+                text: getDeliveryAccountMessage('InvoiceAlreadyNotCollected'),
+                icon: 'info',
+                iconColor: '#2c5282',
+                confirmButtonText: getDeliveryAccountMessage('ok') || 'Ok',
+                confirmButtonColor: '#2c5282',
+            });
+            return;
+        }
+
+        Swal.fire({
+            title: getDeliveryAccountMessage('ConfirmCancelCollect'),
+            icon: 'warning',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonText: getDeliveryAccountMessage('YesCancelCollect'),
+            cancelButtonText: getDeliveryAccountMessage('Cancel'),
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: '@Url.Action("UnCollectBill", "DeliveryAccounts")',
+                    type: 'POST',
+                    data: { Id: selectedInvoiceId.toString() },
+                    success: function (response) {
+                        if (response.success) {
+                            showToast(getDeliveryAccountMessage('CollectCancelledSuccess'), 'success');
+                            window.paginationSearch(window.currentPage || 1);
+                        } else {
+                            Swal.fire({
+                                title: getDeliveryAccountMessage('error'),
+                                text: response.message || getDeliveryAccountMessage('CancelCollectionFailed'),
+                                icon: 'error',
+                                confirmButtonText: getDeliveryAccountMessage('ok') || 'Ok'
+                            });
+                        }
+                    },
+                    error: function (xhr) {
+                        let errorMessage = getDeliveryAccountMessage('ServerConnectionError');
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+                        Swal.fire({
+                            title: getDeliveryAccountMessage('ConnectionErrorTitle'),
+                            text: errorMessage,
+                            icon: 'error',
+                            confirmButtonText: getDeliveryAccountMessage('ok') || 'Ok'
+                        });
+                    }
+                });
+            }
+        });
+    };
+
+    $(document).ready(function () {
+        if (typeof filterSelectors !== 'undefined') {
+            $(filterSelectors).off('input change');
+        }
+
+        $(document).on('click', '#paginationContainer button, .pagination-btn', function () {
+            window.isInitialPageLoaded = true;
+        });
+
+        $("#deliveryDropdown").off("change").on("change", function () {
+            let selectedName = $("#deliveryDropdown option:selected").text();
+            $("#delieveryName").text(selectedName);
+            window.isInitialPageLoaded = true;
+            window.paginationSearch(1);
+        });
+
+        const currentUrlParams = new URLSearchParams(window.location.search);
+        const initialDeliveryId = $('#deliveryDropdown').val();
+
+        if (!currentUrlParams.has('DeliveryId') && initialDeliveryId) {
+            currentUrlParams.set('DeliveryId', initialDeliveryId);
+            const newUrl = window.location.pathname + '?' + currentUrlParams.toString();
+            window.history.replaceState({ path: newUrl }, '', newUrl);
+        }
+
+        setTimeout(function () {
+            $('#pnlSearch').hide();
+        }, 50);
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.isInitialPageLoaded = true;
+            window.paginationSearch(1);
+        });
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+</script>

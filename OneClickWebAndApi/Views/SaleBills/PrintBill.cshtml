@@ -1,0 +1,573 @@
+﻿@model OneClickWebAndApi.Controllers.BillPrintViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فاتورة مبيعات | OneClick</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #1e293b; /* كحلي داكن */
+            --accent-color: #3b82f6; /* أزرق فاتح */
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-body);
+            color: var(--text-main);
+            padding: 20px 10px;
+            line-height: 1.6;
+        }
+
+        .invoice-wrapper {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .invoice-box {
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 15px;
+            border-top: 8px solid var(--accent-color);
+        }
+
+        /* الهيدر */
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .invoice-title h1 {
+            color: var(--primary-color);
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        .invoice-title span {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            background: #f8fafc;
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .invoice-badge {
+            background: #eff6ff;
+            color: var(--accent-color);
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            border: 1px solid #bfdbfe;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* معلومات الفاتورة */
+        .info-section {
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .info-pair {
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary-color);
+            word-break: break-word;
+        }
+
+            .info-value.highlight {
+                color: var(--accent-color);
+            }
+
+        /* الجدول */
+        .items-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+            .items-table th {
+                background: #f8fafc;
+                padding: 10px 8px;
+                font-size: 14px;
+                color: var(--text-muted);
+                font-weight: 700;
+                border-bottom: 1px solid var(--border-color);
+                text-align: right;
+            }
+
+                .items-table th:not(:last-child) {
+                    border-left: 1px solid var(--border-color);
+                }
+
+            .items-table td {
+                padding: 8px;
+                font-size: 14px;
+                color: var(--primary-color);
+                font-weight: 600;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+                .items-table td:not(:last-child) {
+                    border-left: 1px solid var(--border-color);
+                }
+
+            .items-table tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+            .items-table tbody tr:hover {
+                background: #f8fafc;
+            }
+
+        /* المجاميع */
+        .totals-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .totals-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            width: 320px;
+        }
+
+        .totals-table {
+            width: 100%;
+            font-size: 14px;
+        }
+
+            .totals-table td {
+                padding: 8px 0;
+                color: var(--text-muted);
+                font-weight: 600;
+            }
+
+                .totals-table td:last-child {
+                    text-align: left;
+                    color: var(--primary-color);
+                    font-weight: 700;
+                }
+
+        .grand-total td {
+            font-size: 18px;
+            color: var(--primary-color);
+            border-top: 2px dashed var(--border-color);
+            padding-top: 15px;
+            margin-top: 5px;
+        }
+
+            .grand-total td:last-child {
+                color: var(--accent-color);
+                font-size: 20px;
+                font-weight: 800;
+            }
+
+        /* الملاحظات */
+        .notes-section {
+            margin-top: 30px;
+            padding: 16px;
+            background: #fffbeb;
+            border-right: 4px solid #fbbf24;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .notes-title {
+            font-size: 13px;
+            color: #b45309;
+            margin-bottom: 6px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .notes-content {
+            color: #92400e;
+            font-weight: 600;
+        }
+
+        /* الفوتر */
+        .invoice-footer {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+            .invoice-footer p {
+                font-size: 14px;
+                font-weight: 600;
+            }
+
+            .invoice-footer span {
+                display: block;
+                font-size: 12px;
+                margin-top: 5px;
+                color: #94a3b8;
+            }
+
+        /* أزرار التحكم */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-print {
+            background: var(--accent-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+            .btn-print:hover {
+                background: #2563eb;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            }
+
+        .btn-close {
+            background: white;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+            .btn-close:hover {
+                background: #f8fafc;
+                transform: translateY(-2px);
+            }
+
+        /* إعدادات الطباعة الاحترافية */
+        @@media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .invoice-wrapper {
+                max-width: 100%;
+            }
+
+            .invoice-box {
+                box-shadow: none;
+                border-top: 0;
+                padding: 0;
+                margin: 0;
+            }
+
+            .action-buttons {
+                display: none;
+            }
+
+            .info-pair {
+                border-color: #000;
+                background: transparent !important;
+                break-inside: avoid;
+            }
+
+            .items-table, .totals-box {
+                border-color: #000;
+            }
+
+                .items-table th, .items-table td,
+                .totals-box, .invoice-badge {
+                    border-color: #000;
+                    background: transparent !important;
+                    color: #000 !important;
+                }
+
+                .items-table th {
+                    border-bottom: 2px solid #000;
+                }
+
+            .grand-total td {
+                color: #000 !important;
+                border-top-color: #000;
+            }
+
+            .notes-section {
+                background: transparent !important;
+                border: 1px solid #000;
+                border-right: 4px solid #000;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        @@media (max-width: 600px) {
+    .invoice-header {
+        flex-direction: column; /* ترتيب العناصر تحت بعض */
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .invoice-title h1 {
+        font-size: 24px; /* تصغير العنوان على الموبايل */
+    }
+
+    .info-row {
+        /* عرض عنصرين في الصف على الموبايل لتوفير المساحة */
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* جعل خانة العنوان تأخذ السطر بالكامل إذا كانت موجودة */
+    .info-row > div[style*="grid-column"] {
+        grid-column: 1 / -1 !important;
+    }
+
+    .items-table {
+        font-size: 12px; /* تصغير خط الجدول لعدم خروج النص عن الشاشة */
+    }
+
+    .items-table th, .items-table td {
+        padding: 8px 4px; /* تقليل المسافات الداخلية للجدول */
+    }
+
+    .totals-section {
+        justify-content: center; /* توسيط الإجماليات */
+    }
+
+    .totals-box {
+        width: 100%; /* جعل الإجماليات تأخذ عرض الشاشة */
+        padding: 15px;
+    }
+
+    .action-buttons {
+        flex-direction: column; /* الأزرار تحت بعض في الموبايل */
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="invoice-wrapper">
+        <div class="invoice-box">
+            <div class="invoice-header">
+                <div class="invoice-title">
+                    <h1>فاتورة مبيعات</h1>
+                    <span>رقم الفاتورة: @Model.Bill.Count</span>
+                </div>
+                <div class="invoice-badge">
+                    @if (Model.Bill.type == "تيك اواي")
+                    {
+                        <span>🚶 تيك أواي</span>
+                    }
+                    else if (Model.Bill.type == "دليفري")
+                    {
+                        <span>🛵 دليفري</span>
+                    }
+                    else if (Model.Bill.type == "صالة")
+                    {
+                        <span>🏠 صالة</span>
+                    }
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-row">
+                    <div class="info-pair">
+                        <span class="info-label">التاريخ</span>
+                        <span class="info-value highlight">@Model.Date</span>
+                    </div>
+
+                    <div class="info-pair">
+                        <span class="info-label">العميل</span>
+                        <span class="info-value">@Model.ClientName</span>
+                    </div>
+
+                    <div class="info-pair">
+                        <span class="info-label">رقم الهاتف</span>
+                        <span class="info-value">@Model.ClientPhone</span>
+                    </div>
+
+                    <div class="info-pair">
+                        <span class="info-label">الفرع</span>
+                        <span class="info-value">@Model.BranchName</span>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.Bill.Client_Address))
+                    {
+                        <div class="info-pair" style="grid-column: 1 / -1;">
+                            <span class="info-label">عنوان التوصيل</span>
+                            <span class="info-value">@Model.Bill.Client_Address</span>
+                        </div>
+                    }
+
+                    @if (Model.Bill.TableId != null)
+                    {
+                        <div class="info-pair">
+                            <span class="info-label">أسم الطاوله</span>
+                            <span class="info-value">@ViewBag.TableName</span>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <th>الصنف</th>
+                        <th style="text-align: center;">الكمية</th>
+                        <th style="text-align: center;">السعر</th>
+                        <th style="text-align: left;">الإجمالي</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Details)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td style="text-align: center;">@string.Format("{0:0.00}", item.Quantity)</td>
+                            <td style="text-align: center;">@string.Format("{0:N2}", item.UnitPrice)</td>
+                            <td style="text-align: center;">@string.Format("{0:N2}", item.TotalPrice)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="totals-section">
+                <div class="totals-box">
+                    <table class="totals-table">
+                        <tr>
+                            <td>الإجمالي قبل الخصم:</td>
+                            <td>@string.Format("{0:N2}", Model.Bill.Total)</td>
+                        </tr>
+
+                        @if (Model.Bill.DiscountValue > 0)
+                        {
+                            <tr>
+                                <td>الخصم (@Model.Bill.DiscountPercent%):</td>
+                                <td>@string.Format("{0:N2}", Model.Bill.DiscountValue)</td>
+                            </tr>
+                        }
+
+                        @if (Model.Bill.Service > 0)
+                        {
+                            <tr>
+                                <td>خدمة (@Model.Bill.Service%):</td>
+                                <td>@string.Format("{0:N2}", Model.Bill.Service)</td>
+                            </tr>
+                        }
+
+                        @if (Model.Bill.VatValue > 0)
+                        {
+                            <tr>
+                                <td>ضريبة (@Model.Bill.VatPercent%):</td>
+                                <td>@string.Format("{0:N2}", Model.Bill.VatValue)</td>
+                            </tr>
+                        }
+
+                        <tr class="grand-total">
+                            <td>الإجمالي النهائي:</td>
+                            <td>@string.Format("{0:N2}", Model.Bill.FinalValue)</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.Bill.Notes))
+            {
+                <div class="notes-section">
+                    <div class="notes-title">📝 ملاحظات هامة</div>
+                    <div class="notes-content">@Model.Bill.Notes</div>
+                </div>
+            }
+
+        </div>
+
+        <div class="action-buttons no-print">
+            <button class="btn btn-print" onclick="window.print()">
+                🖨️ طباعة الفاتورة
+            </button>
+            <button class="btn btn-close" onclick="window.close()">
+                ✖️ إغلاق النافذة
+            </button>
+        </div>
+    </div>
+</body>
+</html>

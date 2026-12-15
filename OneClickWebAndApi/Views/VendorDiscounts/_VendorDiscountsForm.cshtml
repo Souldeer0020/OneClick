@@ -1,0 +1,520 @@
+﻿@model OneClickBusiness.DTOS.VendorDiscountDTO
+@using OneClickBusiness.Resources
+
+@{
+    var isEditMode = Model != null && !string.IsNullOrWhiteSpace(Model.Id);
+    var vendorId = Model?.VendorId ?? "";
+    var discountValue = Model?.Value ?? 0m;
+    var currentCredits = ViewBag.SupplierCredits ?? Model?.Credits ?? 0m;
+
+    var originalCredits = isEditMode
+        ? currentCredits + discountValue
+        : currentCredits;
+}
+
+<style>
+    #VendorSelect + .select2-container {
+        width: 100% !important;
+    }
+
+        #VendorSelect + .select2-container .select2-selection--single {
+            height: 38px !important;
+            padding: 5px 10px !important;
+            border: 1px solid #86b7fe !important;
+            border-radius: 4px !important;
+        }
+
+        #VendorSelect + .select2-container .select2-selection__rendered {
+            height: 26px !important;
+            line-height: 26px !important;
+            text-align: center !important;
+            color: black !important;
+            padding: 0 !important;
+        }
+
+        #VendorSelect + .select2-container .select2-selection__arrow {
+            height: 36px !important;
+        }
+
+    #VendorSelect:disabled + .select2-container .select2-selection--single {
+        background-color: #e9ecef !important;
+        cursor: not-allowed !important;
+    }
+
+    .select2-container--open .select2-dropdown {
+        z-index: 99999 !important;
+    }
+
+    #totalDebits {
+        color: #000;
+    }
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+
+<form id="vendorDiscountForm">
+    <input type="hidden"
+           id="VendorDiscountId"
+           name="Id"
+           value="@(isEditMode ? Model.Id : "")" />
+
+    @if (isEditMode)
+    {
+    <input type="hidden"
+           id="VendorIdHidden"
+           name="VendorId"
+           value="@vendorId" />
+    }
+
+    <div class="mb-3">
+        <label for="VendorSelect"
+               class="form-label"
+               style="color: black;">
+            @Messages.VendorName
+        </label>
+
+        <select id="VendorSelect"
+                class="form-control text-center"
+                name="@(isEditMode ? "" : "VendorId")"
+                required
+                @(isEditMode ? "disabled=\"disabled\"" : "")
+                style="
+                    border-color: #86b7fe;
+                    color: black;
+                    background-color: @(isEditMode ? "#e9ecef" : "white");
+                    @(isEditMode ? "cursor: not-allowed;" : "")">
+
+            <option value=""
+                    disabled
+                    hidden
+                    @(!isEditMode && string.IsNullOrWhiteSpace(vendorId) ? "selected" : "")>
+                @Messages.SelectClient
+            </option>
+
+            @if (ViewBag.Vendors != null)
+            {
+                foreach (SelectListItem vendor in ViewBag.Vendors)
+                {
+                    var currentVendorId = vendor.Value;
+                    var selected = currentVendorId == vendorId;
+
+            <option value="@vendor.Value"
+                    @(selected ? "selected=\"selected\"" : "")>
+                @vendor.Text
+            </option>
+                }
+            }
+        </select>
+    </div>
+
+    <div class="row mb-3">
+
+        <div class="col-md-6">
+            <label for="discountValue"
+                   class="form-label"
+                   style="color: black;">
+                @Messages.DiscountValue
+            </label>
+
+            <input type="number"
+                   id="discountValue"
+                   name="Value"
+                   class="form-control"
+                   value="@(discountValue > 0 ? discountValue.ToString("0.00") : "")"
+                   min="0.01"
+                   step="0.01"
+                   required
+                   data-positive-only
+                   style="
+                       border-color: #86b7fe;
+                       background-color: white;
+                       text-align: center;" />
+        </div>
+
+        <div class="col-md-6">
+            <label for="totalDebits"
+                   class="form-label"
+                   style="color: black;">
+                @Messages.TotalReceivables
+            </label>
+
+            <input type="text"
+                   id="totalDebits"
+                   class="form-control"
+                   readonly
+                   value="0.00"
+                   style="
+                       border-color: #86b7fe;
+                       background-color: #f0f0f0;
+                       text-align: center;
+                       font-weight: bold;
+                       cursor: not-allowed;" />
+        </div>
+
+    </div>
+    <div class="mb-3">
+        <label class="form-label" style="color: black;">@Messages.Notes</label>
+        <textarea class="form-control"
+                  id="notes"
+                  name="Notes"
+                  rows="1"
+                  placeholder="@Messages.EnterNotes"
+                  style="border-color: #86b7fe; background-color: #fff; color: black; border-radius: 4px; resize: vertical; text-align:center;">@(Model?.Notes ?? "")</textarea>
+    </div>
+
+</form>
+
+<script>
+    (function () {
+
+        var currentLang = $('html').attr('lang') || 'ar';
+
+        var discountFormMessages = {
+            ar: {
+                loading: 'جاري التحميل...',
+                fetchError: 'حدث خطأ أثناء جلب المديونية',
+                serverError: 'حدث خطأ في الاتصال بالخادم',
+                discountExceeds: 'قيمة الخصم لا يمكن أن تتجاوز إجمالي المديونية',
+                cantAddNegative: 'لا يمكن إضافة خصم لأن المديونية سالبة',
+                cantAddZero: 'لا يمكن إضافة خصم لأن المديونية صفر',
+                validateExceeds: 'قيمة الخصم لا يمكن أن تتجاوز إجمالي المديونية',
+                noResults: 'لا توجد نتائج',
+                ok: 'موافق'
+            },
+            en: {
+                loading: 'Loading...',
+                fetchError: 'An error occurred while fetching debt',
+                serverError: 'Server connection error',
+                discountExceeds: 'Discount value cannot exceed total debt',
+                cantAddNegative: 'Cannot add discount because debt is negative',
+                cantAddZero: 'Cannot add discount because debt is zero',
+                validateExceeds: 'Discount value cannot exceed total debt',
+                noResults: 'No results found',
+                ok: 'OK'
+            }
+        };
+
+        function getMessage(key) {
+            var language = discountFormMessages[currentLang]
+                ? currentLang
+                : 'ar';
+
+            return discountFormMessages[language][key]
+                || discountFormMessages.ar[key];
+        }
+
+        function showWarning(message) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    text: message || getMessage('serverError'),
+                    icon: 'warning',
+                    iconColor: '#2c5282',
+                    confirmButtonText: getMessage('ok'),
+                    confirmButtonColor: '#2c5282'
+                });
+            } else {
+                alert(message || getMessage('serverError'));
+            }
+        }
+
+        $(document).ready(function () {
+
+            var $form = $('#vendorDiscountForm');
+            var $vendorSelect = $('#VendorSelect');
+            var $discountInput = $('#discountValue');
+            var $totalDebitsInput = $('#totalDebits');
+
+            if (!$form.length) {
+                return;
+            }
+
+            var isEditMode = @isEditMode.ToString().ToLowerInvariant();
+            var currentVendorId = '@vendorId';
+            var currentDiscount = @discountValue.ToString(
+                System.Globalization.CultureInfo.InvariantCulture
+            );
+
+            var currentDebits = @currentCredits.ToString(
+                System.Globalization.CultureInfo.InvariantCulture
+            );
+
+            var originalDebits = @originalCredits.ToString(
+                System.Globalization.CultureInfo.InvariantCulture
+            );
+
+            var totalAfterDiscount = 0;
+
+            function toNumber(value) {
+                var number = parseFloat(value);
+
+                return isNaN(number) ? 0 : number;
+            }
+
+            function formatNumber(value) {
+                return toNumber(value).toFixed(2);
+            }
+
+            function setTotalDebitsStyle() {
+                if (originalDebits < 0) {
+                    $totalDebitsInput.css({
+                        color: 'red',
+                        fontWeight: 'bold',
+                        backgroundColor: '#fff3f3'
+                    });
+                } else {
+                    $totalDebitsInput.css({
+                        color: '#000',
+                        fontWeight: 'bold',
+                        backgroundColor: '#f0f0f0'
+                    });
+                }
+            }
+
+            function updateDiscountFieldState() {
+                if (originalDebits <= 0) {
+                    $discountInput
+                        .val('0.00')
+                        .prop('disabled', true)
+                        .attr(
+                            'title',
+                            originalDebits < 0
+                                ? getMessage('cantAddNegative')
+                                : getMessage('cantAddZero')
+                        )
+                        .css({
+                            backgroundColor: '#e9ecef',
+                            cursor: 'not-allowed',
+                            opacity: '0.7'
+                        });
+
+                    totalAfterDiscount = originalDebits;
+                    $totalDebitsInput.val(formatNumber(totalAfterDiscount));
+                } else {
+                    $discountInput
+                        .prop('disabled', false)
+                        .removeAttr('title')
+                        .css({
+                            backgroundColor: 'white',
+                            cursor: 'text',
+                            opacity: '1'
+                        });
+                }
+
+                setTotalDebitsStyle();
+            }
+
+            function calculateTotal() {
+                if (originalDebits <= 0) {
+                    totalAfterDiscount = originalDebits;
+                    $totalDebitsInput.val(formatNumber(totalAfterDiscount));
+                    return;
+                }
+
+                var discount = toNumber($discountInput.val());
+
+                if (discount < 0) {
+                    discount = 0;
+                    $discountInput.val('0.00');
+                }
+
+                if (discount > originalDebits) {
+                    discount = originalDebits;
+                    $discountInput.val(formatNumber(originalDebits));
+
+                    if (typeof Swal !== 'undefined') {
+                        Swal.fire({
+                            text: getMessage('discountExceeds'),
+                            icon: 'warning',
+                            timer: 1500,
+                            showConfirmButton: false,
+                            toast: true,
+                            position: 'top-end'
+                        });
+                    }
+                }
+
+                currentDiscount = discount;
+                totalAfterDiscount = originalDebits - discount;
+
+                $totalDebitsInput.val(formatNumber(totalAfterDiscount));
+            }
+
+            function resetDebtValues() {
+                originalDebits = 0;
+                currentDiscount = 0;
+                totalAfterDiscount = 0;
+
+                $discountInput.val('0.00');
+                $totalDebitsInput.val('0.00');
+
+                updateDiscountFieldState();
+            }
+
+            function loadVendorDebits(vendorId) {
+                if (!vendorId) {
+                    resetDebtValues();
+                    return;
+                }
+            
+                $discountInput
+                    .prop('disabled', true)
+                    .val(getMessage('loading'));
+            
+                $.ajax({
+                    url: '@Url.Action("GetDebits", "VendorDiscounts")',
+                    type: 'GET',
+                    data: {
+                        Id: vendorId
+                    },
+                    success: function (response) {
+            
+                        if (!response || !response.success) {
+                            showWarning(
+                                response && response.message
+                                    ? response.message
+                                    : getMessage('fetchError')
+                            );
+            
+                            resetDebtValues();
+                            return;
+                        }
+            
+                        currentDebits = toNumber(response.data);
+            
+                        originalDebits = isEditMode
+                            ? currentDebits + currentDiscount
+                            : currentDebits;
+            
+                        if (
+                            isEditMode &&
+                            vendorId === currentVendorId &&
+                            currentDiscount > 0
+                        ) {
+                            $discountInput.val(
+                                formatNumber(currentDiscount)
+                            );
+                        } else {
+                            currentDiscount = 0;
+                            $discountInput.val('0.00');
+                        }
+            
+                        calculateTotal();
+                        updateDiscountFieldState();
+                    },
+                    error: function () {
+                        showWarning(getMessage('serverError'));
+                        resetDebtValues();
+                    }
+                });
+            }
+
+            function initializeSelect2() {
+                if (!$vendorSelect.length ||
+                    !$.fn.select2) {
+                    return;
+                }
+
+                $vendorSelect.select2({
+                    placeholder: '@Messages.SelectClient',
+                    width: '100%',
+                    dir: $('html').attr('dir') || 'rtl',
+                    dropdownParent: $form,
+                    language: {
+                        noResults: function () {
+                            return getMessage('noResults');
+                        }
+                    }
+                });
+
+                $vendorSelect.on('select2:open', function () {
+                    setTimeout(function () {
+                        var $searchField =
+                            $('.select2-container--open')
+                                .find('.select2-search__field');
+
+                        if ($searchField.length) {
+                            $searchField
+                                .attr(
+                                    'placeholder',
+                                    '@Messages.SearchDropdown'
+                                )
+                                .focus();
+                        }
+                    }, 100);
+                });
+            }
+
+            $vendorSelect.on('change', function () {
+                var selectedVendorId = $(this).val();
+
+                if (!selectedVendorId) {
+                    resetDebtValues();
+                    return;
+                }
+
+                loadVendorDebits(selectedVendorId);
+            });
+
+            $discountInput.on('input', function () {
+                if ($(this).prop('disabled')) {
+                    return;
+                }
+
+                calculateTotal();
+            });
+
+            initializeSelect2();
+
+            if (isEditMode) {
+                if (originalDebits > 0) {
+                    $discountInput.val(formatNumber(currentDiscount));
+
+                    calculateTotal();
+                } else {
+                    $discountInput.val('0.00');
+                    $totalDebitsInput.val(
+                        formatNumber(originalDebits)
+                    );
+                }
+
+                updateDiscountFieldState();
+            } else {
+                resetDebtValues();
+            }
+
+            window.validateBeforeSave = function () {
+                var discount = toNumber($discountInput.val());
+
+                if (!isEditMode && !$vendorSelect.val()) {
+                    showWarning('@Messages.PleaseSelectVendor');
+                    return false;
+                }
+
+                if (discount <= 0) {
+                    showWarning('@Messages.PleaseEnterDiscountValue');
+                    return false;
+                }
+
+                if (originalDebits <= 0) {
+                    showWarning(
+                        originalDebits < 0
+                            ? getMessage('cantAddNegative')
+                            : getMessage('cantAddZero')
+                    );
+
+                    return false;
+                }
+
+                if (discount > originalDebits) {
+                    showWarning(getMessage('validateExceeds'));
+                    return false;
+                }
+
+                return true;
+            };
+
+        });
+
+    })();
+</script>

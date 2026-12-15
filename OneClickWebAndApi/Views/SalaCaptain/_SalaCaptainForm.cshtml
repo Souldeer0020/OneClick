@@ -1,0 +1,97 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model SalaCaptainVM
+
+<style>
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+
+<form id="unitForm" enctype="multipart/form-data">
+    @* المعرف الأساسي للتعديل *@
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    @* 1. تم تعديل name إلى SalaCaptainName ليطابق الـ DTO *@
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.CaptainName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control"
+               name="SalaCaptainName" value="@(Model?.SalaCaptainName ?? "")"
+               placeholder="@Messages.EnterCaptainName" required />
+    </div>
+
+    <div class="mb-3">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" style="color:black;">@Messages.BirthDate</label>
+                <input type="date"
+                       style="border-color: #86b7fe; text-align:center;"
+                       class="form-control"
+                       name="BirthDate"
+                       value="@(Model?.BirthDate ?? $"{DateTime.Now:yyyy-MM-dd}")" />
+            </div>
+
+            @* 2. تم تعديل name إلى TableCategoryId ليطابق الـ DTO *@
+            <div class="col-md-6 mb-3">
+                <label class="form-label" style="color:black;">@Messages.Hall</label>
+                <select class="form-control"
+                        style="border-color: #86b7fe; text-align: center; background: white;"
+                        name="TableCategoryId">
+                    <option value="" selected hidden disabled>@Messages.SelectHall</option>
+                    @if (ViewBag.Halls != null)
+                    {
+                        foreach (var hall in ViewBag.Halls)
+                        {
+                            <option value="@hall.Id"
+                                    @(Model?.HallId == hall.Id ? "selected" : "")>
+                                @hall.Name
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label" style="color:black;">@Messages.Phone1</label>
+                    <input type="text" style="border-color: #86b7fe; text-align: center;" class="form-control" name="Phone1" value="@(Model?.Phone1 ?? "")" />
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label" style="color:black;">@Messages.Phone2</label>
+                    <input type="text" style="border-color: #86b7fe; text-align: center;" class="form-control" name="Phone2" value="@(Model?.Phone2 ?? "")" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label" style="color:black;">@Messages.IdNumber</label>
+                    <input type="text" style="border-color: #86b7fe; text-align: center;" class="form-control" name="IdNumber"
+                           value="@(Model?.IdNumber ?? ViewBag.IdNumber ?? "")" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label" style="color:black;">@Messages.WarrantyIdNumber</label>
+                    <input type="text" style="border-color: #86b7fe; text-align: center;" class="form-control" name="WarrantyIdNumber"
+                           value="@(Model?.WarrantyIdNumber ?? ViewBag.WarrantyIdNumber ?? "")" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Address</label>
+        <textarea style="border-color: #86b7fe; background-color:white" class="form-control" name="Address">@(Model?.Address ?? "")</textarea>
+    </div>
+</form>

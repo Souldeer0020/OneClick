@@ -1,0 +1,247 @@
+﻿@using OneClickBusiness.Resources;
+@model List<OneClickWebAndApi.Controllers.EmployeeConsumptionPrintVM>
+
+@{
+    Layout = null;
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+}
+
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Messages.EmployeeConsumptionPrint</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Calibri', sans-serif;
+        }
+
+        body {
+            background: white;
+            padding: 20px;
+        }
+
+        .print-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #4a6fa5;
+            padding-bottom: 15px;
+        }
+
+            .header h1 {
+                color: #4a6fa5;
+                font-size: 28px;
+                margin-bottom: 10px;
+            }
+
+            .header h3 {
+                color: #2c5282;
+                font-size: 18px;
+            }
+
+        .info-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .info-item {
+            font-size: 16px;
+        }
+
+            .info-item strong {
+                color: #4a6fa5;
+                min-width: 100px;
+                display: inline-block;
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th {
+            background: #4a6fa5;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .total-row {
+            background: #f0f9ff;
+            font-weight: bold;
+        }
+
+            .total-row td {
+                font-size: 18px;
+                color: #2c5282;
+            }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #ccc;
+            text-align: center;
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .notes {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+            .notes strong {
+                color: #4a6fa5;
+            }
+
+        @@media print {
+            .print-container {
+                border: none;
+                padding: 0;
+            }
+
+            .no-print {
+                display: none;
+            }
+        }
+
+        .no-print {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .btn-print {
+            background: #4a6fa5;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+
+            .btn-print:hover {
+                background: #2c5282;
+            }
+
+        .btn-close {
+            background: #718096;
+        }
+
+            .btn-close:hover {
+                background: #4a5568;
+            }
+    </style>
+</head>
+<body>
+    <div class="print-container">
+        <div class="header">
+            <h1>@Messages.CompanyName</h1>
+            <h3>@Messages.EmployeeConsumptionInvoice</h3>
+        </div>
+
+        <div class="info-section">
+            <div class="info-item">
+                <strong>@Messages.InvoiceNumber:</strong> @ViewBag.No
+            </div>
+            <div class="info-item">
+                <strong>@Messages.Date:</strong> @ViewBag.date
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-item">
+                <strong>@Messages.EmployeeName:</strong> @ViewBag.EmpName
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>@Messages.No</th>
+                    <th>@Messages.ItemName</th>
+                    <th>@Messages.Quantity</th>
+                    <th>@Messages.UnitPrice</th>
+                    <th>@Messages.Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Count > 0)
+                {
+                    int counter = 1;
+                    decimal total = 0;
+                    foreach (var item in Model)
+                    {
+                        decimal rowTotal = item.Quantity * item.Price;
+                        total += rowTotal;
+                        <tr>
+                            <td>@(counter++)</td>
+                            <td>@item.Name</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.Price.ToString("0.00")</td>
+                            <td>@rowTotal.ToString("0.00")</td>
+                        </tr>
+                    }
+                    <tr class="total-row">
+                        <td colspan="4" style="text-align: left;"><strong>@Messages.TotalAmount:</strong></td>
+                        <td>@total.ToString("0.00")</td>
+                    </tr>
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" style="text-align: center;">@Messages.NoData</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="notes">
+            <strong>@Messages.Notes:</strong> @ViewBag.Notes
+        </div>
+
+        <div class="footer">
+            <div>@Messages.PrintedBy: @(User?.Identity?.Name ?? Messages.Unknown)</div>
+            <div>@Messages.PrintDate: @DateTime.Now.ToString("yyyy-MM-dd HH:mm")</div>
+        </div>
+    </div>
+
+    <div class="no-print">
+        <button class="btn-print" onclick="window.print()">@Messages.Print</button>
+        <button class="btn-print btn-close" onclick="window.close()">@Messages.Close</button>
+    </div>
+</body>
+</html>

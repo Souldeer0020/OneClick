@@ -1,0 +1,518 @@
+﻿@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.CategoriesGroupVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.CategoriesGroups;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["search"] ?? Request["Search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+}
+@{ var width = 800; }
+
+<style>
+    .btn-secondary {
+        color: #fff;
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+
+        .btn-secondary:hover {
+            color: #fff;
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+</style>
+
+<div class="modal fade Calibiri" id="unitModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle" style="color:black;"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer" style="justify-content: center;">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="submit" form="categoryGroupForm"
+                        class="btn btn-primary"
+                        style="background-color: #3763b7; border-color: #3763b7; color: white;"
+                        onmouseover="this.style.backgroundColor='#4a7bd9'; this.style.borderColor='#4a7bd9';"
+                        onmouseout="this.style.backgroundColor='#3763b7'; this.style.borderColor='#3763b7';">
+                    @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "CategoriesGroup", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="PaddingFprmate">
+                <div class="head d-flex justify-content-between" style="margin-bottom: -7px">
+                    <h4 class="Calibiri title-print">@Messages.CategoriesGroups</h4>
+                    <p class="no-print">
+                        <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        @*<a class="btn btn-add-new Calibiri" onclick="addNew()" title="@Messages.Add">
+                            <i class="fa fa-plus"></i>
+                        </a>*@
+                    </p>
+                </div>
+
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                    <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="categroriesGroup">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="Name"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.GroupName
+                                        @if (string.Equals(currentSortCol, "Name", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="KitchenScreenIndex"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.KitchenScreenNumber
+                                        @if (string.Equals(currentSortCol, "KitchenScreenIndex", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col">@Messages.NumberOfCategories</th>
+                                    @*<th scope="col">@Messages.Actions</th>*@
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data.ToList())
+                                    {
+                                        <tr class="user-row">
+                                            <td style="min-width:160px;">@item.Name</td>
+                                            <td style="min-width:160px;">@item.KitchenScreenIndex</td>
+                                            <td style="min-width:160px;">@item.CategoriesCount</td>
+                                            @*@Html.Partial("_ActionsColumn", item)*@
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                @Html.Partial("_PaginationView")
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var categoryGroupMessages = {
+        ar: {
+            addTitle: 'إضافة بيانات مجموعة',
+            editTitle: 'تعديل بيانات مجموعة',
+            deleteConfirm: 'هل أنت متأكد من حذف هذه المجموعة؟',
+            deleteSuccess: 'تم حذف مجموعة القسم بنجاح',
+            deleteError: 'حدث خطأ أثناء الحذف',
+            saveSuccess: 'تم الحفظ بنجاح',
+            saveError: 'حدث خطأ أثناء الحفظ',
+            serverError: 'حدث خطأ أثناء الاتصال بالخادم',
+            loadError: 'خطأ في تحميل البيانات',
+            noCategories: 'يجب إختيار قسم واحد على الأقل',
+            ok: 'Ok',
+            confirmDelete: 'نعم، احذفها',
+            cancel: 'إلغاء',
+            saving: 'جاري الحفظ...',
+            noData: 'لا توجد بيانات'
+        },
+        en: {
+            addTitle: 'Add Category Group',
+            editTitle: 'Edit Category Group',
+            deleteConfirm: 'Are you sure you want to delete this group?',
+            deleteSuccess: 'Category group deleted successfully',
+            deleteError: 'An error occurred while deleting',
+            saveSuccess: 'Saved successfully',
+            saveError: 'An error occurred while saving',
+            serverError: 'Server connection error',
+            loadError: 'Error loading data',
+            noCategories: 'At least one category must be selected',
+            ok: 'Ok',
+            confirmDelete: 'Yes, delete it',
+            cancel: 'Cancel',
+            saving: 'Saving...',
+            noData: 'No data'
+        }
+    };
+
+    function getCategoryGroupMessage(key) {
+        return (categoryGroupMessages[currentLang] && categoryGroupMessages[currentLang][key])
+            || categoryGroupMessages['ar'][key];
+    }
+
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+        $('#pageIndex').val('1');
+
+        var $search = $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+        $search.val('');
+
+        window.location.href = '@Url.Action("Index", "CategoriesGroup")';
+    }
+
+    @*function addNew() {
+        $('#modalTitle').text(getCategoryGroupMessage('addTitle'));
+        $.get('@Url.Action("UnitForm", "CategoriesGroup")')
+            .done(data => {
+                $('#modalBody').html(data);
+                $('#unitModal').modal('show');
+                setTimeout(() => {
+                    attachFormHandler();
+                    if (typeof window.initializeListBox === 'function') {
+                        window.initializeListBox();
+                    }
+                }, 300);
+            })
+            .fail(() => {
+                Swal.fire({
+                    text: getCategoryGroupMessage('loadError'),
+                    icon: 'error',
+                    confirmButtonText: getCategoryGroupMessage('ok'),
+                    confirmButtonColor: '#2c5282'
+                });
+            });
+    }*@
+
+    @*function editCategoryGroup(id) {
+        $('#modalTitle').text(getCategoryGroupMessage('editTitle'));
+        $.get('@Url.Action("UnitForm", "CategoriesGroup")?id=' + id + '&t=' + new Date().getTime())
+            .done(data => {
+                $('#modalBody').html(data);
+                $('#unitModal').modal('show');
+                setTimeout(() => {
+                    attachFormHandler();
+                    if (typeof window.initializeListBox === 'function') {
+                        window.initializeListBox();
+                    }
+                }, 300);
+            })
+            .fail((xhr, status, error) => {
+                Swal.fire({
+                    text: getCategoryGroupMessage('loadError') + ': ' + error,
+                    icon: 'error',
+                    confirmButtonText: getCategoryGroupMessage('ok'),
+                    confirmButtonColor: '#2c5282'
+                });
+            });
+    }*@
+
+    @*function deleteUnit(id) {
+        Swal.fire({
+            text: getCategoryGroupMessage('deleteConfirm'),
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: getCategoryGroupMessage('confirmDelete'),
+            cancelButtonText: getCategoryGroupMessage('cancel'),
+        }).then((result) => {
+            if (result.isConfirmed) {
+                const loadingSwal = Swal.fire({
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    showConfirmButton: false,
+                    didOpen: () => { Swal.showLoading(); }
+                });
+
+                $.ajax({
+                    url: '@Url.Action("Delete", "CategoriesGroup")',
+                    type: 'POST',
+                    data: { id: id },
+                    dataType: 'json'
+                })
+                .done((response) => {
+                    loadingSwal.close();
+                    if (response.success) {
+                        showToast(response.message || getCategoryGroupMessage('deleteSuccess'), 'success');
+                        window.paginationSearch(1);
+                    } else {
+                        Swal.fire({
+                            text: response.message || getCategoryGroupMessage('deleteError'),
+                            icon: 'error',
+                            confirmButtonText: getCategoryGroupMessage('ok'),
+                            confirmButtonColor: '#2c5282'
+                        });
+                    }
+                })
+                .fail((xhr) => {
+                    loadingSwal.close();
+                    Swal.fire({
+                        text: (xhr.responseJSON && xhr.responseJSON.message) || getCategoryGroupMessage('serverError'),
+                        icon: 'error',
+                        confirmButtonText: getCategoryGroupMessage('ok'),
+                        confirmButtonColor: '#2c5282'
+                    });
+                });
+            }
+        });
+    }*@
+
+    @*function attachFormHandler() {
+        $('#categoryGroupForm').off('submit').on('submit', function (e) {
+            e.preventDefault();
+
+            const hiddenInput = document.getElementById('addtionIdsHidden');
+            let categoryIds = [];
+
+            if (hiddenInput && hiddenInput.value) {
+                try {
+                    if (hiddenInput.value.trim().startsWith('[')) {
+                        categoryIds = JSON.parse(hiddenInput.value);
+                    } else {
+                        categoryIds = hiddenInput.value.split(',').filter(id => id.trim() !== '');
+                    }
+                } catch (error) {
+                    if (window.selectedIds && window.selectedIds.length > 0) {
+                        categoryIds = window.selectedIds;
+                    }
+                }
+            } else if (window.selectedIds && window.selectedIds.length > 0) {
+                categoryIds = window.selectedIds;
+            }
+
+            if (categoryIds.length === 0) {
+                Swal.fire({
+                    text: getCategoryGroupMessage('noCategories'),
+                    icon: 'warning',
+                    confirmButtonText: getCategoryGroupMessage('ok'),
+                    confirmButtonColor: '#2c5282'
+                });
+                return false;
+            }
+
+            const data = {
+                Id: $('input[name="Id"]').val(),
+                Name: $('input[name="CategoryGroupName"]').val(),
+                KitchenScreenIndex: $('input[name="KitchenScreenIndex"]').val(),
+                CategoryIds: categoryIds
+            };
+
+            const submitBtn = $('#unitModal').find('button[type="submit"]');
+            const originalText = submitBtn.html();
+            submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-1"></i> ' + getCategoryGroupMessage('saving'));
+
+            $.ajax({
+                url: '@Url.Action("SaveUnit", "CategoriesGroup")',
+                type: 'POST',
+                traditional: true,
+                data: data,
+                success: function (response) {
+                    submitBtn.prop('disabled', false).html(originalText);
+                    if (response.success) {
+                        showToast(response.message, 'success');
+                        $('#unitModal').modal('hide');
+                        window.paginationSearch(1);
+                    } else {
+                        Swal.fire({
+                            text: response.message || getCategoryGroupMessage('saveError'),
+                            icon: 'error',
+                            confirmButtonText: getCategoryGroupMessage('ok'),
+                            confirmButtonColor: '#2c5282'
+                        });
+                    }
+                },
+                error: function (xhr) {
+                    submitBtn.prop('disabled', false).html(originalText);
+                    Swal.fire({
+                        text: (xhr.responseJSON && xhr.responseJSON.message) || getCategoryGroupMessage('serverError'),
+                        icon: 'error',
+                        confirmButtonText: getCategoryGroupMessage('ok'),
+                        confirmButtonColor: '#2c5282'
+                    });
+                }
+            });
+        });
+    }*@
+
+    window.renderCategroriesGroupRows = function (data) {
+        let html = '';
+
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                html += `
+                    <tr class="user-row">
+                        <td style="min-width:160px;">${item.Name ?? ''}</td>
+                        <td style="min-width:160px;">${item.KitchenScreenIndex ?? ''}</td>
+                        <td style="min-width:160px;">${item.CategoriesCount ?? ''}</td>
+                    </tr>`;
+            });
+        } else {
+            html = `
+                <tr>
+                    <td colspan="4">${getCategoryGroupMessage('noData')}</td>
+                </tr>`;
+        }
+
+        return html;
+    };
+
+    window.updateTable = function (data) {
+        const $table = $('table[data-table-type="categroriesGroup"]');
+        const tbody = $table.find('tbody');
+        tbody.html(window.renderCategroriesGroupRows(data));
+    };
+
+    window.paginationSearch = function (page, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        const pageNum = page || $('#pageIndex').val() || 1;
+        $('#pageIndex').val(pageNum);
+
+        const $search = $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+        const searchVal = $search.length ? ($search.val() || '') : '';
+        const sortColumnVal = $('#sortColumn').val() || '';
+        const sortDirVal = $('#sortDir').val() || 'true';
+
+        const requestParams = {
+            pageIndex: pageNum,
+            search: searchVal,
+            "sortingDto.ColumnName": sortColumnVal,
+            "sortingDto.Dir": sortDirVal
+        };
+
+        const queryParams = new URLSearchParams();
+        if (pageNum && parseInt(pageNum, 10) !== 1) queryParams.set("pageIndex", pageNum);
+        if (searchVal) queryParams.set("search", searchVal);
+        if (sortColumnVal) {
+            queryParams.set("sortingDto.ColumnName", sortColumnVal);
+            queryParams.set("sortingDto.Dir", sortDirVal);
+        }
+
+        const queryString = queryParams.toString();
+        const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState({ path: newUrl }, '', newUrl);
+        }
+
+        $.ajax({
+            url: '@Url.Action("Index", "CategoriesGroup")',
+            type: 'GET',
+            data: requestParams,
+            beforeSend: function () {
+                $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+            },
+            success: function (response) {
+                const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+
+                if (Array.isArray(items)) {
+                    window.updateTable(items);
+                }
+
+                const totalPages = response.totalPages || response.TotalPages || 1;
+                const currentPage = response.page || response.Page || pageNum;
+
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(currentPage, totalPages);
+                }
+
+                const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                $('.count-rows-value b').text(totalCount);
+            },
+            error: function (xhr) {
+                Swal.fire({
+                    text: (xhr.responseJSON && xhr.responseJSON.message) || getCategoryGroupMessage('serverError'),
+                    icon: 'error',
+                    confirmButtonText: getCategoryGroupMessage('ok'),
+                    confirmButtonColor: '#2c5282'
+                });
+            },
+            complete: function () {
+                $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+            }
+        });
+    };
+
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+        var savedSearch = urlParams.get('search') || urlParams.get('Search') || '@Html.Raw(HttpUtility.JavaScriptStringEncode(currentSearch))';
+
+        if (savedSearch) {
+            $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control').val(savedSearch);
+        }
+
+        $(document).on('shown.bs.modal', '#unitModal', function () {
+            setTimeout(attachFormHandler, 300);
+        });
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+</script>

@@ -1,0 +1,154 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model ExpencesVM
+
+<style>
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+
+<form id="expenseForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+    <input type="hidden" name="Session_Id" value="" />
+    <input type="hidden" name="Casher_Id" value="" />
+    <input type="hidden" name="CreatedUserId" value="@ViewBag.UserId" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black; ">@Messages.ExpenseItemName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Name" value="@(ViewBag?.Name ?? "")" placeholder="@Messages.EnterExpenseItemName" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black; ">@Messages.AmountValue</label>
+        <input type="number" style="border-color: #86b7fe; text-align:center;" class="form-control" name="Value" value="@(ViewBag?.Value)" data-positive-only placeholder="0" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Date</label>
+        <input type="datetime-local" style="border-color: #86b7fe; text-align: center;" class="form-control" name="Date_Time" value="@(Model?.Date_Time != null ? Model.Date_Time.ToString("yyyy-MM-ddTHH:mm") : DateTime.Now.ToString("yyyy-MM-ddTHH:mm"))" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.ExpenseParty</label>
+        <select name="SideId" id="modalExpensesSideDropdown" class="text-center form-control" style="background: white; border-color: #86b7fe;">
+            <option value="" disabled hidden selected>@Messages.SelectExpenseParty</option>
+            @if (ViewBag.ExpensesSides != null)
+            {
+                foreach (dynamic branch in ViewBag.ExpensesSides)
+                {
+    <option value="@branch.Id"
+            @(ViewBag.SelectedSideId == branch.Id ? "selected" : "")>
+        @branch.Name
+    </option>}
+                }
+        </select>
+    </div>
+   
+    @if (ViewBag.UseMoneySafeWhileSaleing == true)
+    {
+        if (ViewBag.MustUseSafes)
+        {
+            <div class="mb-3">
+                <label class="form-label en-dir-ltr" style="color:black;">@Messages.Safe</label>
+                <select id="safesDropdown" class="text-center form-control" disabled style="background-color: #e9ecef; border-color: #ccc; cursor: not-allowed; opacity: 1;">
+                    <option value="" disabled selected>@Messages.SelectSafe</option>
+                    @foreach (dynamic safe in ViewBag.Safes)
+                    {
+                        <option value="@safe.Id" @(ViewBag?.ExistSafeId?.ToString() == safe.Id?.ToString() ? "selected" : "")>
+                            @safe.Name
+                        </option>
+                    }
+
+                </select>
+            </div>
+
+            <div class="mb-3" dir="rtl">
+                <fieldset class="en-dir-ltr" style="border: 1px solid #ced4da; padding: 10px 15px; border-radius: 4px; margin-top: 15px;">
+                    <legend style="font-size: 14px; color: #1f4e78; font-weight: bold; width: auto; padding: 0 8px; margin-bottom: 0; float: none; display: inline-block;">@Messages.SafeType</legend>
+
+                    <div class="d-flex justify-content-around mt-2">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="SafeId" id="safeCash"
+                                   value="@ViewBag.CashSafe"
+                                   @(Model?.SafeId?.ToString() == (string)ViewBag.CashSafe ? "checked" : "") checked>
+                            <label class="form-check-label" for="safeCash" style="color: #1f4e78; font-weight: bold;">@Messages.CashType</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="SafeId" id="safeInsta"
+                                   value="@ViewBag.InstaSafe"
+                                   @(Model?.SafeId?.ToString() == (string)ViewBag.InstaSafe ? "checked" : "")>
+                            <label class="form-check-label" for="safeInsta" style="color: #1f4e78; font-weight: bold;">@Messages.InstaPay</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="SafeId" id="safeVodafone"
+                                   value="@ViewBag.VodafoneCashSafe"
+                                   @(Model?.SafeId?.ToString() == (string)ViewBag.VodafoneCashSafe ? "checked" : "")>
+                            <label class="form-check-label" for="safeVodafone" style="color: #1f4e78; font-weight: bold;">@Messages.VodafoneCash</label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        else
+        {
+            <div class="mb-3">
+                <label class="form-label" style="color:black;">@Messages.Safe</label>
+                <select name="SafeId" id="safesDropdown" class="text-center form-control" style="background: white; border-color: #86b7fe;">
+                    <option value="" selected>@Messages.SelectSafe</option>
+                    @if (ViewBag.Safes != null)
+                    {
+                        foreach (dynamic safe in ViewBag.Safes)
+                        {
+                            <option value="@safe.Id"
+                                    @(Model?.SafeId == safe.Id ? "selected" : "")>
+                                @safe.Name
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+        }
+    }
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.BranchName</label>
+        <select name="BranchId" id="modalBranchDropdown" class="text-center form-control" style="background: white; border-color: #86b7fe;" required>
+            <option value="" disabled hidden selected>@Messages.SelectBranch</option>
+            @if (ViewBag.Branches != null)
+            {
+                foreach (dynamic branch in ViewBag.Branches)
+            {   
+            <option value="@branch.Id"
+                @(ViewBag.BranchesId == branch.Id ? "selected" : "")>
+                @branch.Name
+            </option>}
+                    }
+        </select>
+    </div>
+</form>
+
+<script>
+    $(function () {
+        function setDropdown(safeId) {
+            if (safeId) {
+                $('#safesDropdown').val(safeId);
+            } else {
+                $('#safesDropdown').prop('selectedIndex', 0);
+            }
+        }
+
+        $('.safe-type-radio').on('change', function () {
+            if ($(this).is(':checked')) {
+                setDropdown($(this).val());
+            }
+        });
+
+        var checkedRadio = $('.safe-type-radio:checked').val();
+        if (checkedRadio) {
+            setDropdown(checkedRadio);
+        }
+    });
+</script>

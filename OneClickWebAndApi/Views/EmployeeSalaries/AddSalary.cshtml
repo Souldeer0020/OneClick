@@ -1,0 +1,745 @@
+﻿@using OneClickBusiness.Resources;
+@model OneClickBusiness.VM.SalaryDetailsVM
+@{
+    var width = 800;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = Messages.DeliverSalary;
+
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Messages.DeliverSalary - OneClick</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            important: true,
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Calibri', 'Segoe UI', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#475569',
+                        success: '#16a34a',
+                        danger: '#dc2626',
+                        warning: '#ca8a04',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Calibri', sans-serif !important;
+            background-color: #f8fafc;
+        }
+
+        html[lang="en"] .en-dir-ltr {
+            direction: ltr !important;
+        }
+
+        .custom-card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+            padding: 1rem;
+        }
+
+        .stat-box {
+            background: #f1f5f9;
+            border-radius: 0.375rem;
+            padding: 0.5rem;
+            text-align: center;
+        }
+
+        .val-positive {
+            color: #16a34a;
+            font-weight: bold;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .val-negative {
+            color: #dc2626;
+            font-weight: bold;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* Hide the number separators from the input fields so they appear as regular text in the design */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        @@media (min-width: 1025px) and (max-width: 1280px) {
+            .max-w-7xl {
+                max-width: 70rem !important;
+            }
+        }
+
+        @@media (min-width: 768px) and (max-width: 1024px) {
+            .max-w-7xl {
+                max-width: 60rem !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body class="text-gray-800 antialiased p-2 md:p-4">
+
+    <input type="hidden" name="SalaryId" value="@(ViewBag.SalaryId)" />
+    @Html.AntiForgeryToken()
+
+    <div class="max-w-7xl mx-auto space-y-4">
+
+        <div class="flex flex-col md:flex-row justify-between items-center bg-white p-3 rounded-lg shadow-sm">
+            <div>
+                <h1 class="text-xl font-bold text-gray-900">@Messages.DeliverSalary</h1>
+            </div>
+            <div class="mt-2 md:mt-0 text-left">
+                <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1.5 rounded-full">
+                    @Messages.DueDate: @(Model.DueDate != null ? Convert.ToDateTime(Model.DueDate).ToString("yyyy-MM-dd") : "")
+                </span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+            <div class="custom-card md:col-span-2 flex flex-row items-center justify-start gap-4">
+                <div class="bg-blue-100 p-3 rounded-full text-blue-600 shrink-0">
+                    <i class="fa-solid fa-user-tie text-3xl"></i>
+                </div>
+                <div class="flex-grow">
+                    <h2 class="text-gray-500 text-xs font-semibold mb-1">@Messages.EmployeeBasicInfo</h2>
+                    <h3 class="text-xl font-bold text-gray-800 mb-1">@Model.EmployeeName</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <p class="text-gray-600 bg-gray-100 inline-block px-2 py-1 rounded text-xs border border-gray-200">
+                            <i class="fa-solid fa-id-badge ml-1 text-gray-400"></i> @Messages.EmployeeNumber:
+                            <strong>@Model.No</strong>
+                        </p>
+                        <p class="text-gray-600 bg-gray-100 inline-block px-2 py-1 rounded text-xs border border-gray-200">
+                            <i class="fa-solid fa-file-contract ml-1 text-gray-400"></i> @Messages.SalaryType:
+                            <strong>@Model.SalaryType</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="custom-card flex flex-col justify-center items-center py-2" style="background: linear-gradient(to bottom right, #eff6ff, #dbeafe) !important; border: 1px solid #bfdbfe !important;">
+                <h2 class="text-gray-600 text-sm font-semibold mb-1">@Messages.StandardSalaryValue</h2>
+                <div class="text-3xl font-bold text-blue-700">@Model.StandardValue <span class="text-sm">@Messages.EGP</span></div>
+            </div>
+
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-4 font-sans">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 lg:col-span-2 flex flex-col">
+                <h3 class="text-xl font-bold text-blue-900 mb-4 flex items-center border-b pb-3 gap-2">
+                    <i class="fa-solid fa-file-invoice text-2xl"></i>
+                    @Messages.SalaryCalculationDetails
+                </h3>
+
+                <div class="flex-grow flex flex-col justify-between py-1 gap-4">
+
+                    <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+                        <div>
+                            <p class="text-sm text-gray-500">@Messages.TotalOfficialAndSickLeaves</p>
+                        </div>
+                        <div class="font-bold text-gray-800 text-lg" id="vacationDays">@Model.Vacations @Messages.DayUnit</div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-gray-700 text-sm mb-2">@Messages.AbsenceDeduction</h4>
+                        <div class="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2 sm:gap-3 w-full">
+                            <div class="bg-[#f8fafc] border border-gray-200 rounded-lg py-2 px-3 text-center shadow-sm h-full flex flex-col justify-center items-center">
+                                <p class="text-xs text-gray-500 mb-1 leading-tight">@Messages.AbsenceDays</p>
+                                <input type="number" id="absenceDays" value="@(Model.AbsenceDays)" readonly class="bg-transparent border-none p-0 w-full text-center font-bold text-gray-800 text-sm sm:text-base focus:outline-none">
+                            </div>
+                            <span class="text-gray-400 font-bold text-base text-center w-4">×</span>
+                            <div class="bg-[#f8fafc] border border-gray-200 rounded-lg py-2 px-3 text-center shadow-sm h-full flex flex-col justify-center items-center">
+                                <p class="text-xs text-gray-500 mb-1 leading-tight">@Messages.Amount</p>
+                                <div class="flex items-center justify-center">
+                                    <input type="number" id="deductionAmount" value="@(Model.AbsencePrice)" min="0" step="0.01" readonly class="bg-transparent border-none p-0 w-16 text-center font-bold text-gray-800 text-sm sm:text-base focus:outline-none">
+                                    <span class="text-[10px] text-gray-400 font-normal mr-1">@Messages.EGP</span>
+                                </div>
+                            </div>
+                            <span class="text-gray-400 font-bold text-base text-center w-4">=</span>
+                            <div class="bg-[#f8fafc] border border-gray-200 rounded-lg py-2 px-3 text-center shadow-sm h-full flex flex-col justify-center">
+                                <p class="text-xs text-gray-500 mb-1 leading-tight">@Messages.DeductionValue</p>
+                                <p class="font-bold text-gray-800 text-sm sm:text-base" dir="ltr">
+                                    <span id="deductionValue">@(Model.AbsenceResult)</span> <span class="text-[10px] text-gray-400 font-normal">@Messages.EGP</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-gray-700 text-sm mb-2">@Messages.DelayPenalties</h4>
+                        <div class="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2 sm:gap-3 w-full">
+                            <div class="bg-[#f8fafc] border border-gray-200 rounded-lg py-2 px-3 text-center shadow-sm h-full flex flex-col justify-center items-center">
+                                <p class="text-xs text-gray-500 mb-1 leading-tight">@Messages.DelayHours</p>
+                                <input type="number" id="delayHours" value="@((Model.LateHours).ToString("0.00"))" min="0" readonly class="bg-transparent border-none p-0 w-full text-center font-bold text-gray-800 text-sm sm:text-base focus:outline-none">
+                            </div>
+                            <span class="text-gray-400 font-bold text-base text-center w-4">×</span>
+                            <div class="bg-[#f8fafc] border border-gray-200 rounded-lg py-2 px-3 text-center shadow-sm h-full flex flex-col justify-center items-center">
+                                <p class="text-xs text-gray-500 mb-1 leading-tight">@Messages.DelayValue</p>
+                                <div class="flex items-center justify-center">
+                                    <input type="number" id="delayRate" value="@(Model.LatePrice)" min="0" step="0.01" readonly class="bg-transparent border-none p-0 w-16 text-center font-bold text-gray-800 text-sm sm:text-base focus:outline-none">
+                                    <span class="text-[10px] text-gray-400 font-normal mr-1">@Messages.EGP</span>
+                                </div>
+                            </div>
+                            <span class="text-gray-400 font-bold text-base text-center w-4">=</span>
+                            <div class="bg-[#f8fafc] border border-gray-200 rounded-lg py-2 px-3 text-center shadow-sm h-full flex flex-col justify-center">
+                                <p class="text-xs text-gray-500 mb-1 leading-tight">@Messages.TotalPenalty</p>
+                                <p class="font-bold text-gray-800 text-sm sm:text-base" dir="ltr">
+                                    <span id="delayValue">@Model.LateResult</span> <span class="text-[10px] text-gray-400 font-normal">@Messages.EGP</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-gray-700 text-sm mb-2">@Messages.OvertimeValue</h4>
+                        <div class="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2 sm:gap-3 w-full">
+                            <div class="bg-[#f8fafc] border border-gray-200 rounded-lg py-2 px-3 text-center shadow-sm h-full flex flex-col justify-center items-center">
+                                <p class="text-xs text-gray-500 mb-1 leading-tight">@Messages.ExtraHours</p>
+                                <input type="number" id="overtimeHours" value="@(Model.OvertimeHours)" min="0" readonly class="bg-transparent border-none p-0 w-full text-center font-bold text-gray-800 text-sm sm:text-base focus:outline-none">
+                            </div>
+                            <span class="text-gray-400 font-bold text-base text-center w-4">×</span>
+                            <div class="bg-[#f8fafc] border border-gray-200 rounded-lg py-2 px-3 text-center shadow-sm h-full flex flex-col justify-center items-center">
+                                <p class="text-xs text-gray-500 mb-1 leading-tight">@Messages.HourPrice</p>
+                                <div class="flex items-center justify-center">
+                                    <input type="number" id="overtimeRate" value="@(Model.OvertimePrice)" min="0" step="0.01" readonly class="bg-transparent border-none p-0 w-16 text-center font-bold text-gray-800 text-sm sm:text-base focus:outline-none">
+                                    <span class="text-[10px] text-gray-400 font-normal mr-1">@Messages.EGP</span>
+                                </div>
+                            </div>
+                            <span class="text-gray-400 font-bold text-base text-center w-4">=</span>
+                            <div class="bg-green-50 border border-green-200 rounded-lg py-2 px-3 text-center shadow-sm h-full flex flex-col justify-center">
+                                <p class="text-xs text-green-600 mb-1 leading-tight">@Messages.TotalExtra</p>
+                                <p class="font-bold text-green-600 text-sm sm:text-base" dir="ltr">
+                                    + <span id="overtimeValue">@Model.OvertimeResult</span> <span class="text-[10px] font-normal">@Messages.EGP</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-3 h-full">
+                    <h3 class="text-base font-bold text-blue-900 mb-2 flex items-center border-b pb-1.5 gap-2">
+                        <i class="fa-solid fa-calendar-check text-lg"></i>
+                        @Messages.PeriodStatistics
+                    </h3>
+                    <div class="space-y-1.5 mt-2">
+                        <div class="flex justify-between items-center bg-[#f8fafc] py-1 px-2 rounded-lg border border-gray-100">
+                            <span class="text-gray-600 text-xs font-bold">@Messages.AttendanceDaysCount</span>
+                            <span class="font-bold text-gray-900 text-xs">@Model.DaysCount</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-[#f8fafc] py-1 px-2 rounded-lg border border-gray-100">
+                            <span class="text-gray-600 text-xs font-bold">@Messages.DefaultAttendanceHours</span>
+                            <span class="font-bold text-gray-900 text-xs">@Model.TotalWorkHours</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-[#f8fafc] py-1 px-2 rounded-lg border border-gray-100">
+                            <span class="text-gray-600 text-xs font-bold">@Messages.ActualAttendanceHours</span>
+                            <span class="font-bold text-gray-900 text-xs">@((Model.RealWorkHours).ToString("0.00"))</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-[#f8fafc] py-1 px-2 rounded-lg border border-gray-100">
+                            <span class="text-gray-600 text-xs font-bold">@Messages.LateHoursCount</span>
+                            <span class="font-bold text-red-600 text-xs">@((Model.LateHours).ToString("0.00"))</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-[#f8fafc] py-1 px-2 rounded-lg border border-gray-100">
+                            <span class="text-gray-600 text-xs font-bold">@Messages.OvertimeHoursCount</span>
+                            <span class="font-bold text-green-600 text-xs">@Model.OvertimeHours</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border-t-4 border-t-[#1e40af] border-gray-100 p-3 h-full flex flex-col">
+                    <h3 class="text-base font-bold text-blue-900 mb-2 flex items-center border-b pb-1.5 gap-2">
+                        <i class="fa-solid fa-money-bills text-lg"></i>
+                        @Messages.SummaryOfDues
+                    </h3>
+                    <div class="space-y-1.5 mt-2 flex-grow">
+                        <div class="flex justify-between items-center bg-[#f8fafc] py-1 px-2 rounded-lg border border-gray-100">
+                            <span class="text-gray-600 text-xs font-bold">@Messages.IncentivesValue</span>
+                            <span class="font-bold text-green-600 text-xs" dir="ltr">+ <span id="incentivesValue">@Model.Prizes</span> <span class="text-[9px] text-gray-400 font-normal">@Messages.EGP</span></span>
+                        </div>
+                        <div class="flex justify-between items-center bg-[#f8fafc] py-1 px-2 rounded-lg border border-gray-100">
+                            <span class="text-gray-600 text-xs font-bold">@Messages.PenaltiesValue</span>
+                            <span class="font-bold text-red-600 text-xs" dir="ltr"><span id="penaltiesValue">@Model.Punishments</span> <span class="text-[9px] text-gray-400 font-normal">@Messages.EGP</span></span>
+                        </div>
+                        <div class="flex justify-between items-center bg-[#f8fafc] py-1 px-2 rounded-lg border border-gray-100">
+                            <span class="text-gray-600 text-xs font-bold">@Messages.AdvancesValue</span>
+                            <span class="font-bold text-gray-900 text-xs" dir="ltr"><span id="loansValue">@Model.Advances</span> <span class="text-[9px] text-gray-400 font-normal">@Messages.EGP</span></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-2 bg-[#1c44a0] rounded-lg p-2 text-center text-white shadow-md">
+                        <p class="text-[10px] text-blue-200 mb-0.5 font-medium">@Messages.NetSalary</p>
+                        <div class="flex items-baseline justify-center gap-1">
+                            <p class="text-xl font-bold" dir="ltr" id="netSalary">@Model.NetSalary</p>
+                            <span class="text-[10px] font-normal text-blue-200">@Messages.EGP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+            <h3 class="text-xl font-bold text-blue-900 mb-4 flex items-center border-b pb-3 gap-2">
+                <i class="fa-solid fa-money-check-dollar text-2xl"></i>
+                @Messages.SalaryDeliveryAction
+            </h3>
+
+            <form id="salaryForm" class="mt-4" onsubmit="return false;">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+
+                    <div class="lg:col-span-5 bg-[#f8fafc] p-3 rounded-lg border border-gray-100 flex flex-col justify-center gap-2.5">
+                        <!-- Line 1: Label and Dropdown side-by-side -->
+                        <div class="flex items-center gap-3">
+                            <label for="storagesDropdown" class="text-sm font-bold text-gray-700 whitespace-nowrap mb-0 min-w-fit">
+                                @Messages.SalaryPaymentSource
+                            </label>
+                            <div class="relative flex-grow">
+                                <select id="storagesDropdown" class="w-full appearance-none bg-white border border-gray-200 text-gray-800 text-sm font-bold rounded-md py-1.5 px-3 focus:outline-none focus:ring-1 focus:ring-blue-500 shadow-sm cursor-pointer transition">
+                                    <option value="" selected hidden disabled>@Messages.SelectSafe</option>
+                                    @if (ViewBag.AllSafes != null)
+                {
+                    foreach (var store in ViewBag.AllSafes)
+                    {
+                                    <option value="@store.Id">@store.Name</option>
+                    }
+                }
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Line 2: 4 Safe Radio Buttons in one horizontal row -->
+                        @{
+        var currentActiveSafe = (ViewBag.ExistSafeId ?? ViewBag.SafeId ?? "")?.ToString();
+        bool isCustomSafe = !string.IsNullOrEmpty(currentActiveSafe) &&
+                            currentActiveSafe != (string)ViewBag.CashSafe &&
+                            currentActiveSafe != (string)ViewBag.InstaSafe &&
+                            currentActiveSafe != (string)ViewBag.VodafoneCashSafe;
+                        }
+                        <div class="grid grid-cols-4 gap-1.5 w-full">
+                            <label class="safe-type-option mb-0 cursor-pointer" for="safeCash">
+                                <input type="radio" class="safe-type-radio sr-only peer" name="SafeOptionId" id="safeCash" value="@ViewBag.CashSafe"
+                                       @(currentActiveSafe == (string)ViewBag.CashSafe || string.IsNullOrEmpty(currentActiveSafe) ? "checked" : "")>
+                                <span class="safe-type-pill flex items-center justify-center py-1 px-2 text-xs font-bold text-[#1f4e78] bg-white border border-slate-300 rounded-md transition-all peer-checked:bg-[#1f4e78] peer-checked:text-white peer-checked:border-[#1f4e78] shadow-sm select-none text-center">
+                                    @Messages.CashType
+                                </span>
+                            </label>
+
+                            <label class="safe-type-option mb-0 cursor-pointer" for="safeInsta">
+                                <input type="radio" class="safe-type-radio sr-only peer" name="SafeOptionId" id="safeInsta" value="@ViewBag.InstaSafe"
+                                       @(currentActiveSafe == (string)ViewBag.InstaSafe ? "checked" : "")>
+                                <span class="safe-type-pill flex items-center justify-center py-1 px-2 text-xs font-bold text-[#1f4e78] bg-white border border-slate-300 rounded-md transition-all peer-checked:bg-[#1f4e78] peer-checked:text-white peer-checked:border-[#1f4e78] shadow-sm select-none text-center">
+                                    @Messages.InstaPay
+                                </span>
+                            </label>
+
+                            <label class="safe-type-option mb-0 cursor-pointer" for="safeVodafone">
+                                <input type="radio" class="safe-type-radio sr-only peer" name="SafeOptionId" id="safeVodafone" value="@ViewBag.VodafoneCashSafe"
+                                       @(currentActiveSafe == (string)ViewBag.VodafoneCashSafe ? "checked" : "")>
+                                <span class="safe-type-pill flex items-center justify-center py-1 px-2 text-xs font-bold text-[#1f4e78] bg-white border border-slate-300 rounded-md transition-all peer-checked:bg-[#1f4e78] peer-checked:text-white peer-checked:border-[#1f4e78] shadow-sm select-none text-center">
+                                    @Messages.VodafoneCash
+                                </span>
+                            </label>
+
+                            <label class="safe-type-option mb-0 cursor-pointer" for="safeOther">
+                                <input type="radio" class="safe-type-radio sr-only peer" name="SafeOptionId" id="safeOther" value="@(isCustomSafe ? currentActiveSafe : "other")"
+                                       @(isCustomSafe ? "checked" : "")>
+                                <span class="safe-type-pill flex items-center justify-center py-1 px-2 text-xs font-bold text-[#1f4e78] bg-white border border-slate-300 rounded-md transition-all peer-checked:bg-[#1f4e78] peer-checked:text-white peer-checked:border-[#1f4e78] shadow-sm select-none text-center">
+                                    خزن أخرى
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2">
+                        <label for="receiveDate" class="block text-sm font-bold text-gray-600 mb-2">@Messages.ReceiveDate</label>
+                        <div class="relative">
+                            <input type="date" name="ReceiveDate" id="receiveDate" class="w-full py-2 px-3 text-base border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 bg-white font-bold text-gray-800" readonly>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2">
+                        <label for="loanPayment" class="block text-sm font-bold text-gray-600 mb-2">@Messages.AdvancesPaymentAmount</label>
+                        <div class="relative">
+                            <input type="number" name="DisAmount" id="loanPayment" style="color:black;" value="0" min="0" step="0.01" class="w-full py-2 pr-8 pl-3 border border-gray-200 rounded-md bg-white text-base font-bold focus:outline-none focus:border-[#3b82f6] focus:ring-1 focus:ring-blue-500/10 transition-colors">
+                            <i class="fa-solid fa-hand-holding-dollar absolute right-3 top-3 text-sm text-gray-400"></i>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-3">
+                        <label for="receivedAmount" class="block text-sm font-bold text-blue-900 mb-2">@Messages.ReceivedAmount</label>
+                        <div class="relative">
+                            <input type="number" id="receivedAmount" value="@Model.ReceivedSalary" data-base="@Model.ReceivedSalary" readonly class="w-full py-2 pr-8 pl-3 border border-blue-200 rounded-md bg-blue-50 text-lg font-bold text-blue-900 focus:outline-none focus:border-[#3b82f6] focus:ring-1 focus:ring-blue-500/10 transition-colors">
+                            <i class="fa-solid fa-wallet absolute right-3 top-3 text-base text-blue-400"></i>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="flex justify-end gap-3 mt-5 pt-4 border-t border-gray-100">
+                    <button type="button" onclick="cancelPage()" class="px-5 py-2 text-sm bg-gray-100 text-gray-600 font-bold rounded-md hover:bg-gray-200 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-xmark text-base"></i> @Messages.Cancel
+                    </button>
+                    <button type="button" id="btnDeliverSalary" onclick="submitSalary()" class="px-8 py-2 text-sm bg-blue-600 text-white font-bold rounded-md hover:bg-blue-700 shadow-sm transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-check-double text-base"></i> @Messages.DeliverSalary
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-3">
+            <h3 class="text-lg font-bold text-blue-900 mb-3 flex items-center border-b pb-2 gap-2">
+                <i class="fa-solid fa-clock-rotate-left text-xl"></i>
+                @Messages.AttendanceRecord
+            </h3>
+
+            <div class="overflow-auto max-h-[320px] rounded-lg border border-gray-100">
+                <table class="w-full text-right border-collapse">
+                    <thead class="sticky top-0 z-10 shadow-sm">
+                        <tr class="bg-[#f8fafc] text-gray-700">
+                            <th class="px-5 py-4 text-base font-bold border-b border-gray-200 text-center">@Messages.Date</th>
+                            <th class="px-5 py-4 text-base font-bold border-b border-gray-200 text-center">@Messages.AttendTime</th>
+                            <th class="px-5 py-4 text-base font-bold border-b border-gray-200 text-center">@Messages.LeaveTime</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-base">
+                        @if (Model.Details != null)
+                        {
+                            foreach (var item in Model.Details)
+                            {
+                                <tr class="border-b border-gray-100 hover:bg-blue-50/50 transition-colors">
+                                    <td class="px-5 py-4 text-gray-800 font-semibold text-center">@((item.Date.HasValue ? item.Date.Value.ToString("dd/MM/yyyy") : ""))</td>
+                                    <td class="px-5 py-4 text-blue-600 font-bold text-center text-lg">@((item.AttendTime.HasValue ? item.AttendTime.Value.ToString(@"hh\:mm") : ""))</td>
+                                    <td class="px-5 py-4 text-orange-600 font-bold text-center text-lg">@((item.LeaveTime.HasValue ? item.LeaveTime.Value.ToString(@"hh\:mm") : ""))</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="3" class="px-5 py-6 text-center text-gray-500 text-base">@Messages.NoData</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+    // تحديد اللغة الحالية
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    // رسائل الترجمة للـ JavaScript
+    var salaryDeliveryMessages = {
+        ar: {
+            success: 'تم تسليم الراتب بنجاح',
+            error: 'حدث خطأ: ',
+            failure: 'فشل في تسليم الراتب',
+            serverError: 'السيرفر رجع صفحة خطأ بدل البيانات. افتح الـ Console وشوف الخطأ إيه.',
+            unexpectedError: 'حدث خطأ غير متوقع، راجع الـ Console لمعرفة السبب.',
+            ok: 'Ok',
+            loading: 'جاري الحفظ...'
+        },
+        en: {
+            success: 'Salary delivered successfully',
+            error: 'An error occurred: ',
+            failure: 'Failed to deliver salary',
+            serverError: 'Server returned an error page instead of data. Check console for details.',
+            unexpectedError: 'An unexpected error occurred. Check console for details.',
+            ok: 'Ok',
+            loading: 'Saving...'
+        }
+    };
+
+    function getSalaryDeliveryMessage(key) {
+        return salaryDeliveryMessages[currentLang][key] || salaryDeliveryMessages['ar'][key];
+    }
+
+    // ==========================================
+    // 1. دوال الحسابات (Calculations)
+    // ==========================================
+    function calculateTotalDiscounts() {
+        const deductionValue = parseFloat($('#deductionValue').text()) || 0;
+        const delayValue = parseFloat($('#delayValue').text()) || 0;
+        const penaltiesValue = parseFloat($('#penaltiesValue').text()) || 0;
+        return deductionValue + delayValue + penaltiesValue;
+    }
+
+    function calculateTotalExtras() {
+        const overtimeValue = parseFloat($('#overtimeValue').text()) || 0;
+        const incentivesValue = parseFloat($('#incentivesValue').text()) || 0;
+        return overtimeValue + incentivesValue;
+    }
+
+    function calculateDeduction() {
+        const absenceDays = parseFloat($('#absenceDays').val()) || 0;
+        const deductionAmount = parseFloat($('#deductionAmount').val()) || 0;
+        const deductionValue = absenceDays * deductionAmount;
+        $('#deductionValue').text(deductionValue.toFixed(2));
+        calculateNetSalary();
+    }
+
+    function calculateDelay() {
+        const delayHours = parseFloat($('#delayHours').val()) || 0;
+        const delayRate = parseFloat($('#delayRate').val()) || 0;
+        const delayValue = delayHours * delayRate;
+        $('#delayValue').text(delayValue.toFixed(2));
+        calculateNetSalary();
+    }
+
+    function calculateOvertime() {
+        const overtimeHours = parseFloat($('#overtimeHours').val()) || 0;
+        const overtimeRate = parseFloat($('#overtimeRate').val()) || 0;
+        const overtimeValue = overtimeHours * overtimeRate;
+        $('#overtimeValue').text(overtimeValue.toFixed(2));
+        calculateNetSalary();
+    }
+
+    function calculateNetSalary() {
+        const baseSalary = parseFloat('@Model.StandardValue') || 0;
+
+        const deductionValue = parseFloat($('#deductionValue').text()) || 0;
+        const delayValue = parseFloat($('#delayValue').text()) || 0;
+        const overtimeValue = parseFloat($('#overtimeValue').text()) || 0;
+        const incentivesValue = parseFloat($('#incentivesValue').text()) || 0;
+        const penaltiesValue = parseFloat($('#penaltiesValue').text()) || 0;
+
+        const totalDiscounts = deductionValue + delayValue + penaltiesValue;
+        const totalExtras = overtimeValue + incentivesValue;
+        const netSalary = baseSalary + totalExtras - totalDiscounts;
+
+        $('#netSalary').text(netSalary.toFixed(2));
+        updateReceivedAmount();
+    }
+
+    function updateReceivedAmount() {
+        const netSalary = parseFloat($('#netSalary').text()) || 0;
+        const loanPayment = parseFloat($('#loanPayment').val()) || 0;
+        const received = netSalary - loanPayment;
+
+        $('#receivedAmount').val(received.toFixed(2));
+    }
+
+    function setTodayDate() {
+        const today = new Date().toISOString().split('T')[0];
+        $('#receiveDate').val(today);
+    }
+
+    // ==========================================
+    // 2. إدارة وتزامن الخزائن (Safes Synchronization)
+    // ==========================================
+    function setDropdownSafe(safeId, isOther = false) {
+        var $dropdown = $('#storagesDropdown');
+        var $otherRadio = $('#safeOther');
+
+        if (isOther) {
+            // تفعيل القائمة المنسدلة عند اختيار "خزن أخرى"
+            $dropdown.prop('disabled', false)
+                     .removeClass('bg-gray-100 text-gray-500 cursor-not-allowed')
+                     .addClass('bg-white text-gray-800 cursor-pointer');
+
+            if (safeId && safeId !== 'other') {
+                $dropdown.val(safeId);
+                $otherRadio.val(safeId);
+            } else if ($dropdown.val()) {
+                $otherRadio.val($dropdown.val());
+            } else {
+                var firstVal = $dropdown.find('option:not([value=""]):first').val();
+                if (firstVal) {
+                    $dropdown.val(firstVal);
+                    $otherRadio.val(firstVal);
+                }
+            }
+        } else {
+            // تعطيل القائمة واختيار الخزنة التابعة للزر مباشرة
+            if (safeId) {
+                $dropdown.val(safeId);
+            } else {
+                $dropdown.prop('selectedIndex', 0);
+            }
+
+            $dropdown.prop('disabled', true)
+                     .removeClass('bg-white text-gray-800 cursor-pointer')
+                     .addClass('bg-gray-100 text-gray-500 cursor-not-allowed');
+        }
+    }
+
+    function getSelectedStoreId() {
+        const $activeRadio = $('.safe-type-radio:checked');
+        if ($activeRadio.attr('id') === 'safeOther') {
+            return $('#storagesDropdown').val() || $activeRadio.val() || null;
+        }
+        return $activeRadio.val() || $('#storagesDropdown').val() || null;
+    }
+
+    // ==========================================
+    // 3. دوال الشاشة وإرسال البيانات (Actions)
+    // ==========================================
+    function cancelPage() {
+        window.location.href = '@Url.Action("Index", "EmployeeSalaries")';
+    }
+
+    async function submitSalary() {
+        try {
+            const storeId = getSelectedStoreId();
+            const safesList = storeId ? [{ SafeId: storeId }] : [];
+
+            const salaryData = {
+                SalaryId: $('input[name="SalaryId"]').val(),
+                ReceiveDate: $('#receiveDate').val(),
+                ReceiveValue: parseFloat($('#receivedAmount').val()) || 0,
+                DiscountValue: calculateTotalDiscounts(),
+                ExtraValue: calculateTotalExtras(),
+                NetSalary: parseFloat($('#netSalary').text()) || 0,
+                DisAmount: parseFloat($('#loanPayment').val()) || 0,
+                safes: safesList
+            };
+
+            const tokenElement = document.querySelector('input[name="__RequestVerificationToken"]');
+            const headers = {
+                'Content-Type': 'application/json'
+            };
+
+            if (tokenElement) {
+                headers['RequestVerificationToken'] = tokenElement.value;
+            }
+
+            $('#btnDeliverSalary').prop('disabled', true).html(`<i class="fa-solid fa-spinner fa-spin"></i> ${getSalaryDeliveryMessage('loading')}`);
+
+            const response = await fetch('@Url.Action("SaveSalary", "EmployeeSalaries")', {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify(salaryData)
+            });
+
+            const contentType = response.headers.get("content-type");
+            if (contentType && contentType.indexOf("application/json") !== -1) {
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    Swal.fire({
+                        text: getSalaryDeliveryMessage('success'),
+                        icon: 'success',
+                        timer: 1000,
+                        timerProgressBar: true,
+                        showConfirmButton: false,
+                        iconColor: '#2c5282',
+                        customClass: {
+                            popup: 'swal-on-top'
+                        },
+                        didClose: () => {
+                            window.location.href = '@Url.Action("Index", "EmployeeSalaries")';
+                        }
+                    });
+                    if (typeof window.searchFilters === 'function') {
+                        window.searchFilters();
+                    }
+                } else {
+                    Swal.fire({
+                        text: getSalaryDeliveryMessage('error') + (result.message || getSalaryDeliveryMessage('failure')),
+                        icon: 'error',
+                        confirmButtonText: getSalaryDeliveryMessage('ok'),
+                        confirmButtonColor: '#2c5282'
+                    });
+                }
+            } else {
+                const textResult = await response.text();
+                console.error('Server returned HTML/Text instead of JSON:', textResult);
+                Swal.fire({
+                    text: getSalaryDeliveryMessage('serverError'),
+                    icon: 'error',
+                    confirmButtonText: getSalaryDeliveryMessage('ok'),
+                    confirmButtonColor: '#2c5282'
+                });
+            }
+        } catch (error) {
+            console.error('Detailed Error:', error);
+            Swal.fire({
+                text: getSalaryDeliveryMessage('unexpectedError'),
+                icon: 'error',
+                confirmButtonText: getSalaryDeliveryMessage('ok'),
+                confirmButtonColor: '#2c5282'
+            });
+        } finally {
+            $('#btnDeliverSalary').prop('disabled', false).html(`<i class="fa-solid fa-check-double"></i> @Messages.DeliverSalary`);
+        }
+    }
+
+    // ==========================================
+    // 4. ربط الأحداث (Event Bindings)
+    // ==========================================
+    $(document).ready(function () {
+        calculateDeduction();
+        calculateDelay();
+        calculateOvertime();
+        setTodayDate();
+
+        // 1. عند تغيير اختيار الراديو
+        $(document).off('change.safeRadio', '.safe-type-radio').on('change.safeRadio', '.safe-type-radio', function () {
+            if ($(this).is(':checked')) {
+                var isOther = $(this).attr('id') === 'safeOther';
+                var selectedVal = $(this).val();
+
+                if (isOther) {
+                    var dropdownVal = $('#storagesDropdown').val() || $('#storagesDropdown option:not([value=""]):first').val();
+                    $(this).val(dropdownVal);
+                    setDropdownSafe(dropdownVal, true);
+                } else {
+                    setDropdownSafe(selectedVal, false);
+                }
+            }
+        });
+
+        // 2. عند تغيير القيمة من القائمة المنسدلة أثناء اختيار "خزن أخرى"
+        $(document).off('change.safeDropdown', '#storagesDropdown').on('change.safeDropdown', '#storagesDropdown', function () {
+            if ($('#safeOther').is(':checked')) {
+                $('#safeOther').val($(this).val());
+            }
+        });
+
+        // 3. تهيئة الحالة الأولى عند فتح الصفحة
+        var $activeRadio = $('.safe-type-radio:checked');
+        if ($activeRadio.length) {
+            $activeRadio.trigger('change');
+        } else {
+            $('#safeCash').prop('checked', true).trigger('change');
+        }
+
+        // الحسابات عند الإدخال
+        $(document).off('input', '#absenceDays, #deductionAmount').on('input', '#absenceDays, #deductionAmount', calculateDeduction);
+        $(document).off('input', '#delayHours, #delayRate').on('input', '#delayHours, #delayRate', calculateDelay);
+        $(document).off('input', '#overtimeHours, #overtimeRate').on('input', '#overtimeHours, #overtimeRate', calculateOvertime);
+        $(document).off('input', '#loanPayment').on('input', '#loanPayment', updateReceivedAmount);
+    });
+    </script>
+</body>
+</html>

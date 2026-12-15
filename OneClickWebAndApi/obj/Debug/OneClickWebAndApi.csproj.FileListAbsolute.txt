@@ -1,0 +1,501 @@
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\OneClickWebAndApi.dll.config
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\OneClickWebAndApi.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\OneClickWebAndApi.pdb
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\csc.exe
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\csc.exe.config
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\csc.rsp
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\csi.exe
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\csi.exe.config
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\csi.rsp
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\Microsoft.Managed.Core.targets
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.AppContext.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Collections.Immutable.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Console.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.IO.Compression.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.IO.FileSystem.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.IO.Pipes.AccessControl.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.IO.Pipes.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Reflection.Metadata.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Security.AccessControl.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Security.Claims.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Security.Principal.Windows.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.ValueTuple.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Xml.XmlDocument.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Xml.XPath.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\vbc.exe
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\vbc.exe.config
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\vbc.rsp
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\VBCSCompiler.exe
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\roslyn\VBCSCompiler.exe.config
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\Antlr3.Runtime.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\Microsoft.Web.Infrastructure.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\Newtonsoft.Json.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Net.Http.Formatting.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.Helpers.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.Http.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.Http.WebHost.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.Mvc.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.Optimization.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.Razor.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.WebPages.Deployment.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.WebPages.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.WebPages.Razor.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\WebGrease.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\Newtonsoft.Json.xml
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Net.Http.Formatting.xml
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.Helpers.xml
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.Http.xml
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.Http.WebHost.xml
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.Mvc.xml
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.Optimization.xml
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.Razor.xml
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.WebPages.xml
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.WebPages.Deployment.xml
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\System.Web.WebPages.Razor.xml
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\Antlr3.Runtime.pdb
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.csprojAssemblyReference.cache
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.csproj.CoreCompileInputs.cache
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.csproj.CopyComplete
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.dll
+D:\Solutions\TFS\OneClickFullVersion\WindowsFormsApp1\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.pdb
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Controllers\ProductsController.cs
+D:\TFS\New OneClick\OneClickWebAndApi\bin\OneClickWebAndApi.dll.config
+D:\TFS\New OneClick\OneClickWebAndApi\bin\OneClickWebAndApi.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\OneClickWebAndApi.pdb
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\csc.exe
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\csc.exe.config
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\csc.rsp
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\csi.exe
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\csi.exe.config
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\csi.rsp
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\Microsoft.Managed.Core.targets
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.AppContext.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Collections.Immutable.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Console.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.IO.Compression.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.IO.FileSystem.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.IO.Pipes.AccessControl.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.IO.Pipes.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Reflection.Metadata.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Security.AccessControl.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Security.Claims.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Security.Principal.Windows.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.ValueTuple.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Xml.XmlDocument.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Xml.XPath.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\vbc.exe
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\vbc.exe.config
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\vbc.rsp
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\VBCSCompiler.exe
+D:\TFS\New OneClick\OneClickWebAndApi\bin\roslyn\VBCSCompiler.exe.config
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Antlr3.Runtime.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\AutoMapper.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\BouncyCastle.Cryptography.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.CrystalReports.Engine.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.ReportSource.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.Shared.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\EntityFramework.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\EntityFramework.SqlServer.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.Bcl.AsyncInterfaces.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.Bcl.TimeProvider.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.IdentityModel.Abstractions.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.IdentityModel.Logging.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.IdentityModel.Tokens.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.Web.Infrastructure.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Newtonsoft.Json.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\OneClickBusiness.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\OneClickData.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Swashbuckle.Core.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Buffers.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.IdentityModel.Tokens.Jwt.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Memory.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Net.Http.Formatting.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Numerics.Vectors.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Runtime.CompilerServices.Unsafe.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Text.Encodings.Web.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Text.Json.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Threading.Tasks.Extensions.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.ValueTuple.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.Helpers.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.Http.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.Http.WebHost.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.Mvc.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.Optimization.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.Razor.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.WebPages.Deployment.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.WebPages.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.WebPages.Razor.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Unity.Abstractions.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Unity.Container.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Unity.WebApi.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\WebActivatorEx.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\WebGrease.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.DataDefModel.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.ClientDoc.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.ReportDefModel.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.Controllers.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.CommLayer.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.DataSetConversion.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.Prompting.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.XmlSerialize.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.CubeDefModel.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.CommonObjectModel.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.ObjectFactory.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.CommonControls.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\stdole.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\OneClickBusiness.pdb
+D:\TFS\New OneClick\OneClickWebAndApi\bin\OneClickData.pdb
+D:\TFS\New OneClick\OneClickWebAndApi\bin\OneClickData.dll.config
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Antlr3.Runtime.pdb
+D:\TFS\New OneClick\OneClickWebAndApi\bin\AutoMapper.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\BouncyCastle.Cryptography.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\EntityFramework.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\EntityFramework.SqlServer.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.Bcl.AsyncInterfaces.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.Bcl.TimeProvider.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.IdentityModel.Abstractions.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.IdentityModel.JsonWebTokens.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.IdentityModel.Logging.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Microsoft.IdentityModel.Tokens.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Newtonsoft.Json.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Buffers.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.IdentityModel.Tokens.Jwt.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Memory.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Net.Http.Formatting.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Numerics.Vectors.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Runtime.CompilerServices.Unsafe.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Text.Encodings.Web.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Text.Json.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Threading.Tasks.Extensions.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.ValueTuple.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.Helpers.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.Http.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.Http.WebHost.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.Mvc.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.Optimization.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.Razor.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.WebPages.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.WebPages.Deployment.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\System.Web.WebPages.Razor.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Unity.Abstractions.pdb
+D:\TFS\New OneClick\OneClickWebAndApi\bin\Unity.Container.pdb
+D:\TFS\New OneClick\OneClickWebAndApi\bin\ar\OneClickBusiness.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.csprojAssemblyReference.cache
+D:\TFS\New OneClick\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.csproj.CoreCompileInputs.cache
+D:\TFS\New OneClick\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.csproj.CopyComplete
+D:\TFS\New OneClick\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.dll
+D:\TFS\New OneClick\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.pdb
+D:\TFS\New OneClick\OneClickWebAndApi\bin\DevExpress.XtraEditors.v18.2.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\DevExpress.Utils.v18.2.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\DevExpress.Data.v18.2.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\DevExpress.Printing.v18.2.Core.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\DevExpress.Sparkline.v18.2.Core.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\DevExpress.Pdf.v18.2.Core.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\DevExpress.XtraEditors.v18.2.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\DevExpress.Utils.v18.2.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\DevExpress.Data.v18.2.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\DevExpress.Printing.v18.2.Core.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\DevExpress.Sparkline.v18.2.Core.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\DevExpress.Pdf.v18.2.Core.xml
+D:\TFS\New OneClick\OneClickWebAndApi\bin\de\DevExpress.XtraEditors.v18.2.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\es\DevExpress.XtraEditors.v18.2.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\ja\DevExpress.XtraEditors.v18.2.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\ru\DevExpress.XtraEditors.v18.2.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\de\DevExpress.Utils.v18.2.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\es\DevExpress.Utils.v18.2.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\ja\DevExpress.Utils.v18.2.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\ru\DevExpress.Utils.v18.2.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\de\DevExpress.Data.v18.2.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\es\DevExpress.Data.v18.2.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\ja\DevExpress.Data.v18.2.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\ru\DevExpress.Data.v18.2.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\de\DevExpress.Printing.v18.2.Core.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\es\DevExpress.Printing.v18.2.Core.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\ja\DevExpress.Printing.v18.2.Core.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\ru\DevExpress.Printing.v18.2.Core.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\de\DevExpress.Sparkline.v18.2.Core.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\es\DevExpress.Sparkline.v18.2.Core.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\ja\DevExpress.Sparkline.v18.2.Core.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\ru\DevExpress.Sparkline.v18.2.Core.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\de\DevExpress.Pdf.v18.2.Core.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\es\DevExpress.Pdf.v18.2.Core.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\ja\DevExpress.Pdf.v18.2.Core.resources.dll
+D:\TFS\New OneClick\OneClickWebAndApi\bin\ru\DevExpress.Pdf.v18.2.Core.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\DailyProfitAnalysis_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\DailyProfitAnalysis_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\ItemsProfitMargin_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\ItemsProfitMargin_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Controllers\ProductsController.cs
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\OneClickWebAndApi.dll.config
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\OneClickWebAndApi.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\OneClickWebAndApi.pdb
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\csc.exe
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\csc.exe.config
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\csc.rsp
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\csi.exe
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\csi.exe.config
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\csi.rsp
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\Microsoft.Managed.Core.targets
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.AppContext.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Collections.Immutable.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Console.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.IO.Compression.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.IO.FileSystem.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.IO.Pipes.AccessControl.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.IO.Pipes.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Reflection.Metadata.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Security.AccessControl.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Security.Claims.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Security.Principal.Windows.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.ValueTuple.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Xml.XmlDocument.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Xml.XPath.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\vbc.exe
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\vbc.exe.config
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\vbc.rsp
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\VBCSCompiler.exe
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\roslyn\VBCSCompiler.exe.config
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Antlr3.Runtime.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\AutoMapper.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\BouncyCastle.Cryptography.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.CrystalReports.Engine.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.ReportSource.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.Shared.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\EntityFramework.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\EntityFramework.SqlServer.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.Bcl.AsyncInterfaces.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.Bcl.TimeProvider.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.IdentityModel.Abstractions.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.IdentityModel.Logging.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.IdentityModel.Tokens.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.Web.Infrastructure.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Newtonsoft.Json.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\OneClickBusiness.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\OneClickData.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Swashbuckle.Core.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Buffers.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.IdentityModel.Tokens.Jwt.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Memory.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Net.Http.Formatting.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Numerics.Vectors.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Runtime.CompilerServices.Unsafe.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Text.Encodings.Web.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Text.Json.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Threading.Tasks.Extensions.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.ValueTuple.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.Helpers.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.Http.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.Http.WebHost.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.Mvc.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.Optimization.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.Razor.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.WebPages.Deployment.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.WebPages.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.WebPages.Razor.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Unity.Abstractions.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Unity.Container.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Unity.WebApi.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\WebActivatorEx.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\WebGrease.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\DevExpress.XtraEditors.v18.2.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.DataDefModel.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.ClientDoc.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.ReportDefModel.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.Controllers.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.CommLayer.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.DataSetConversion.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.Prompting.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.XmlSerialize.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.CubeDefModel.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.CommonObjectModel.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.ObjectFactory.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\DevExpress.Utils.v18.2.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\DevExpress.Data.v18.2.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\DevExpress.Printing.v18.2.Core.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\DevExpress.Sparkline.v18.2.Core.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\CrystalDecisions.ReportAppServer.CommonControls.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\stdole.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\DevExpress.Pdf.v18.2.Core.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\OneClickBusiness.pdb
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\OneClickData.pdb
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\OneClickData.dll.config
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Antlr3.Runtime.pdb
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\AutoMapper.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\BouncyCastle.Cryptography.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\EntityFramework.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\EntityFramework.SqlServer.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.Bcl.AsyncInterfaces.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.Bcl.TimeProvider.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.IdentityModel.Abstractions.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.IdentityModel.JsonWebTokens.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.IdentityModel.Logging.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Microsoft.IdentityModel.Tokens.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Newtonsoft.Json.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Buffers.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.IdentityModel.Tokens.Jwt.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Memory.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Net.Http.Formatting.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Numerics.Vectors.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Runtime.CompilerServices.Unsafe.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Text.Encodings.Web.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Text.Json.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Threading.Tasks.Extensions.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.ValueTuple.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.Helpers.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.Http.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.Http.WebHost.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.Mvc.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.Optimization.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.Razor.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.WebPages.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.WebPages.Deployment.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\System.Web.WebPages.Razor.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Unity.Abstractions.pdb
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Unity.Container.pdb
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\DevExpress.XtraEditors.v18.2.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\DevExpress.Utils.v18.2.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\DevExpress.Data.v18.2.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\DevExpress.Printing.v18.2.Core.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\DevExpress.Sparkline.v18.2.Core.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\DevExpress.Pdf.v18.2.Core.xml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\ar\OneClickBusiness.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\de\DevExpress.XtraEditors.v18.2.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\es\DevExpress.XtraEditors.v18.2.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\ja\DevExpress.XtraEditors.v18.2.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\ru\DevExpress.XtraEditors.v18.2.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\de\DevExpress.Utils.v18.2.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\es\DevExpress.Utils.v18.2.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\ja\DevExpress.Utils.v18.2.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\ru\DevExpress.Utils.v18.2.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\de\DevExpress.Data.v18.2.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\es\DevExpress.Data.v18.2.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\ja\DevExpress.Data.v18.2.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\ru\DevExpress.Data.v18.2.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\de\DevExpress.Printing.v18.2.Core.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\es\DevExpress.Printing.v18.2.Core.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\ja\DevExpress.Printing.v18.2.Core.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\ru\DevExpress.Printing.v18.2.Core.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\de\DevExpress.Sparkline.v18.2.Core.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\es\DevExpress.Sparkline.v18.2.Core.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\ja\DevExpress.Sparkline.v18.2.Core.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\ru\DevExpress.Sparkline.v18.2.Core.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\de\DevExpress.Pdf.v18.2.Core.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\es\DevExpress.Pdf.v18.2.Core.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\ja\DevExpress.Pdf.v18.2.Core.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\ru\DevExpress.Pdf.v18.2.Core.resources.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.csproj.AssemblyReference.cache
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.csproj.CoreCompileInputs.cache
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\obj\Debug\OneClick.FF29D35D.Up2Date
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.dll
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\obj\Debug\OneClickWebAndApi.pdb
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\PartnersReport_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\DeletedOrders_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\CollectionSaleComponents_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\VendorDepitor_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\VendorDepitor_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\StockItemReport_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\StockItemReport_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\StockComponentReport_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\StockComponentReport_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\MortalsReport_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\MortalsReport_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\ManufactoringReport_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\ManufactoringReport_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\ExchangePermissionsReport_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\ExchangePermissionsReport_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\ClientDiscountReport_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\ClientDiscountReport_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\DeActiveClientsReport_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\DeActiveClientsReport_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Views\Products\ProductsReport.cshtml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Views\StockComponent\StockComponentReport.cshtml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Views\StockItem\StockItemReport.cshtml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Views\DamagedItems\MortalsReport.cshtml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Views\ManufacturingOrders\ManufactoringReport.cshtml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Views\ExchangePermissions\ExchangePermissionsReport.cshtml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Views\ReceiptPermissions\ReceiptPermissionsReport.cshtml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Views\DeActiveClients\DeActiveClientsReport.cshtml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Views\ClientDiscount\ClientDiscountReport.cshtml
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\Purchasebills_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\PartnersReport_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\DeletedOrders_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\CustomerDepitor_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\ReceiptPermissionsReport_AR.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\ReceiptPermissionsReport_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\PurchaseBills-EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\Expences-EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\SaleBillsRefund_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\EmpExpensesSalaries_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\ClientsPayments_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\BoxInOut_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\PurchaseBillsRefund_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\rpt\SaleBills_EN.rpt
+D:\Dev_Caches\TFS\New OneClick\OneClickFullVersion\OneClickWebAndApi\bin\Views\VendorDiscounts\VendorDiscountsReport.cshtml

@@ -1,0 +1,1613 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{EF87AFB5-48BF-40CF-9E1F-72DFD9F6F615}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>OneClickWebAndApi</RootNamespace>
+    <AssemblyName>OneClickWebAndApi</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="AutoMapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.10.1.1\lib\net461\AutoMapper.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.7.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win32_x86\dotnet\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win32_x86\dotnet\CrystalDecisions.ReportSource.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win32_x86\dotnet\CrystalDecisions.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Cors, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Cors.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Cors.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Abstractions, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Abstractions.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Extensions, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Extensions.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Extensions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Features, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNetCore.Http.Features.2.3.0\lib\netstandard2.0\Microsoft.AspNetCore.Http.Features.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.1.1.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.TimeProvider, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.TimeProvider.8.0.1\lib\net462\Microsoft.Bcl.TimeProvider.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Configuration.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.FileProviders.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.FileProviders.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.FileProviders.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Options.8.0.2\lib\net462\Microsoft.Extensions.Options.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Primitives.8.0.0\lib\net462\Microsoft.Extensions.Primitives.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Abstractions, Version=6.32.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Abstractions.6.32.0\lib\net472\Microsoft.IdentityModel.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens, Version=6.32.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.JsonWebTokens.6.32.0\lib\net472\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging, Version=6.32.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Logging.6.32.0\lib\net472\Microsoft.IdentityModel.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens, Version=6.32.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Tokens.6.32.0\lib\net472\Microsoft.IdentityModel.Tokens.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Net.Http.Headers, Version=2.3.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Net.Http.Headers.2.3.0\lib\netstandard2.0\Microsoft.Net.Http.Headers.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
+      <HintPath>..\packages\Swashbuckle.Core.5.6.0\lib\net40\Swashbuckle.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IdentityModel.Tokens.Jwt, Version=6.32.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IdentityModel.Tokens.Jwt.6.32.0\lib\net472\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.4\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.9\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Caching" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.7.1\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=4.0.5.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.4.7.2\lib\net461\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.4.7.2\lib\net461\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Cors, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.2.9\lib\net45\System.Web.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.9\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.9\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.7\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.7\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.7\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="Unity.Abstractions, Version=5.11.1.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.Abstractions.5.11.1\lib\net47\Unity.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.Container, Version=5.11.1.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.Container.5.11.1\lib\net47\Unity.Container.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.WebApi, Version=5.4.0.0, Culture=neutral, PublicKeyToken=43da31bc42a85347, processorArchitecture=MSIL">
+      <HintPath>..\packages\Unity.WebAPI.5.4.0\lib\net45\Unity.WebApi.dll</HintPath>
+    </Reference>
+    <Reference Include="WebActivatorEx, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b26dc2a43f6a0d4, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebActivatorEx.2.2.0\lib\net40\WebActivatorEx.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease, Version=1.6.5135.21930, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ApiControllers\AccountsController.cs" />
+    <Compile Include="ApiControllers\AdditionsController.cs" />
+    <Compile Include="ApiControllers\AuthController.cs" />
+    <Compile Include="ApiControllers\BaseApiController.cs" />
+    <Compile Include="ApiControllers\BranchesController.cs" />
+    <Compile Include="ApiControllers\ClientsDiscountController.cs" />
+    <Compile Include="ApiControllers\ClientPaymentsController.cs" />
+    <Compile Include="ApiControllers\DevicesController.cs" />
+    <Compile Include="ApiControllers\EmployeeAttendancesController.cs" />
+    <Compile Include="ApiControllers\EmployeeIncentivesController.cs" />
+    <Compile Include="ApiControllers\EmployeeSalariesController.cs" />
+    <Compile Include="ApiControllers\EmployeesController.cs" />
+    <Compile Include="ApiControllers\HomeController.cs" />
+    <Compile Include="ApiControllers\InventoryTransfersController.cs" />
+    <Compile Include="ApiControllers\MoneySafeSettlementController.cs" />
+    <Compile Include="ApiControllers\MonthlyReportController.cs" />
+    <Compile Include="ApiControllers\MortalsController.cs" />
+    <Compile Include="ApiControllers\OrdersController.cs" />
+    <Compile Include="ApiControllers\ProductMultiSizeController.cs" />
+    <Compile Include="ApiControllers\ProfitController.cs" />
+    <Compile Include="ApiControllers\ReportsController.cs" />
+    <Compile Include="ApiControllers\RoomsController.cs" />
+    <Compile Include="ApiControllers\SaleBillsController.cs" />
+    <Compile Include="ApiControllers\BoxInOutController.cs" />
+    <Compile Include="ApiControllers\CaptainsController.cs" />
+    <Compile Include="ApiControllers\CategoriesController.cs" />
+    <Compile Include="ApiControllers\CategoriesGroupController.cs" />
+    <Compile Include="ApiControllers\ClientsController.cs" />
+    <Compile Include="ApiControllers\CommonDataController.cs" />
+    <Compile Include="ApiControllers\ComponentCategoriesController.cs" />
+    <Compile Include="ApiControllers\ComponentsController.cs" />
+    <Compile Include="ApiControllers\DeliveriesController.cs" />
+    <Compile Include="ApiControllers\DeliveryAccountsController.cs" />
+    <Compile Include="ApiControllers\DeliveryAreaCostsController.cs" />
+    <Compile Include="ApiControllers\EmployeeAdvancesController.cs" />
+    <Compile Include="ApiControllers\EmployeeConsumptionsController.cs" />
+    <Compile Include="ApiControllers\EmployeePaymentsController.cs" />
+    <Compile Include="ApiControllers\ExpensesController.cs" />
+    <Compile Include="ApiControllers\ExpensesSideController.cs" />
+    <Compile Include="ApiControllers\HallsController.cs" />
+    <Compile Include="ApiControllers\InventoryController.cs" />
+    <Compile Include="ApiControllers\InventorySettlementController.cs" />
+    <Compile Include="ApiControllers\InventoryVoucherController.cs" />
+    <Compile Include="ApiControllers\LogsController.cs" />
+    <Compile Include="ApiControllers\ManufactoringController.cs" />
+    <Compile Include="ApiControllers\MenusController.cs" />
+    <Compile Include="ApiControllers\MoneySafesController.cs" />
+    <Compile Include="ApiControllers\MoneySafeTrxsController.cs" />
+    <Compile Include="ApiControllers\OffersController.cs" />
+    <Compile Include="ApiControllers\ProductsController.cs" />
+    <Compile Include="ApiControllers\ProductsPriceSegmentController.cs" />
+    <Compile Include="ApiControllers\ProfitAndLossController.cs" />
+    <Compile Include="ApiControllers\PurchaseBillsController.cs" />
+    <Compile Include="ApiControllers\SessionsController.cs" />
+    <Compile Include="ApiControllers\SettingsController.cs" />
+    <Compile Include="ApiControllers\SizesController.cs" />
+    <Compile Include="ApiControllers\StatementsController.cs" />
+    <Compile Include="ApiControllers\StoresController.cs" />
+    <Compile Include="ApiControllers\TablesController.cs" />
+    <Compile Include="ApiControllers\UnitsController.cs" />
+    <Compile Include="ApiControllers\UsersController.cs" />
+    <Compile Include="ApiControllers\VendorsController.cs" />
+    <Compile Include="ApiControllers\VendorPaymentsController.cs" />
+    <Compile Include="ApiControllers\VendorsDiscountController.cs" />
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\SwaggerConfig.cs" />
+    <Compile Include="App_Start\UnityConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Areas\HelpPage\ApiDescriptionExtensions.cs" />
+    <Compile Include="Areas\HelpPage\App_Start\HelpPageConfig.cs" />
+    <Compile Include="Areas\HelpPage\Controllers\HelpController.cs" />
+    <Compile Include="Areas\HelpPage\HelpPageAreaRegistration.cs" />
+    <Compile Include="Areas\HelpPage\HelpPageConfigurationExtensions.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\CollectionModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ComplexTypeModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\DictionaryModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\EnumTypeModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\EnumValueDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\IModelDocumentationProvider.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\KeyValuePairModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelDescriptionGenerator.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelNameAttribute.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelNameHelper.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ParameterAnnotation.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ParameterDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\SimpleTypeModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\Models\HelpPageApiModel.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\HelpPageSampleGenerator.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\HelpPageSampleKey.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\ImageSample.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\InvalidSample.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\ObjectGenerator.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\SampleDirection.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.cs" />
+    <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
+    <Compile Include="Auth\AuthFailureResult.cs" />
+    <Compile Include="Auth\AuthorizationHeaderParameterOperationFilter.cs" />
+    <Compile Include="Auth\HttpAuthChallengeContextExtension.cs" />
+    <Compile Include="Auth\JwtAuthentication.cs" />
+    <Compile Include="Auth\JwtAuthManager.cs" />
+    <Compile Include="Auth\JwtDelegatingHandler.cs" />
+    <Compile Include="Auth\UnauthorizedResult.cs" />
+    <Compile Include="Common\Permissions.cs" />
+    <Compile Include="Controllers\AdditionsController.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
+    <Compile Include="Controllers\AssetsManagerController.cs" />
+    <Compile Include="Controllers\BoxInOutController.cs" />
+    <Compile Include="Controllers\CaptainAccountsController.cs" />
+    <Compile Include="Controllers\CashierSessionsController.cs" />
+    <Compile Include="Controllers\CategoriesController.cs" />
+    <Compile Include="Controllers\CategoriesGroupController.cs" />
+    <Compile Include="Controllers\ClientConsolidationController.cs" />
+    <Compile Include="Controllers\ClientDiscountController.cs" />
+    <Compile Include="Controllers\ClientsController.cs" />
+    <Compile Include="Controllers\ClientsPaymentController.cs" />
+    <Compile Include="Controllers\CollectionPurchasesComponentsController.cs" />
+    <Compile Include="Controllers\CollectionPurchasesProductsController.cs" />
+    <Compile Include="Controllers\CollectionSalesComponentsController.cs" />
+    <Compile Include="Controllers\CollectionSalesProductsController.cs" />
+    <Compile Include="Controllers\ComponentCategoriesController.cs" />
+    <Compile Include="Controllers\ComponentCycleController.cs" />
+    <Compile Include="Controllers\ComponentsController.cs" />
+    <Compile Include="Controllers\CustomerDepitorController.cs" />
+    <Compile Include="Controllers\DamagedItemsController.cs" />
+    <Compile Include="Controllers\DeActiveClientsController.cs" />
+    <Compile Include="Controllers\DeliveriesController.cs" />
+    <Compile Include="Controllers\DeliveryAccountsController.cs" />
+    <Compile Include="Controllers\DeliveryAreasController.cs" />
+    <Compile Include="Controllers\CustomerStatementController.cs" />
+    <Compile Include="Controllers\EmployeeAdvanceController.cs" />
+    <Compile Include="Controllers\EmployeeAttendancesController.cs" />
+    <Compile Include="Controllers\EmployeeConsumptionController.cs" />
+    <Compile Include="Controllers\EmployeePaymentsController.cs" />
+    <Compile Include="Controllers\EmployeeSalariesController.cs" />
+    <Compile Include="Controllers\EmployeesController.cs" />
+    <Compile Include="Controllers\ExchangePermissionsController.cs" />
+    <Compile Include="Controllers\ExpensesListController.cs" />
+    <Compile Include="Controllers\ExpensesSidesController.cs" />
+    <Compile Include="Controllers\FindSalesInvoicesController.cs" />
+    <Compile Include="Controllers\FirstInstallController.cs" />
+    <Compile Include="Controllers\HallsController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\InventoryManagerController.cs" />
+    <Compile Include="Controllers\InventorySettlementController.cs" />
+    <Compile Include="Controllers\ItemCycleController.cs" />
+    <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\LogsController.cs" />
+    <Compile Include="Controllers\ManufacturingOrdersController.cs" />
+    <Compile Include="Controllers\MenuhatController.cs" />
+    <Compile Include="Controllers\MenusController.cs" />
+    <Compile Include="Controllers\NotSalesItemsController.cs" />
+    <Compile Include="Controllers\PartnersManagerController.cs" />
+    <Compile Include="Controllers\PlayStationController.cs" />
+    <Compile Include="Controllers\ProfitMarginController.cs" />
+    <Compile Include="Controllers\ReportsController.cs" />
+    <Compile Include="Controllers\SafeSettlementController.cs" />
+    <Compile Include="Controllers\ShortcomingsController.cs" />
+    <Compile Include="Controllers\StoreTransfersController.cs" />
+    <Compile Include="Controllers\Subscription.cs" />
+    <Compile Include="Controllers\TopSellingItemsController.cs" />
+    <Compile Include="Controllers\UnitsController.cs" />
+    <Compile Include="Controllers\VendorConsolidationController.cs" />
+    <Compile Include="Controllers\VendorDiscountsController.cs" />
+    <Compile Include="Controllers\VendorsPaymentController.cs" />
+    <Compile Include="Controllers\PriceSegmentController.cs" />
+    <Compile Include="Controllers\PrizesPunishmentController.cs" />
+    <Compile Include="Controllers\ProductsController.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Controllers\ProfitAndLossController.cs" />
+    <Compile Include="Controllers\PurchaseBillsController.cs" />
+    <Compile Include="Controllers\ReceiptPermissionsController.cs" />
+    <Compile Include="Controllers\RevenuesandExpensesController.cs" />
+    <Compile Include="Controllers\SafesController.cs" />
+    <Compile Include="Controllers\SafesReportController.cs" />
+    <Compile Include="Controllers\SafeTransactionsController.cs" />
+    <Compile Include="Controllers\SalaCaptainController.cs" />
+    <Compile Include="Controllers\SaleBillsController.cs" />
+    <Compile Include="Controllers\SizesController.cs" />
+    <Compile Include="Controllers\StockComponentController.cs" />
+    <Compile Include="Controllers\StockItemController.cs" />
+    <Compile Include="Controllers\StockManagerController.cs" />
+    <Compile Include="Controllers\StoresController.cs" />
+    <Compile Include="Controllers\StoreValueController.cs" />
+    <Compile Include="Controllers\TablesController.cs" />
+    <Compile Include="Controllers\UsersController.cs" />
+    <Compile Include="Controllers\VendorDepitorController.cs" />
+    <Compile Include="Controllers\VendorsController.cs" />
+    <Compile Include="Controllers\VendorStatmentController.cs" />
+    <Compile Include="Data\Const\DataSources.cs" />
+    <Compile Include="Data\Extensions\ClaimsPrincipalExtensions.cs" />
+    <Compile Include="Data\ImportantFunctions\ReportFunctions.cs" />
+    <Compile Include="Data\PermissionFilterAttribute.cs" />
+    <Compile Include="Data\ReportsDTO\BoxDto.cs" />
+    <Compile Include="Data\ReportsDTO\ClientPaymentsDto.cs" />
+    <Compile Include="Data\ReportsDTO\EmployeeDto.cs" />
+    <Compile Include="Data\ReportsDTO\ExpencesDto.cs" />
+    <Compile Include="Data\ReportsDTO\PurchaseBillsDto.cs" />
+    <Compile Include="Data\ReportsDTO\SaleBillsDto.cs" />
+    <Compile Include="Data\SessionLoginKey.cs" />
+    <Compile Include="Filters\ApiPermissionFilter.cs" />
+    <Compile Include="Filters\BranchAccessFilter.cs" />
+    <Compile Include="Filters\BranchPermissionFilter.cs" />
+    <Compile Include="Filters\SubscriptionFilter.cs" />
+    <Compile Include="Handlers\GlobalExceptionHandler.cs" />
+    <Compile Include="CustomPrincipal.cs" />
+    <Compile Include="Data\Const\LogOperationType.cs" />
+    <Compile Include="Data\Const\OrderType.cs" />
+    <Compile Include="Data\Extensions\DecimalExtensions.cs" />
+    <Compile Include="Data\ImportantFunctions\DateTimeExtenissions.cs" />
+    <Compile Include="Data\ImportantFunctions\Functions.cs" />
+    <Compile Include="Data\ImportantFunctions\Helper.cs" />
+    <Compile Include="Data\ImportantFunctions\RestHelper.cs" />
+    <Compile Include="Filters\MvcBusinessExceptionFilterAttribute.cs" />
+    <Compile Include="Filters\SessionKeyFilter.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Handlers\CultureHelper.cs" />
+    <Compile Include="Handlers\LanguageHandler.cs" />
+    <Compile Include="Helpers\LanguageHelper.cs" />
+    <Compile Include="Helpers\SMS.cs" />
+    <Compile Include="Helpers\SubscriptionHelper.cs" />
+    <Compile Include="Helpers\UnitOfWorkHelper.cs" />
+    <Compile Include="Models\CurrentUserInfo.cs" />
+    <Compile Include="Models\UserWIthAnnotations.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Responses\ActiveDeviceBillResponse.cs" />
+    <Compile Include="Responses\ApiResponse.cs" />
+    <Compile Include="Responses\DeliveryWebResponse.cs" />
+    <Compile Include="Responses\LoginBranchResponse.cs" />
+    <Compile Include="Responses\LoginMachineResponse.cs" />
+    <Compile Include="Responses\LoginResponse.cs" />
+    <Compile Include="Responses\SalaCaptainWebResponse.cs" />
+    <Compile Include="Responses\SessionDetailsResponse.cs" />
+    <Compile Include="Responses\UserLoginResponse.cs" />
+    <Compile Include="rpt\BankTrxs_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\BankTrxs_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\BestSellingProduct_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\BestSellingProduct_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\BoxInOut.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Box_InOut_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Box_InOut_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\CaptinDailyOrders_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\CaptinDailyOrders_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Categories_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Categories_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\CheckReport_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\CheckReport_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\ClientPaymentsReport_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\ClientPaymentsReport_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\ClientsPayments.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Client_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Client_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Component_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Component_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\DeletedSalesbills_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\DeliverySaleBill.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Delivery_Report_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Delivery_Report_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\EmpAdvence_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\EmpAdvence_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\EmpData_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\EmpExpensesSalaries.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\EmployeeAdvences_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\EmployeeAdvences_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\EmployeeConsumptions_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\EmployeeConsumptions_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Employees.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\EmployeesPayments_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Employees_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Employees_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Expences.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Expences_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Expences_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\InventoryAdjustment_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\InventoryAdjustment_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\InventoryComponent_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\InventoryDetails.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Inventory_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\KitchenBoon.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\LowSellingProduct_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\LowSellingProduct_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Product_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Product_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\PurchaseBillReview_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\PurchaseBillReview_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\PurchaseBills.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\PurchaseBillsRefund.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\PurchaseBill_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\PurchaseBill_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\ReciveBoon.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\ReportItemsSold_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\ReportItemsSold_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Reservation_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Reservation_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Salaries_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Salaries_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\SalaSaleBill.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\SaleBills.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\SaleBillsRefund.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Sales bills_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Sales bills_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Salesbills_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Salesbills_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\SalesReturnBills_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\SalesReturnBills_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\SessionDeletedSalesbills.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\SessionRPT.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\SessionSalesbills_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Shifts_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Shifts_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\SuppliersPaymentsReport_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\SuppliersPaymentsReport_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Suppliers_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Suppliers_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\TableReservation_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\TableReservation_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\TakeawaySaleBill.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Transfer_store_AR.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="rpt\Transfer_store_EN.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Services\BranchRequestService.cs" />
+    <Compile Include="Services\Interfaces\IBranchRequestService.cs" />
+    <Compile Include="Services\Interfaces\IUserPermissionService.cs" />
+    <Compile Include="Services\UserPermissionService.cs" />
+    <Compile Include="ViewModels\SharedVM\PagesList.cs" />
+    <Compile Include="WebDTO\CompanyWebDTO.cs" />
+    <Compile Include="WebDTO\DeliveryWebDTO.cs" />
+    <Compile Include="WebDTO\EmployeeAdvanceWebDTO.cs" />
+    <Compile Include="WebDTO\EmployeeConsumptionDTO.cs" />
+    <Compile Include="WebDTO\EmployeePaymentWebDto.cs" />
+    <Compile Include="WebDTO\EmployeeWebDto.cs" />
+    <Compile Include="WebDTO\ProductOfferWebDTO.cs" />
+    <Compile Include="WebDTO\PurchaseBillWebDto.cs" />
+    <Compile Include="WebDTO\SalaCaptainDTO.cs" />
+    <Compile Include="WebDTO\SalaryDTO.cs" />
+    <Compile Include="WebDTO\SaleBillWebDto.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\HelpPage\HelpPage.css" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\digital-certificate.txt" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\css\all.min.css" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-brands-400-1.eot" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-brands-400.eot" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-brands-400.svg" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-brands-400.ttf" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-brands-400.woff" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-brands-400.woff2" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-regular-400-1.eot" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-regular-400.eot" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-regular-400.svg" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-regular-400.ttf" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-regular-400.woff" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-regular-400.woff2" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-solid-900-1.eot" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-solid-900.eot" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-solid-900.svg" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-solid-900.ttf" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-solid-900.woff" />
+    <Content Include="Design\ajax\libs\font-awesome\5.10.0\webfonts\fa-solid-900.woff2" />
+    <Content Include="Design\css2.css" />
+    <Content Include="Design\css\bundle.min.css" />
+    <Content Include="Design\css\home.css" />
+    <Content Include="Design\darkpan\404.html" />
+    <Content Include="Design\darkpan\blank.html" />
+    <Content Include="Design\darkpan\button.html" />
+    <Content Include="Design\darkpan\chart.html" />
+    <Content Include="Design\darkpan\css\all.min.css" />
+    <Content Include="Design\darkpan\css\bootstrap.min.css" />
+    <Content Include="Design\darkpan\css\bootstrap.rtl.min.css" />
+    <Content Include="Design\darkpan\css\style.css" />
+    <Content Include="Design\darkpan\element.html" />
+    <Content Include="Design\darkpan\form.html" />
+    <Content Include="Design\darkpan\img\bg.jpeg" />
+    <Content Include="Design\darkpan\img\lock.jpg" />
+    <Content Include="Design\darkpan\img\logo.png" />
+    <Content Include="Design\darkpan\img\testimonial-1.jpg" />
+    <Content Include="Design\darkpan\img\testimonial-2.jpg" />
+    <Content Include="Design\darkpan\img\user.jpg" />
+    <Content Include="Design\darkpan\img\Z.png" />
+    <Content Include="Design\darkpan\index.html" />
+    <Content Include="Design\darkpan\js\all.min.js" />
+    <Content Include="Design\darkpan\js\layout.js" />
+    <Content Include="Design\darkpan\js\main.js" />
+    <Content Include="Design\darkpan\lib\chart\chart.min.js" />
+    <Content Include="Design\darkpan\lib\easing\easing.min.js" />
+    <Content Include="Design\darkpan\lib\owlcarousel\assets\owl.carousel.min.css" />
+    <Content Include="Design\darkpan\lib\owlcarousel\assets\owl.video.play.png" />
+    <Content Include="Design\darkpan\lib\owlcarousel\owl.carousel.min.js" />
+    <Content Include="Design\darkpan\lib\tempusdominus\css\style.css" />
+    <Content Include="Design\darkpan\lib\tempusdominus\css\tempusdominus-bootstrap-4.min.css" />
+    <Content Include="Design\darkpan\lib\tempusdominus\js\moment-timezone.min.js" />
+    <Content Include="Design\darkpan\lib\tempusdominus\js\moment.min.js" />
+    <Content Include="Design\darkpan\lib\tempusdominus\js\tempusdominus-bootstrap-4.min.js" />
+    <Content Include="Design\darkpan\lib\waypoints\waypoints.min.js" />
+    <Content Include="Design\darkpan\signin.html" />
+    <Content Include="Design\darkpan\signup.html" />
+    <Content Include="Design\darkpan\table.html" />
+    <Content Include="Design\darkpan\typography.html" />
+    <Content Include="Design\darkpan\widget.html" />
+    <Content Include="Design\jquery-3.4.1.min.js" />
+    <Content Include="Design\lib\chart.umd\chart.umd.min.js" />
+    <Content Include="Design\lib\Font-Awesome\css\all.min.css" />
+    <Content Include="Design\lib\select2\js\select2.min.js" />
+    <Content Include="Design\lib\sweetalert2\sweetalert2.all.min.js" />
+    <Content Include="Design\lib\toastr.js\toastr.min.js" />
+    <Content Include="Design\npm\bootstrap%405.0.0\dist\js\bootstrap.bundle.min.js" />
+    <Content Include="Design\npm\bootstrap-icons%401.4.1\font\bootstrap-icons.css" />
+    <Content Include="Design\npm\bootstrap-icons%401.4.1\font\fonts\bootstrap-icons.woff" />
+    <Content Include="Design\npm\bootstrap-icons%401.4.1\font\fonts\bootstrap-icons.woff2" />
+    <Content Include="Design\PurchaseBill\PurchaseBillJS.js" />
+    <Content Include="Design\PurchaseBill\PurchaseBillResponsiveStyle.css" />
+    <Content Include="Design\PurchaseBill\PurchaseBillStyle.css" />
+    <Content Include="Design\qz-tray.js" />
+    <Content Include="Design\SaleBill\SaleBillJS.js" />
+    <Content Include="Design\SaleBill\SaleBillResponsiveStyle.css" />
+    <Content Include="Design\SaleBill\SaleBillStyle.css" />
+    <Content Include="Design\s\opensans\v29\memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1y4n.ttf" />
+    <Content Include="Design\s\opensans\v29\memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0C4n.ttf" />
+    <Content Include="Design\s\roboto\v30\KFOlCnqEu92Fr1MmEU9vAw.ttf" />
+    <Content Include="Design\s\roboto\v30\KFOlCnqEu92Fr1MmWUlvAw.ttf" />
+    <Content Include="Design\webcopy-origin.txt" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Images\busy_table.png" />
+    <Content Include="Images\empty_table.png" />
+    <Content Include="Images\icons8-playstation.png" />
+    <Content Include="Images\Logo.ico" />
+    <Content Include="Images\NewOneClickLogo.png" />
+    <Content Include="Images\NewOneClickLogo2.png" />
+    <Content Include="Images\OneClickLoaderLogo.png" />
+    <Content Include="Images\safe_box.png" />
+    <Content Include="libman.json" />
+    <Content Include="requests.http" />
+    <Content Include="Images\Ellipse 375.png" />
+    <Content Include="Images\manmenu-241.png" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <Content Include="Areas\HelpPage\Views\Web.config" />
+    <Content Include="Areas\HelpPage\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\ResourceModel.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\Index.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\TextSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\SimpleTypeModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\Samples.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\Parameters.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ModelDescriptionLink.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\KeyValuePairModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\InvalidSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ImageSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\HelpPageApiModel.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\EnumTypeModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\DictionaryModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ComplexTypeModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\CollectionModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ApiGroup.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\Api.cshtml" />
+    <Content Include="Reports\PDFReports\rVXNClKK_9hZL8JQJ1SShw__.pdf" />
+    <Content Include="Design\lib\Font-Awesome\webfonts\fa-brands-400.ttf" />
+    <Content Include="Design\lib\Font-Awesome\webfonts\fa-brands-400.woff2" />
+    <Content Include="Design\lib\Font-Awesome\webfonts\fa-regular-400.ttf" />
+    <Content Include="Design\lib\Font-Awesome\webfonts\fa-regular-400.woff2" />
+    <Content Include="Design\lib\Font-Awesome\webfonts\fa-solid-900.ttf" />
+    <Content Include="Design\lib\Font-Awesome\webfonts\fa-solid-900.woff2" />
+    <Content Include="Design\lib\Font-Awesome\webfonts\fa-v4compatibility.ttf" />
+    <Content Include="Design\lib\Font-Awesome\webfonts\fa-v4compatibility.woff2" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <Content Include="QZKeys\private-key.pem" />
+    <Content Include="rpt\AllDetails.rpt" />
+    <Content Include="rpt\BankTrxs_AR.rpt" />
+    <Content Include="rpt\BankTrxs_EN.rpt" />
+    <Content Include="rpt\BestSellingProduct_AR.rpt" />
+    <Content Include="rpt\BestSellingProduct_EN.rpt" />
+    <Content Include="rpt\BoxInOut.rpt" />
+    <Content Include="rpt\Box_InOut_AR.rpt" />
+    <Content Include="rpt\Box_InOut_EN.rpt" />
+    <Content Include="rpt\CaptinDailyOrders_AR.rpt" />
+    <Content Include="rpt\CaptinDailyOrders_EN.rpt" />
+    <Content Include="rpt\Categories_AR.rpt" />
+    <Content Include="rpt\Categories_EN.rpt" />
+    <Content Include="rpt\CheckReport_AR.rpt" />
+    <Content Include="rpt\CheckReport_EN.rpt" />
+    <Content Include="rpt\ClientPaymentsReport_AR.rpt" />
+    <Content Include="rpt\ClientPaymentsReport_EN.rpt" />
+    <Content Include="rpt\ClientsPayments.rpt" />
+    <Content Include="rpt\ClientStatement.rpt" />
+    <Content Include="rpt\ClientStatement_EN.rpt" />
+    <Content Include="rpt\Client_AR.rpt" />
+    <Content Include="rpt\Client_EN.rpt" />
+    <Content Include="rpt\CollectingBoon.rpt" />
+    <Content Include="rpt\ComponentCollectionPurchases.rpt" />
+    <Content Include="rpt\ComponentCollectionPurchases_80mm.rpt" />
+    <Content Include="rpt\ComponentCollectionPurchases_EN.rpt" />
+    <Content Include="rpt\Component_AR.rpt" />
+    <Content Include="rpt\Component_EN.rpt" />
+    <Content Include="rpt\ConsolidatedClientStatement.rpt" />
+    <Content Include="rpt\ConsolidatedVendorStatement.rpt" />
+    <Content Include="rpt\ConsolidatedVendorStatement_EN.rpt" />
+    <Content Include="rpt\CRVendorStatement-EN.rpt" />
+    <Content Include="rpt\CRVendorStatement.rpt" />
+    <Content Include="rpt\DeletedSalesbills_AR.rpt" />
+    <Content Include="rpt\DeliverySaleBill.rpt" />
+    <Content Include="rpt\Delivery_ReportEN.rpt" />
+    <Content Include="rpt\Delivery_Report_AR.rpt" />
+    <Content Include="rpt\Delivery_Report_EN.rpt" />
+    <Content Include="rpt\EmpAdvence_AR.rpt" />
+    <Content Include="rpt\EmpAdvence_EN.rpt" />
+    <Content Include="rpt\EmpAttendance.rpt" />
+    <Content Include="rpt\EmpAttendance_AR.rpt" />
+    <Content Include="rpt\EmpAttendance_EN.rpt" />
+    <Content Include="rpt\EmpConsumption.rpt" />
+    <Content Include="rpt\EmpData_AR.rpt" />
+    <Content Include="rpt\EmpData_EN.rpt" />
+    <Content Include="rpt\EmpExpensesSalaries.rpt" />
+    <Content Include="rpt\EmployeeAdvences_AR.rpt" />
+    <Content Include="rpt\EmployeeAdvences_EN.rpt" />
+    <Content Include="rpt\EmployeeConsumptions_AR.rpt" />
+    <Content Include="rpt\EmployeeConsumptions_EN.rpt" />
+    <Content Include="rpt\Employees.rpt" />
+    <Content Include="rpt\EmployeesPayments_AR.rpt" />
+    <Content Include="rpt\EmployeesPayments_EN.rpt" />
+    <Content Include="rpt\EmployeeStatement.rpt" />
+    <Content Include="rpt\EmployeeStatement_EN.rpt" />
+    <Content Include="rpt\Employees_AR.rpt" />
+    <Content Include="rpt\Employees_EN.rpt" />
+    <Content Include="rpt\Expences.rpt" />
+    <Content Include="rpt\Expences_80mm.rpt" />
+    <Content Include="rpt\Expences_80mm_EN.rpt" />
+    <Content Include="rpt\Expences_AR.rpt" />
+    <Content Include="rpt\Expences_EN.rpt" />
+    <Content Include="rpt\InComeOutCome80mm.rpt" />
+    <Content Include="rpt\InventoryAdjustment_AR.rpt" />
+    <Content Include="rpt\InventoryAdjustment_EN.rpt" />
+    <Content Include="rpt\InventoryComponent_AR.rpt" />
+    <Content Include="rpt\InventoryComponent_EN.rpt" />
+    <Content Include="rpt\InventoryDetails.rpt" />
+    <Content Include="rpt\Inventory_AR.rpt" />
+    <Content Include="rpt\Inventory_EN.rpt" />
+    <Content Include="rpt\ItemsWithMinQuantity.rpt" />
+    <Content Include="rpt\KitchenBoon.rpt" />
+    <Content Include="rpt\LowSellingProduct_AR.rpt" />
+    <Content Include="rpt\LowSellingProduct_EN.rpt" />
+    <Content Include="rpt\MoneySafeSession.rpt" />
+    <Content Include="rpt\MostSales_AR.rpt" />
+    <Content Include="rpt\NotSales_AR.rpt" />
+    <Content Include="rpt\PaymentBoon.rpt" />
+    <Content Include="rpt\PrizesPunishments_AR.rpt" />
+    <Content Include="rpt\PrizesPunishments_En.rpt" />
+    <Content Include="rpt\PrizesPunishment_EN.rpt" />
+    <Content Include="rpt\ProductCollection.rpt" />
+    <Content Include="rpt\ProductCollectionPurchases_80mm.rpt" />
+    <Content Include="rpt\ProductCollectionSalesEN.rpt" />
+    <Content Include="rpt\ProductCollectionSession_80mm-EN.rpt" />
+    <Content Include="rpt\ProductCollectionSession_80mm.rpt" />
+    <Content Include="rpt\ProductCollection_80mm.rpt" />
+    <Content Include="rpt\ProductCollection_EN.rpt" />
+    <Content Include="rpt\ProductComponents.rpt" />
+    <Content Include="rpt\Product_AR.rpt" />
+    <Content Include="rpt\Product_EN.rpt" />
+    <Content Include="rpt\PurchaseBill.rpt" />
+    <Content Include="rpt\PurchaseBillReview_AR.rpt" />
+    <Content Include="rpt\PurchaseBillReview_EN.rpt" />
+    <Content Include="rpt\PurchaseBills.rpt" />
+    <Content Include="rpt\PurchaseBillsRefund.rpt" />
+    <Content Include="rpt\Purchasebills_AR.rpt" />
+    <Content Include="rpt\Purchasebills_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\PurchaseBill_AR.rpt" />
+    <Content Include="rpt\PurchaseBill_EN.rpt" />
+    <Content Include="rpt\PurchaseProductCollection.rpt" />
+    <Content Include="rpt\PurchaseProductCollection_EN.rpt" />
+    <Content Include="rpt\ReciveBoon.rpt" />
+    <Content Include="rpt\ReportItemsSold_AR.rpt" />
+    <Content Include="rpt\ReportItemsSold_EN.rpt" />
+    <Content Include="rpt\Reservation_AR.rpt" />
+    <Content Include="rpt\Reservation_EN.rpt" />
+    <Content Include="rpt\SafeStatement.rpt" />
+    <Content Include="rpt\SafeStatement_EN.rpt" />
+    <Content Include="rpt\Salaries_AR.rpt" />
+    <Content Include="rpt\Salaries_EN.rpt" />
+    <Content Include="rpt\SalaSaleBill.rpt" />
+    <Content Include="rpt\SaleBills.rpt" />
+    <Content Include="rpt\SaleBillsRefund.rpt" />
+    <Content Include="rpt\Sales bills_AR.rpt" />
+    <Content Include="rpt\Sales bills_EN.rpt" />
+    <Content Include="rpt\SalesbillsEN.rpt" />
+    <Content Include="rpt\Salesbills_AR.rpt" />
+    <Content Include="rpt\Salesbills_EN.rpt" />
+    <Content Include="rpt\SalesReturnBills_AR.rpt" />
+    <Content Include="rpt\SalesReturnBills_EN.rpt" />
+    <Content Include="rpt\SessionDeletedSalesbills.rpt" />
+    <Content Include="rpt\SessionRPT.rpt" />
+    <Content Include="rpt\SessionRPT_EN.rpt" />
+    <Content Include="rpt\SessionSales.rpt" />
+    <Content Include="rpt\SessionSalesbills_AR.rpt" />
+    <Content Include="rpt\Shifts_AR.rpt" />
+    <Content Include="rpt\Shifts_EN.rpt" />
+    <Content Include="rpt\SuppliersPaymentsReport_AR.rpt" />
+    <Content Include="rpt\SuppliersPaymentsReport_EN.rpt" />
+    <Content Include="rpt\Suppliers_AR.rpt" />
+    <Content Include="rpt\Suppliers_EN.rpt" />
+    <Content Include="rpt\TableReservation_AR.rpt" />
+    <Content Include="rpt\TableReservation_EN.rpt" />
+    <Content Include="rpt\TakeawaySaleBill.rpt" />
+    <Content Include="rpt\Transfer_store_AR.rpt" />
+    <Content Include="rpt\Transfer_store_EN.rpt" />
+    <Content Include="rpt\DailyProfitAnalysis_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\DailyProfitAnalysis_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\ItemsProfitMargin_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\ItemsProfitMargin_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\EmployeeConsumption_AR.rpt" />
+    <Content Include="rpt\EmployeeConsumption_EN.rpt" />
+    <Content Include="rpt\StoreBalance_AR.rpt" />
+    <Content Include="rpt\StoreBalance_EN.rpt" />
+    <Content Include="rpt\StoreValueComponents_AR.rpt" />
+    <Content Include="rpt\StoreValueItems_AR.rpt" />
+    <Content Include="rpt\StoreValueItems_EN.rpt" />
+    <Content Include="rpt\StoreValueComponents_EN.rpt" />
+    <Content Include="rpt\AssetsReport_AR.rpt" />
+    <Content Include="rpt\AssetsReport_EN.rpt" />
+    <Content Include="rpt\PartnersReport_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\PartnersReport_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\DeletedOrders_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\CollectionSaleComponents_EN.rpt" />
+    <Content Include="rpt\TopSellingItems_EN.rpt" />
+    <Content Include="rpt\TopSellingItems_AR.rpt" />
+    <Content Include="rpt\NotSalesItems_AR.rpt" />
+    <Content Include="rpt\DeletedOrders_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\CollectionSaleComponents_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\VendorDepitor_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\VendorDepitor_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\ProductsReport_AR.rpt" />
+    <Content Include="rpt\ProductsReport_EN.rpt" />
+    <Content Include="rpt\StockItemReport_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\StockItemReport_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\StockComponentReport_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\StockComponentReport_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\MortalsReport_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\MortalsReport_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\ManufactoringReport_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\ManufactoringReport_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\ExchangePermissionsReport_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\ExchangePermissionsReport_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\ClientDiscountReport_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\ClientDiscountReport_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\DeActiveClientsReport_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\DeActiveClientsReport_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\CustomerDepitor_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\ReceiptPermissionsReport_AR.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\ReceiptPermissionsReport_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\PurchaseBills-EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\Expences-EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\SaleBillsRefund_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\EmpExpensesSalaries_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\ClientsPayments_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\BoxInOut_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\PurchaseBillsRefund_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="rpt\SaleBills_EN.rpt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Scripts\jquery-3.3.1.intellisense.js" />
+    <Content Include="rpt\map.html" />
+    <Content Include="rpt\map2.html" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\jquery-3.3.1.js" />
+    <Content Include="Scripts\jquery-3.3.1.min.js" />
+    <Content Include="Scripts\jquery-3.3.1.slim.js" />
+    <Content Include="Scripts\jquery-3.3.1.slim.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Views\Additions\Index.cshtml" />
+    <Content Include="Views\Additions\_ActionsColumn.cshtml" />
+    <Content Include="Views\Additions\_AdditionsForm.cshtml" />
+    <Content Include="Views\BoxInOut\Index.cshtml" />
+    <Content Include="Views\BoxInOut\_BoxInOutForm.cshtml" />
+    <Content Include="Views\CaptainAccounts\CaptainAccount.cshtml" />
+    <Content Include="Views\CashierSessions\CashierSessionsDetails.cshtml" />
+    <Content Include="Views\CashierSessions\Index.cshtml" />
+    <Content Include="Views\CashierSessions\_ActionsColumn.cshtml" />
+    <Content Include="Views\CategoriesGroup\Index.cshtml" />
+    <Content Include="Views\Categories\Index.cshtml" />
+    <Content Include="Views\Categories\_ActionsColumn.cshtml" />
+    <Content Include="Views\Categories\_AssignCategoryForm.cshtml" />
+    <Content Include="Views\Categories\_CategoryForm.cshtml" />
+    <Content Include="Views\ClientConsolidation\ClientConsolidationReports.cshtml" />
+    <Content Include="Views\ClientConsolidation\Index.cshtml" />
+    <Content Include="Views\ClientDiscount\Index.cshtml" />
+    <Content Include="Views\ClientDiscount\_ActionsColumn.cshtml" />
+    <Content Include="Views\ClientDiscount\_UnitForm.cshtml" />
+    <Content Include="Views\ClientsPayment\Index.cshtml" />
+    <Content Include="Views\ClientsPayment\_ActionsColumn.cshtml" />
+    <Content Include="Views\ClientsPayment\_UnitForm.cshtml" />
+    <Content Include="Views\Clients\ClientBillDetails.cshtml" />
+    <Content Include="Views\Clients\Index.cshtml" />
+    <Content Include="Views\Clients\_ActionsColumn.cshtml" />
+    <Content Include="Views\Clients\_UnitForm.cshtml" />
+    <Content Include="Views\CollectionPurchasesComponents\Index.cshtml" />
+    <Content Include="Views\CollectionPurchasesProducts\Index.cshtml" />
+    <Content Include="Views\CollectionSalesComponents\Index.cshtml" />
+    <Content Include="Views\CollectionSalesProducts\Index.cshtml" />
+    <Content Include="Views\ComponentCategories\Index.cshtml" />
+    <Content Include="Views\ComponentCycle\Index.cshtml" />
+    <Content Include="Views\Components\Index.cshtml" />
+    <Content Include="Views\Components\_ActionsColumn.cshtml" />
+    <Content Include="Views\Components\_Component.cshtml" />
+    <Content Include="Views\CustomerDepitor\Index.cshtml" />
+    <Content Include="Views\CustomerStatement\ClientsReports.cshtml" />
+    <Content Include="Views\CustomerStatement\Index.cshtml" />
+    <Content Include="Views\DamagedItems\Details.cshtml" />
+    <Content Include="Views\DamagedItems\Index.cshtml" />
+    <Content Include="Views\DamagedItems\_ActionsColumn.cshtml" />
+    <Content Include="Views\DamagedItems\_DamagedItemsComponentAndItemForm.cshtml" />
+    <Content Include="Views\DeActiveClients\Index.cshtml" />
+    <Content Include="Views\DeletedOrders\Index.cshtml" />
+    <Content Include="Views\Deliveries\Index.cshtml" />
+    <Content Include="Views\Deliveries\_ActionsColumn.cshtml" />
+    <Content Include="Views\Deliveries\_DeliveryForm.cshtml" />
+    <Content Include="Views\DeliveryAccounts\DelieversAccount.cshtml" />
+    <Content Include="Views\DeliveryAreas\Index.cshtml" />
+    <Content Include="Views\DeliveryAreas\_ActionsColumn.cshtml" />
+    <Content Include="Views\DeliveryAreas\_DelieryAreaForm.cshtml" />
+    <Content Include="Views\EmployeeAdvance\Index.cshtml" />
+    <Content Include="Views\EmployeeAdvance\_ActionsColumn.cshtml" />
+    <Content Include="Views\EmployeeAdvance\_EmployeeAdvanceForm.cshtml" />
+    <Content Include="Views\EmployeeAffairs\Advence.cshtml" />
+    <Content Include="Views\EmployeeAffairs\Attendances.cshtml" />
+    <Content Include="Views\EmployeeAffairs\Employee.cshtml" />
+    <Content Include="Views\EmployeeAffairs\EmployeeConsumption.cshtml" />
+    <Content Include="Views\EmployeeAffairs\EmpPayments.cshtml" />
+    <Content Include="Views\EmployeeAffairs\PrizesPunishment.cshtml" />
+    <Content Include="Views\EmployeeAffairs\Salaries.cshtml" />
+    <Content Include="Views\EmployeeAttendances\Index.cshtml" />
+    <Content Include="Views\EmployeeAttendances\_ActionsColumn.cshtml" />
+    <Content Include="Views\EmployeeAttendances\_EmployeeAttendancesForm.cshtml" />
+    <Content Include="Views\EmployeeConsumption\CreateEmployeeConsumption.cshtml" />
+    <Content Include="Views\EmployeeConsumption\Details.cshtml" />
+    <Content Include="Views\EmployeeConsumption\Index.cshtml" />
+    <Content Include="Views\EmployeeConsumption\PrintOrder.cshtml" />
+    <Content Include="Views\EmployeeConsumption\_ActionsColumn.cshtml" />
+    <Content Include="Views\EmployeePayments\Index.cshtml" />
+    <Content Include="Views\EmployeePayments\_ActionsColumn.cshtml" />
+    <Content Include="Views\EmployeePayments\_EmployeePaymentForm.cshtml" />
+    <Content Include="Views\EmployeeSalaries\AddSalary.cshtml" />
+    <Content Include="Views\EmployeeSalaries\Index.cshtml" />
+    <Content Include="Views\Employees\Index.cshtml" />
+    <Content Include="Views\Employees\_ActionsColumn.cshtml" />
+    <Content Include="Views\Employees\_EmployeeForm.cshtml" />
+    <Content Include="Views\ExchangePermissions\DetailsExchangePermissions.cshtml" />
+    <Content Include="Views\ExchangePermissions\Index.cshtml" />
+    <Content Include="Views\ExchangePermissions\_ActionsColumn.cshtml" />
+    <Content Include="Views\ExpensesList\Index.cshtml" />
+    <Content Include="Views\ExpensesList\_ActionsColumn.cshtml" />
+    <Content Include="Views\ExpensesList\_ExpenseForm.cshtml" />
+    <Content Include="Views\ExpensesSides\Index.cshtml" />
+    <Content Include="Views\ExpensesSides\_ActionsColumn.cshtml" />
+    <Content Include="Views\ExpensesSides\_ExpenseSideForm.cshtml" />
+    <Content Include="Views\FindSalesInvoices\Index.cshtml" />
+    <Content Include="Views\Halls\Index.cshtml" />
+    <Content Include="Views\Halls\_ActionsColumn.cshtml" />
+    <Content Include="Views\Halls\_HallForm.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\ContactUs.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\InventoryManager\Index.cshtml" />
+    <Content Include="Views\InventoryManager\_ActionsColumn.cshtml" />
+    <Content Include="Views\InventorySettlement\Index.cshtml" />
+    <Content Include="Views\InventorySettlement\_ActionsColumn.cshtml" />
+    <Content Include="Views\InventorySettlement\_InventorySettlementComponentAndItemForm.cshtml" />
+    <Content Include="Views\ItemCycle\Index.cshtml" />
+    <Content Include="Views\Login\Index.cshtml" />
+    <Content Include="Views\Logs\Index.cshtml" />
+    <Content Include="Views\ManufacturingOrders\CreateEdit.cshtml" />
+    <Content Include="Views\ManufacturingOrders\Index.cshtml" />
+    <Content Include="Views\ManufacturingOrders\_ActionsColumn.cshtml" />
+    <Content Include="Views\Menus\Index.cshtml" />
+    <Content Include="Views\Menus\_ActionsColumn.cshtml" />
+    <Content Include="Views\Menus\_MenusForm.cshtml" />
+    <Content Include="Views\NotSalesItems\Index.cshtml" />
+    <Content Include="Views\PlayStation\GetRoomDevicesViewerAsync.cshtml" />
+    <Content Include="Views\PlayStation\Index.cshtml" />
+    <Content Include="Views\PlayStation\StartEndDevices.cshtml" />
+    <Content Include="Views\PriceSegment\Index.cshtml" />
+    <Content Include="Views\PrizesPunishment\Index.cshtml" />
+    <Content Include="Views\PrizesPunishment\_ActionsColumn.cshtml" />
+    <Content Include="Views\PrizesPunishment\_PrizesPunishmentForm.cshtml" />
+    <Content Include="Views\Products\Index.cshtml" />
+    <Content Include="Views\Products\ProductForm.cshtml" />
+    <Content Include="Views\Products\_ActionsColumn.cshtml" />
+    <Content Include="Views\Products\_AddMltiSizeProduct.cshtml" />
+    <Content Include="Views\ProfitAndLoss\Index.cshtml" />
+    <Content Include="Views\PurchaseBills\Create.cshtml" />
+    <Content Include="Views\PurchaseBills\GetDetailsBillPurchase.cshtml" />
+    <Content Include="Views\PurchaseBills\Index.cshtml" />
+    <Content Include="Views\PurchaseBills\PurchaseBillRefund.cshtml" />
+    <Content Include="Views\PurchaseBills\_ActionsColumn.cshtml" />
+    <Content Include="Views\ReceiptPermissions\DetailReceiptPermissions.cshtml" />
+    <Content Include="Views\ReceiptPermissions\Index.cshtml" />
+    <Content Include="Views\ReceiptPermissions\_ActionsColumn.cshtml" />
+    <Content Include="Views\Reports\BoxInOutReport_View.cshtml" />
+    <Content Include="Views\Reports\CaptainAccountReport_View.cshtml" />
+    <Content Include="Views\Reports\ClientReport_View.cshtml" />
+    <Content Include="Views\Reports\DeliveryAccountReport_View.cshtml" />
+    <Content Include="Views\Reports\EmployeeStatementReport_View.cshtml" />
+    <Content Include="Views\Reports\ProductCollectionSalesReport_View.cshtml" />
+    <Content Include="Views\Reports\PurchaseComponentsCollectionReport_View.cshtml" />
+    <Content Include="Views\Reports\PurchaseProductCollectionReport_View.cshtml" />
+    <Content Include="Views\Reports\SafeStatementReport_View.cshtml" />
+    <Content Include="Views\RevenuesandExpenses\Index.cshtml" />
+    <Content Include="Views\SafeSettlement\Index.cshtml" />
+    <Content Include="Views\SafeSettlement\_SafeSettlementForm.cshtml" />
+    <Content Include="Views\SafesReport\Index.cshtml" />
+    <Content Include="Views\Safes\Index.cshtml" />
+    <Content Include="Views\Safes\SafeReport.cshtml" />
+    <Content Include="Views\Safes\_ActionsColumn.cshtml" />
+    <Content Include="Views\Safes\_SafesForm.cshtml" />
+    <Content Include="Views\SafeTransactions\Index.cshtml" />
+    <Content Include="Views\SafeTransactions\_ActionsColumn.cshtml" />
+    <Content Include="Views\SafeTransactions\_SafesTransactionForm.cshtml" />
+    <Content Include="Views\SalaCaptain\Index.cshtml" />
+    <Content Include="Views\SalaCaptain\_ActionsColumn.cshtml" />
+    <Content Include="Views\SalaCaptain\_SalaCaptainForm.cshtml" />
+    <Content Include="Views\SaleBills\Create.cshtml" />
+    <Content Include="Views\SaleBills\GetDetailsBillSales.cshtml" />
+    <Content Include="Views\SaleBills\GetDetailsDeletedOrders.cshtml" />
+    <Content Include="Views\SaleBills\GetTablesSaleBills.cshtml" />
+    <Content Include="Views\SaleBills\Index.cshtml" />
+    <Content Include="Views\SaleBills\PrintBill.cshtml" />
+    <Content Include="Views\SaleBills\_ActionsColumn.cshtml" />
+    <Content Include="Views\Sales\CaptinsAccount.cshtml" />
+    <Content Include="Views\Sales\CollectionComponent.cshtml" />
+    <Content Include="Views\Sales\CollectionProduct.cshtml" />
+    <Content Include="Views\Sales\DeletedOrders.cshtml" />
+    <Content Include="Views\Sales\DelieversAccount.cshtml" />
+    <Content Include="Views\Sales\FindSalesInvoices.cshtml" />
+    <Content Include="Views\Sales\GetDetailsBillSales.cshtml" />
+    <Content Include="Views\Sales\GetDetailsDeletedOrders.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_AppMessages.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Shared\_PaginationView.cshtml" />
+    <Content Include="Views\Shortcomings\Index.cshtml" />
+    <Content Include="Views\Sizes\Index.cshtml" />
+    <Content Include="Views\Sizes\_ActionsColumn.cshtml" />
+    <Content Include="Views\Sizes\_SizesForm.cshtml" />
+    <Content Include="Views\StockComponent\Index.cshtml" />
+    <Content Include="Views\StockItem\Index.cshtml" />
+    <Content Include="Views\StockManager\Index.cshtml" />
+    <Content Include="Views\Stores\DetailReceiptPermissionss.cshtml" />
+    <Content Include="Views\Stores\DetailsExchangePermissions.cshtml" />
+    <Content Include="Views\Stores\ExchangePermissions.cshtml" />
+    <Content Include="Views\Stores\GetComponentCycle.cshtml" />
+    <Content Include="Views\Stores\InventoryManager.cshtml" />
+    <Content Include="Views\Stores\InventorySettlement.cshtml" />
+    <Content Include="Views\Stores\ItemCycle.cshtml" />
+    <Content Include="Views\Stores\ManufacturingOrders.cshtml" />
+    <Content Include="Views\Stores\ReceiptPermissions.cshtml" />
+    <Content Include="Views\Stores\StockComponent.cshtml" />
+    <Content Include="Views\Stores\StockItem.cshtml" />
+    <Content Include="Views\Stores\StockManager.cshtml" />
+    <Content Include="Views\Stores\StoreTransfers.cshtml" />
+    <Content Include="Views\Stores\StoreValue.cshtml" />
+    <Content Include="Views\StoreTransfers\CreateEdit.cshtml" />
+    <Content Include="Views\StoreTransfers\Details.cshtml" />
+    <Content Include="Views\StoreTransfers\Index.cshtml" />
+    <Content Include="Views\StoreTransfers\_ActionsColumn.cshtml" />
+    <Content Include="Views\Tables\Index.cshtml" />
+    <Content Include="Views\Tables\_ActionsColumn.cshtml" />
+    <Content Include="Views\Tables\_TableForm.cshtml" />
+    <Content Include="Views\TopSellingItems\Index.cshtml" />
+    <Content Include="Views\Units\Index.cshtml" />
+    <Content Include="Views\Units\_ActionsColumn.cshtml" />
+    <Content Include="Views\Units\_UnitForm.cshtml" />
+    <Content Include="Views\Users\GetAllUserPermmissions.cshtml" />
+    <Content Include="Views\Users\Index.cshtml" />
+    <Content Include="Views\Users\_ActionsColumn.cshtml" />
+    <Content Include="Views\Users\_UserForm.cshtml" />
+    <Content Include="Views\VendorConsolidation\ClientConsolidationReports.cshtml" />
+    <Content Include="Views\VendorConsolidation\Index.cshtml" />
+    <Content Include="Views\VendorDepitor\Index.cshtml" />
+    <Content Include="Views\VendorDiscounts\Index.cshtml" />
+    <Content Include="Views\VendorDiscounts\_ActionsColumn.cshtml" />
+    <Content Include="Views\VendorDiscounts\_VendorDiscountsForm.cshtml" />
+    <Content Include="Views\VendorsPayment\Index.cshtml" />
+    <Content Include="Views\VendorsPayment\_ActionsColumn.cshtml" />
+    <Content Include="Views\VendorsPayment\_PaymentVendorForm.cshtml" />
+    <Content Include="Views\VendorStatment\Index.cshtml" />
+    <Content Include="Views\VendorStatment\VendorsReports.cshtml" />
+    <Content Include="Views\Vendors\Index.cshtml" />
+    <Content Include="Views\Vendors\_ActionsColumn.cshtml" />
+    <Content Include="Views\Vendors\_VendorForm.cshtml" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Areas\HelpPage\Views\_ViewStart.cshtml" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Views\Purchase\CollectionPurchasesComponent.cshtml" />
+    <Content Include="Views\Home\UnAccessPermission.cshtml" />
+    <Content Include="Views\Home\GetSetting.cshtml" />
+    <Content Include="Views\Home\CloseSessionDetails.cshtml" />
+    <Content Include="Views\Home\OpenSession.cshtml" />
+    <Content Include="Views\Products\PriceItems.cshtml" />
+    <Content Include="Views\Products\OffersForm.cshtml" />
+    <Content Include="Views\Products\_ActionsColumnPriceList.cshtml" />
+    <Content Include="Views\Products\AddEdirOfferProduct.cshtml" />
+    <Content Include="Views\SaleBills\_Offers.cshtml" />
+    <Content Include="Views\Home\Branches.cshtml" />
+    <Content Include="Views\Home\Company.cshtml" />
+    <Content Include="Views\Home\Warehouses.cshtml" />
+    <Content Include="Views\Reports\CategoeyReport_View.cshtml" />
+    <Content Include="Views\Reports\ClientPaymentsReport_View.cshtml" />
+    <Content Include="Views\Reports\ComponentReport_View.cshtml" />
+    <Content Include="Views\Reports\EmployeeAttendanceReport_View.cshtml" />
+    <Content Include="Views\Reports\EmployeeAdvancesReport_View.cshtml" />
+    <Content Include="Views\Reports\EmployeeConsumptionsReport_View.cshtml" />
+    <Content Include="Views\Reports\EmployeeDataReport_View.cshtml" />
+    <Content Include="Views\Reports\EmployeeReport_View.cshtml" />
+    <Content Include="Views\Reports\EmployeePaymentsManagerReport_View.cshtml" />
+    <Content Include="Views\Reports\EmployeePrizesPunishmentsReport_View.cshtml" />
+    <Content Include="Views\Reports\EmployeeSalariesReport_View.cshtml" />
+    <Content Include="Views\Reports\ExpencesReport_View.cshtml" />
+    <Content Include="Views\Reports\ExpencesReportSmall_View.cshtml" />
+    <Content Include="Views\Reports\SaleBillsReport_View.cshtml" />
+    <Content Include="Views\Reports\SuppliersReports_View.cshtml" />
+    <Content Include="Views\Reports\InventoryAdjustmentcsReport_View.cshtml" />
+    <Content Include="Views\Reports\InventoryComponentReport_View.cshtml" />
+    <Content Include="Views\Reports\PurchaseBillsReport_View.cshtml" />
+    <Content Include="Views\Reports\SessionsReport_View.cshtml" />
+    <Content Include="Views\Reports\SuppliersPaymentsReport_View.cshtml" />
+    <Content Include="Views\Reports\TableReservationsReport_View.cshtml" />
+    <Content Include="Views\Reports\InventoryReport_View.cshtml" />
+    <Content Include="Views\Reports\Transfer_StoreReport_View.cshtml" />
+    <Content Include="Views\Reports\ClientStatementsSummaryReport_View.cshtml" />
+    <Content Include="Views\Reports\ClientStatementsDetailedReport_View.cshtml" />
+    <Content Include="Views\Reports\VendorStatementsDetailedReport_View.cshtml" />
+    <Content Include="Views\Reports\VendorStatementsReport_View.cshtml" />
+    <Content Include="Views\StoreValue\Index.cshtml" />
+    <Content Include="Views\ComponentCategories\_ActionsColumn.cshtml" />
+    <Content Include="Views\ComponentCategories\_ComponentCategoryForm.cshtml" />
+    <Content Include="Views\Safes\_DefaultSafesSettingsForm.cshtml" />
+    <Content Include="WBMessages\201208434909.json" />
+    <Content Include="WBMessages\201208434909_1.json" />
+    <Content Include="Views\CategoriesGroup\_CategoryGroupForm.cshtml" />
+    <Content Include="Views\CategoriesGroup\_ActionsColumn.cshtml" />
+    <Content Include="Views\FirstInstall\WelcomeScreen.cshtml" />
+    <Content Include="Views\FirstInstall\CreateCompany.cshtml" />
+    <Content Include="Views\FirstInstall\CreateBranch.cshtml" />
+    <Content Include="Views\FirstInstall\CreateStore.cshtml" />
+    <Content Include="Views\FirstInstall\CreateUser.cshtml" />
+    <Content Include="Views\FirstInstall\ValidateOtp.cshtml" />
+    <Content Include="Views\Clients\ClientBillDetails.cshtml" />
+    <Content Include="Views\Reports\SessionReport_View.cshtml" />
+    <Content Include="Views\Reports\DailySalesReport_View.cshtml" />
+    <Content Include="Views\AssetsManager\Index.cshtml" />
+    <Content Include="Views\AssetsManager\_ActionsColumn.cshtml" />
+    <Content Include="Views\AssetsManager\AssetCategories.cshtml" />
+    <Content Include="Views\AssetsManager\AssetCategoriesForm.cshtml" />
+    <Content Include="Views\AssetsManager\IndexForm.cshtml" />
+    <Content Include="Views\PartnersManager\Index.cshtml" />
+    <Content Include="Views\PartnersManager\_ActionsColumn.cshtml" />
+    <Content Include="Views\PartnersManager\_IndexForm.cshtml" />
+    <Content Include="Views\PartnersManager\_TransactionForm.cshtml" />
+    <Content Include="Views\ProfitMargin\Index.cshtml" />
+    <Content Include="Views\SaleBills\GetBillHistory.cshtml" />
+    <Content Include="Views\Menuhat\AddEditEMenu.cshtml" />
+    <Content Include="Views\Menuhat\EMuneInstallition.cshtml" />
+    <Content Include="Views\Menuhat\EMuneInstallitionWelcome.cshtml" />
+    <Content Include="Views\Menuhat\EMuneInstallitionUser.cshtml" />
+    <Content Include="Views\ProfitMargin\ProfitMarginDetailed_Index.cshtml" />
+    <Content Include="Views\Subscription\Index.cshtml" />
+    <Content Include="Views\Subscription\GetRequestInfo.cshtml" />
+    <Content Include="Views\Admin\Index.cshtml" />
+    <Content Include="Views\Reports\DailyProfitMarginReport_View.cshtml" />
+    <Content Include="Views\Reports\DetailedProfitMarginReport_View.cshtml" />
+    <Content Include="Views\EmployeeConsumption\EmployeeConsumptionReport_View.cshtml" />
+    <Content Include="Views\StockManager\StoreBalanceReportView.cshtml" />
+    <Content Include="Views\StoreValue\StoreValueReportView.cshtml" />
+    <Content Include="Views\CustomerDepitor\CustomerDepitorReport_View.cshtml" />
+    <Content Include="Views\VendorDepitor\VendorDepitorReport.cshtml" />
+    <Content Include="Views\AssetsManager\AssetsReport.cshtml" />
+    <Content Include="Views\PartnersManager\PartnersReport.cshtml" />
+    <Content Include="Views\PartnersManager\Transaction.cshtml" />
+    <Content Include="Views\SaleBills\DeletedOrdersReport.cshtml" />
+    <Content Include="Views\CollectionSalesComponents\CollectionSaleComponentsReport.cshtml" />
+    <Content Include="Views\TopSellingItems\TopSellingItemsReport.cshtml" />
+    <Content Include="Views\NotSalesItems\NotSalesItemsReport.cshtml" />
+    <Content Include="Views\Products\ProductsReport.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\StockComponent\StockComponentReport.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\StockItem\StockItemReport.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\DamagedItems\MortalsReport.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\ManufacturingOrders\ManufactoringReport.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\ExchangePermissions\ExchangePermissionsReport.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\ReceiptPermissions\ReceiptPermissionsReport.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\DeActiveClients\DeActiveClientsReport.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\ClientDiscount\ClientDiscountReport.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\VendorDiscounts\VendorDiscountsReport.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Auto_Mapper\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\OneClickBusiness\OneClickBusiness.csproj">
+      <Project>{3ad7ce91-055f-44da-a9f3-6a805c0adf14}</Project>
+      <Name>OneClickBusiness</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\OneClickData\OneClickData.csproj">
+      <Project>{0f8ca4a6-75f2-46a9-b647-c41195aed890}</Project>
+      <Name>OneClickData</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.3.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.3.1.min.map" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\WebApplications\Microsoft.WebApplication.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\WebApplications\Microsoft.WebApplication.targets')" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>64088</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:59123/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <WebProjectOutputDir>$(MSBuildProjectDirectory)</WebProjectOutputDir>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

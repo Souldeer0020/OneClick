@@ -1,0 +1,1026 @@
+﻿@model OneClickBusiness.VM.MonthlySafeReportVM
+@using OneClickBusiness.Resources;
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = Messages.SafeReport;
+    var selected = Request["detailsType"];
+}
+
+<style>
+    html[lang="en"] .en-dir-ltr {
+        direction: ltr !important;
+    }
+    html[lang="ar"] .en-dir-rtl {
+        direction: rtl !important;
+    }
+
+    .btn-outline-primary {
+        color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+        .btn-outline-primary:hover {
+            color: #fff;
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+
+    /* جميع الأنماط الموجودة كما هي - تم الاحتفاظ بها بالكامل */
+    .table-scroll-y {
+        max-height: 400px;
+        overflow-y: auto;
+        overflow-x: auto; /* تم التعديل هنا ليسمح بالسكرول الأفقي */
+    }
+
+    .section-list-scroll {
+        max-height: 370px;
+        overflow-y: auto;
+        overflow-x: auto; /* تم التعديل هنا ليسمح بالسكرول الأفقي */
+    }
+
+    .section-box .report-table-simple {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .report-header-filter {
+        background: #daebf7;
+        padding: 8px 12px;
+        border-radius: 3px;
+        margin-bottom: 10px;
+    }
+
+    .report-header-bar {
+        width: 50%;
+        background: #b4c5db;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        border-radius: 2px;
+        padding: 10px 0;
+        margin-bottom: 5px;
+        direction: rtl;
+        border-radius: 5px;
+    }
+
+    .search-button {
+        white-space: nowrap;
+    }
+
+    .count-rows-label {
+        color: #3763b7;
+        font-weight: 600;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        margin-right: 60px;
+    }
+
+    .count-rows-value {
+        background: #fff;
+        color: #3763b7;
+        font-weight: 545;
+        font-size: 1rem;
+        padding: 8px 18px;
+        border-radius: 50px;
+        min-width: 70px;
+        text-align: center;
+        margin-left: -34px;
+    }
+
+    .count-rows-container {
+        background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,249,250,0.9) 100%);
+        border-radius: 12px;
+        padding: 3px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+
+    body {
+        font-family: Calibri;
+        margin: 0;
+        padding: 0;
+        background-color: #e7f0fa;
+    }
+
+    .report-title {
+        font-weight: bold;
+        font-size: 18px;
+        color: #181818;
+        margin: 0 auto;
+        letter-spacing: 1.5px;
+    }
+
+    .logo {
+        position: absolute;
+        left: 50px;
+        top: 6px;
+        height: 50px;
+        width: 50px;
+        object-fit: contain;
+        border-radius: 4px;
+    }
+
+    .filter-bar {
+        width: 100%;
+        background: #a0c1e1;
+        padding: 8px 12px;
+        border-radius: 3px;
+        display: flex;
+        align-items: center;
+        direction: rtl;
+        justify-content: space-between;
+    }
+
+    .filter-bar-date {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-left: 22px;
+        margin-right: 6px;
+    }
+
+    .filter-bar-label {
+        font-size: 14.5px;
+        font-weight: 600;
+        color: #222;
+        margin-right: 2px;
+        margin-left: 10px;
+    }
+
+    .date-select {
+        width: 135px;
+        height: 25px;
+        border-radius: 3px;
+        border: 1px solid #b4c5db;
+        padding: 0 7px;
+        font-size: 15px;
+        background: #fff;
+        margin-left: 15px;
+    }
+
+    .filter-bar-radio {
+        display: flex;
+        flex-direction: column;
+        margin-left: 50px;
+        margin-right: 120px;
+        gap: 6px;
+    }
+
+    .radio-label {
+        font-size: 15px;
+        font-weight: bold;
+        color: #222;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+    }
+
+    .filter-bar-search {
+        margin-right: auto;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .search-box {
+        border: 1px solid #b4c5db;
+        border-radius: 2px;
+        padding: 2px 9px;
+        width: 200px;
+        height: 30px;
+        font-size: 15px;
+        background: #fff;
+    }
+
+    .main-sections-wrapper {
+        display: flex;
+        gap: 24px;
+        width: 100%;
+        margin-bottom: 18px;
+        direction: rtl;
+        margin-top: 10px;
+    }
+
+    .section-box {
+        background: #dde8f3;
+        border: 1.5px solid #b4c5db;
+        border-radius: 7px;
+        box-shadow: 0 1px 8px #cce1f0aa;
+        padding: 12px 18px 20px 18px;
+        flex: 1 1 0;
+        height: 250px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    html[lang="en"] .en-text-left {
+        text-align: left !important;
+        margin-left: 6px;
+    }
+
+    html[lang="en"] .en-all-items {
+        justify-content: flex-start;
+        padding-left: 34px;
+    }
+
+    .section-title {
+        font-size: 16.5px;
+        font-weight: bold;
+        color: #25334a;
+        margin-bottom: 0px;
+        margin-right: 6px;
+        letter-spacing: 1px;
+    }
+
+    .report-table-simple {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #dde8f3;
+      margin-top: 6px;
+  }
+
+      .report-table-simple th, .report-table-simple td {
+          border: 1px solid #b4c5db;
+          padding: 6px 10px;
+          font-size: 15px;
+          color: #183146;
+          background: #f1f6fc;
+          text-align: center;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          min-width: 75px;
+      }
+
+      .report-table-simple th {
+          background: #f7fafd;
+          color: #1a2637;
+          font-weight: bold;
+          font-size: 15.7px;
+          border-bottom: 2px solid #b4c5db;
+          position: sticky;
+          top: 0;
+          z-index: 2;
+      }
+
+      .report-table-simple tr {
+          height: 40px;
+      }
+
+    .section-list-wrapper {
+        width: 99.4%;
+        background: #daebf7;
+        border: 2px solid #c3e2f4;
+        border-radius: 13px;
+        box-shadow: 0 2px 12px #bdd7f799;
+        margin: 10px auto 18px auto;
+        position: relative;
+        padding: 22px 32px 24px 16px;
+        direction: ltr;
+    }
+
+    .section-list-title-bar {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 43px;
+        background: #e4f3fa;
+        border-bottom: 2px solid #c3e2f4;
+        border-radius: 12px 12px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 34px;
+    }
+
+    .section-list-title {
+        font-weight: bold;
+        font-size: 19px;
+        color: #263554;
+        letter-spacing: 1px;
+    }
+
+    .section-list-scroll {
+        width: 100%;
+        background: transparent;
+        overflow-y: auto;
+        overflow-x: auto;
+        padding-top: 0;
+        padding-right: 18px;
+        box-sizing: border-box;
+        margin-top: 20px;
+    }
+
+    .item-row {
+        background: #fff;
+        border-radius: 7px;
+        box-shadow: 0 1px 7px #bdbdbd33;
+        margin-bottom: 14px;
+        padding: 11px 15px 11px 8px;
+        font-size: 16px;
+        color: #2d3d52;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: box-shadow 0.25s;
+    }
+
+        .item-row:hover {
+            box-shadow: 0 2px 18px #8abede33;
+            background: #f2f7fc;
+        }
+
+    .item-name {
+        font-weight: bold;
+        font-size: 17px;
+        color: #195d91;
+        letter-spacing: 0.5px;
+        margin-left: 7px;
+    }
+
+    .item-extra {
+        font-size: 15px;
+        color: #627087;
+        font-weight: 500;
+    }
+
+    .summary-widgets {
+        width: 99%;
+        margin: 18px auto 12px auto;
+        background: #f6f6f6;
+        border-radius: 10px;
+        box-shadow: 0 2px 9px #e7e7e799;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 18px;
+        box-sizing: border-box;
+        gap: 16px;
+        direction: ltr;
+    }
+
+    .summary-col {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 7px;
+        min-width: 180px;
+    }
+
+    .summary-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 220px;
+        gap: 7px;
+    }
+
+    .summary-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .summary-label {
+        font-size: 16px;
+        font-weight: bold;
+        color: #293b56;
+    }
+
+    .summary-input {
+        width: 100%;
+        min-width: 110px;
+        height: 34px;
+        background: #fff;
+        border: 1.5px solid #d2d2d2;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #254c7c;
+        text-align: center;
+        box-shadow: 0 1px 5px #dbe5ff44;
+        transition: border 0.2s;
+    }
+
+        .summary-input:focus {
+            border-color: #477eab;
+            outline: none;
+        }
+
+    @@media (max-width: 1170px) {
+        .main-sections-wrapper {
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-box {
+            min-width: 0;
+            padding: 10px 8px 16px 8px;
+        }
+
+        .section-list-wrapper {
+            min-height: 320px;
+            padding: 17px 8px 16px 8px;
+        }
+    }
+
+    @@media (min-width: 992px) {
+        .filters-wrapper {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-item {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radios-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .date-select {
+            width: 160px;
+        }
+    }
+
+    @@media (max-width: 991.98px) {
+        /* 1. Use Grid to force 2 columns and eliminate empty vertical space */
+        .filters-wrapper {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr; /* Two equal columns */
+            gap: 10px 15px; /* Row gap, Column gap */
+            align-items: center;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* 2. Make dates fill their column */
+        .filter-item {
+            width: 100%;
+            display: flex;
+            flex-direction: column; /* Put label above input to save horizontal space */
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .date-select {
+            width: 100% !important;
+            max-width: 100%;
+        }
+
+        /* 3. Make the radio group span both columns */
+        .filter-item.radios-group {
+            grid-column: span 2;
+            flex-direction: row !important;
+            justify-content: flex-start;
+            gap: 20px;
+            margin-top: 5px;
+        }
+
+        /* 4. Fix button and title spacing */
+        .search-button {
+            margin-top: 10px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        /* Ensure the title bar looks good */
+        .report-header-bar {
+            width: 100% !important;
+            margin-bottom: 0;
+        }
+
+        .search-button {
+            width: 100%;
+        }
+
+        .report-table-simple {
+            width: 100%;
+            min-width: 850px;
+        }
+
+            .report-table-simple th, .report-table-simple td {
+                font-size: 13px;
+                padding: 6px 8px;
+                white-space: nowrap;
+            }
+
+        .report-header-bar {
+            min-height: 36px;
+            padding: 6px 0;
+        }
+
+        .report-title {
+            font-size: 18px;
+        }
+
+        .logo {
+            height: 32px;
+            width: 32px;
+            left: 12px;
+        }
+
+        .filter-bar-search .search-box {
+            width: 120px;
+        }
+
+        .date-select {
+            width: 140px;
+            font-size: 13.5px;
+        }
+
+        .filter-bar-label {
+            font-size: 12px;
+        }
+
+        .summary-widgets {
+            gap: 5px;
+            padding: 11px 6px;
+        }
+
+        .summary-col, .summary-center {
+            min-width: 130px;
+            gap: 4px;
+        }
+
+        .summary-label {
+            font-size: 13px;
+        }
+
+        .summary-input {
+            width: 70px;
+            height: 27px;
+            font-size: 15px;
+        }
+    }
+
+    @@media (max-width: 750px) {
+        .safe-report-header {
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-sections-wrapper {
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .section-box {
+            padding: 8px 4px 12px 4px;
+        }
+
+        .filter-bar {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+        }
+
+        .filter-bar-date, .filter-bar-radio, .filter-bar-search {
+            margin: 2px 0 0 0;
+            gap: 6px;
+        }
+
+            .filter-bar-search .search-box {
+                width: 100%;
+                min-width: 60px;
+            }
+
+        .section-list-scroll {
+            padding-right: 4px;
+        }
+    }
+
+    @@media (max-width: 640px) {
+        .summary-widgets {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 13px;
+            padding: 10px 4vw 10px 4vw;
+        }
+
+        .summary-label {
+            font-size: 13px;
+            min-width: 82px;
+            text-align: right;
+        }
+
+        .summary-input {
+            width: 65px;
+            height: 26px;
+            font-size: 13px;
+        }
+    }
+
+    @@media (max-width: 568px) {
+        .report-header-bar {
+            min-height: 27px;
+            padding: 4px 0;
+        }
+
+        .report-title {
+            font-size: 14px;
+        }
+
+        .logo {
+            height: 21px;
+            width: 21px;
+            left: 6px;
+        }
+
+        .filter-bar-label, .radio-label, .section-title, .section-list-title {
+            font-size: 11.5px;
+        }
+
+        .section-box, .section-list-wrapper {
+            padding: 5px 2px 7px 2px;
+            border-radius: 8px;
+        }
+
+        .item-row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            font-size: 13px;
+            padding: 7px 5px 7px 4px;
+        }
+        .search-button {
+            margin-top:0px !important;
+            max-width:100px !important;
+        }
+        .filters-wrapper {
+            margin-top: 0px !important;
+        }
+        .report-header-filter {
+         padding:0px 12px !important;
+         margin-bottom:0px !important;
+        }
+            .report-header-filter .col-12 {
+                margin-top: 5px !important;
+                padding-bottom: 5px;
+            }
+        .filter-item {
+            width: 100%;
+            display: flex;
+            flex-direction: row !important; /* Put label above input to save horizontal space */
+            align-items: center !important;
+            gap: 4px;
+        }
+        .report-table-simple th, .report-table-simple td {
+            padding: 0px !important; 
+        }
+
+        .table-scroll-y {
+            max-height:150px !important;
+        }
+        .main-sections-wrapper {
+            margin:0px !important;
+        }
+        .section-list-wrapper {
+            margin:0px !important;
+        }
+
+    }
+
+    @@media (max-width: 440px) {
+        .summary-widgets {
+            padding: 7px 2vw 7px 2vw;
+            gap: 7px;
+            border-radius: 6px;
+        }
+
+        .summary-label {
+            font-size: 11px;
+            min-width: 55px;
+        }
+
+        .summary-input {
+            width: 50px;
+            height: 22px;
+            font-size: 11px;
+            border-radius: 3px;
+        }
+
+        .summary-row {
+            gap: 2px;
+        }
+    }
+
+/* Base wrapper styles for Desktop */
+
+</style>
+
+<form asp-action="Index" method="get">
+    <div class="container-fluid">
+        <div class="row g-2 align-items-center report-header-filter">
+
+            <!-- Title -->
+            <div class="safe-report-header col-12 col-lg-3">
+                <div class="report-header-bar">
+                    <div class="report-title">@Messages.SafeReport</div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="col-12 col-lg-7 mt-2 mt-lg-0">
+                <div class="filters-wrapper">
+
+                    <!-- Dates Group -->
+                    <div class="filter-item">
+                        <span class="filter-bar-label fw-bold">@Messages.From</span>
+                        <input class="date-select form-control text-center" type="date" id="DateFromInput" name="FromDate"
+                               value="@(ViewBag.DateFrom ?? DateTime.Today.ToString("yyyy-MM-dd"))" />
+                    </div>
+
+                    <div class="filter-item">
+                        <span class="filter-bar-label fw-bold">@Messages.To</span>
+                        <input class="date-select form-control text-center" type="date" id="DateToInput" name="ToDate"
+                               value="@(ViewBag.DateTo ?? DateTime.Today.ToString("yyyy-MM-dd"))" />
+                    </div>
+
+                    <!-- Radios Group -->
+                    <div class="filter-item radios-group">
+                        <label class="radio-label mb-0 me-3">
+                            <input type="radio" name="detailsType" value="limited" style="margin-left:5px;"
+                                   @((ViewBag.DetailsType as string) == "limited" ? "checked" : "") />
+                            @Messages.LimitedDetails
+                        </label>
+
+                        <label class="radio-label mb-0">
+                            <input type="radio" name="detailsType" value="full" style="margin-left:5px;"
+                                   @((ViewBag.DetailsType as string) == "full" ? "checked" : "") />
+                            @Messages.FullDetails
+                        </label>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Search Button -->
+            <div class="col-12 col-lg-2 mt-3 mt-lg-0 d-flex justify-content-center justify-content-lg-end">
+                <button type="submit" class="btn btn-outline-primary fw-bold search-button w-100 w-lg-auto" id="btnOpen">
+                    @Messages.Search
+                    <i class="fa-solid fa-magnifying-glass ms-2"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="main-sections-wrapper">
+        <div class="section-box" style="flex:1;">
+            <div class="section-title en-text-left">@Messages.RevenuesAndExpenses</div>
+            <div class="table-scroll-y en-dir-ltr">
+                <table class="report-table-simple">
+                    <thead>
+                        <tr>
+                            <th>@Messages.Party</th>
+                            <th>@Messages.Date</th>
+                            <th>@Messages.Value</th>
+                            <th>@Messages.Type</th>
+                            <th>@Messages.Safe</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.BoxInOut != null && Model.BoxInOut.Any())
+                        {
+                            foreach (var item in Model.BoxInOut)
+                            {
+                                <tr>
+                                    <td>@item.Side</td>
+                                    <td>@item.Date</td>
+                                    <td>@((item.Value).ToString("0.00"))</td>
+                                    <td>@item.Type</td>
+                                    <td>@item.Safe</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5">@Messages.NoData</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Wardyat section (right) -->
+        <div class="section-box" style="flex:2;">
+            <div class="section-title en-text-left ">@Messages.Sessions</div>
+            <div class="table-scroll-y en-dir-ltr">
+                <table class="report-table-simple">
+                    <thead>
+                        <tr>
+                            <th>@Messages.Select</th>
+                            <th>@Messages.Number</th>
+                            <th>@Messages.Start</th>
+                            <th>@Messages.End</th>
+                            <th>@Messages.User</th>
+                            <th>@Messages.OpeningBalance</th>
+                            <th>@Messages.FinalAmount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.CasherSessions != null && Model.CasherSessions.Any())
+                        {
+                            foreach (var item in Model.CasherSessions)
+                            {
+                                <tr>
+                                    <td style="min-width: 50px;">
+                                        <input type="radio"
+                                               name="sessionId"
+                                               class="session-radio"
+                                               value="@item.Id"
+                                               data-session-name="@item.UserName"
+                                               @((ViewBag.SessionId as string) == item.Id ? "checked" : "")>
+                                    </td>
+                                    <td>@item.No</td>
+                                    <td>@item.DateFrom</td>
+                                    <td>@item.DateTo</td>
+                                    <td>@item.UserName</td>
+                                    <td>@item.PreBalance</td>
+                                    <td>@item.FinalBalance</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7">@Messages.NoData</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-list-wrapper">
+        <div class="section-list-title-bar en-all-items">
+            <span class="section-list-title ">@Messages.AllItems</span>
+        </div>
+        <div class="section-list-scroll en-dir-ltr en-dir-rtl">
+            <table class="report-table-simple">
+                <thead>
+                    <tr>
+                        <th>@Messages.ItemNumber</th>
+                        <th>@Messages.Barcode</th>
+                        <th>@Messages.ItemName</th>
+                        <th>@Messages.CategoryName</th>
+                        <th>@Messages.CurrentPrice</th>
+                        <th>@Messages.TotalQuantitySold</th>
+                        <th>@Messages.TotalPrice</th>
+                        <th>@Messages.AveragePrice</th>
+                        <th>@Messages.Unit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.SoldItems != null && Model.SoldItems.Any())
+                    {
+                        foreach (var item in Model.SoldItems)
+                        {
+                            <tr>
+                                <td>@item.No</td>
+                                <td>@item.Barcode</td>
+                                <td>@item.Name</td>
+                                <td>@item.Categoryname</td>
+                                <td>@item.PriceList</td>
+                                <td>@item.Quantity</td>
+                                <td>@item.TotalPBeforeDis</td>
+                                <td>@item.AvgPrice</td>
+                                <td>@item.ProductUnitName</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="9">@Messages.NoData</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="summary-results row g-3 px-3" style="margin-bottom:15px;">
+
+        <div class="col-6 col-lg-3">
+            <div class="summary-row h-100 d-flex align-items-center gap-2">
+                <span class="summary-label text-nowrap">@Messages.TotalExpenses</span>
+                <input class="summary-input flex-grow-1" type="text" value="@Model.TotalOut" readonly>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="summary-row h-100 d-flex align-items-center gap-2">
+                <span class="summary-label text-nowrap">@Messages.TotalRevenues</span>
+                <input class="summary-input flex-grow-1" type="text" value="@Model.TotalIn" readonly>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="summary-row h-100 d-flex align-items-center gap-2">
+                <span class="summary-label text-nowrap">@Messages.TotalSales</span>
+                <input class="summary-input flex-grow-1" type="text" value="@Model.TotalSales" readonly>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="summary-row h-100 d-flex align-items-center gap-2">
+                <span class="summary-label text-nowrap">@Messages.FinalTotal</span>
+                <input class="summary-input flex-grow-1" type="text" value="@Model.Final" readonly>
+            </div>
+        </div>
+
+    </div>
+
+</form>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var safesReportMessages = {
+        ar: {
+            SelectShiftFromTable: 'برجاء اختيار وردية من الجدول أولاً.',
+            warning: 'تنبيه'
+        },
+        en: {
+            SelectShiftFromTable: 'Please select a shift from the table first',
+            warning: 'Warning'
+        }
+    };
+
+    function getSafesReportMessage(key) {
+        return safesReportMessages[currentLang][key] || safesReportMessages['ar'][key];
+    }
+
+    let pageIndexElement = document.getElementById("pageIndex");
+    function search(pageindex) {
+        pageIndexElement.value = pageindex;
+        document.getElementById('btnOpen').click();
+    };
+
+    $("#cmbSearchGovernment").on("change", function () {
+        var selectedValue = $(this).val();
+        LoadSearchCities(selectedValue);
+    });
+
+    $('#btnOpen').on('click', function (e) {
+        var detailsType = $('input[name="detailsType"]:checked').val();
+
+        var isSessionSelected = $('.session-radio:checked').length > 0;
+
+        if (detailsType === 'limited' && !isSessionSelected) {
+            e.preventDefault(); 
+
+            Swal.fire({
+                text: getSafesReportMessage('SelectShiftFromTable'),
+                icon: 'warning',
+                iconColor: '#2c5282',
+                showConfirmButton: false,
+                timer: 1800
+            });
+
+        }
+    });
+
+    function LoadSearchCities(value) {
+        var url = '/Villages/GetCities/' + value;
+        $.ajax({
+            type: "GET",
+            url: url,
+            data: { Id: value },
+            success: function (data) {
+                PopulateValueForSearhCitiesDropdown(data);
+            }
+        });
+    }
+    $(document).on('change', '.session-radio', function () {
+        $('input[name="detailsType"][value="limited"]').prop('checked', true);
+    });
+
+    $(document).on('change', 'input[name="detailsType"][value="full"]', function () {
+        $('.session-radio').prop('checked', false);
+    });
+</script>

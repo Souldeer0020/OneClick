@@ -1,0 +1,1160 @@
+﻿@model OneClickBusiness.DTOS.ManufactoringDTO
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = !string.IsNullOrEmpty(Model?.Id) ? Messages.EditManufacturingOrder : Messages.AddManufacturingOrder;
+    bool isEdit = !string.IsNullOrEmpty(Model?.Id);
+    var today = DateTime.Now.ToString("yyyy-MM-dd");
+    var modelDate = (Model != null && Model.ManufactoringDate != default(DateTime))
+        ? Model.ManufactoringDate.ToString("yyyy-MM-ddTHH:mm")
+        : DateTime.Now.ToString("yyyy-MM-ddTHH:mm");
+    Layout = Request.IsAjaxRequest() ? null : "~/Views/Shared/_Layout.cshtml";
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+}
+
+<style>
+    :root {
+        --primary-color: #3763b7;
+        --primary-gradient: linear-gradient(90deg, #3763b7 0%, #5993f3 100%);
+        --primary-hover: linear-gradient(90deg, #295090 0%, #3763b7 100%);
+        --surface-color: #ffffff;
+        --border-color: #e2e8f0;
+        --input-border: #ced4da;
+    }
+
+    .main-page-card {
+        background: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e9ecef;
+        padding: 16px 22px 22px 22px;
+    }
+
+    .head-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 1.5px solid #edf2f7;
+    }
+
+    .page-main-title {
+        color: var(--primary-color);
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .section-card {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+    }
+
+    .form-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        align-items: flex-end;
+    }
+
+    .form-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        align-items: flex-end;
+    }
+
+    .table-responsive table thead tr th, .table-responsive td {
+        color: #6c757d;
+    }
+
+    @@media (max-width: 992px) {
+        .form-grid-4 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .form-grid-3 {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .form-grid-4 {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .form-group-custom {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .field-label {
+        margin-bottom: 5px !important;
+        font-weight: 700;
+        font-size: 13px;
+        color: #475569;
+        white-space: nowrap;
+    }
+
+    .custom-input,
+    .form-group-custom input[type="datetime-local"],
+    .form-group-custom input[type="number"],
+    .form-group-custom select {
+        height: 33px !important;
+        padding: 3px 8px !important;
+        border: 1px solid var(--input-border);
+        border-radius: 6px;
+        outline: none;
+        font-size: 13px !important;
+        background-color: #fff;
+        color: #1e293b;
+        font-weight: 600 !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+        .custom-input:focus,
+        .form-group-custom input:focus,
+        .form-group-custom select:focus {
+            border-color: #86b7fe !important;
+            box-shadow: 0 0 0 3px rgba(55, 99, 183, 0.15);
+        }
+
+    /* Select2 Harmonization */
+    #EmployeeId + .select2-container,
+    #materialName + .select2-container,
+    #componentName + .select2-container {
+        width: 100% !important;
+    }
+
+        #EmployeeId + .select2-container .select2-selection--single,
+        #materialName + .select2-container .select2-selection--single,
+        #componentName + .select2-container .select2-selection--single {
+            height: 33px !important;
+            width: 100% !important;
+            border: 1px solid var(--input-border) !important;
+            border-radius: 6px !important;
+            background-color: #fff !important;
+            display: flex;
+            align-items: center;
+        }
+
+        #EmployeeId + .select2-container .select2-selection__rendered,
+        #materialName + .select2-container .select2-selection__rendered,
+        #componentName + .select2-container .select2-selection__rendered {
+            line-height: 33px !important;
+            padding: 0 8px !important;
+            text-align: center !important;
+            color: #1e293b !important;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+            width: 100%;
+        }
+
+        #EmployeeId + .select2-container .select2-selection__arrow,
+        #materialName + .select2-container .select2-selection__arrow,
+        #componentName + .select2-container .select2-selection__arrow {
+            height: 33px !important;
+            top: 0 !important;
+        }
+
+    /* Tabs Styling */
+    .tabs-header {
+        display: flex;
+        gap: 8px;
+        border-bottom: 2px solid #e2e8f0;
+        margin-bottom: 14px;
+    }
+
+    .tab-pill {
+        padding: 7px 18px;
+        cursor: pointer;
+        background-color: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-bottom: none;
+        border-radius: 6px 6px 0 0;
+        color: #64748b;
+        font-weight: 700;
+        font-size: 13.5px;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+        .tab-pill:hover {
+            color: var(--primary-color);
+            background-color: #e2e8f0;
+        }
+
+        .tab-pill.active {
+            background-color: #ffffff;
+            border-color: #e2e8f0;
+            border-bottom: 2px solid #ffffff;
+            color: var(--primary-color);
+            margin-bottom: -2px;
+        }
+
+    .tab-pane {
+        display: none;
+    }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+    .tab-block-title {
+        font-size: 14.5px;
+        margin: 0 0 10px 0;
+        color: #334155;
+        font-weight: 700;
+    }
+
+    /* Table Design */
+    .custom-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-top: 8px;
+        font-size: 13px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+        .custom-table th,
+        .custom-table td {
+            border-bottom: 1px solid var(--border-color);
+            border-inline-end: 1px solid var(--border-color);
+            padding: 5px 8px;
+            vertical-align: middle;
+            text-align: center;
+        }
+
+            .custom-table th:last-child,
+            .custom-table td:last-child {
+                border-inline-end: none;
+            }
+
+        .custom-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .custom-table th {
+            background-color: #f1f5f9;
+            color: var(--primary-color);
+            font-weight: 700;
+            white-space: nowrap;
+            height: 32px;
+        }
+
+        .custom-table tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        .custom-table tbody tr:hover {
+            background-color: #f1f5fa;
+        }
+
+    .checkbox-col {
+        width: 36px;
+    }
+
+        .checkbox-col input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+            margin: 0;
+        }
+
+    /* Buttons */
+    .btn-action-primary {
+        background: var(--primary-gradient);
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 6px 16px;
+        box-shadow: 0 2px 6px rgba(55, 99, 183, 0.15);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+
+    .btn-action-danger {
+        background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+        color: white;
+        border-radius: 5px;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 6px 14px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s ease;
+        border: none;
+        white-space: nowrap;
+    }
+
+    .btn-action-save {
+        background: #3763b7;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 8px 30px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+        transition: all 0.2s ease;
+    }
+
+    .btn-action-cancel {
+        background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+        color: white;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 8px 24px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+</style>
+
+<div class="container-fluid pt-4 px-4 Calibiri">
+    <div class="main-page-card">
+        <!-- Header -->
+        <div class="head-wrapper">
+            <h4 class="page-main-title">
+                <i class="fa-solid fa-industry"></i>
+                @ViewBag.Title
+            </h4>
+        </div>
+
+        @using (Html.BeginForm("CreateEdit", "ManufacturingOrders", FormMethod.Post, new { id = "manufactoringForm" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.Id)
+
+            <!-- بيانات الطلب الأساسية -->
+            <div class="section-card">
+                <div class="form-grid-4">
+                    <div class="form-group-custom">
+                        <label class="field-label" for="ManufactoringDate">@Messages.ManufacturingDate</label>
+                        <input type="datetime-local" id="ManufactoringDate" name="ManufactoringDate" style="text-align: center;" value="@modelDate" class="custom-input text-center" required>
+                    </div>
+                    <div class="form-group-custom">
+                        <label class="field-label" for="BranchId">@Messages.BranchName</label>
+                        <select id="BranchId" name="BranchId" class="custom-input text-center" required>
+                            @if (ViewBag.Branches != null)
+                            {
+                                foreach (var item in ViewBag.Branches)
+                                {
+                                    <option value="@item.Value" @(Model != null && Model.BranchId.ToString() == item.Value ? "selected" : "")>@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group-custom">
+                        <label class="field-label" for="EmployeeId">@Messages.ResponsiblePerson</label>
+                        <select id="EmployeeId" name="EmployeeId" class="custom-input text-center" required>
+                            @if (ViewBag.AllEmployees != null)
+                            {
+                                foreach (var item in ViewBag.AllEmployees)
+                                {
+                                    <option value="@item.Value" @(Model != null && Model.EmployeeId == item.Value ? "selected" : "")>@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group-custom">
+                        <label class="field-label" for="StoreId">@Messages.Store</label>
+                        <select id="StoreId" name="StoreId" class="custom-input text-center" required>
+                            @if (ViewBag.GetAllStores != null)
+                            {
+                                foreach (var item in (SelectList)ViewBag.GetAllStores)
+                                {
+                                    <option value="@item.Value"
+                                            @(Model != null && Model.StoreId != null && Model.StoreId.ToString() == item.Value ? "selected" : "")>
+                                        @item.Text
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تبويبات الخامات والمكونات -->
+            <div class="section-card" style="background: #ffffff; padding: 12px 14px;">
+                <div class="tabs-header">
+                    <div class="tab-pill active" onclick="openTab(event, 'materialsTab')">
+                        <i class="fa-solid fa-boxes-stacked me-1"></i> @Messages.UsedMaterials
+                    </div>
+                    <div class="tab-pill" onclick="openTab(event, 'componentsTab')">
+                        <i class="fa-solid fa-cubes me-1"></i> @Messages.ProducedComponents
+                    </div>
+                </div>
+
+                <!-- تبويب الخامات المستخدمة -->
+                <div id="materialsTab" class="tab-pane active">
+                    <h5 class="tab-block-title">@Messages.AddMaterialToUsedList</h5>
+
+                    <div class="form-grid-3">
+                        <div class="form-group-custom">
+                            <label class="field-label" for="materialName">@Messages.ComponentName</label>
+                            <select id="materialName" class="custom-input text-center" onchange="updateMaterialUnits()">
+                                <option value="" selected disabled hidden>@Messages.SelectComponent</option>
+                                @if (ViewBag.AllComponents != null)
+                                {
+                                    foreach (var item in ViewBag.AllComponents)
+                                    {
+                                        <option value="@item.Value">@item.Text</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="form-group-custom">
+                            <label class="field-label" for="materialQty">@Messages.Quantity</label>
+                            <input type="number" id="materialQty" min="1" step="1" placeholder="@Messages.EnterQuantity" style="text-align:center;" class="custom-input">
+                        </div>
+                        <div class="form-group-custom">
+                            <label class="field-label" for="materialUnit">@Messages.Unit</label>
+                            <select id="materialUnit" class="custom-input text-center">
+                                <option value="" selected disabled hidden>@Messages.SelectUnit</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 mt-3 mb-2">
+                        <button type="button" class="btn-action-primary" onclick="addMaterial()">
+                            <i class="fa-solid fa-plus"></i> @Messages.Add
+                        </button>
+                        <button type="button" class="btn-action-danger" onclick="deleteMaterial()">
+                            <i class="fa-solid fa-trash-can"></i> @Messages.Delete
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th class="checkbox-col">@Messages.Select</th>
+                                    <th>@Messages.ComponentNumber</th>
+                                    <th>@Messages.ComponentName</th>
+                                    <th>@Messages.QuantityUsed</th>
+                                    <th>@Messages.UnitName</th>
+                                    <th>@Messages.Cost</th>
+                                    <th>@Messages.TotalCost</th>
+                                </tr>
+                            </thead>
+                            <tbody id="materialsTableBody">
+                                @if (Model?.UsedComponents != null)
+                                {
+                                    int rowNum = 1;
+                                    var unitList = ViewBag.AllUnitsList as List<OneClickBusiness.VM.DropDownVM<string>>;
+
+                                    foreach (var item in Model.UsedComponents)
+                                    {
+                                        var currentUnitName = unitList?.FirstOrDefault(u => u.Id == item.UnitId)?.Name ?? item.UnitId;
+
+                                        <tr data-component-id="@item.ComponentId" data-unit-id="@item.UnitId" data-quantity="@item.Quantity" data-cost="@item.Cost">
+                                            <td class="checkbox-col"><input type="checkbox" class="material-checkbox"></td>
+                                            <td class="component-id">@(rowNum++)</td>
+                                            <td class="component-name">@(ViewBag.AllComponents != null ? ((IEnumerable<SelectListItem>)ViewBag.AllComponents).FirstOrDefault(x => x.Value == item.ComponentId)?.Text : item.ComponentId)</td>
+                                            <td class="quantity">
+                                                <input type="number" class="qty-input custom-input" value="@item.Quantity" min="0.01" style="width:80px; text-align:center; height:28px !important; margin: auto;" oninput="updateTotalCost(this)">
+                                            </td>
+                                            <td class="unit-name">
+                                                <select class="unit-select custom-input" style="min-width:100px; height:28px !important; padding: 2px 4px !important; text-align:center"
+                                                        onchange="updateTotalCost(this.closest('tr').querySelector('.qty-input'))">
+                                                    @{
+                                                        var allUnits = (IEnumerable<SelectListItem>)ViewBag.AllUnitsList;
+                                                        var unitObj = allUnits?.FirstOrDefault(u => u.Value.Trim() == item.UnitId?.Trim());
+                                                        var unitName = unitObj != null ? unitObj.Text : item.UnitId;
+                                                    }
+                                                    <option value="@item.UnitId" data-price="@item.Cost" selected>@unitName</option>
+                                                </select>
+                                            </td>
+                                            <td class="cost">@item.Cost.ToString("0.00")</td>
+                                            <td class="total-cost fw-bold">@item.TotalCost.ToString("0.00")</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- تبويب المكونات المنتجة -->
+                <div id="componentsTab" class="tab-pane">
+                    <h5 class="tab-block-title">@Messages.InsertComponentToProducedList</h5>
+
+                    <div class="form-grid-3">
+                        <div class="form-group-custom">
+                            <label class="field-label" for="componentName">@Messages.producedItem</label>
+                            <select id="componentName" class="custom-input text-center" onchange="updateComponentUnits()">
+                                <option value="" selected disabled hidden>@Messages.SelectComponent</option>
+                                @if (ViewBag.AllComponents != null)
+                                {
+                                    foreach (var item in ViewBag.AllComponents)
+                                    {
+                                        <option value="@item.Value">@item.Text</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="form-group-custom">
+                            <label class="field-label" for="componentQty">@Messages.Quantity</label>
+                            <input type="number" id="componentQty" min="1" step="1" placeholder="@Messages.EnterQuantity" style="text-align:center;" class="custom-input">
+                        </div>
+                        <div class="form-group-custom">
+                            <label class="field-label" for="componentUnit">@Messages.Unit</label>
+                            <select id="componentUnit" class="custom-input text-center">
+                                <option value="" selected disabled hidden>@Messages.SelectUnit</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 mt-3 mb-2">
+                        <button type="button" class="btn-action-primary" onclick="addComponent()">
+                            <i class="fa-solid fa-plus"></i> @Messages.InsertComponent
+                        </button>
+                        <button type="button" class="btn-action-danger" onclick="deleteComponent()">
+                            <i class="fa-solid fa-trash-can"></i> @Messages.DeleteRow
+                        </button>
+                        <button type="button" class="btn-action-danger" onclick="deleteAllComponents()">
+                            <i class="fa-solid fa-trash"></i> @Messages.DeleteAll
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th class="checkbox-col">@Messages.Select</th>
+                                    <th>@Messages.ComponentNumber</th>
+                                    <th>@Messages.ComponentName</th>
+                                    <th>@Messages.Quantity</th>
+                                    <th>@Messages.UnitName</th>
+                                    <th>@Messages.Cost</th>
+                                    <th>@Messages.TotalCost</th>
+                                </tr>
+                            </thead>
+                            <tbody id="componentsTableBody">
+                                @if (Model?.ProducedComponents != null)
+                                {
+                                    int rowNum = 1;
+                                    var unitList = ViewBag.AllUnitsList as List<OneClickBusiness.VM.DropDownVM<string>>;
+
+                                    foreach (var item in Model.ProducedComponents)
+                                    {
+                                        var currentUnitName = unitList?.FirstOrDefault(u => u.Id == item.UnitId)?.Name ?? item.UnitId;
+                                        decimal unitCost = item.Quantity > 0 ? (item.TotalCost / item.Quantity) : 0;
+
+                                        <tr data-component-id="@item.ComponentId" data-unit-id="@item.UnitId" data-quantity="@item.Quantity" data-cost="@unitCost">
+                                            <td class="checkbox-col"><input type="checkbox" class="component-checkbox"></td>
+                                            <td class="component-id">@(rowNum++)</td>
+                                            <td class="component-name">@(ViewBag.AllComponents != null ? ((IEnumerable<SelectListItem>)ViewBag.AllComponents).FirstOrDefault(x => x.Value == item.ComponentId)?.Text : item.ComponentId)</td>
+                                            <td class="quantity">
+                                                <input type="number" class="qty-input custom-input" value="@item.Quantity" min="0.01" style="width:80px; text-align:center; height:28px !important; margin: auto;" oninput="updateTotalCost(this)">
+                                            </td>
+                                            <td class="unit-name">
+                                                <select class="unit-select custom-input" style="min-width:100px; height:28px !important; padding: 2px 4px !important;"
+                                                        onchange="updateTotalCost(this.closest('tr').querySelector('.qty-input'))">
+                                                    @{
+                                                        var allUnitsProd = (IEnumerable<SelectListItem>)ViewBag.AllUnitsList;
+                                                        var unitObjProd = allUnitsProd?.FirstOrDefault(u => u.Value.Trim() == item.UnitId?.Trim());
+                                                        var unitNameProd = unitObjProd != null ? unitObjProd.Text : item.UnitId;
+                                                        decimal unitCostValue = item.Quantity > 0 ? (item.TotalCost / item.Quantity) : 0;
+                                                    }
+                                                    <option value="@item.UnitId" data-price="@unitCostValue" selected>@unitNameProd</option>
+                                                </select>
+                                            </td>
+                                            <td class="cost">@unitCost.ToString("0.00")</td>
+                                            <td class="total-cost fw-bold">@item.TotalCost.ToString("0.00")</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار الحفظ والإلغاء في الأسفل -->
+            <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
+                <button type="button" class="btn-action-save" style="background-color: #3763b7" onclick="saveForm()">
+                    <i class="fa-solid fa-floppy-disk me-1"></i> @Messages.Save
+                </button>
+                <button type="button" class="btn-action-cancel" onclick="cancelForm()">
+                    <i class="fa-solid fa-xmark me-1"></i> @Messages.Cancel
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+var currentLang = document.documentElement.getAttribute('lang') || 'ar';
+
+var manufacturingFormMessages = {
+    ar: {
+        fillAllData: 'يرجى ملء جميع البيانات',
+        selectRowToDelete: 'حدد عنصر للحذف',
+        completeBasicData: 'الرجاء إكمال البيانات الأساسية',
+        cancel: 'إلغاء',
+        delete: 'حذف',
+        addAtLeastOne: 'يجب إضافة خامة واحدة أو مكون واحد على الأقل.',
+        saveSuccess: 'تم الحفظ بنجاح',
+        saveError: 'حدث خطأ أثناء الحفظ',
+        serverError: 'حدث خطأ بالاتصال',
+        loading: 'جاري التحميل...',
+        loadError: 'خطأ في التحميل',
+        warning: 'تنبيه',
+        error: 'خطأ',
+        ok: 'Ok',
+        confirmDelete: 'هل أنت متأكد؟',
+        deleteAllConfirm: 'سيتم حذف جميع الصفوف. هل أنت متأكد؟',
+        selectUnit: "إختر الوحدة..."
+    },
+    en: {
+        fillAllData: 'Please fill in all data',
+        selectRowToDelete: 'Select a row to delete',
+        completeBasicData: 'Please complete basic data',
+        cancel: 'Cancel',
+        delete: 'Delete',
+        addAtLeastOne: 'At least one used material or produced component must be added.',
+        saveSuccess: 'Saved successfully',
+        saveError: 'An error occurred while saving',
+        serverError: 'Server connection error',
+        loading: 'Loading...',
+        loadError: 'Loading error',
+        warning: 'Warning',
+        error: 'Error',
+        ok: 'Ok',
+        confirmDelete: 'Are you sure?',
+        deleteAllConfirm: 'All rows will be deleted. Are you sure?',
+        selectUnit: 'Select Unit...'
+    }
+};
+
+function getManufacturingFormMessage(key) {
+    return manufacturingFormMessages[currentLang][key] || manufacturingFormMessages['ar'][key];
+}
+
+function showError(message) {
+    Swal.fire({
+        text: message || getManufacturingFormMessage('serverError'),
+        icon: 'error',
+        iconColor: '#2c5282',
+        confirmButtonText: 'OK',
+        confirmButtonColor: '#2c5282'
+    });
+}
+
+function showWarning(message) {
+    Swal.fire({
+        text: message || getManufacturingFormMessage("serverError"),
+        icon: "warning",
+        iconColor: "#2c5282",
+        confirmButtonText: "OK",
+        confirmButtonColor: "#2c5282",
+    });
+}
+
+function showSuccess(message) {
+    Swal.fire({
+        text: message || getManufacturingFormMessage('saveSuccess'),
+        icon: 'success',
+        iconColor: '#2c5282',
+        showConfirmButton: false,
+        timer: 1500
+    });
+}
+
+function showConfirmDelete(message, onConfirm) {
+    Swal.fire({
+        text: message,
+        icon: 'question',
+        iconColor: '#2c5282',
+        showCancelButton: true,
+        confirmButtonColor: '#2c5282',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: getManufacturingFormMessage('delete'),
+        cancelButtonText: getManufacturingFormMessage('cancel'),
+        reverseButtons: true
+    }).then((result) => {
+        if (result.isConfirmed && onConfirm) {
+            onConfirm();
+        }
+    });
+}
+
+function openTab(evt, tabId) {
+    let tabcontent = document.getElementsByClassName("tab-pane");
+    for (let i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].classList.remove("active");
+    }
+
+    let tablinks = document.getElementsByClassName("tab-pill");
+    for (let i = 0; i < tablinks.length; i++) {
+        tablinks[i].classList.remove("active");
+    }
+
+    document.getElementById(tabId).classList.add("active");
+    evt.currentTarget.classList.add("active");
+}
+
+function updateMaterialUnits() {
+    const componentId = document.getElementById('materialName').value;
+    const unitSelect = document.getElementById('materialUnit');
+
+    if (!componentId) {
+        unitSelect.innerHTML = '<option value="" selected disabled hidden>' + getManufacturingFormMessage('selectUnit') + '</option>';
+        return;
+    }
+
+    unitSelect.innerHTML = '<option value="">' + getManufacturingFormMessage('loading') + '</option>';
+
+    $.get('@Url.Action("GetComponentUnitsWithPrice", "ManufacturingOrders")', { id: componentId }, function(response) {
+        unitSelect.innerHTML = '<option value="" selected disabled hidden>' + getManufacturingFormMessage('selectUnit') + '</option>';
+        if (response.success && response.data) {
+            response.data.forEach(unit => {
+                const option = document.createElement('option');
+                option.value = unit.Id;
+                option.textContent = unit.Name;
+                option.setAttribute('data-price', unit.Price || 0);
+                unitSelect.appendChild(option);
+            });
+        }
+    }).fail(function() {
+        unitSelect.innerHTML = '<option value="">' + getManufacturingFormMessage('loadError') + '</option>';
+    });
+}
+
+function updateComponentUnits() {
+    const componentId = document.getElementById('componentName').value;
+    const unitSelect = document.getElementById('componentUnit');
+
+    if (!componentId) {
+        unitSelect.innerHTML = '<option value="" selected disabled hidden>' + getManufacturingFormMessage('selectUnit') + '</option>';
+        return;
+    }
+
+    unitSelect.innerHTML = '<option value="">' + getManufacturingFormMessage('loading') + '</option>';
+
+    $.get('@Url.Action("GetComponentUnitsWithPrice", "ManufacturingOrders")', { id: componentId }, function(response) {
+        unitSelect.innerHTML = '<option value="" selected disabled hidden>' + getManufacturingFormMessage('selectUnit') + '</option>';
+        if (response.success && response.data) {
+            response.data.forEach(unit => {
+                const option = document.createElement('option');
+                option.value = unit.Id;
+                option.textContent = unit.Name;
+                option.setAttribute('data-price', unit.Price || 0);
+                unitSelect.appendChild(option);
+            });
+        }
+    }).fail(function() {
+        unitSelect.innerHTML = '<option value="">' + getManufacturingFormMessage('loadError') + '</option>';
+    });
+}
+
+function updateTotalCost(input) {
+    const row = input.closest('tr');
+    const qty = parseFloat(row.querySelector('.qty-input').value) || 0;
+    const unitSelect = row.querySelector('.unit-select');
+
+    const selectedOption = unitSelect.options[unitSelect.selectedIndex];
+    const unitPrice = parseFloat(selectedOption.getAttribute('data-price')) || parseFloat(row.getAttribute('data-cost')) || 0;
+
+    row.setAttribute('data-quantity', qty);
+    row.setAttribute('data-unit-id', unitSelect.value);
+    row.setAttribute('data-cost', unitPrice);
+
+    row.querySelector('.cost').textContent = unitPrice.toFixed(2);
+    row.querySelector('.total-cost').textContent = (unitPrice * qty).toFixed(2);
+}
+
+function getNextRowNumber(tbodyId) {
+    return document.querySelectorAll('#' + tbodyId + ' tr').length + 1;
+}
+
+function reNumberRows(tbodyId) {
+    document.querySelectorAll('#' + tbodyId + ' tr').forEach((row, index) => {
+        row.querySelector('.component-id').textContent = index + 1;
+    });
+}
+
+function addMaterial() {
+    const name = document.getElementById('materialName').value;
+    const nameText = document.getElementById('materialName').selectedOptions[0]?.text || '';
+    const qty = parseFloat(document.getElementById('materialQty').value);
+    const unitSelect = document.getElementById('materialUnit');
+    const unit = unitSelect.value;
+
+    if (!name || !qty || !unit) {
+        Swal.fire({
+            text: getManufacturingFormMessage('fillAllData'),
+            icon: 'warning',
+            iconColor: '#2c5282',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#2c5282'
+        });
+        return;
+    }
+
+    let existingRow = document.querySelector(`#materialsTableBody tr[data-component-id="${name}"]`);
+
+    if (existingRow) {
+        let qtyInput = existingRow.querySelector('.qty-input');
+        let currentQty = parseFloat(qtyInput.value) || 0;
+        qtyInput.value = currentQty + qty;
+
+        updateTotalCost(qtyInput);
+
+        $('#materialName').val('').trigger('change');
+        document.getElementById('materialQty').value = '';
+        document.getElementById('materialUnit').innerHTML = '<option value="" selected disabled hidden>' + getManufacturingFormMessage('selectUnit') + '</option>';
+        return;
+    }
+
+    const selectedOption = unitSelect.options[unitSelect.selectedIndex];
+    const cost = parseFloat(selectedOption.getAttribute('data-price')) || 0;
+    const totalCost = cost * qty;
+
+    let unitOptions = '';
+    Array.from(unitSelect.options).forEach(opt => {
+        if(opt.value) {
+            unitOptions += `<option value="${opt.value}" data-price="${opt.getAttribute('data-price')}" ${opt.value === unit ? 'selected' : ''}>${opt.textContent}</option>`;
+        }
+    });
+
+    const tbody = document.getElementById('materialsTableBody');
+    const row = document.createElement('tr');
+    row.setAttribute('data-component-id', name);
+    row.setAttribute('data-unit-id', unit);
+    row.setAttribute('data-quantity', qty);
+    row.setAttribute('data-cost', cost);
+
+    row.innerHTML = `
+        <td class="checkbox-col"><input type="checkbox" class="material-checkbox"></td>
+        <td class="component-id">${getNextRowNumber('materialsTableBody')}</td>
+        <td class="component-name">${escapeHtml(nameText)}</td>
+        <td class="quantity">
+            <input type="number" class="qty-input custom-input" value="${qty}" min="0.01" step="0.01"
+                   style="width:80px; text-align:center; height:28px !important; margin: auto;" oninput="updateTotalCost(this)">
+        </td>
+        <td class="unit-name">
+            <select class="unit-select custom-input" style="min-width:100px; height:28px !important; padding: 2px 4px !important;text-align:center"
+                    onchange="updateTotalCost(this.closest('tr').querySelector('.qty-input'))">
+                ${unitOptions}
+            </select>
+        </td>
+        <td class="cost">${cost.toFixed(2)}</td>
+        <td class="total-cost fw-bold">${totalCost.toFixed(2)}</td>
+    `;
+
+    tbody.appendChild(row);
+
+    $('#materialName').val('').trigger('change');
+    document.getElementById('materialQty').value = '';
+    unitSelect.innerHTML = '<option value="" selected disabled hidden>' + getManufacturingFormMessage('selectUnit') + '</option>';
+}
+
+function addComponent() {
+    const name = document.getElementById('componentName').value;
+    const nameText = document.getElementById('componentName').selectedOptions[0]?.text || '';
+    const qty = parseFloat(document.getElementById('componentQty').value);
+    const unitSelect = document.getElementById('componentUnit');
+    const unit = unitSelect.value;
+
+    if (!name || !qty || !unit) {
+        Swal.fire({
+            text: getManufacturingFormMessage('fillAllData'),
+            icon: 'warning',
+            iconColor: '#2c5282',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#2c5282'
+        });
+        return;
+    }
+
+    let existingRow = document.querySelector(`#componentsTableBody tr[data-component-id="${name}"]`);
+
+    if (existingRow) {
+        let qtyInput = existingRow.querySelector('.qty-input');
+        let currentQty = parseFloat(qtyInput.value) || 0;
+        qtyInput.value = currentQty + qty;
+
+        updateTotalCost(qtyInput);
+
+        $('#componentName').val('').trigger('change');
+        document.getElementById('componentQty').value = '';
+        document.getElementById('componentUnit').innerHTML = '<option value="" selected disabled hidden>' + getManufacturingFormMessage('selectUnit') + '</option>';
+        return;
+    }
+
+    const selectedOption = unitSelect.options[unitSelect.selectedIndex];
+    const cost = parseFloat(selectedOption.getAttribute('data-price')) || 0;
+    const totalCost = cost * qty;
+
+    let unitOptions = '';
+    Array.from(unitSelect.options).forEach(opt => {
+        if(opt.value) {
+            unitOptions += `<option value="${opt.value}" data-price="${opt.getAttribute('data-price')}" ${opt.value === unit ? 'selected' : ''}>${opt.textContent}</option>`;
+        }
+    });
+
+    const tbody = document.getElementById('componentsTableBody');
+    const row = document.createElement('tr');
+    row.setAttribute('data-component-id', name);
+    row.setAttribute('data-unit-id', unit);
+    row.setAttribute('data-quantity', qty);
+    row.setAttribute('data-cost', cost);
+
+    row.innerHTML = `
+        <td class="checkbox-col"><input type="checkbox" class="component-checkbox"></td>
+        <td class="component-id">${getNextRowNumber('componentsTableBody')}</td>
+        <td class="component-name">${escapeHtml(nameText)}</td>
+        <td class="quantity">
+            <input type="number" class="qty-input custom-input" value="${qty}" min="0.01" step="0.01"
+                   style="width:80px; text-align:center; height:28px !important; margin: auto;" oninput="updateTotalCost(this)">
+        </td>
+        <td class="unit-name">
+            <select class="unit-select custom-input" style="min-width:100px; height:28px !important; padding: 2px 4px !important;text-align:center"
+                    onchange="updateTotalCost(this.closest('tr').querySelector('.qty-input'))">
+                ${unitOptions}
+            </select>
+        </td>
+        <td class="cost">${cost.toFixed(2)}</td>
+        <td class="total-cost fw-bold">${totalCost.toFixed(2)}</td>
+    `;
+
+    tbody.appendChild(row);
+
+    $('#componentName').val('').trigger('change');
+    document.getElementById('componentQty').value = '';
+    unitSelect.innerHTML = '<option value="" selected disabled hidden>' + getManufacturingFormMessage('selectUnit') + '</option>';
+}
+
+function deleteMaterial() {
+    const tbody = document.getElementById('materialsTableBody');
+    const checkboxes = tbody.getElementsByClassName('material-checkbox');
+    let selectedRows = [];
+    for (let i = 0; i < checkboxes.length; i++) if (checkboxes[i].checked) selectedRows.push(i);
+    if (selectedRows.length === 0) {
+        showWarning(getManufacturingFormMessage('selectRowToDelete'));
+        return;
+    }
+    for (let i = selectedRows.length - 1; i >= 0; i--) tbody.deleteRow(selectedRows[i]);
+    reNumberRows('materialsTableBody');
+}
+
+function deleteComponent() {
+    const tbody = document.getElementById('componentsTableBody');
+    const checkboxes = tbody.getElementsByClassName('component-checkbox');
+    let selectedRows = [];
+    for (let i = 0; i < checkboxes.length; i++) if (checkboxes[i].checked) selectedRows.push(i);
+    if (selectedRows.length === 0) {
+        showWarning(getManufacturingFormMessage('selectRowToDelete'));
+        return;
+    }
+    for (let i = selectedRows.length - 1; i >= 0; i--) tbody.deleteRow(selectedRows[i]);
+    reNumberRows('componentsTableBody');
+}
+
+function deleteAllComponents() {
+    showConfirmDelete(getManufacturingFormMessage('deleteAllConfirm'), function() {
+        document.getElementById('componentsTableBody').innerHTML = '';
+    });
+}
+
+function validateBasicData() {
+    if (!document.getElementById('ManufactoringDate').value || !document.getElementById('BranchId').value || !document.getElementById('EmployeeId').value || !document.getElementById('StoreId').value) {
+        showWarning(getManufacturingFormMessage('completeBasicData'));
+        return false;
+    }
+    return true;
+}
+
+function saveForm() {
+    if (!validateBasicData()) return;
+
+    const materialRows = document.querySelectorAll('#materialsTableBody tr');
+    const componentRows = document.querySelectorAll('#componentsTableBody tr');
+
+    if (materialRows.length === 0 && componentRows.length === 0) {
+        showWarning(getManufacturingFormMessage('addAtLeastOne'));
+        return;
+    }
+
+    const formData = {
+        Id: document.getElementById('Id').value,
+        ManufactoringDate: document.getElementById('ManufactoringDate').value,
+        BranchId: document.getElementById('BranchId').value,
+        EmployeeId: document.getElementById('EmployeeId').value,
+        StoreId: document.getElementById('StoreId').value,
+        UsedComponents: [],
+        ProducedComponents: []
+    };
+
+    materialRows.forEach(row => {
+        formData.UsedComponents.push({
+            ComponentId: row.getAttribute('data-component-id'),
+            UnitId: row.querySelector('.unit-select').value,
+            Quantity: parseFloat(row.getAttribute('data-quantity')),
+            Cost: parseFloat(row.getAttribute('data-cost')),
+            TotalCost: parseFloat(row.getAttribute('data-cost')) * parseFloat(row.getAttribute('data-quantity'))
+        });
+    });
+
+    componentRows.forEach(row => {
+        formData.ProducedComponents.push({
+            ComponentId: row.getAttribute('data-component-id'),
+            UnitId: row.querySelector('.unit-select').value,
+            Quantity: parseFloat(row.getAttribute('data-quantity')),
+            TotalCost: parseFloat(row.getAttribute('data-cost')) * parseFloat(row.getAttribute('data-quantity'))
+        });
+    });
+
+    const loadingSwal = Swal.fire({
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        showConfirmButton: false,
+        didOpen: function () {
+            Swal.showLoading();
+        }
+    });
+
+    $.ajax({
+        url: '@Url.Action("Save", "ManufacturingOrders")',
+        type: 'POST',
+        data: JSON.stringify(formData),
+        contentType: 'application/json',
+        headers: { 'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val() }
+    })
+    .done(function(response) {
+        loadingSwal.close();
+        if(response.success) {
+            showToast(response.message || getManufacturingFormMessage('saveSuccess'), "success");
+            setTimeout(function() {
+                window.location.href = response.redirectUrl;
+            }, 1500);
+        } else {
+            showWarning(response.message || getManufacturingFormMessage('saveError'));
+        }
+    })
+    .fail(function(xhr) {
+        loadingSwal.close();
+        showError(xhr.responseJSON?.message || getManufacturingFormMessage('serverError'));
+    });
+}
+
+function cancelForm() {
+    window.location.href = '@Url.Action("Index", "ManufacturingOrders")';
+}
+
+function escapeHtml(text) {
+    if (!text) return '';
+    return String(text).replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+    });
+}
+
+$(document).ready(function () {
+    var initialStoreId = '@(Model != null ? Model.StoreId : "")';
+    $('#BranchId').on('change', function () {
+        var selectedBranchId = $(this).val();
+        var storeDropdown = $('#StoreId');
+
+        if (selectedBranchId) {
+            storeDropdown.empty();
+            storeDropdown.append('<option value="" disabled selected hidden>' + getManufacturingFormMessage('loading') + '</option>');
+
+            $.ajax({
+                url: '/ManufacturingOrders/GetStoresByBranch',
+                type: 'GET',
+                data: { branchId: selectedBranchId },
+                success: function (data) {
+                    storeDropdown.empty();
+
+                    if (data && data.length > 0) {
+                        $.each(data, function (index, item) {
+                            var isSelected = (initialStoreId === item.Value.toString()) ? 'selected' : '';
+                            storeDropdown.append('<option value="' + item.Value + '" ' + isSelected + '>' + item.Text + '</option>');
+                        });
+                    }
+
+                    initialStoreId = '';
+                },
+                error: function () {
+                    console.error("حدث خطأ أثناء تحميل المخازن.");
+                    storeDropdown.empty();
+                }
+            });
+        } else {
+            storeDropdown.empty();
+            storeDropdown.append('<option value="">@Messages.SelectStore</option>');
+        }
+    });
+
+    var branchDropdown = $('#BranchId');
+    if (!branchDropdown.val()) {
+        branchDropdown.find('option:not([value=""]):first').prop('selected', true);
+    }
+    branchDropdown.trigger('change');
+});
+
+$(document).ready(function () {
+    const select2Options = {
+        width: '100%',
+        dir: $('html').attr('dir') || 'rtl',
+        allowClear: false
+    };
+
+    $('#EmployeeId').select2({
+        ...select2Options
+    });
+
+    $('#materialName').select2({
+        ...select2Options,
+        placeholder: '@Messages.SelectComponent'
+    });
+
+    $('#componentName').select2({
+        ...select2Options,
+        placeholder: '@Messages.SelectComponent'
+    });
+
+    $('#EmployeeId, #materialName, #componentName').on('select2:open', function () {
+        setTimeout(function () {
+            $('.select2-container--open .select2-search__field')
+                .attr('placeholder', '@Messages.SearchDropdown')
+                .focus();
+        }, 0);
+    });
+});
+</script>

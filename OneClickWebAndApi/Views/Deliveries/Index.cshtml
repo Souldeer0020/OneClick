@@ -1,0 +1,1154 @@
+@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.DeliveryVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.Drivers;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["search"] ?? Request["Search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+    var currentPhone = ViewBag.Phone ?? "";
+    var currentNoFrom = ViewBag.NoFrom ?? "";
+    var currentNoTo = ViewBag.NoTo ?? "";
+}
+@{ var width = 800; }
+
+<style>
+
+    html[lang="en"] .en-text-right {
+        text-align: right !important;
+    }
+
+    .driver-visibility-btns {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-activate-all {
+        background-color: #3763b7 !important;
+        color: white !important;
+        white-space: nowrap !important;
+        font-size: 13px !important;
+        padding: 4px 16px !important;
+        border-radius: 5px !important;
+        transition: all 0.3s ease;
+    }
+
+        .btn-activate-all:hover {
+            background-color: #2c4f92 !important;
+            color: white !important;
+        }
+
+    .btn-deactivate-all {
+        background-color: #0AA573 !important;
+        color: white !important;
+        white-space: nowrap !important;
+        font-size: 13px !important;
+        padding: 4px 16px !important;
+        border-radius: 5px !important;
+        transition: all 0.3s ease;
+    }
+
+        .btn-deactivate-all:hover {
+            background-color: #088a60 !important;
+            color: white !important;
+        }
+
+    .btn-secondary {
+        color: #fff;
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+
+        .btn-secondary:hover {
+            color: #fff;
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+
+    .custom-num-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100% !important;
+    }
+
+    .custom-num-spins {
+        position: absolute;
+        inset-inline-end: 1px;
+        top: 1px;
+        bottom: 1px;
+        width: 18px;
+        display: flex;
+        flex-direction: column;
+        border-inline-start: 1px solid #ced4da;
+        background: #f8f9fa;
+        border-start-end-radius: 4px;
+        border-end-end-radius: 4px;
+        overflow: hidden;
+        z-index: 2;
+    }
+
+        .custom-num-spins button {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 0;
+            margin: 0 !important;
+            font-size: 7px;
+            line-height: 1;
+            color: #3763b7;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+            .custom-num-spins button:first-child {
+                border-bottom: 1px solid #dee2e6;
+            }
+
+            .custom-num-spins button:hover {
+                background-color: #e0edff;
+                color: #1e3a8a;
+            }
+    @@media (max-width: 568px) {
+        .head {
+            margin-bottom: 4px !important;
+        }
+
+        .head .title-print {
+            order: 1 !important;
+            flex: 1 1 auto !important;
+            font-size: 1.15rem !important;
+            margin-bottom: 0 !important;
+        }
+
+        .head .head-action-icons {
+            order: 2 !important;
+            flex: 0 0 auto !important;
+            margin-bottom: 0 !important;
+        }
+
+        .driver-visibility-btns {
+            order: 3 !important;
+            width: 100% !important;
+            display: flex !important;
+            flex-direction: row !important;
+            gap: 8px !important;
+            margin-top: 6px !important;
+            margin-bottom: 4px !important;
+        }
+
+        .driver-visibility-btns .btn-activate-all,
+        .driver-visibility-btns .btn-deactivate-all {
+            flex: 1 1 0% !important;
+            width: 50% !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 5px 6px !important;
+            font-size: 12px !important;
+            white-space: nowrap !important;
+            border-radius: 6px !important;
+            height: 32px !important;
+            box-sizing: border-box !important;
+        }
+
+        .driver-visibility-btns .btn-activate-all i,
+        .driver-visibility-btns .btn-deactivate-all i {
+            margin-inline-end: 4px !important;
+            font-size: 13px !important;
+        }
+
+        #pnlSearch .filter-bar-desktop {
+            padding: 4px 2px !important;
+            width: 100% !important;
+        }
+
+        #pnlSearch .flex-nowrap-desktop {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            justify-content: flex-start !important;
+            width: 100% !important;
+            gap: 6px !important;
+            padding: 2px 15px !important;
+        }
+
+        #pnlSearch .phone-filter,
+        #pnlSearch .driver-no-filter {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        #pnlSearch .phone-label,
+        #pnlSearch .driver-no-label {
+            flex: 0 0 70px !important;
+            padding: 0 2px !important;
+            margin: 0 !important;
+            font-size: 13px !important;
+            white-space: nowrap !important;
+            text-align: start !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        #pnlSearch .phone-input-wrapper {
+            flex: 1 1 0% !important;
+            width: auto !important;
+            min-width: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        #pnlSearch #phoneInput {
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            height: 31px !important;
+            font-size: 12.5px !important;
+            box-sizing: border-box !important;
+        }
+
+        #pnlSearch .driver-to-label {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            min-width: 22px !important;
+            padding: 0 2px !important;
+            margin: 0 !important;
+            font-size: 13px !important;
+            white-space: nowrap !important;
+            text-align: center !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        #pnlSearch .driver-no-wrapper {
+            flex: 1 1 0% !important;
+            width: auto !important;
+            min-width: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        #pnlSearch .driver-no-filter .custom-num-wrapper {
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        #pnlSearch .driver-no-filter input[type="number"] {
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            height: 31px !important;
+            font-size: 12.5px !important;
+            box-sizing: border-box !important;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        #unitModal .modal-dialog {
+            position: fixed !important;
+            top: 5px !important;
+            bottom: 20px !important;
+            left: 10px !important;
+            right: 10px !important;
+            margin: 0 auto !important;
+            width: auto !important;
+            max-width: calc(100% - 20px) !important;
+            height: calc(100vh - 25px) !important;
+            max-height: calc(100vh - 25px) !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        #unitModal .modal-content {
+            max-height: 95% !important;
+            display: flex !important;
+            flex-direction: column !important;
+            overflow: hidden !important;
+            border-radius: 12px !important;
+        }
+
+        #unitModal .modal-header {
+            flex-shrink: 0 !important;
+            padding: 12px 14px !important;
+            border-bottom: 1px solid #dee2e6 !important;
+            background: #ffffff !important;
+        }
+
+        #unitModal .modal-header .modal-title {
+            font-size: 14.5px !important;
+            font-weight: 700 !important;
+        }
+
+        #unitModal #modalBody {
+            flex: 1 1 auto !important;
+            height: 100% !important;
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch;
+            padding: 12px 14px !important;
+        }
+
+        #unitModal .modal-footer {
+            flex-shrink: 0 !important;
+            padding: 10px 12px 14px 12px !important;
+            border-top: 1px solid #dee2e6 !important;
+            background: #ffffff !important;
+            display: flex !important;
+            flex-direction: row !important;
+            gap: 8px !important;
+            box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.08) !important;
+            z-index: 10 !important;
+        }
+
+        #unitModal .modal-footer .btn {
+            flex: 1 !important;
+            padding: 9px 12px !important;
+            font-size: 13.5px !important;
+            font-weight: 700 !important;
+            margin: 0 !important;
+        }
+    }
+</style>
+
+<!-- Delivery Modal (AddUpdate) -->
+<div class="modal fade Calibiri" id="unitModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle" style="color:black;"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="submit" form="unitForm"
+                        class="btn btn-primary"
+                        style="background-color: #3763b7; border-color: #3763b7; color: white;"
+                        onmouseover="this.style.backgroundColor='#4a7bd9'; this.style.borderColor='#4a7bd9';"
+                        onmouseout="this.style.backgroundColor='#3763b7'; this.style.borderColor='#3763b7';">
+                    @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "Deliveries", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="PaddingFprmate">
+
+                <div class="head d-flex flex-wrap justify-content-between align-items-center">
+                    <h4 class="Calibiri title-print mb-0">@Messages.Drivers</h4>
+                    <div class="driver-visibility-btns no-print">
+                        <button type="button"
+                                class="btn btn-activate-all"
+                                onclick="setAllAvailable()">
+                            <i class="fa fa-check-circle me-1"></i>
+                            @Messages.ActivateAll
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-deactivate-all"
+                                onclick="setAllNonAvailable()">
+                            <i class="fa fa-times-circle me-1"></i>
+                            @Messages.DeactivateAll
+                        </button>
+                    </div>
+                    <p class="no-print mb-0 head-action-icons">
+                        <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-add-new" onclick="addNew()"><i class="fa fa-plus"></i></a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                    <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                    <div class="container-fluid pt-0" style="display: none; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); box-shadow: 0 2px 10px rgba(0,0,0,0.05); color: #333; width: 100%; max-width: 100%; border-radius: 5px; margin-bottom: 2px;" id="pnlSearch">
+                        <div class="row filter-cont Calibiri" style="margin-bottom: 2px;">
+                            <div class="col-12 filter-bar-desktop">
+                                <div class="d-flex align-items-center justify-content-start gap-3 h-100 flex-nowrap-desktop">
+
+                                    <!-- 1. Phone Filter -->
+                                    <div class="phone-filter d-flex align-items-center flex-shrink-0">
+                                        <label class="phone-label col-auto col-form-label fw-medium fs-14 text-nowrap mb-0 px-2 py-1">@Messages.PhoneNumber</label>
+                                        <div class="phone-input-wrapper">
+                                            <input type="text"
+                                                   id="phoneInput"
+                                                   value="@currentPhone"
+                                                   name="phone"
+                                                   class="fil-in form-control form-control-sm text-center input-phone w-100" />
+                                        </div>
+                                    </div>
+
+                                    <!-- 2. Driver Number Range Filter -->
+                                    <div class="driver-no-filter d-flex align-items-center flex-shrink-0">
+                                        <label class="driver-no-label col-auto col-form-label fw-medium fs-14 text-nowrap mb-0 px-2 py-1">@Messages.DriverNoFrom</label>
+                                        <div class="driver-no-wrapper">
+                                            <div class="custom-num-wrapper">
+                                                <input type="number"
+                                                       id="noFromInput"
+                                                       class="fil-in form-control form-control-sm text-center input-box w-100"
+                                                       name="noFrom"
+                                                       value="@currentNoFrom"
+                                                       min="0" />
+                                                <div class="custom-num-spins">
+                                                    <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepUp(); $(input).trigger('input').trigger('change');">▲</button>
+                                                    <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepDown(); $(input).trigger('input').trigger('change');">▼</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <label class="driver-to-label col-auto col-form-label fw-medium fs-14 text-nowrap mb-0 px-2 py-1">@Messages.To</label>
+                                        <div class="driver-no-wrapper">
+                                            <div class="custom-num-wrapper">
+                                                <input type="number"
+                                                       id="noToInput"
+                                                       class="fil-in form-control form-control-sm text-center input-box w-100"
+                                                       name="noTo"
+                                                       value="@currentNoTo"
+                                                       min="0" />
+                                                <div class="custom-num-spins">
+                                                    <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepUp(); $(input).trigger('input').trigger('change');">▲</button>
+                                                    <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepDown(); $(input).trigger('input').trigger('change');">▼</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="deliveries">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="No"
+                                        style="cursor: pointer; user-select: none; width: 80px;">
+                                        #
+                                        @if (string.Equals(currentSortCol, "No", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="DeliverName"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.DriverName
+                                        @if (string.Equals(currentSortCol, "DeliverName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="Phone1"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.Phone1
+                                        @if (string.Equals(currentSortCol, "Phone1", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col">@Messages.Phone2</th>
+                                    <th scope="col">@Messages.Address</th>
+                                    <th scope="col">@Messages.BirthDate</th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="BranchName"
+                                        style="cursor: pointer; user-select: none;">
+                                        الفرع
+                                        @if (string.Equals(currentSortCol, "BranchName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col">@Messages.ShowForDelivery</th>
+                                    <th scope="col">@Messages.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data.ToList())
+                                    {
+                                        <tr class="user-row" data-id="@item.Id">
+                                            <th scope="row" style="min-width:50px;">@item.No</th>
+                                            <td style="min-width:160px;">@item.DeliverName</td>
+                                            <td style="min-width:160px;">@item.Phone1</td>
+                                            <td style="min-width:160px;">@item.Phone2</td>
+                                            <td style="min-width:160px;">@item.Address</td>
+                                            <td style="min-width:160px;">
+                                                @( !string.IsNullOrWhiteSpace(item.BirthDate)
+                                                    ? Convert.ToDateTime(item.BirthDate).ToString("dd-MM-yyyy")
+                                                    : "" )
+                                            </td>
+                                            <td style="min-width:160px;">@item.BranchName</td>
+                                            <td class="text-center" style="min-width:160px;">
+                                                <input type="checkbox"
+                                                       class="available-checkbox"
+                                                       data-id="@item.Id"
+                                                       @(item.Available == true ? "checked" : "") />
+                                            </td>
+                                            @Html.Partial("_ActionsColumn", item)
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="9">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    @Html.Partial("_PaginationView")
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var driverMessages = {
+        ar: {
+            confirmActivateAll: 'هل أنت متأكد من تفعيل الظهور لجميع الطيارين؟',
+            confirmDeactivateAll: 'هل أنت متأكد من إلغاء تفعيل الظهور لجميع الطيارين؟',
+            activateSuccess: 'تم التفعيل بنجاح',
+            deactivateSuccess: 'تم الإلغاء بنجاح',
+            activateError: 'حدث خطأ أثناء التفعيل',
+            deactivateError: 'حدث خطأ أثناء الإلغاء',
+            connectionError: 'تعذر التفعيل، حدث خطأ في الاتصال',
+            updateSuccess: 'تم التحديث بنجاح',
+            updateError: 'حدث خطأ أثناء التحديث',
+            serverError: 'فشل الاتصال بالسيرفر',
+            addTitle: 'إضافة بيانات الطيار',
+            editTitle: 'تعديل بيانات الطيار',
+            deleteConfirm: 'هل أنت متأكد من حذف هذا الطيار؟',
+            deleteSuccess: 'تم حذف الطيار بنجاح',
+            deleteError: 'حدث خطأ أثناء الحذف',
+            saveSuccess: 'تم حفظ الطيار بنجاح',
+            saveError: 'حدث خطأ أثناء الحفظ',
+            loadError: 'خطأ في التحميل',
+            confirmDelete: 'نعم، احذف',
+            cancel: 'إلغاء',
+            ok: 'Ok',
+            noData: 'لا توجد بيانات'
+        },
+        en: {
+            confirmActivateAll: 'Are you sure you want to activate all drivers?',
+            confirmDeactivateAll: 'Are you sure you want to deactivate all drivers?',
+            activateSuccess: 'Activated successfully',
+            deactivateSuccess: 'Deactivated successfully',
+            activateError: 'An error occurred while activating',
+            deactivateError: 'An error occurred while deactivating',
+            connectionError: 'Connection error, unable to complete',
+            updateSuccess: 'Updated successfully',
+            updateError: 'An error occurred while updating',
+            serverError: 'Server connection failed',
+            addTitle: 'Add Driver',
+            editTitle: 'Edit Driver',
+            deleteConfirm: 'Are you sure you want to delete this driver?',
+            deleteSuccess: 'Driver deleted successfully',
+            deleteError: 'An error occurred while deleting',
+            saveSuccess: 'Driver saved successfully',
+            saveError: 'An error occurred while saving',
+            loadError: 'Loading error',
+            confirmDelete: 'Yes, delete it!',
+            cancel: 'Cancel',
+            ok: 'Ok',
+            noData: 'No data'
+        }
+    };
+
+    function getDriverMessage(key) {
+        return driverMessages[currentLang][key] || driverMessages['ar'][key];
+    }
+
+    function showError(message) {
+        Swal.fire({
+            text: message || getDriverMessage('serverError'),
+            icon: 'error',
+            iconColor: '#2c5282',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#2c5282'
+        });
+    }
+
+    function showWarning(message) {
+        Swal.fire({
+            text: message || getDriverMessage("serverError"),
+            icon: "warning",
+            iconColor: "#2c5282",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#2c5282",
+        });
+    }
+
+    function showConfirmDelete(message, onConfirm) {
+        Swal.fire({
+            text: message,
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: getDriverMessage('confirmDelete'),
+            cancelButtonText: getDriverMessage('cancel'),
+        }).then((result) => {
+            if (result.isConfirmed && onConfirm) {
+                onConfirm();
+            }
+        });
+    }
+
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+        $('#noFromInput').val('');
+        $('#noToInput').val('');
+        $('#phoneInput').val('');
+        $('#pageIndex').val('1');
+
+        var $search = $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+        $search.val('');
+
+        window.location.href = '@Url.Action("Index", "Deliveries")';
+    }
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x) {
+            x.style.display = (x.style.display === "none") ? "block" : "none";
+        }
+    }
+
+    function emptyData(formSelector) {
+        const $form = $(formSelector);
+        $form[0].reset();
+        $form.find('input[type="hidden"]').val('');
+
+        if ($form.find('select').data('select2')) {
+            $form.find('select').val('').trigger('change');
+        }
+    }
+
+    function attachFormHandler() {
+        $('#unitForm').off('submit').on('submit', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const $form = $(this);
+            const formData = new FormData(this);
+            const isEdit = $form.find('input[name="Id"]').val() && $form.find('input[name="Id"]').val() !== '0' && $form.find('input[name="Id"]').val() !== '00000000-0000-0000-0000-000000000000';
+
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: '@Url.Action("SaveUnit", "Deliveries")',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false
+            })
+            .done(function (response) {
+                loadingSwal.close();
+
+                if (response.success) {
+                    showToast(response.message || getDriverMessage('saveSuccess'), "success");
+                    window.paginationSearch(1);
+
+                    if (isEdit) {
+                        $('#unitModal').modal('hide');
+                    } else {
+                        emptyData('#unitForm');
+                    }
+                } else {
+                    showWarning(response.message || getDriverMessage('saveError'));
+                }
+            })
+            .fail(function (xhr) {
+                loadingSwal.close();
+                showError(xhr.responseJSON?.message || getDriverMessage('serverError'));
+            });
+        });
+    }
+
+    function addNew() {
+        $('#modalTitle').text(getDriverMessage('addTitle'));
+
+        $.get('@Url.Action("UnitForm", "Deliveries")')
+            .done(function (data) {
+                $('#modalBody').html(data);
+                $('#unitModal').modal('show');
+                attachFormHandler();
+            })
+            .fail(function () {
+                showError(getDriverMessage('loadError'));
+            });
+    }
+
+    function editUnit(id) {
+        $('#modalTitle').text(getDriverMessage('editTitle'));
+
+        $.get('@Url.Action("UnitForm", "Deliveries")?id=' + id)
+            .done(function (data) {
+                $('#modalBody').html(data);
+                $('#unitModal').modal('show');
+                attachFormHandler();
+            })
+            .fail(function () {
+                showError(getDriverMessage('loadError'));
+            });
+    }
+
+    function deleteUnit(id) {
+        showConfirmDelete(getDriverMessage('deleteConfirm'), function () {
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: '@Url.Action("Delete", "Deliveries")',
+                type: 'POST',
+                data: { id: id },
+                dataType: 'json'
+            })
+            .done(function (response) {
+                loadingSwal.close();
+
+                if (response.success) {
+                    showToast(response.message || getDriverMessage('deleteSuccess'), "success");
+                    window.paginationSearch(1);
+                } else {
+                    showWarning(response.message || getDriverMessage('deleteError'));
+                }
+            })
+            .fail(function (xhr) {
+                loadingSwal.close();
+                showError(xhr.responseJSON?.message || getDriverMessage('serverError'));
+            });
+        });
+    }
+
+    window.paginationSearch = function (page, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        const pageNum = page || $('#pageIndex').val() || 1;
+        $('#pageIndex').val(pageNum);
+
+        const $search = $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control');
+        const searchVal = $search.length ? ($search.val() || '') : '';
+        const noFromVal = $('#noFromInput').val() || '';
+        const noToVal = $('#noToInput').val() || '';
+        const phoneVal = $('#phoneInput').val() || '';
+        const sortColumnVal = $('#sortColumn').val() || '';
+        const sortDirVal = $('#sortDir').val() || 'true';
+
+        const requestParams = {
+            pageIndex: pageNum,
+            search: searchVal,
+            noFrom: noFromVal,
+            noTo: noToVal,
+            phone: phoneVal
+        };
+
+        if (sortColumnVal && sortColumnVal.trim() !== '') {
+            requestParams["sortingDto.ColumnName"] = sortColumnVal;
+            requestParams["sortingDto.Dir"] = sortDirVal;
+        }
+
+        const queryParams = new URLSearchParams();
+        if (pageNum && parseInt(pageNum, 10) !== 1) queryParams.set("pageIndex", pageNum);
+        if (searchVal) queryParams.set("search", searchVal);
+        if (noFromVal) queryParams.set("noFrom", noFromVal);
+        if (noToVal) queryParams.set("noTo", noToVal);
+        if (phoneVal) queryParams.set("phone", phoneVal);
+
+        if (sortColumnVal && sortColumnVal.trim() !== '') {
+            queryParams.set("sortingDto.ColumnName", sortColumnVal);
+            queryParams.set("sortingDto.Dir", sortDirVal);
+        }
+
+        const queryString = queryParams.toString();
+        const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState({ path: newUrl }, '', newUrl);
+        }
+
+        $.ajax({
+            url: '@Url.Action("Index", "Deliveries")',
+            type: 'GET',
+            data: requestParams,
+            beforeSend: function () {
+                $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+            },
+            success: function (response) {
+                const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+
+                if (Array.isArray(items)) {
+                    window.updateTable(items);
+                }
+
+                const totalPages = response.totalPages || response.TotalPages || 1;
+                const currentPage = response.page || response.Page || pageNum;
+
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(currentPage, totalPages);
+                }
+
+                const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                $('.count-rows-value b').text(totalCount);
+            },
+            error: function () {
+                window.updateTable([]);
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(1, 1);
+                }
+                $('.count-rows-value b').text(0);
+            },
+            complete: function () {
+                $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+            }
+        });
+    };
+
+    window.renderDeliveriesRows = function (data) {
+        let html = '';
+
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                let formattedBirthDate = '';
+                if (item.BirthDate) {
+                    const d = new Date(item.BirthDate);
+                    if (!isNaN(d.getTime())) {
+                        const day = String(d.getDate()).padStart(2, '0');
+                        const month = String(d.getMonth() + 1).padStart(2, '0');
+                        const year = d.getFullYear();
+                        formattedBirthDate = `${day}-${month}-${year}`;
+                    }
+                }
+
+                html += `
+                    <tr class="user-row" data-id="${item.Id ?? ''}">
+                        <th scope="row" style="min-width:50px;">${item.No ?? ''}</th>
+                        <td style="min-width:160px;">${item.DeliverName ?? ""}</td>
+                        <td style="min-width:160px;">${item.Phone1 ?? ""}</td>
+                        <td style="min-width:160px;">${item.Phone2 ?? ""}</td>
+                        <td style="min-width:160px;">${item.Address ?? ""}</td>
+                        <td style="min-width:160px;">${formattedBirthDate}</td>
+                        <td style="min-width:160px;">${item.BranchName ?? ""}</td>
+                        <td class="text-center" style="min-width:160px;">
+                            <input type="checkbox"
+                                   class="available-checkbox"
+                                   data-id="${item.Id ?? ''}"
+                                   ${(item.Available == true ? "checked" : "")} />
+                        </td>
+                        <td>
+                            <a href="javascript:void(0);" onclick="editUnit('${item.Id ?? ''}');"
+                               class="btn btn-secondary btn-sm me-1" title="تعديل">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a href="javascript:void(0);"
+                               onclick="deleteUnit('${item.Id ?? ''}')"
+                               class="btn btn-danger btn-sm" title="حذف">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>`;
+            });
+        } else {
+            html = `
+                <tr>
+                    <td colspan="9">${getDriverMessage('noData')}</td>
+                </tr>`;
+        }
+
+        return html;
+    };
+
+    window.updateTable = function (data) {
+        const $table = $('table[data-table-type="deliveries"]');
+        const tbody = $table.find('tbody');
+        tbody.html(window.renderDeliveriesRows(data));
+    };
+
+    function hasDriversData() {
+        return $('table[data-table-type="deliveries"] tbody tr.user-row').length > 0;
+    }
+
+    function setAllAvailable() {
+        if (!hasDriversData()) {
+            showToast(getDriverMessage('noData'), "info");
+            return;
+        }
+
+        Swal.fire({
+            text: getDriverMessage('confirmActivateAll'),
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: currentLang === 'ar' ? 'نعم، قم بالتفعيل' : 'Yes, activate',
+            cancelButtonText: getDriverMessage('cancel'),
+        }).then((result) => {
+            if (result.isConfirmed) {
+                const loadingSwal = Swal.fire({
+                    allowOutsideClick: false,
+                    showConfirmButton: false,
+                    didOpen: function () {
+                        Swal.showLoading();
+                    }
+                });
+
+                $.ajax({
+                    url: '@Url.Action("SetAllAvailable", "Deliveries")',
+                    type: 'POST',
+                    dataType: 'json'
+                })
+                .done(function (response) {
+                    loadingSwal.close();
+                    if (response.success) {
+                        showToast(response.message || getDriverMessage('activateSuccess'), "success");
+                        setTimeout(function () {
+                            window.paginationSearch(1);
+                        }, 2000);
+                    } else {
+                        showWarning(response.message || getDriverMessage('activateError'));
+                    }
+                })
+                .fail(function () {
+                    loadingSwal.close();
+                    showError(getDriverMessage('connectionError'));
+                });
+            }
+        });
+    }
+
+    function setAllNonAvailable() {
+        if (!hasDriversData()) {
+            showToast(getDriverMessage('noData'), "info");
+            return;
+        }
+
+        Swal.fire({
+            text: getDriverMessage('confirmDeactivateAll'),
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: currentLang === 'ar' ? 'نعم، قم بالإلغاء' : 'Yes, deactivate',
+            cancelButtonText: getDriverMessage('cancel'),
+        }).then((result) => {
+            if (result.isConfirmed) {
+                const loadingSwal = Swal.fire({
+                    allowOutsideClick: false,
+                    showConfirmButton: false,
+                    didOpen: function () {
+                        Swal.showLoading();
+                    }
+                });
+
+                $.ajax({
+                    url: '@Url.Action("SetAllNonAvailable", "Deliveries")',
+                    type: 'POST',
+                    dataType: 'json'
+                })
+                .done(function (response) {
+                    loadingSwal.close();
+                    if (response.success) {
+                        showToast(response.message || getDriverMessage('deactivateSuccess'), "success");
+                        setTimeout(function () {
+                            window.paginationSearch(1);
+                        }, 2000);
+                    } else {
+                        showWarning(response.message || getDriverMessage('deactivateError'));
+                    }
+                })
+                .fail(function () {
+                    loadingSwal.close();
+                    showError(getDriverMessage('connectionError'));
+                });
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+
+        var savedSearch = urlParams.get('search') || urlParams.get('Search') || '@Html.Raw(HttpUtility.JavaScriptStringEncode(currentSearch))';
+        if (savedSearch) {
+            $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control').val(savedSearch);
+        }
+
+        if (urlParams.has('noFrom')) {
+            $('#noFromInput').val(urlParams.get('noFrom'));
+        }
+        if (urlParams.has('noTo')) {
+            $('#noToInput').val(urlParams.get('noTo'));
+        }
+        if (urlParams.has('phone')) {
+            $('#phoneInput').val(urlParams.get('phone'));
+        }
+
+        // فتح التوجيل فقط إذا كان هناك فلتر داخلي حقيقي خاص بالبانل (وليس مجرد search)
+        var hasInnerPanelFilter = (urlParams.get('noFrom') && urlParams.get('noFrom') !== '') ||
+                                  (urlParams.get('noTo') && urlParams.get('noTo') !== '') ||
+                                  (urlParams.get('phone') && urlParams.get('phone') !== '');
+
+        if (hasInnerPanelFilter) {
+            $('#pnlSearch').show();
+        } else {
+            $('#pnlSearch').hide();
+        }
+
+
+        $(document).on('shown.bs.modal', '#unitModal', function () {
+            setTimeout(attachFormHandler, 100);
+        });
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+    });
+
+    $(document).on('change', '.available-checkbox', function () {
+        const checkbox = $(this);
+        const id = checkbox.data('id');
+        const oldState = !checkbox.prop('checked');
+
+        const loadingSwal = Swal.fire({
+            allowOutsideClick: false,
+            showConfirmButton: false,
+            didOpen: () => { Swal.showLoading(); }
+        });
+
+        $.ajax({
+            url: '@Url.Action("SetAvailableByDeliveryId", "Deliveries")',
+            type: 'POST',
+            data: { id: id },
+            dataType: 'json'
+        })
+        .done(res => {
+            loadingSwal.close();
+            if (!res.success) {
+                checkbox.prop('checked', oldState);
+                Swal.fire({
+                    text: res.message || getDriverMessage('updateError'),
+                    icon: 'error',
+                    confirmButtonText: getDriverMessage('ok'),
+                    confirmButtonColor: '#2c5282'
+                });
+            }
+        })
+        .fail(() => {
+            loadingSwal.close();
+            checkbox.prop('checked', oldState);
+            Swal.fire({
+                text: getDriverMessage('serverError'),
+                icon: 'error',
+                confirmButtonText: getDriverMessage('ok'),
+                confirmButtonColor: '#2c5282'
+            });
+        });
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+</script>

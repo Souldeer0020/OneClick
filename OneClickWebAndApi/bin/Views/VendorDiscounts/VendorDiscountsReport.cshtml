@@ -1,0 +1,177 @@
+﻿@using OneClickBusiness.Resources;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var isAr = currentLang.StartsWith("ar");
+    var pageTitle = isAr ? "طباعة تقرير خصم الموردين" : "Print Vendor Discounts Report";
+    ViewData["Title"] = pageTitle;
+
+    var users = ViewBag.Users as SelectList;
+}
+
+<style>
+    .report-wrapper {
+        font-family: Calibri, sans-serif;
+        min-height: calc(100vh - 120px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .report-wrapper .form-check-input {
+            background-color: white;
+        }
+
+            .report-wrapper .form-check-input:checked {
+                background-color: #0d6efd;
+                border-color: #0d6efd;
+            }
+
+        .report-wrapper .form-control:focus,
+        .report-wrapper .form-select:focus {
+            border-color: #ffb347 !important;
+            box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.2) !important;
+        }
+
+        .report-wrapper .btn {
+            background-color: var(--secondary);
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+            .report-wrapper .btn:hover {
+                background-color: #2f559f;
+                color: white;
+            }
+
+            .report-wrapper .btn:disabled {
+                opacity: 0.8;
+                cursor: not-allowed;
+            }
+
+        .report-wrapper .card-header h1 {
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 700;
+        }
+</style>
+
+<div class="container report-wrapper">
+    <div class="card shadow-sm w-100" style="max-width: 680px;">
+        <div class="card-header text-center bg-white">
+            <h1 class="h4 mb-0 Calibiri">@pageTitle</h1>
+        </div>
+
+        <div class="card-body p-4">
+            <!-- Report Language -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-center gap-5 align-items-center">
+                    <label class="form-label fw-bold text-dark mb-0">@Messages.ReportLanguage</label>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="form-check mb-0">
+                            <input class="form-check-input" type="radio" name="reportLang" id="langAr" value="ar" checked>
+                            <label class="form-check-label text-dark" for="langAr">@Messages.Arabic</label>
+                        </div>
+                        <div class="form-check mb-0">
+                            <input class="form-check-input" type="radio" name="reportLang" id="langEn" value="en">
+                            <label class="form-check-label text-dark" for="langEn">@Messages.English</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- From & To Number -->
+            <div class="mb-4">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="noFromInput" class="form-label fw-bold text-start d-block text-dark">@Messages.NumberFrom</label>
+                        <input type="number" id="noFromInput" value="@ViewBag.NoFrom" min="0" class="form-control text-center bg-white" style="border-color: var(--secondary);">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="noToInput" class="form-label fw-bold text-start d-block text-dark">@Messages.To</label>
+                        <input type="number" id="noToInput" value="@ViewBag.NoTo" min="0" class="form-control text-center bg-white" style="border-color: var(--secondary);">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cashier & Search -->
+            <div class="mb-4">
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="userDropdown" class="form-label fw-bold text-start d-block text-dark">@Messages.CashierName</label>
+                        <select id="userDropdown" class="form-select text-center bg-white" style="border-color: var(--secondary);">
+                            <option value="">@Messages.SelectCashier</option>
+                            @if (users != null)
+                            {
+                                foreach (var item in users)
+                                {
+                                    <option value="@item.Value" @(item.Value == ViewBag.CashierId?.ToString() ? "selected" : "")>@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="searchText" class="form-label fw-bold text-start d-block text-dark">@Messages.Search</label>
+                        <input type="text" id="searchText" value="@ViewBag.Search" placeholder="@(isAr ? "اسم المورد أو رقم السند..." : "Vendor name or number...")" class="form-control text-center bg-white" style="border-color: var(--secondary);">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Print Button -->
+            <div class="d-grid">
+                <button type="button" class="btn d-flex justify-content-center align-items-center gap-2 text-center" id="printBtn">
+                    <span class="btn-text">@Messages.Print</span>
+                    <div class="spinner-border spinner-border-sm d-none" id="printSpinner" role="status" aria-hidden="true"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#printBtn').on('click', function () {
+                let $btn = $(this);
+                let $spinner = $('#printSpinner');
+                let langIndex = $('input[name="reportLang"]:checked').val() === 'ar' ? 0 : 1;
+                let fromVal = $('#noFromInput').val();
+                let toVal = $('#noToInput').val();
+
+                $btn.prop('disabled', true);
+                $spinner.removeClass('d-none');
+
+                $.ajax({
+                    url: '@Url.Action("VendorDiscountsReport_Print", "VendorDiscounts")',
+                    type: 'GET',
+                    data: {
+                        FromNum: fromVal !== '' ? parseInt(fromVal, 10) : null,
+                        ToNum: toVal !== '' ? parseInt(toVal, 10) : null,
+                        CasherId: $('#userDropdown').val() || null,
+                        search: ($('#searchText').val() || '').trim(),
+                        langIndex: langIndex
+                    },
+                    success: function (res) {
+                        if (res && res.url) {
+                            window.open(res.url, '_blank');
+                        } else {
+                            Swal.fire({ text: '@Messages.PrintFailed', icon: "error", confirmButtonColor: "#2c5282" });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire({ text: '@Messages.ServerError', icon: "error", confirmButtonColor: "#2c5282" });
+                    },
+                    complete: function () {
+                        $btn.prop('disabled', false);
+                        $spinner.addClass('d-none');
+                    }
+                });
+            });
+        });
+    </script>
+}

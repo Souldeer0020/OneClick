@@ -1,0 +1,331 @@
+﻿@using OneClickBusiness.Resources;
+<head>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+</head>
+
+<style>
+    html[lang="en"] .en-dir-ltr {
+        direction:ltr;
+    }
+
+    .swal2-popup {
+        font-family: Calibri, sans-serif;
+    }
+
+    .swal2-container {
+        z-index: 999999 !important;
+    }
+
+    .btn-save-custom {
+        background-color: #3763b7;
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+        .btn-save-custom:hover {
+            background-color: #2a4c8f;
+            box-shadow: 0 4px 12px rgba(55, 99, 183, 0.3);
+            transform: translateY(-2px); 
+            color: white;
+        }
+
+    .btn-reset-custom {
+        background-color: #f8f9fa;
+        color: #4b5563;
+        border: 1px solid #f8f9fa;
+        transition: all 0.3s ease;
+    }
+
+        .btn-reset-custom:hover {
+            background-color: #e2e8f0; 
+            border-color: #e2e8f0;
+            color: #1f2937; 
+            transform: translateY(-2px);
+        }
+
+    .custom-safe-card {
+        transition: all 0.3s ease;
+        border: 1px solid #eaeaea;
+        border-radius: 5px;
+        background-color: #fff;
+    }
+
+        .custom-safe-card:hover {
+            box-shadow: 0 6px 16px rgba(55, 99, 183, 0.08);
+            border-color: #3763b7;
+            transform: translateY(-2px);
+        }
+
+        .custom-safe-card.no-hover:hover {
+            box-shadow: none;
+            border-color: #eaeaea;
+            transform: none;
+        }
+
+    .icon-wrapper {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+    }
+
+    .icon-pos {
+        background: rgba(55, 99, 183, 0.1);
+        color: #3763b7;
+    }
+
+    .icon-vodafone {
+        background: rgba(230, 81, 0, 0.1);
+        color: #e65100;
+    }
+
+    .icon-instapay {
+        background: rgba(139, 92, 246, 0.1);
+        color: #8b5cf6;
+    }
+
+    .icon-main {
+        background: rgba(34, 197, 94, 0.1);
+        color: #22c55e;
+    }
+    .modal-content {
+        padding-bottom: 10px;
+    }
+</style>
+
+<div class="modal fade en-dir-ltr" id="defaultSafesModal" tabindex="-1" aria-hidden="true" dir="rtl">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 550px;">
+        <div class="modal-content" style="border: none; border-radius: 5px; box-shadow: 0 15px 40px rgba(0,0,0,0.12);">
+
+            <!-- Header -->
+            <div class="modal-header align-items-center" style="border-bottom: 1px solid #f0f0f0; padding: 20px 16px;">
+                <h5 class="modal-title" style="color: #2b3445; font-weight: 700; font-size: 1.25rem; margin: 0;">
+                    @Messages.SetDefaultSafes
+                </h5>
+                <button type="button" data-bs-dismiss="modal" aria-label="@Messages.Close"
+                        style="background: transparent; border: none; font-size: 1.25rem; color: #888; cursor: pointer; transition: 0.2s;"
+                        onmouseover="this.style.color='#3763b7'"
+                        onmouseout="this.style.color='#888'">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body" style=" background-color: #fcfcfc;">
+                <div class="d-flex flex-column gap-3">
+
+                    <!-- POS -->
+                    <div class="custom-safe-card no-hover p-3 d-flex align-items-center gap-3">
+                        <div class="icon-wrapper icon-pos">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <label class="form-label" style="font-weight: 600; color: #2b3445; margin-bottom: 4px;">@Messages.POS</label>
+                            <input type="text"
+                                   class="form-control text-center"
+                                   value="@(ViewBag.MachineName ?? Messages.NoData )"
+                                   readonly
+                                   style="border-radius: 5px; border-color: #e2e8f0; cursor: not-allowed; background-color: #f3f4f6; color: #6b7280; font-weight: 600;" />
+                        </div>
+                    </div>
+
+                    <!-- Vodafone Cash -->
+                    <div class="custom-safe-card p-3 d-flex align-items-center gap-3">
+                        <div class="icon-wrapper icon-vodafone">
+                            <i class="fas fa-mobile-screen-button"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <label class="form-label" style="font-weight: 600; color: #2b3445; margin-bottom: 4px;">@Messages.VodafoneCashSafe</label>
+                            <select id="vodafoneSafeId" class="form-select text-center bg-white" style="border-radius: 8px; border-color: #e2e8f0; cursor: pointer;">
+                                <option value="" disabled hidden @(string.IsNullOrEmpty((string)ViewBag.DefaultVodafoneCashSafeId) ? "selected" : "")>@Messages.SelectVodafoneCashSafe</option>
+                                @if (ViewBag.Safes != null)
+                                {
+                                    foreach (var item in ViewBag.Safes as SelectList)
+                                    {
+                                        var isSelected = item.Value == (string)ViewBag.DefaultVodafoneCashSafeId ? "selected" : "";
+                                        <option value="@item.Value" @isSelected>@item.Text</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- InstaPay -->
+                    <div class="custom-safe-card p-3 d-flex align-items-center gap-3">
+                        <div class="icon-wrapper icon-instapay">
+                            <i class="fas fa-mobile-screen"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <label class="form-label" style="font-weight: 600; color: #2b3445; margin-bottom: 4px;">@Messages.InstaPaySafe</label>
+                            <select id="instapaySafeId" class="form-select text-center bg-white" style="border-radius: 8px; border-color: #e2e8f0; cursor: pointer;">
+                                <option value="" disabled hidden @(string.IsNullOrEmpty((string)ViewBag.DefaultInstaSafeId) ? "selected" : "")>@Messages.SelectInstaPaySafe</option>
+                                @if (ViewBag.Safes != null)
+                                {
+                                    foreach (var item in ViewBag.Safes as SelectList)
+                                    {
+                                        var isSelected = item.Value == (string)ViewBag.DefaultInstaSafeId ? "selected" : "";
+                                        <option value="@item.Value" @isSelected>@item.Text</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Main Safe -->
+                    <div class="custom-safe-card p-3 d-flex align-items-center gap-3">
+                        <div class="icon-wrapper icon-main">
+                            <i class="fas fa-sack-dollar"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <label class="form-label" style="font-weight: 600; color: #2b3445; margin-bottom: 4px;">@Messages.MainSafe</label>
+                            <select id="mainSafeId" class="form-select text-center bg-white" style="border-radius: 8px; border-color: #e2e8f0; cursor: pointer;">
+                                <option value="" disabled hidden @(string.IsNullOrEmpty((string)ViewBag.DefaultMainSafeId) ? "selected" : "")>@Messages.SelectMainSafe</option>
+                                @if (ViewBag.Safes != null)
+                                {
+                                    foreach (var item in ViewBag.Safes as SelectList)
+                                    {
+                                        var isSelected = item.Value == (string)ViewBag.DefaultMainSafeId ? "selected" : "";
+                                        <option value="@item.Value" @isSelected>@item.Text</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer" style="border-top: 1px solid #f0f0f0; padding: 0px 0px;">
+                <button type="button" class="btn btn-reset-custom" style=" border-radius: 5px; font-weight: bold; padding: 5px 25px; display: flex; align-items: center; gap: 5px" onclick="resetSafesForm()">
+                    @Messages.Reset
+                </button>
+                <button type="button" class="btn btn-save-custom" style=" border-radius: 5px; font-weight: bold; padding: 5px 25px; display: flex; align-items: center; gap: 5px" onclick="saveDefaultSafes()">
+                    <span>@Messages.SaveChanges</span>
+                    <i class="fas fa-check"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<script>
+    // تحديد اللغة الحالية
+    var currentLang = $('html').attr('lang') || 'ar';
+    var safeModalMessages = {
+        ar: {
+            success: 'Success',
+            error: 'Error',
+            info: 'Info',
+            warning: 'Warning',
+            ok: 'OK',
+            serverError: 'حدث خطأ',
+            defaultSafesSaved: 'تم حفظ الخزائن الافتراضية بنجاح'
+        },
+        en: {
+            success: 'Success',
+            error: 'Error',
+            info: 'Info',
+            warning: 'Warning',
+            ok: 'OK',
+            serverError: 'An error occurred',
+            defaultSafesSaved: 'Default safes saved successfully'
+        }
+    };
+    function getSafeModalMessage(key) {
+        return safeModalMessages[currentLang] ? safeModalMessages[currentLang][key] : safeModalMessages['ar'][key];
+    }
+
+    function showToast(message, status) {
+        switch (status) {
+            case 'success':
+                toastr.success(message, getSafeModalMessage('success'), {
+                    timeOut: 1500
+                });
+                break;
+
+            case 'error':
+                toastr.error(message, getSafeModalMessage('error'), {
+                    timeOut: 3000
+                });
+                break;
+
+            case 'info':
+                toastr.info(message, getSafeModalMessage('info'), {
+                    timeOut: 3000
+                });
+                break;
+
+            case 'warning':
+                toastr.warning(message, getSafeModalMessage('warning'), {
+                    timeOut: 3000
+                });
+                break;
+        }
+    }
+
+    function showError(message) {
+        Swal.fire({
+            text: message || getSafeModalMessage('serverError'),
+            icon: 'error',
+            iconColor: '#2c5282',
+            confirmButtonText: getSafeModalMessage('ok'),
+            confirmButtonColor: '#2c5282'
+        });
+    }
+
+    function showWarning(message) {
+        Swal.fire({
+            text: message || getSafeModalMessage('serverError'),
+            icon: "warning",
+            iconColor: "#2c5282",
+            confirmButtonText: getSafeModalMessage('ok'),
+            confirmButtonColor: "#2c5282",
+        });
+    }
+
+    function saveDefaultSafes() {
+        var dataDto = {
+            DefaultVodafoneCashSafeId: $('#vodafoneSafeId').val(),
+            DefaultInstaSafeId: $('#instapaySafeId').val(),
+            DefaultMainSafeId: $('#mainSafeId').val()
+        };
+
+        $.ajax({
+            url: '/Safes/SaveDefaultSafesSettings',
+            type: 'POST',
+            data: dataDto,
+            success: function (response) {
+                if (response.success) {
+
+                    var modalElement = document.getElementById('defaultSafesModal');
+                    var modalInstance = bootstrap.Modal.getInstance(modalElement);
+                    if (modalInstance) {
+                        modalInstance.hide();
+                    }
+
+                    showToast(response.message || getSafeModalMessage('defaultSafesSaved'), "success");
+                } else {
+                    showWarning(response.message);
+                }
+            },
+            error: function (xhr, status, error) {
+                showError(getSafeModalMessage('serverError'));
+                console.error(error);
+            }
+        });
+    }
+
+    function resetSafesForm() {
+        $('#vodafoneSafeId').val('');
+        $('#instapaySafeId').val('');
+        $('#mainSafeId').val('');
+    }
+
+</script>

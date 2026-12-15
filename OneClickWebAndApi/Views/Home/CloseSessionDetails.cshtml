@@ -1,0 +1,654 @@
+﻿@model OneClickBusiness.Business.SessionDetails
+@using OneClickBusiness.Resources;
+@{
+    Layout = null;
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+}
+
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Messages.CloseSession</title>
+    <style>
+        .balance-item input[readonly] {
+    cursor: not-allowed;
+    background-color: #f1f5f9;
+    color: #64748b;
+    opacity: 0.9;
+}
+
+.balance-item input[readonly]:focus {
+    border-color: #cbd5e1;
+    box-shadow: none;
+    outline: none;
+}
+
+.balances-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px dashed #cbd5e1;
+}
+
+.balance-item {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: all 0.2s ease;
+}
+
+.balance-item:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.balance-item label {
+    font-size: 14px;
+    color: #475569;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.balance-item input {
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    direction: ltr;
+    padding: 8px;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+.balance-item input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    outline: none;
+}
+
+
+
+        .close-session-container {
+            max-width: 650px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.3s ease-out;
+            border-radius: 5px;
+        }
+
+        @@keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .session-header {
+            background: #3763b7;
+            color: white;
+            padding: 15px 3px;
+            text-align: center;
+        }
+
+            .session-header h2 {
+                margin: 0;
+                font-size: 20px;
+                font-weight: 600;
+            }
+
+            .session-header p {
+                margin: 8px 0 0;
+                opacity: 0.9;
+                font-size: 14px;
+            }
+
+        .session-body {
+            padding: 30px;
+        }
+
+        .close-session-container input {
+            font-size: 15px;
+            color: #000000 !important;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #ffffff !important;
+            transition: all 0.2s ease;
+            width: 100%;
+            padding: 3px 12px;
+         
+        }
+
+            .close-session-container input:focus {
+                border-color: #3763b7;
+                outline: none;
+                box-shadow: 0 0 0 3px rgba(55, 99, 183, 0.1);
+                background-color: #ffffff !important;
+            }
+
+        .close-session-container .form-label {
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 0;
+            text-align: left;
+            font-size: 17px;
+        }
+
+        .close-session-container .form-control[readonly] {
+            background-color: #f8fafc !important;
+            cursor: default;
+            border-color: #e2e8f0;
+            color: #0f172a !important;
+            font-weight: 500;
+        }
+
+            .close-session-container .form-control[readonly]:focus {
+                box-shadow: none;
+                border-color: #e2e8f0;
+            }
+
+        hr {
+            border-top: 2px solid #e2e8f0;
+            margin: 25px 0;
+        }
+
+        #ActualBalance {
+            background-color: #ffffff !important;
+            border: 2px solid #cbd5e1;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+            direction: ltr;
+        }
+
+            #ActualBalance:focus {
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+                background-color: #ffffff !important;
+            }
+
+        .horizontal-form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 15px;
+        }
+
+        .label-col {
+            width: 170px;
+            flex-shrink: 0;
+        }
+
+        .input-col {
+            flex: 1;
+        }
+
+        .discrepancy-alert {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+            .discrepancy-alert.show {
+                display: flex;
+            }
+
+        .discrepancy-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #dc2626;
+        }
+
+        /* Checkbox styling */
+        .checkbox-group {
+            margin: 0px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: -6px;
+            padding: 10px 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+            .checkbox-item:hover {
+                background: #f1f5f9;
+            }
+
+            .checkbox-item input[type="checkbox"] {
+                width: 20px;
+                height: 20px;
+                cursor: pointer;
+                accent-color: #10b981;
+                margin: 0;
+            }
+
+            .checkbox-item label {
+                color: #1e293b;
+                font-weight: 500;
+                cursor: pointer;
+                margin: 0;
+                flex: 1;
+            }
+
+        .checkbox-icon {
+            width: 32px;
+            text-align: center;
+            color: #10b981;
+        }
+
+        .session-footer {
+            padding: 20px 30px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 6px 21px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex: 1;
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+            .btn-cancel:hover {
+                background: #cbd5e1;
+                transform: translateY(-1px);
+            }
+
+        .btn-submit {
+            background: #3763b7;
+            color: white;
+        }
+
+            .btn-submit:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            }
+
+            .btn-submit:active {
+                transform: translateY(0);
+            }
+
+        @@media (max-width: 768px) {
+            .session-body {
+                padding: 20px;
+            }
+
+            .balances-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .horizontal-form-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .label-col, .input-col {
+                width: 100%;
+            }
+
+            .session-footer {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        .currency-value {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="close-session-container">
+        <div class="session-header">
+            <h2>
+                <i class="fas fa-store"></i> @Messages.CloseSession
+            </h2>
+        </div>
+        <input type="hidden" id="SessionId" value="@(ViewBag?.SessionId)">
+        <div class="session-body">
+            <div class="alert alert-warning text-center mb-4" style="color: #92400e; background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 12px;">
+                <i class="fas fa-exclamation-triangle"></i>
+                @Messages.CloseSessionWarning
+            </div>
+
+            <div class="horizontal-form-row">
+                <div class="label-col">
+                    <label class="form-label fw-bold">
+                        <i class="fas fa-chart-line"></i> @Messages.OpeningBalance
+                    </label>
+                </div>
+                <div class="input-col">
+                    <input type="text" class="form-control currency-value" value="@Model.openBalance.ToString("N0")" readonly>
+                </div>
+            </div>
+
+            <div class="horizontal-form-row">
+                <div class="label-col">
+                    <label class="form-label fw-bold">
+                        <i class="fas fa-money-bill-wave"></i> @Messages.TotalCashIncome
+                    </label>
+                </div>
+                <div class="input-col">
+                    <input type="text" class="form-control currency-value" value="@Model.InMoney.ToString("N0")" readonly>
+                </div>
+            </div>
+
+            <div class="horizontal-form-row">
+                <div class="label-col">
+                    <label class="form-label fw-bold">
+                        <i class="fas fa-credit-card"></i> @Messages.TotalVisaIncome
+                    </label>
+                </div>
+                <div class="input-col">
+                    <input type="text" class="form-control currency-value" value="@Model.VisaInMoney.ToString("N0")" readonly>
+                </div>
+            </div>
+
+            <div class="horizontal-form-row">
+                <div class="label-col">
+                    <label class="form-label fw-bold">
+                        <i class="fas fa-receipt"></i> @Messages.TotalExpenses
+                    </label>
+                </div>
+                <div class="input-col">
+                    <input type="text" class="form-control currency-value" value="@Model.OutMoney.ToString("N0")" readonly>
+                </div>
+            </div>
+
+            <div class="horizontal-form-row">
+                <div class="label-col">
+                    <label class="form-label fw-bold">
+                        <i class="fas fa-calculator"></i> @Messages.CurrentBalance
+                    </label>
+                </div>
+                <div class="input-col">
+                    <input type="text" id="Balance" class="form-control currency-value" style="font-size: 18px; font-weight: bold; background: #ecfdf5 !important; color: #065f46 !important;" value="@Model.Balance.ToString("N0")" readonly>
+                </div>
+            </div>
+
+            @if (ViewBag.ShowSafesInputs == true)
+            {
+                <div class="balances-grid">
+                    <div class="balance-item">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-mobile-alt" style="color: #e60000;"></i> @Messages.VodafoneCash
+                        </label>
+                        <input type="number" class="form-control" name="VodafoneCash" id="VodafoneCash"
+                               value="@ViewBag.VodafoneCashBalance" placeholder="0" readonly>
+                    </div>
+
+                    <div class="balance-item">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-bolt" style="color: #6366f1;"></i> @Messages.InstaPay
+                        </label>
+                        <input type="number" class="form-control" name="InstaPay" id="InstaPay"
+                               value="@ViewBag.InstaPayBalance" placeholder="0" readonly>
+                    </div>
+
+                    <div class="balance-item">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-vault" style="color: #d97706;"></i> @Messages.MainSafe
+                        </label>
+                        <input type="number" class="form-control" name="MainSafe" id="MainSafe"
+                               value="@ViewBag.MainSafeBalance" placeholder="0" readonly>
+                    </div>
+                </div>
+            }
+
+            <hr>
+
+            <div class="horizontal-form-row">
+                <div class="label-col">
+                    <label class="form-label fw-bold">
+                        <i class="fas fa-check-circle"></i> @Messages.ActualBalance
+                    </label>
+                </div>
+                <div class="input-col">
+                    <input type="number" class="form-control" name="ActualBalance" value="0" id="ActualBalance" placeholder="@Messages.EnterActualBalance" required>
+                </div>
+            </div>
+
+            <!-- New Checkboxes Section -->
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <div class="checkbox-icon">
+                        <i class="fas fa-print"></i>
+                    </div>
+                    <input type="checkbox" id="PrintDailySales" name="PrintDailySales">
+                    <label for="PrintDailySales">
+                        @Messages.DoYouWantToPrintDailySales
+                    </label>
+                </div>
+
+                <div class="checkbox-item">
+                    <div class="checkbox-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <input type="checkbox" id="PrintDailyDetails" name="PrintDailyDetails" checked>
+                    <label for="PrintDailyDetails">
+                        @Messages.DoYouWantToPrintDailyDetails
+                    </label>
+                </div>
+            </div>
+
+            <div id="discrepancyAlert" class="discrepancy-alert">
+                <span>
+                    <i class="fas fa-exclamation-circle"></i>
+                    <strong>@Messages.BalanceDifference:</strong>
+                </span>
+                <span id="discrepancyValue" class="discrepancy-value">0</span>
+                <span id="discrepancyMessage"></span>
+            </div>
+        </div>
+
+        <div class="session-footer">
+            <button type="button" class="btn btn-cancel" onclick="closeModal()">
+                <i class="fas fa-times"></i> @Messages.Cancel
+            </button>
+            <button type="button" class="btn btn-submit" onclick="Save()">
+                <i class="fas fa-check-circle"></i> @Messages.ConfirmCloseSession
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // تحديد اللغة الحالية
+        var currentLang = '@currentLang';
+
+        // رسائل الترجمة للـ JavaScript
+        var closeSessionMessages = {
+            ar: {
+                enterActualBalance: 'الرجاء إدخال الرصيد الفعلي',
+                sessionClosed: 'تم غلق الوردية بنجاح',
+                saveError: 'حدث خطأ أثناء الحفظ',
+                serverError: 'حدث خطأ في الاتصال بالسيرفر'
+            },
+            en: {
+                enterActualBalance: 'Please enter the actual balance',
+                sessionClosed: 'Session closed successfully',
+                saveError: 'An error occurred while saving',
+                serverError: 'Server connection error'
+            }
+        };
+
+        function getCloseSessionMessage(key) {
+            return closeSessionMessages[currentLang][key] || closeSessionMessages['ar'][key];
+        }
+
+        function closeModal() {
+            if (typeof bootstrap !== 'undefined') {
+                var modalElement = document.querySelector('.modal');
+                if (modalElement) {
+                    var modal = bootstrap.Modal.getInstance(modalElement);
+                    if (modal) {
+                        modal.hide();
+                        return;
+                    }
+                }
+            }
+        }
+
+        function Save() {
+            const sessionId = document.getElementById("SessionId")?.value || "";
+            const balanceElement = document.getElementById("Balance");
+            const actualBalanceElement = document.getElementById("ActualBalance");
+            const printDailySales = document.getElementById("PrintDailySales")?.checked || false;
+            const printDailyDetails = document.getElementById("PrintDailyDetails")?.checked || false;
+
+            if (!actualBalanceElement || !actualBalanceElement.value) {
+                closeModal();
+                Swal.fire({
+                    text: getCloseSessionMessage('enterActualBalance'),
+                    icon: 'warning',
+                    iconColor: '#2c5282',
+                    confirmButtonColor: '#2c5282'
+                });
+                return;
+            }
+
+            const Data = {
+                SessionId: sessionId,
+                finalBalance: balanceElement ? balanceElement.value.replace(/,/g, '') : "0",
+                casherFinalValue: actualBalanceElement ? actualBalanceElement.value : "0",
+                PrintDailySales: printDailySales,
+                PrintDailyDetails: printDailyDetails
+            };
+
+            Swal.fire({
+                title: getCloseSessionMessage('processing') || 'جاري المعالجة...',
+                text: getCloseSessionMessage('pleaseWait') || 'الرجاء الانتظار',
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            $.post('/Home/CloseSession', Data)
+                .done(async (response) => {
+                    if (response.success) {
+                        if (printDailySales) {
+                            try {
+                                const reportResponse = await $.get(`/Reports/GetDailySalesReport?SessionId=${sessionId}`);
+                                //const reportResponse2 = await $.get(`/Reports/GetSessionReport?SessionId=${sessionId}`);
+                                if (reportResponse.url) {
+                                    window.open(reportResponse.url, '_blank');
+                                //    window.open(reportResponse2.url, '_blank');
+                                }
+                            } catch (error) {
+                                console.error('Error loading report:', error);
+                            }
+                        }
+
+                        if (printDailyDetails) {
+                            try {
+                                const reportResponse = await $.get(`/Reports/GetSessionReport?SessionId=${sessionId}`);
+                                if (reportResponse.url) {
+                                    window.open(reportResponse.url, '_blank');
+                                }
+                            } catch (error) {
+                                console.error('Error loading report:', error);
+                            }
+                        }
+
+                        Swal.close();
+                        closeModal();
+                        Swal.fire({
+                            text: response.message || getCloseSessionMessage('sessionClosed'),
+                            icon: 'success',
+                            iconColor: '#2c5282',
+                            showConfirmButton: false,
+                            timer: 1000,
+                            timerProgressBar: true
+                        }).then(() => {
+                            window.location.href = '/Home/Index';
+                        });
+                    } else {
+                        Swal.close();
+                        Swal.fire({
+                            text: response.message || getCloseSessionMessage('saveError'),
+                            icon: 'error',
+                            iconColor: '#2c5282',
+                            confirmButtonColor: '#2c5282',
+                            showConfirmButton: true
+                        });
+                    }
+                })
+                .fail(xhr => {
+                    Swal.close();
+                    let errorMessage = getCloseSessionMessage('serverError');
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    } else if (xhr.responseText) {
+                        try {
+                            const response = JSON.parse(xhr.responseText);
+                            if (response.message) errorMessage = response.message;
+                        } catch (e) { }
+                    }
+                    closeModal();
+                    Swal.fire({
+                        text: errorMessage,
+                        icon: 'error',
+                        iconColor: '#2c5282',
+                        confirmButtonColor: '#2c5282',
+                        showConfirmButton: true
+                    });
+                });
+        }
+    </script>
+</body>
+</html>

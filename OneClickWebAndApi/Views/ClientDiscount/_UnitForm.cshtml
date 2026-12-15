@@ -1,0 +1,350 @@
+﻿@model OneClickBusiness.DTOS.ClientDiscountDTO
+@using OneClickBusiness.Resources;
+
+@{
+    bool isEditMode = Model != null && Model.Id != null && Model.Id.ToString() != "";
+}
+@if (isEditMode)
+{
+    <input type="hidden" name="ClientId" value="@Model.ClientId" />
+}
+
+<style>
+    #clientSelect + .select2-container {
+        width: 100% !important;
+    }
+
+        #clientSelect + .select2-container .select2-selection--single {
+            height: 38px !important;
+            padding: 5px 10px !important;
+            border: 1px solid #86b7fe !important;
+            border-radius: 4px !important;
+        }
+
+        #clientSelect + .select2-container .select2-selection__rendered {
+            height: 26px !important;
+            line-height: 26px !important;
+            text-align: center !important;
+            color: black !important;
+            padding: 0 !important;
+        }
+
+        #clientSelect + .select2-container .select2-selection__arrow {
+            height: 36px !important;
+        }
+    #clientSelect:disabled + .select2-container .select2-selection--single {
+        background-color: #e9ecef !important;
+        cursor: not-allowed !important;
+    }
+
+    .select2-container--open .select2-dropdown {
+        z-index: 99999 !important;
+    }
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+
+<form id="unitForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black; ">@Messages.ClientName</label>
+        <select class="text-center form-control"
+                style="border-color: #86b7fe; background-color: @(isEditMode ? "#e9ecef" : "white"); color: black; @(isEditMode ? "cursor: not-allowed;" : "")"
+                name="@(isEditMode ? "" : "ClientId")"
+                id="clientSelect"
+                required
+                @(isEditMode ? "disabled" : "")>
+
+            <option value="" disabled hidden @(Model?.ClientId == null ? "selected" : "")>
+                @Messages.SelectClient
+            </option>
+
+            @if (ViewBag.AllClients != null)
+            {
+                foreach (var client in ViewBag.AllClients)
+                {
+            <option value="@client.Key" @(Model?.ClientId == client.Key ? "selected" : "")>
+                @client.Value
+            </option>
+                }
+            }
+        </select>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="form-label" style="color:black; ">@Messages.DiscountValue</label>
+            <input type="number"
+                   style="border-color: #86b7fe; background-color: white; text-align: center;"
+                   class="form-control"
+                   id="discountValue"
+                   name="DiscountValue"
+                   value="@(Model?.Value.ToString("0.00") ?? "")"
+                   required data-positive-only />
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" style="color:black; ">@Messages.TotalReceivables</label>
+            <input type="text" style="border-color: #86b7fe; background-color: #f0f0f0; text-align: center; font-weight: bold; cursor:not-allowed;"
+                   class="form-control" id="totalDepits" name="TotalDepits"
+                   value="@(ViewBag.TotalAfterDiscount?.ToString("0.00") ?? "0")" readonly />
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" style="color: black;">@Messages.Notes</label>
+        <textarea class="form-control"
+                  id="notes"
+                  name="Notes"
+                  rows="1"
+                  placeholder="@Messages.EnterNotes"
+                  style="border-color: #86b7fe; background-color: #fff; color: black; border-radius: 4px; resize: vertical; text-align: center;">@(Model?.Notes ?? "")</textarea>
+    </div>
+</form>
+
+<script>
+    // تحديد اللغة الحالية
+    var currentLang = $('html').attr('lang') || 'ar';
+    var discountFormMessages = {
+        ar: {
+            loading: 'جاري التحميل...',
+            fetchError: 'حدث خطأ أثناء جلب المديونية',
+            serverError: 'حدث خطأ في الاتصال بالخادم',
+            discountExceeds: 'قيمة الخصم لا يمكن أن تتجاوز إجمالي المديونية',
+            cantAddNegative: 'لا يمكن إضافة خصم لأن المديونية سالبة',
+            cantAddZero: 'لا يمكن إضافة خصم لأن المديونية صفر',
+            validateExceeds: 'قيمة الخصم لا يمكن أن تتجاوز إجمالي المديونية'
+        },
+        en: {
+            loading: 'Loading...',
+            fetchError: 'An error occurred while fetching debt',
+            serverError: 'Server connection error',
+            discountExceeds: 'Discount value cannot exceed total debt',
+            cantAddNegative: 'Cannot add discount because debt is negative',
+            cantAddZero: 'Cannot add discount because debt is zero',
+            validateExceeds: 'Discount value cannot exceed total debt'
+        }
+    };
+    function getDiscountFormMessage(key) {
+        return discountFormMessages[currentLang][key] || discountFormMessages['ar'][key];
+    }
+
+    function showWarning(message) {
+        Swal.fire({
+            text: message || getDiscountFormMessage("serverError"),
+            icon: "warning",
+            iconColor: "#2c5282",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#2c5282",
+        });
+    }
+
+    $(document).ready(function () {
+        let originalDepits = @(ViewBag.OriginalDepits ?? 0);
+        let currentDiscount = @(Model?.Value ?? 0);
+        let totalAfterDiscount = @(ViewBag.TotalAfterDiscount ?? 0);
+        let discountInput = $('#discountValue');
+        let totalDepitsInput = $('#totalDepits');
+
+        // دالة للتحقق من حالة المديونية وتعطيل/تفعيل حقل الخصم
+        function updateDiscountFieldState() {
+            if (originalDepits <= 0) {
+                // إذا كانت المديونية صفر أو أقل من الصفر
+                discountInput.val('0');
+                discountInput.prop('disabled', true);
+                discountInput.css('background-color', '#e9ecef');
+                discountInput.css('cursor', 'not-allowed');
+                discountInput.css('opacity', '0.7');
+                currentDiscount = 0;
+                totalAfterDiscount = originalDepits;
+                totalDepitsInput.val(totalAfterDiscount.toFixed(2));
+
+                // تنسيق المديونية إذا كانت سالبة
+                if (originalDepits < 0) {
+                    totalDepitsInput.css('color', 'red');
+                    totalDepitsInput.css('font-weight', 'bold');
+                    totalDepitsInput.css('background-color', '#fff3f3');
+                } else {
+                    totalDepitsInput.css('color', '#666');
+                    totalDepitsInput.css('background-color', '#f8f9fa');
+                }
+            } else {
+                // إذا كانت المديونية أكبر من صفر
+                discountInput.prop('disabled', false);
+                discountInput.css('background-color', 'white');
+                discountInput.css('cursor', 'text');
+                discountInput.css('opacity', '1');
+                totalDepitsInput.css('color', 'black');
+                totalDepitsInput.css('background-color', '#f0f0f0');
+                totalDepitsInput.css('font-weight', 'bold');
+            }
+        }
+
+        // عند تغيير العميل
+        $('#clientSelect').on('change', function () {
+            var clientId = $(this).val();
+            var currentClientId = '@(Model?.ClientId ?? "")';
+
+            if (clientId) {
+                // عرض مؤشر تحميل
+                discountInput.prop('disabled', true);
+                discountInput.val(getDiscountFormMessage('loading'));
+
+                $.ajax({
+                    url: '/ClientDiscount/GetDepits',
+                    type: 'GET',
+                    data: { Id: clientId },
+                    success: function (response) {
+                        if (response.success) {
+                            originalDepits = response.data;
+
+                            // لو هو نفس العميل في حالة التعديل
+                            if (clientId == currentClientId && currentDiscount > 0) {
+                                totalAfterDiscount = originalDepits - currentDiscount;
+                                totalDepitsInput.val(totalAfterDiscount.toFixed(2));
+                                discountInput.val(currentDiscount.toFixed(2));
+                            } else {
+                                // لو عميل جديد أو مختلف
+                                totalAfterDiscount = originalDepits;
+                                totalDepitsInput.val(totalAfterDiscount.toFixed(2));
+                                discountInput.val('0');
+                                currentDiscount = 0;
+                            }
+
+                            // تحديث حالة حقل الخصم بناءً على المديونية
+                            updateDiscountFieldState();
+                        } else {
+                            alert(response.message || getDiscountFormMessage('fetchError'));
+                            originalDepits = 0;
+                            totalAfterDiscount = 0;
+                            totalDepitsInput.val('0');
+                            discountInput.val('0');
+                            currentDiscount = 0;
+                            updateDiscountFieldState();
+                        }
+                    },
+                    error: function () {
+                        alert(getDiscountFormMessage('serverError'));
+                        originalDepits = 0;
+                        totalAfterDiscount = 0;
+                        totalDepitsInput.val('0');
+                        discountInput.val('0');
+                        currentDiscount = 0;
+                        updateDiscountFieldState();
+                    }
+                });
+            } else {
+                originalDepits = 0;
+                totalAfterDiscount = 0;
+                totalDepitsInput.val('0');
+                discountInput.val('0');
+                currentDiscount = 0;
+                updateDiscountFieldState();
+            }
+        });
+
+        // عند تغيير قيمة الخصم - فقط إذا كان الحقل غير معطل
+        discountInput.on('input', function () {
+            // منع التعديل إذا كان الحقل معطلاً
+            if (discountInput.prop('disabled')) {
+                return false;
+            }
+
+            var discount = parseFloat($(this).val()) || 0;
+
+            // التأكد من أن القيمة ليست سالبة
+            if (discount < 0) {
+                $(this).val(0);
+                discount = 0;
+            }
+
+            // التأكد أن الخصم لا يزيد عن المديونية الأصلية
+            if (discount > originalDepits) {
+                $(this).val(originalDepits.toFixed(2));
+                discount = originalDepits;
+                // رسالة تحذيرية اختيارية
+                Swal.fire({
+                    text: getDiscountFormMessage('discountExceeds'),
+                    icon: 'warning',
+                    timer: 1500,
+                    showConfirmButton: false,
+                    toast: true,
+                    position: 'top-end'
+                });
+            }
+
+            // تحديث currentDiscount
+            currentDiscount = discount;
+
+            // حساب المديونية الجديدة بعد الخصم الجديد
+            totalAfterDiscount = originalDepits - discount;
+            totalDepitsInput.val(totalAfterDiscount.toFixed(2));
+        });
+
+        // تطبيق الحالة الأولية عند تحميل الصفحة
+        updateDiscountFieldState();
+
+        // إضافة tooltip لتوضيح سبب التعطيل
+        if (originalDepits <= 0) {
+            discountInput.attr('title', originalDepits < 0 ?
+                getDiscountFormMessage('cantAddNegative') :
+                getDiscountFormMessage('cantAddZero'));
+        }
+    });
+
+    // دالة التحقق قبل الحفظ - قم باستدعائها عند الضغط على زر الحفظ
+    function validateBeforeSave() {
+        var discount = parseFloat($('#discountValue').val()) || 0;
+        var totalDepits = originalDepits;
+
+        // التحقق من أن الخصم لا يتجاوز المديونية
+        if (discount > totalDepits) {
+            showWarning(getDiscountFormMessage('validateExceeds'));
+            return false;
+        }
+
+        return true;
+    }
+
+    $(document).ready(function() {
+    var $clients = $('#clientSelect');
+
+    if ($clients.length) {
+        var wasDisabled = $clients.prop('disabled');
+        $clients.prop('disabled', false);
+
+        $clients.select2({
+            placeholder: '@Messages.SelectClient',
+            width: '100%',
+            dir: $('html').attr('dir') || 'rtl',
+            dropdownParent: $('#unitForm'),
+            language: {
+                noResults: function () {
+                    return "لا توجد نتائج";
+                }
+            }
+        });
+
+            $clients.on('select2:open', function () {
+                setTimeout(function () {
+                    var $searchField = $('.select2-container--open .select2-search__field');
+                    if ($searchField.length) {
+                        $searchField
+                            .attr('placeholder', '@Messages.SearchDropdown')
+                            .focus();
+                    }
+                }, 100);
+            });
+
+        $clients.on('select2:select', function (e) {
+            this.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+
+        if (wasDisabled) {
+            $clients.prop('disabled', true);
+        }
+    }
+});
+
+</script>

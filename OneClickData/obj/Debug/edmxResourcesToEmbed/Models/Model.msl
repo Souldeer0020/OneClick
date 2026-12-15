@@ -1,0 +1,2676 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="OneClickModelStoreContainer" CdmEntityContainer="OneClickEntities2">
+    <FunctionImportMapping FunctionImportName="sp_CalculateProfitByMethod" FunctionName="OneClickModel.Store.sp_CalculateProfitByMethod" />
+    <EntitySetMapping Name="Additions">
+      <EntityTypeMapping TypeName="OneClickModel.Addition">
+        <MappingFragment StoreEntitySet="Additions">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ParentId" ColumnName="ParentId" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AssetCategories">
+      <EntityTypeMapping TypeName="OneClickModel.AssetCategory">
+        <MappingFragment StoreEntitySet="AssetCategories">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="DepreciationMethod" ColumnName="DepreciationMethod" />
+          <ScalarProperty Name="DefaultLifeMonths" ColumnName="DefaultLifeMonths" />
+          <ScalarProperty Name="DefaultDepreciationRate" ColumnName="DefaultDepreciationRate" />
+          <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+          <ScalarProperty Name="CategoryCode" ColumnName="CategoryCode" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AssetDepreciationEntries">
+      <EntityTypeMapping TypeName="OneClickModel.AssetDepreciationEntry">
+        <MappingFragment StoreEntitySet="AssetDepreciationEntries">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="IsPosted" ColumnName="IsPosted" />
+          <ScalarProperty Name="NetBookValue" ColumnName="NetBookValue" />
+          <ScalarProperty Name="AccumulatedDepreciation" ColumnName="AccumulatedDepreciation" />
+          <ScalarProperty Name="DepreciationAmount" ColumnName="DepreciationAmount" />
+          <ScalarProperty Name="PeriodMonth" ColumnName="PeriodMonth" />
+          <ScalarProperty Name="PeriodYear" ColumnName="PeriodYear" />
+          <ScalarProperty Name="AssetId" ColumnName="AssetId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AssetDisposals">
+      <EntityTypeMapping TypeName="OneClickModel.AssetDisposal">
+        <MappingFragment StoreEntitySet="AssetDisposals">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="GainOrLoss" ColumnName="GainOrLoss" />
+          <ScalarProperty Name="NetBookValueAtDisposal" ColumnName="NetBookValueAtDisposal" />
+          <ScalarProperty Name="AccumulatedDepAtDisposal" ColumnName="AccumulatedDepAtDisposal" />
+          <ScalarProperty Name="CostAtDisposal" ColumnName="CostAtDisposal" />
+          <ScalarProperty Name="SaleAmount" ColumnName="SaleAmount" />
+          <ScalarProperty Name="DisposalType" ColumnName="DisposalType" />
+          <ScalarProperty Name="DisposalDate" ColumnName="DisposalDate" />
+          <ScalarProperty Name="AssetId" ColumnName="AssetId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Assets">
+      <EntityTypeMapping TypeName="OneClickModel.Asset">
+        <MappingFragment StoreEntitySet="Assets">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="DepreciationMethod" ColumnName="DepreciationMethod" />
+          <ScalarProperty Name="LifeMonths" ColumnName="LifeMonths" />
+          <ScalarProperty Name="DepreciationRate" ColumnName="DepreciationRate" />
+          <ScalarProperty Name="SalvageValue" ColumnName="SalvageValue" />
+          <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+          <ScalarProperty Name="AdditionalCosts" ColumnName="AdditionalCosts" />
+          <ScalarProperty Name="PurchaseCost" ColumnName="PurchaseCost" />
+          <ScalarProperty Name="ServiceStartDate" ColumnName="ServiceStartDate" />
+          <ScalarProperty Name="PurchaseDate" ColumnName="PurchaseDate" />
+          <ScalarProperty Name="CustodianEmployeeId" ColumnName="CustodianEmployeeId" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+          <ScalarProperty Name="AssetName" ColumnName="AssetName" />
+          <ScalarProperty Name="AssetCode" ColumnName="AssetCode" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BankChecks">
+      <EntityTypeMapping TypeName="OneClickModel.BankCheck">
+        <MappingFragment StoreEntitySet="BankChecks">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Ended" ColumnName="Ended" />
+          <ScalarProperty Name="CasherID" ColumnName="CasherID" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="PaymentId" ColumnName="PaymentId" />
+          <ScalarProperty Name="Alarmed" ColumnName="Alarmed" />
+          <ScalarProperty Name="AlarmDate" ColumnName="AlarmDate" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="BankName" ColumnName="BankName" />
+          <ScalarProperty Name="Number" ColumnName="Number" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BankTrxs">
+      <EntityTypeMapping TypeName="OneClickModel.BankTrx">
+        <MappingFragment StoreEntitySet="BankTrxs">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Rest" ColumnName="Rest" />
+          <ScalarProperty Name="Paid" ColumnName="Paid" />
+          <ScalarProperty Name="Ended" ColumnName="Ended" />
+          <ScalarProperty Name="CasherID" ColumnName="CasherID" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="PaymentId" ColumnName="PaymentId" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="BankName" ColumnName="BankName" />
+          <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
+          <ScalarProperty Name="OpNumber" ColumnName="OpNumber" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Changes">
+      <EntityTypeMapping TypeName="OneClickModel.Change">
+        <MappingFragment StoreEntitySet="Changes">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="IsClosed" ColumnName="IsClosed" />
+          <ScalarProperty Name="MachineId" ColumnName="MachineId" />
+          <ScalarProperty Name="ActionDate" ColumnName="ActionDate" />
+          <ScalarProperty Name="ActionName" ColumnName="ActionName" />
+          <ScalarProperty Name="PK3Value" ColumnName="PK3Value" />
+          <ScalarProperty Name="PK3Name" ColumnName="PK3Name" />
+          <ScalarProperty Name="PK2Value" ColumnName="PK2Value" />
+          <ScalarProperty Name="PK2Name" ColumnName="PK2Name" />
+          <ScalarProperty Name="PK1Value" ColumnName="PK1Value" />
+          <ScalarProperty Name="PK1Name" ColumnName="PK1Name" />
+          <ScalarProperty Name="TableName" ColumnName="TableName" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientAddresses">
+      <EntityTypeMapping TypeName="OneClickModel.ClientAddress">
+        <MappingFragment StoreEntitySet="ClientAddresses">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientPhones">
+      <EntityTypeMapping TypeName="OneClickModel.ClientPhone">
+        <MappingFragment StoreEntitySet="ClientPhones">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="PhoneNo" ColumnName="PhoneNo" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientsDiscounts">
+      <EntityTypeMapping TypeName="OneClickModel.ClientsDiscount">
+        <MappingFragment StoreEntitySet="ClientsDiscounts">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="ClientPaymentId" ColumnName="ClientPaymentId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="SessionId" ColumnName="SessionId" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Deleted_Rows">
+      <EntityTypeMapping TypeName="OneClickModel.Deleted_Rows">
+        <MappingFragment StoreEntitySet="Deleted_Rows">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="table_order" ColumnName="table_order" />
+          <ScalarProperty Name="table_name" ColumnName="table_name" />
+          <ScalarProperty Name="row_id" ColumnName="row_id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DeliveryAreaCosts">
+      <EntityTypeMapping TypeName="OneClickModel.DeliveryAreaCost">
+        <MappingFragment StoreEntitySet="DeliveryAreaCosts">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="DeliveryCost" ColumnName="DeliveryCost" />
+          <ScalarProperty Name="AreaName" ColumnName="AreaName" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DeliveryManSessions">
+      <EntityTypeMapping TypeName="OneClickModel.DeliveryManSession">
+        <MappingFragment StoreEntitySet="DeliveryManSessions">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="FinalBalance" ColumnName="FinalBalance" />
+          <ScalarProperty Name="OpenMoney" ColumnName="OpenMoney" />
+          <ScalarProperty Name="EndTime" ColumnName="EndTime" />
+          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+          <ScalarProperty Name="DeliveryManId" ColumnName="DeliveryManId" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EmailLists">
+      <EntityTypeMapping TypeName="OneClickModel.EmailList">
+        <MappingFragment StoreEntitySet="EmailList">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Gets">
+      <EntityTypeMapping TypeName="OneClickModel.Get">
+        <MappingFragment StoreEntitySet="Get">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="actualCost" ColumnName="actualCost" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="cost" ColumnName="cost" />
+          <ScalarProperty Name="internal" ColumnName="internal" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ItemsMenus">
+      <EntityTypeMapping TypeName="OneClickModel.ItemsMenu">
+        <MappingFragment StoreEntitySet="ItemsMenus">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="EMenuMainCategoryId" ColumnName="EMenuMainCategoryId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Logoes">
+      <EntityTypeMapping TypeName="OneClickModel.Logo">
+        <MappingFragment StoreEntitySet="Logo">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+          <ScalarProperty Name="LOGO1" ColumnName="LOGO" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MortalDetails">
+      <EntityTypeMapping TypeName="OneClickModel.MortalDetail">
+        <MappingFragment StoreEntitySet="MortalDetails">
+          <ScalarProperty Name="LastBalance" ColumnName="LastBalance" />
+          <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+          <ScalarProperty Name="ItemPrice" ColumnName="ItemPrice" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+          <ScalarProperty Name="ComponentId" ColumnName="ComponentId" />
+          <ScalarProperty Name="MortalCount" ColumnName="MortalCount" />
+          <ScalarProperty Name="current_balance" ColumnName="current_balance" />
+          <ScalarProperty Name="row_number" ColumnName="row_number" />
+          <ScalarProperty Name="MortalId" ColumnName="MortalId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Mortals">
+      <EntityTypeMapping TypeName="OneClickModel.Mortal">
+        <MappingFragment StoreEntitySet="Mortals">
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="ExternalNumber" ColumnName="ExternalNumber" />
+          <ScalarProperty Name="realDate" ColumnName="realDate" />
+          <ScalarProperty Name="user_id" ColumnName="user_id" />
+          <ScalarProperty Name="secondWitness" ColumnName="secondWitness" />
+          <ScalarProperty Name="firstWittness" ColumnName="firstWittness" />
+          <ScalarProperty Name="branchManager" ColumnName="branchManager" />
+          <ScalarProperty Name="storeManager" ColumnName="storeManager" />
+          <ScalarProperty Name="date" ColumnName="date" />
+          <ScalarProperty Name="storeId" ColumnName="storeId" />
+          <ScalarProperty Name="number" ColumnName="number" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Partners">
+      <EntityTypeMapping TypeName="OneClickModel.Partner">
+        <MappingFragment StoreEntitySet="Partners">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="OpenBalance" ColumnName="OpenBalance" />
+          <ScalarProperty Name="SharePercentage" ColumnName="SharePercentage" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="PartnerName" ColumnName="PartnerName" />
+          <ScalarProperty Name="PartnerCode" ColumnName="PartnerCode" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PartnerTransactions">
+      <EntityTypeMapping TypeName="OneClickModel.PartnerTransaction">
+        <MappingFragment StoreEntitySet="PartnerTransactions">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="TrxType" ColumnName="TrxType" />
+          <ScalarProperty Name="TrxDate" ColumnName="TrxDate" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="PartnerId" ColumnName="PartnerId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PermissionGroups">
+      <EntityTypeMapping TypeName="OneClickModel.PermissionGroup">
+        <MappingFragment StoreEntitySet="PermissionGroups">
+          <ScalarProperty Name="NameEn" ColumnName="NameEn" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Permissions">
+      <EntityTypeMapping TypeName="OneClickModel.Permission">
+        <MappingFragment StoreEntitySet="Permissions">
+          <ScalarProperty Name="OrderNo" ColumnName="OrderNo" />
+          <ScalarProperty Name="NameEn" ColumnName="NameEn" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProductAdditions">
+      <EntityTypeMapping TypeName="OneClickModel.ProductAddition">
+        <MappingFragment StoreEntitySet="ProductAdditions">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="ProductAdditionId" ColumnName="ProductAdditionId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="AdditionId" ColumnName="AdditionId" />
+          <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProductTypes">
+      <EntityTypeMapping TypeName="OneClickModel.ProductType">
+        <MappingFragment StoreEntitySet="ProductTypes">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RoomDevices">
+      <EntityTypeMapping TypeName="OneClickModel.RoomDevice">
+        <MappingFragment StoreEntitySet="RoomDevices">
+          <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="RoomId" ColumnName="RoomId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Rooms">
+      <EntityTypeMapping TypeName="OneClickModel.Room">
+        <MappingFragment StoreEntitySet="Rooms">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SendReports">
+      <EntityTypeMapping TypeName="OneClickModel.SendReport">
+        <MappingFragment StoreEntitySet="SendReports">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="BranchID" ColumnName="BranchID" />
+          <ScalarProperty Name="SessionNo" ColumnName="SessionNo" />
+          <ScalarProperty Name="LastSendDate" ColumnName="LastSendDate" />
+          <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+          <ScalarProperty Name="ReportId" ColumnName="ReportId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ServerChanges">
+      <EntityTypeMapping TypeName="OneClickModel.ServerChanx">
+        <MappingFragment StoreEntitySet="ServerChanges">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="IsClosed" ColumnName="IsClosed" />
+          <ScalarProperty Name="SenderMachineId" ColumnName="SenderMachineId" />
+          <ScalarProperty Name="MachineId" ColumnName="MachineId" />
+          <ScalarProperty Name="ActionDate" ColumnName="ActionDate" />
+          <ScalarProperty Name="ActionName" ColumnName="ActionName" />
+          <ScalarProperty Name="PK3Value" ColumnName="PK3Value" />
+          <ScalarProperty Name="PK3Name" ColumnName="PK3Name" />
+          <ScalarProperty Name="PK2Value" ColumnName="PK2Value" />
+          <ScalarProperty Name="PK2Name" ColumnName="PK2Name" />
+          <ScalarProperty Name="PK1Value" ColumnName="PK1Value" />
+          <ScalarProperty Name="PK1Name" ColumnName="PK1Name" />
+          <ScalarProperty Name="TableName" ColumnName="TableName" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TablesCategories">
+      <EntityTypeMapping TypeName="OneClickModel.TablesCategory">
+        <MappingFragment StoreEntitySet="TablesCategories">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="IsAvailable" ColumnName="IsAvailable" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_admin">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_admin">
+        <MappingFragment StoreEntitySet="tbl_admin">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_attendance">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_attendance">
+        <MappingFragment StoreEntitySet="tbl_attendance">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsLeaveInNextDay" ColumnName="IsLeaveInNextDay" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="LeaveTime" ColumnName="LeaveTime" />
+          <ScalarProperty Name="AttendTime" ColumnName="AttendTime" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_box_inout">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_box_inout">
+        <MappingFragment StoreEntitySet="tbl_box_inout">
+          <ScalarProperty Name="IsPermanentlyDeleted" ColumnName="IsPermanentlyDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="SafeTrxID" ColumnName="SafeTrxID" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="Is_In" ColumnName="Is_In" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="Side" ColumnName="Side" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_branches">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_branches">
+        <MappingFragment StoreEntitySet="tbl_branches">
+          <ScalarProperty Name="ProfitCostMethod" ColumnName="ProfitCostMethod" />
+          <ScalarProperty Name="UseNumbersForNotes" ColumnName="UseNumbersForNotes" />
+          <ScalarProperty Name="UseOneSession" ColumnName="UseOneSession" />
+          <ScalarProperty Name="MustUseMoneySafeForTrx" ColumnName="MustUseMoneySafeForTrx" />
+          <ScalarProperty Name="UseMoneySafeWhileSaleing" ColumnName="UseMoneySafeWhileSaleing" />
+          <ScalarProperty Name="EntertainmentTaxPercent" ColumnName="EntertainmentTaxPercent" />
+          <ScalarProperty Name="HavePayRoll" ColumnName="HavePayRoll" />
+          <ScalarProperty Name="ShowPriceAfterVat" ColumnName="ShowPriceAfterVat" />
+          <ScalarProperty Name="Locale" ColumnName="Locale" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="UseSameProductMultiTimsInSaleBill" ColumnName="UseSameProductMultiTimsInSaleBill" />
+          <ScalarProperty Name="AlwaysShowCategoriesinSaleScreen" ColumnName="AlwaysShowCategoriesinSaleScreen" />
+          <ScalarProperty Name="EMenuPassword" ColumnName="EMenuPassword" />
+          <ScalarProperty Name="EMenuUsername" ColumnName="EMenuUsername" />
+          <ScalarProperty Name="PurchaseStoreId" ColumnName="PurchaseStoreId" />
+          <ScalarProperty Name="SaleStoreId" ColumnName="SaleStoreId" />
+          <ScalarProperty Name="MinimumChargePrice3" ColumnName="MinimumChargePrice3" />
+          <ScalarProperty Name="MinimumChargePrice2" ColumnName="MinimumChargePrice2" />
+          <ScalarProperty Name="MinimumChargePrice1" ColumnName="MinimumChargePrice1" />
+          <ScalarProperty Name="MinimumChargeItemId" ColumnName="MinimumChargeItemId" />
+          <ScalarProperty Name="UsingEMenu" ColumnName="UsingEMenu" />
+          <ScalarProperty Name="IsKidsArea" ColumnName="IsKidsArea" />
+          <ScalarProperty Name="IsSaleCash" ColumnName="IsSaleCash" />
+          <ScalarProperty Name="WhatsappNo" ColumnName="WhatsappNo" />
+          <ScalarProperty Name="WhatsappActive" ColumnName="WhatsappActive" />
+          <ScalarProperty Name="SalesBySession" ColumnName="SalesBySession" />
+          <ScalarProperty Name="CaptinOrderNotRecieveBoon" ColumnName="CaptinOrderNotRecieveBoon" />
+          <ScalarProperty Name="PointsActive" ColumnName="PointsActive" />
+          <ScalarProperty Name="CountIsSessionNotTimes" ColumnName="CountIsSessionNotTimes" />
+          <ScalarProperty Name="ShowPaymentType" ColumnName="ShowPaymentType" />
+          <ScalarProperty Name="ShowVisaPayment" ColumnName="ShowVisaPayment" />
+          <ScalarProperty Name="ShowSessionTotal" ColumnName="ShowSessionTotal" />
+          <ScalarProperty Name="ShowPaymentScreen" ColumnName="ShowPaymentScreen" />
+          <ScalarProperty Name="DayEndTime" ColumnName="DayEndTime" />
+          <ScalarProperty Name="DayStartTime" ColumnName="DayStartTime" />
+          <ScalarProperty Name="IsCountPerSession" ColumnName="IsCountPerSession" />
+          <ScalarProperty Name="ServerImagesPath" ColumnName="ServerImagesPath" />
+          <ScalarProperty Name="ServerKitchenPrinter" ColumnName="ServerKitchenPrinter" />
+          <ScalarProperty Name="ServerMainPrinter" ColumnName="ServerMainPrinter" />
+          <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
+          <ScalarProperty Name="ChargingCost" ColumnName="ChargingCost" />
+          <ScalarProperty Name="ServecePercent" ColumnName="ServecePercent" />
+          <ScalarProperty Name="VatPercent" ColumnName="VatPercent" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="company_Id" ColumnName="company_Id" />
+          <ScalarProperty Name="LogoUrl" ColumnName="LogoUrl" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="branch_mobile2" ColumnName="branch_mobile2" />
+          <ScalarProperty Name="branch_mobile" ColumnName="branch_mobile" />
+          <ScalarProperty Name="branch_phone" ColumnName="branch_phone" />
+          <ScalarProperty Name="logo" ColumnName="logo" />
+          <ScalarProperty Name="branch_address" ColumnName="branch_address" />
+          <ScalarProperty Name="branch_manager" ColumnName="branch_manager" />
+          <ScalarProperty Name="branch_name" ColumnName="branch_name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_casher_sessions">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_casher_sessions">
+        <MappingFragment StoreEntitySet="tbl_casher_sessions">
+          <ScalarProperty Name="PreMainSafeBalance" ColumnName="PreMainSafeBalance" />
+          <ScalarProperty Name="PreInstaPayBalance" ColumnName="PreInstaPayBalance" />
+          <ScalarProperty Name="PreVodafoneCashBalance" ColumnName="PreVodafoneCashBalance" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Difference" ColumnName="Difference" />
+          <ScalarProperty Name="CasherFinalValue" ColumnName="CasherFinalValue" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="CacherMachineId" ColumnName="CacherMachineId" />
+          <ScalarProperty Name="FinalBalance" ColumnName="FinalBalance" />
+          <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+          <ScalarProperty Name="PreBalance" ColumnName="PreBalance" />
+          <ScalarProperty Name="DateTo" ColumnName="DateTo" />
+          <ScalarProperty Name="DateFrom" ColumnName="DateFrom" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Casher_Id" ColumnName="Casher_Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_cashier_machines">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_cashier_machines">
+        <MappingFragment StoreEntitySet="tbl_cashier_machines">
+          <ScalarProperty Name="SyncEnabled" ColumnName="SyncEnabled" />
+          <ScalarProperty Name="DefaultVodafoneCashSafeId" ColumnName="DefaultVodafoneCashSafeId" />
+          <ScalarProperty Name="DefaultInstaSafeId" ColumnName="DefaultInstaSafeId" />
+          <ScalarProperty Name="DefaultMainSafeId" ColumnName="DefaultMainSafeId" />
+          <ScalarProperty Name="Delivery_Printer_Name" ColumnName="Delivery_Printer_Name" />
+          <ScalarProperty Name="AutoFinshSalaOreder" ColumnName="AutoFinshSalaOreder" />
+          <ScalarProperty Name="IsDeliveryPrinter" ColumnName="IsDeliveryPrinter" />
+          <ScalarProperty Name="BillNotes" ColumnName="BillNotes" />
+          <ScalarProperty Name="BarcodeSize" ColumnName="BarcodeSize" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="UseSmallTableView" ColumnName="UseSmallTableView" />
+          <ScalarProperty Name="WeighBalanceStartCode" ColumnName="WeighBalanceStartCode" />
+          <ScalarProperty Name="WeightBarcodeUsingTotal" ColumnName="WeightBarcodeUsingTotal" />
+          <ScalarProperty Name="UseBillTypeInDailyCounts" ColumnName="UseBillTypeInDailyCounts" />
+          <ScalarProperty Name="SaleByStoreBalance" ColumnName="SaleByStoreBalance" />
+          <ScalarProperty Name="BackupPath" ColumnName="BackupPath" />
+          <ScalarProperty Name="ShowItemDiscountInSaleScreen" ColumnName="ShowItemDiscountInSaleScreen" />
+          <ScalarProperty Name="AutoFinishDelivery" ColumnName="AutoFinishDelivery" />
+          <ScalarProperty Name="AutoPrintTakeaway" ColumnName="AutoPrintTakeaway" />
+          <ScalarProperty Name="AutoFinishTakeaway" ColumnName="AutoFinishTakeaway" />
+          <ScalarProperty Name="ShowCategoryImage" ColumnName="ShowCategoryImage" />
+          <ScalarProperty Name="ShowProductPicture" ColumnName="ShowProductPicture" />
+          <ScalarProperty Name="ProductBigPicture" ColumnName="ProductBigPicture" />
+          <ScalarProperty Name="ShowTikwayClient" ColumnName="ShowTikwayClient" />
+          <ScalarProperty Name="BackupIndex" ColumnName="BackupIndex" />
+          <ScalarProperty Name="ItemsImagesBath" ColumnName="ItemsImagesBath" />
+          <ScalarProperty Name="BillCopies" ColumnName="BillCopies" />
+          <ScalarProperty Name="PrintKitchen" ColumnName="PrintKitchen" />
+          <ScalarProperty Name="KitchenPrinter" ColumnName="KitchenPrinter" />
+          <ScalarProperty Name="CopiesNum" ColumnName="CopiesNum" />
+          <ScalarProperty Name="Print_Usage" ColumnName="Print_Usage" />
+          <ScalarProperty Name="Usage_Printer_Name" ColumnName="Usage_Printer_Name" />
+          <ScalarProperty Name="Reciept_Printer_Name" ColumnName="Reciept_Printer_Name" />
+          <ScalarProperty Name="Barcode_Printer_Name" ColumnName="Barcode_Printer_Name" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_categories">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_categories">
+        <MappingFragment StoreEntitySet="tbl_categories">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="DiscountPer" ColumnName="DiscountPer" />
+          <ScalarProperty Name="EMenuSubCategoryId" ColumnName="EMenuSubCategoryId" />
+          <ScalarProperty Name="Is_Additions" ColumnName="Is_Additions" />
+          <ScalarProperty Name="MenuId" ColumnName="MenuId" />
+          <ScalarProperty Name="isVisable" ColumnName="isVisable" />
+          <ScalarProperty Name="thumbnailImage" ColumnName="thumbnailImage" />
+          <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="branch_id" ColumnName="branch_id" />
+          <ScalarProperty Name="category_description" ColumnName="category_description" />
+          <ScalarProperty Name="category_name" ColumnName="category_name" />
+          <ScalarProperty Name="category_no" ColumnName="category_no" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_CategoriesGroup">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_CategoriesGroup">
+        <MappingFragment StoreEntitySet="tbl_CategoriesGroup">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="KitchenScreenIndex" ColumnName="KitchenScreenIndex" />
+          <ScalarProperty Name="PrinterName" ColumnName="PrinterName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_CategoriesGroupItem">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_CategoriesGroupItem">
+        <MappingFragment StoreEntitySet="tbl_CategoriesGroupItem">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+          <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_CategoryPrinter">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_CategoryPrinter">
+        <MappingFragment StoreEntitySet="tbl_CategoryPrinter">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="KitchenPrinterName" ColumnName="KitchenPrinterName" />
+          <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_client_payments">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_client_payments">
+        <MappingFragment StoreEntitySet="tbl_client_payments">
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Is_Cash" ColumnName="Is_Cash" />
+          <ScalarProperty Name="Casher_Id" ColumnName="Casher_Id" />
+          <ScalarProperty Name="RecievedFrom" ColumnName="RecievedFrom" />
+          <ScalarProperty Name="Paidto" ColumnName="Paidto" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="Date_Time" ColumnName="Date_Time" />
+          <ScalarProperty Name="Client_Id" ColumnName="Client_Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_clients">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_clients">
+        <MappingFragment StoreEntitySet="tbl_clients">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="SeeYou" ColumnName="SeeYou" />
+          <ScalarProperty Name="OpenBalance" ColumnName="OpenBalance" />
+          <ScalarProperty Name="AddDate" ColumnName="AddDate" />
+          <ScalarProperty Name="client_no" ColumnName="client_no" />
+          <ScalarProperty Name="Is_Deleted" ColumnName="Is_Deleted" />
+          <ScalarProperty Name="branch_id" ColumnName="branch_id" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="trade_no" ColumnName="trade_no" />
+          <ScalarProperty Name="Is_vendor" ColumnName="Is_vendor" />
+          <ScalarProperty Name="Is_customer" ColumnName="Is_customer" />
+          <ScalarProperty Name="client_resident" ColumnName="client_resident" />
+          <ScalarProperty Name="client_address" ColumnName="client_address" />
+          <ScalarProperty Name="client_email" ColumnName="client_email" />
+          <ScalarProperty Name="client_phone" ColumnName="client_phone" />
+          <ScalarProperty Name="client_name" ColumnName="client_name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Company">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_Company">
+        <MappingFragment StoreEntitySet="tbl_Company">
+          <ScalarProperty Name="SessionKey" ColumnName="SessionKey" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="DefaultCategoryId" ColumnName="DefaultCategoryId" />
+          <ScalarProperty Name="EMenuId" ColumnName="EMenuId" />
+          <ScalarProperty Name="EMenuUserId" ColumnName="EMenuUserId" />
+          <ScalarProperty Name="ItemsImagesBath" ColumnName="ItemsImagesBath" />
+          <ScalarProperty Name="HeaderSlideUrl" ColumnName="HeaderSlideUrl" />
+          <ScalarProperty Name="tax_percent" ColumnName="tax_percent" />
+          <ScalarProperty Name="LogoUrl" ColumnName="LogoUrl" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="branch_mobile2" ColumnName="branch_mobile2" />
+          <ScalarProperty Name="branch_mobile" ColumnName="branch_mobile" />
+          <ScalarProperty Name="branch_phone" ColumnName="branch_phone" />
+          <ScalarProperty Name="logo" ColumnName="logo" />
+          <ScalarProperty Name="branch_address" ColumnName="branch_address" />
+          <ScalarProperty Name="branch_manager" ColumnName="branch_manager" />
+          <ScalarProperty Name="branch_name" ColumnName="branch_name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_component">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_component">
+        <MappingFragment StoreEntitySet="tbl_component">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+          <ScalarProperty Name="MinQuantity" ColumnName="MinQuantity" />
+          <ScalarProperty Name="PurchasePrice" ColumnName="PurchasePrice" />
+          <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+          <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="OpenBalance" ColumnName="OpenBalance" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_ComponentCategories">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_ComponentCategories">
+        <MappingFragment StoreEntitySet="tbl_ComponentCategories">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_constraint_types">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_constraint_types">
+        <MappingFragment StoreEntitySet="tbl_constraint_types">
+          <ScalarProperty Name="NameEn" ColumnName="NameEn" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Is_In" ColumnName="Is_In" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_deliverymen">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_deliverymen">
+        <MappingFragment StoreEntitySet="tbl_deliverymen">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="Default" ColumnName="Default" />
+          <ScalarProperty Name="Availabe" ColumnName="Availabe" />
+          <ScalarProperty Name="de_idImage" ColumnName="de_idImage" />
+          <ScalarProperty Name="Number" ColumnName="Number" />
+          <ScalarProperty Name="de_image" ColumnName="de_image" />
+          <ScalarProperty Name="de_warrantyidNumber" ColumnName="de_warrantyidNumber" />
+          <ScalarProperty Name="de_idNumber" ColumnName="de_idNumber" />
+          <ScalarProperty Name="de_Address" ColumnName="de_Address" />
+          <ScalarProperty Name="de_BirthDate" ColumnName="de_BirthDate" />
+          <ScalarProperty Name="de_Phone2" ColumnName="de_Phone2" />
+          <ScalarProperty Name="de_Phone1" ColumnName="de_Phone1" />
+          <ScalarProperty Name="de_name" ColumnName="de_name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_employee_advences">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_employee_advences">
+        <MappingFragment StoreEntitySet="tbl_employee_advences">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="SessionId" ColumnName="SessionId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="DueDate" ColumnName="DueDate" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_employees">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_employees">
+        <MappingFragment StoreEntitySet="tbl_employees">
+          <ScalarProperty Name="FPUserId" ColumnName="FPUserId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="WorkHoursPerDay" ColumnName="WorkHoursPerDay" />
+          <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+          <ScalarProperty Name="Is_SalesManager" ColumnName="Is_SalesManager" />
+          <ScalarProperty Name="Is_Representative" ColumnName="Is_Representative" />
+          <ScalarProperty Name="Is_Supervisor" ColumnName="Is_Supervisor" />
+          <ScalarProperty Name="WeeklyVacationCount" ColumnName="WeeklyVacationCount" />
+          <ScalarProperty Name="SalaryDayOnYear" ColumnName="SalaryDayOnYear" />
+          <ScalarProperty Name="SalaryDayInWeek" ColumnName="SalaryDayInWeek" />
+          <ScalarProperty Name="SalaryDayInMonth" ColumnName="SalaryDayInMonth" />
+          <ScalarProperty Name="UnAttendHourPrice" ColumnName="UnAttendHourPrice" />
+          <ScalarProperty Name="UnAttendDayPrice" ColumnName="UnAttendDayPrice" />
+          <ScalarProperty Name="HourOverPrice" ColumnName="HourOverPrice" />
+          <ScalarProperty Name="Salary_Value" ColumnName="Salary_Value" />
+          <ScalarProperty Name="Salary_Type_id" ColumnName="Salary_Type_id" />
+          <ScalarProperty Name="BranchID" ColumnName="BranchID" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Mobile" ColumnName="Mobile" />
+          <ScalarProperty Name="IsDriver" ColumnName="IsDriver" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="EmployeeImage" ColumnName="EmployeeImage" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="NotActive" ColumnName="NotActive" />
+          <ScalarProperty Name="Job" ColumnName="Job" />
+          <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
+          <ScalarProperty Name="SocialState" ColumnName="SocialState" />
+          <ScalarProperty Name="Religion" ColumnName="Religion" />
+          <ScalarProperty Name="BirthPlace" ColumnName="BirthPlace" />
+          <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
+          <ScalarProperty Name="EmpName" ColumnName="EmpName" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_employees_consumption_details">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_employees_consumption_details">
+        <MappingFragment StoreEntitySet="tbl_employees_consumption_details">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="ComponentId" ColumnName="ComponentId" />
+          <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+          <ScalarProperty Name="ConsumptionId" ColumnName="ConsumptionId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_employees_consumptions">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_employees_consumptions">
+        <MappingFragment StoreEntitySet="tbl_employees_consumptions">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+          <ScalarProperty Name="SessionId" ColumnName="SessionId" />
+          <ScalarProperty Name="CasherId" ColumnName="CasherId" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_employees_payments">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_employees_payments">
+        <MappingFragment StoreEntitySet="tbl_employees_payments">
+          <ScalarProperty Name="GivenSalaryId" ColumnName="GivenSalaryId" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="SessionId" ColumnName="SessionId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_expences">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_expences">
+        <MappingFragment StoreEntitySet="tbl_expences">
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SideId" ColumnName="SideId" />
+          <ScalarProperty Name="SideName" ColumnName="SideName" />
+          <ScalarProperty Name="Casher_Id" ColumnName="Casher_Id" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="Date_Time" ColumnName="Date_Time" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_expences_sides">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_expences_sides">
+        <MappingFragment StoreEntitySet="tbl_expences_sides">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="side_name" ColumnName="side_name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_given_salaries">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_given_salaries">
+        <MappingFragment StoreEntitySet="tbl_given_salaries">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsClosed" ColumnName="IsClosed" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="SessionId" ColumnName="SessionId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="SalaryId" ColumnName="SalaryId" />
+          <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Inventory_adjustment">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_Inventory_adjustment">
+        <MappingFragment StoreEntitySet="tbl_Inventory_adjustment">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="ExternalNumber" ColumnName="ExternalNumber" />
+          <ScalarProperty Name="realDate" ColumnName="realDate" />
+          <ScalarProperty Name="user_id" ColumnName="user_id" />
+          <ScalarProperty Name="secondWitness" ColumnName="secondWitness" />
+          <ScalarProperty Name="firstWittness" ColumnName="firstWittness" />
+          <ScalarProperty Name="branchManager" ColumnName="branchManager" />
+          <ScalarProperty Name="storeManager" ColumnName="storeManager" />
+          <ScalarProperty Name="date" ColumnName="date" />
+          <ScalarProperty Name="storeId" ColumnName="storeId" />
+          <ScalarProperty Name="number" ColumnName="number" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_inventory_details">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_inventory_details">
+        <MappingFragment StoreEntitySet="tbl_inventory_details">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+          <ScalarProperty Name="ComponentId" ColumnName="ComponentId" />
+          <ScalarProperty Name="decrease" ColumnName="decrease" />
+          <ScalarProperty Name="increase" ColumnName="increase" />
+          <ScalarProperty Name="real_balance" ColumnName="real_balance" />
+          <ScalarProperty Name="current_balance" ColumnName="current_balance" />
+          <ScalarProperty Name="row_number" ColumnName="row_number" />
+          <ScalarProperty Name="inventory_Id" ColumnName="inventory_Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Log">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_Log">
+        <MappingFragment StoreEntitySet="tbl_Log">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="User_Id" ColumnName="User_Id" />
+          <ScalarProperty Name="NewData" ColumnName="NewData" />
+          <ScalarProperty Name="OldData" ColumnName="OldData" />
+          <ScalarProperty Name="RecordNumber" ColumnName="RecordNumber" />
+          <ScalarProperty Name="TableName" ColumnName="TableName" />
+          <ScalarProperty Name="SessionId" ColumnName="SessionId" />
+          <ScalarProperty Name="Discription" ColumnName="Discription" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Action" ColumnName="Action" />
+          <ScalarProperty Name="Form" ColumnName="Form" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_manufactoring">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_manufactoring">
+        <MappingFragment StoreEntitySet="tbl_manufactoring">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Is_Deleted" ColumnName="Is_Deleted" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+          <ScalarProperty Name="ManufactoringDate" ColumnName="ManufactoringDate" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_manufactoring_produced_components">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_manufactoring_produced_components">
+        <MappingFragment StoreEntitySet="tbl_manufactoring_produced_components">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+          <ScalarProperty Name="Cost" ColumnName="Cost" />
+          <ScalarProperty Name="Is_Deleted" ColumnName="Is_Deleted" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="ComponentId" ColumnName="ComponentId" />
+          <ScalarProperty Name="ManufactoringId" ColumnName="ManufactoringId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_manufactoring_used_components">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_manufactoring_used_components">
+        <MappingFragment StoreEntitySet="tbl_manufactoring_used_components">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+          <ScalarProperty Name="Cost" ColumnName="Cost" />
+          <ScalarProperty Name="Is_Deleted" ColumnName="Is_Deleted" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="ComponentId" ColumnName="ComponentId" />
+          <ScalarProperty Name="ManufactoringId" ColumnName="ManufactoringId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_MoneySafeConstraints">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_MoneySafeConstraints">
+        <MappingFragment StoreEntitySet="tbl_MoneySafeConstraints">
+          <ScalarProperty Name="NameEn" ColumnName="NameEn" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_MoneySafes">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_MoneySafes">
+        <MappingFragment StoreEntitySet="tbl_MoneySafes">
+          <ScalarProperty Name="IsVisible" ColumnName="IsVisible" />
+          <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
+          <ScalarProperty Name="IsVisa" ColumnName="IsVisa" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="OpenBalance" ColumnName="OpenBalance" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_MoneySafeTrxs">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_MoneySafeTrxs">
+        <MappingFragment StoreEntitySet="tbl_MoneySafeTrxs">
+          <ScalarProperty Name="PartnerId" ColumnName="PartnerId" />
+          <ScalarProperty Name="AssetId" ColumnName="AssetId" />
+          <ScalarProperty Name="IsPermanentlyDeleted" ColumnName="IsPermanentlyDeleted" />
+          <ScalarProperty Name="PurchaseBillId" ColumnName="PurchaseBillId" />
+          <ScalarProperty Name="SecondarySafeId" ColumnName="SecondarySafeId" />
+          <ScalarProperty Name="SafeTrx" ColumnName="SafeTrx" />
+          <ScalarProperty Name="SalariesId" ColumnName="SalariesId" />
+          <ScalarProperty Name="EmpPaymentsId" ColumnName="EmpPaymentsId" />
+          <ScalarProperty Name="EmpAdvencesId" ColumnName="EmpAdvencesId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="BoxInOutId" ColumnName="BoxInOutId" />
+          <ScalarProperty Name="ClientPaymentId" ColumnName="ClientPaymentId" />
+          <ScalarProperty Name="ExpencesId" ColumnName="ExpencesId" />
+          <ScalarProperty Name="SafeNotes" ColumnName="SafeNotes" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="BillId" ColumnName="BillId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="SessionId" ColumnName="SessionId" />
+          <ScalarProperty Name="CasherMachineId" ColumnName="CasherMachineId" />
+          <ScalarProperty Name="SafeId" ColumnName="SafeId" />
+          <ScalarProperty Name="ConstraintId" ColumnName="ConstraintId" />
+          <ScalarProperty Name="MoneyOut" ColumnName="MoneyOut" />
+          <ScalarProperty Name="MoneyIn" ColumnName="MoneyIn" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_permissions">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_permissions">
+        <MappingFragment StoreEntitySet="tbl_permissions">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_prizes_punishments">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_prizes_punishments">
+        <MappingFragment StoreEntitySet="tbl_prizes_punishments">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="SessionId" ColumnName="SessionId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="IsPrize" ColumnName="IsPrize" />
+          <ScalarProperty Name="Reason" ColumnName="Reason" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_product">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_product">
+        <MappingFragment StoreEntitySet="tbl_product">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IfOfferSupportedCats" ColumnName="IfOfferSupportedCats" />
+          <ScalarProperty Name="TypeId" ColumnName="TypeId" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="IsNotVisible" ColumnName="IsNotVisible" />
+          <ScalarProperty Name="SpicyNormalPopUp" ColumnName="SpicyNormalPopUp" />
+          <ScalarProperty Name="PartsCount" ColumnName="PartsCount" />
+          <ScalarProperty Name="EMenuProductId" ColumnName="EMenuProductId" />
+          <ScalarProperty Name="AdditionParentId" ColumnName="AdditionParentId" />
+          <ScalarProperty Name="IsAddition" ColumnName="IsAddition" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="MinQuantity" ColumnName="MinQuantity" />
+          <ScalarProperty Name="PointsCount" ColumnName="PointsCount" />
+          <ScalarProperty Name="PurchasePrice" ColumnName="PurchasePrice" />
+          <ScalarProperty Name="size_Id" ColumnName="size_Id" />
+          <ScalarProperty Name="parent_Id" ColumnName="parent_Id" />
+          <ScalarProperty Name="thumbnailImage" ColumnName="thumbnailImage" />
+          <ScalarProperty Name="StockTypeIndex" ColumnName="StockTypeIndex" />
+          <ScalarProperty Name="ImagePath" ColumnName="ImagePath" />
+          <ScalarProperty Name="OpenBalance" ColumnName="OpenBalance" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+          <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="arrange" ColumnName="arrange" />
+          <ScalarProperty Name="Category_Id" ColumnName="Category_Id" />
+          <ScalarProperty Name="PriceList" ColumnName="PriceList" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_product_components">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_product_components">
+        <MappingFragment StoreEntitySet="tbl_product_components">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="Component_Id" ColumnName="Component_Id" />
+          <ScalarProperty Name="Product_Id" ColumnName="Product_Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_products_parents">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_products_parents">
+        <MappingFragment StoreEntitySet="tbl_products_parents">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="EMenuProductId" ColumnName="EMenuProductId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_productsPriceSegment">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_productsPriceSegment">
+        <MappingFragment StoreEntitySet="tbl_productsPriceSegment">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="MaxQ" ColumnName="MaxQ" />
+          <ScalarProperty Name="MinQ" ColumnName="MinQ" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Purchase_Bill_Transactions">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_Purchase_Bill_Transactions">
+        <MappingFragment StoreEntitySet="tbl_Purchase_Bill_Transactions">
+          <ScalarProperty Name="TotalAfterVat" ColumnName="TotalAfterVat" />
+          <ScalarProperty Name="VatValue" ColumnName="VatValue" />
+          <ScalarProperty Name="VatPercent" ColumnName="VatPercent" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="ExternalBillNo" ColumnName="ExternalBillNo" />
+          <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+          <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
+          <ScalarProperty Name="TotalBeforeDiscont" ColumnName="TotalBeforeDiscont" />
+          <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="Bill_Id" ColumnName="Bill_Id" />
+          <ScalarProperty Name="Component_Id" ColumnName="Component_Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_purchase_bills">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_purchase_bills">
+        <MappingFragment StoreEntitySet="tbl_purchase_bills">
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="paymentTypeId" ColumnName="paymentTypeId" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ExternalBillNo" ColumnName="ExternalBillNo" />
+          <ScalarProperty Name="Rest" ColumnName="Rest" />
+          <ScalarProperty Name="Paid" ColumnName="Paid" />
+          <ScalarProperty Name="FinalValue" ColumnName="FinalValue" />
+          <ScalarProperty Name="ChargingCost" ColumnName="ChargingCost" />
+          <ScalarProperty Name="TotalAfterVat" ColumnName="TotalAfterVat" />
+          <ScalarProperty Name="VatValue" ColumnName="VatValue" />
+          <ScalarProperty Name="VatPercent" ColumnName="VatPercent" />
+          <ScalarProperty Name="TotalAfterDiscount" ColumnName="TotalAfterDiscount" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
+          <ScalarProperty Name="Total" ColumnName="Total" />
+          <ScalarProperty Name="Store_Id" ColumnName="Store_Id" />
+          <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Is_Refund" ColumnName="Is_Refund" />
+          <ScalarProperty Name="Client_Id" ColumnName="Client_Id" />
+          <ScalarProperty Name="casher_Id" ColumnName="casher_Id" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_PurchaseBill_Transactions_Versions">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_PurchaseBill_Transactions_Versions">
+        <MappingFragment StoreEntitySet="tbl_PurchaseBill_Transactions_Versions">
+          <ScalarProperty Name="TotalAfterVat" ColumnName="TotalAfterVat" />
+          <ScalarProperty Name="VatValue" ColumnName="VatValue" />
+          <ScalarProperty Name="VatPercent" ColumnName="VatPercent" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="ExternalBillNo" ColumnName="ExternalBillNo" />
+          <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+          <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
+          <ScalarProperty Name="TotalBeforeDiscont" ColumnName="TotalBeforeDiscont" />
+          <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="Bill_Id" ColumnName="Bill_Id" />
+          <ScalarProperty Name="Component_Id" ColumnName="Component_Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="TransactionId" ColumnName="TransactionId" />
+          <ScalarProperty Name="BillId" ColumnName="BillId" />
+          <ScalarProperty Name="VersionId" ColumnName="VersionId" />
+          <ScalarProperty Name="VersionLineId" ColumnName="VersionLineId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_PurchaseBills_Versions">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_PurchaseBills_Versions">
+        <MappingFragment StoreEntitySet="tbl_PurchaseBills_Versions">
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="paymentTypeId" ColumnName="paymentTypeId" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ExternalBillNo" ColumnName="ExternalBillNo" />
+          <ScalarProperty Name="Rest" ColumnName="Rest" />
+          <ScalarProperty Name="Paid" ColumnName="Paid" />
+          <ScalarProperty Name="FinalValue" ColumnName="FinalValue" />
+          <ScalarProperty Name="ChargingCost" ColumnName="ChargingCost" />
+          <ScalarProperty Name="TotalAfterVat" ColumnName="TotalAfterVat" />
+          <ScalarProperty Name="VatValue" ColumnName="VatValue" />
+          <ScalarProperty Name="VatPercent" ColumnName="VatPercent" />
+          <ScalarProperty Name="TotalAfterDiscount" ColumnName="TotalAfterDiscount" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
+          <ScalarProperty Name="Total" ColumnName="Total" />
+          <ScalarProperty Name="Store_Id" ColumnName="Store_Id" />
+          <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Is_Refund" ColumnName="Is_Refund" />
+          <ScalarProperty Name="Client_Id" ColumnName="Client_Id" />
+          <ScalarProperty Name="casher_Id" ColumnName="casher_Id" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="VersionMachineId" ColumnName="VersionMachineId" />
+          <ScalarProperty Name="VersionUserId" ColumnName="VersionUserId" />
+          <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+          <ScalarProperty Name="ActionType" ColumnName="ActionType" />
+          <ScalarProperty Name="VersionNo" ColumnName="VersionNo" />
+          <ScalarProperty Name="BillId" ColumnName="BillId" />
+          <ScalarProperty Name="VersionId" ColumnName="VersionId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Reservations">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_Reservations">
+        <MappingFragment StoreEntitySet="tbl_Reservations">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="AlarmTime" ColumnName="AlarmTime" />
+          <ScalarProperty Name="IsAlarmed" ColumnName="IsAlarmed" />
+          <ScalarProperty Name="MoneyPaid" ColumnName="MoneyPaid" />
+          <ScalarProperty Name="DueTime" ColumnName="DueTime" />
+          <ScalarProperty Name="DueDate" ColumnName="DueDate" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Discription" ColumnName="Discription" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="branchId" ColumnName="branchId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_SalaCaptain">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_SalaCaptain">
+        <MappingFragment StoreEntitySet="tbl_SalaCaptain">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="RelatedSalaId" ColumnName="RelatedSalaId" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Default" ColumnName="Default" />
+          <ScalarProperty Name="Availabe" ColumnName="Availabe" />
+          <ScalarProperty Name="sc_idImage" ColumnName="sc_idImage" />
+          <ScalarProperty Name="Number" ColumnName="Number" />
+          <ScalarProperty Name="sc_image" ColumnName="sc_image" />
+          <ScalarProperty Name="sc_warrantyidNumber" ColumnName="sc_warrantyidNumber" />
+          <ScalarProperty Name="sc_idNumber" ColumnName="sc_idNumber" />
+          <ScalarProperty Name="sc_Address" ColumnName="sc_Address" />
+          <ScalarProperty Name="sc_BirthDate" ColumnName="sc_BirthDate" />
+          <ScalarProperty Name="sc_Phone2" ColumnName="sc_Phone2" />
+          <ScalarProperty Name="sc_Phone1" ColumnName="sc_Phone1" />
+          <ScalarProperty Name="sc_Name" ColumnName="sc_Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_salary">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_salary">
+        <MappingFragment StoreEntitySet="tbl_salary">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="DueDate" ColumnName="DueDate" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+          <ScalarProperty Name="Month" ColumnName="Month" />
+          <ScalarProperty Name="NetSalary" ColumnName="NetSalary" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="ExtraValue" ColumnName="ExtraValue" />
+          <ScalarProperty Name="StandardValue" ColumnName="StandardValue" />
+          <ScalarProperty Name="SalaryTypeId" ColumnName="SalaryTypeId" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="CacherId" ColumnName="CacherId" />
+          <ScalarProperty Name="SessionId" ColumnName="SessionId" />
+          <ScalarProperty Name="RegesterDate" ColumnName="RegesterDate" />
+          <ScalarProperty Name="ReceveValue" ColumnName="ReceveValue" />
+          <ScalarProperty Name="ReceveDate" ColumnName="ReceveDate" />
+          <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_sale_bill_transactions">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_sale_bill_transactions">
+        <MappingFragment StoreEntitySet="tbl_sale_bill_transactions">
+          <ScalarProperty Name="IsPermanentlyDeleted" ColumnName="IsPermanentlyDeleted" />
+          <ScalarProperty Name="TotalMinutes" ColumnName="TotalMinutes" />
+          <ScalarProperty Name="TimeStartCurrentSession" ColumnName="TimeStartCurrentSession" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="AddedDate" ColumnName="AddedDate" />
+          <ScalarProperty Name="IsTimeStop" ColumnName="IsTimeStop" />
+          <ScalarProperty Name="EMenuTransactionId" ColumnName="EMenuTransactionId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+          <ScalarProperty Name="UnitCost" ColumnName="UnitCost" />
+          <ScalarProperty Name="RelatedTransactionId" ColumnName="RelatedTransactionId" />
+          <ScalarProperty Name="QuantityToPrint" ColumnName="QuantityToPrint" />
+          <ScalarProperty Name="QuantityPrinted" ColumnName="QuantityPrinted" />
+          <ScalarProperty Name="KitchenPrinded" ColumnName="KitchenPrinded" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
+          <ScalarProperty Name="TotalBeforeDiscont" ColumnName="TotalBeforeDiscont" />
+          <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+          <ScalarProperty Name="ComponentId" ColumnName="ComponentId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Product_Id" ColumnName="Product_Id" />
+          <ScalarProperty Name="sale_bill_Id" ColumnName="sale_bill_Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_SaleBill_Transactions_Versions">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_SaleBill_Transactions_Versions">
+        <MappingFragment StoreEntitySet="tbl_SaleBill_Transactions_Versions">
+          <ScalarProperty Name="IsPermanentlyDeleted" ColumnName="IsPermanentlyDeleted" />
+          <ScalarProperty Name="TotalMinutes" ColumnName="TotalMinutes" />
+          <ScalarProperty Name="TimeStartCurrentSession" ColumnName="TimeStartCurrentSession" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="AddedDate" ColumnName="AddedDate" />
+          <ScalarProperty Name="IsTimeStop" ColumnName="IsTimeStop" />
+          <ScalarProperty Name="EMenuTransactionId" ColumnName="EMenuTransactionId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+          <ScalarProperty Name="UnitCost" ColumnName="UnitCost" />
+          <ScalarProperty Name="RelatedTransactionId" ColumnName="RelatedTransactionId" />
+          <ScalarProperty Name="QuantityToPrint" ColumnName="QuantityToPrint" />
+          <ScalarProperty Name="QuantityPrinted" ColumnName="QuantityPrinted" />
+          <ScalarProperty Name="KitchenPrinded" ColumnName="KitchenPrinded" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
+          <ScalarProperty Name="TotalBeforeDiscont" ColumnName="TotalBeforeDiscont" />
+          <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+          <ScalarProperty Name="ComponentId" ColumnName="ComponentId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Product_Id" ColumnName="Product_Id" />
+          <ScalarProperty Name="sale_bill_Id" ColumnName="sale_bill_Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="TransactionId" ColumnName="TransactionId" />
+          <ScalarProperty Name="BillId" ColumnName="BillId" />
+          <ScalarProperty Name="VersionId" ColumnName="VersionId" />
+          <ScalarProperty Name="VersionLineId" ColumnName="VersionLineId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_SaleBill_Versions">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_SaleBill_Versions">
+        <MappingFragment StoreEntitySet="tbl_SaleBill_Versions">
+          <ScalarProperty Name="Bill_Rest" ColumnName="Bill_Rest" />
+          <ScalarProperty Name="Bill_Paid" ColumnName="Bill_Paid" />
+          <ScalarProperty Name="IsCashVisa" ColumnName="IsCashVisa" />
+          <ScalarProperty Name="IsVisa" ColumnName="IsVisa" />
+          <ScalarProperty Name="IsManyMoneySafes" ColumnName="IsManyMoneySafes" />
+          <ScalarProperty Name="EntertainmentTaxValue" ColumnName="EntertainmentTaxValue" />
+          <ScalarProperty Name="KidsAreaEndDate" ColumnName="KidsAreaEndDate" />
+          <ScalarProperty Name="IsPermanentlyDeleted" ColumnName="IsPermanentlyDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="CarPlateNo" ColumnName="CarPlateNo" />
+          <ScalarProperty Name="CarColor" ColumnName="CarColor" />
+          <ScalarProperty Name="CarType" ColumnName="CarType" />
+          <ScalarProperty Name="InKitchen" ColumnName="InKitchen" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="DeliveryAreaCostId" ColumnName="DeliveryAreaCostId" />
+          <ScalarProperty Name="RestPaid" ColumnName="RestPaid" />
+          <ScalarProperty Name="paymentTypeId" ColumnName="paymentTypeId" />
+          <ScalarProperty Name="EMenuBillId" ColumnName="EMenuBillId" />
+          <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+          <ScalarProperty Name="RoomId" ColumnName="RoomId" />
+          <ScalarProperty Name="TableTime" ColumnName="TableTime" />
+          <ScalarProperty Name="PersonsCount" ColumnName="PersonsCount" />
+          <ScalarProperty Name="VisaPaid" ColumnName="VisaPaid" />
+          <ScalarProperty Name="KitchenDone" ColumnName="KitchenDone" />
+          <ScalarProperty Name="CollectedFromDeliver" ColumnName="CollectedFromDeliver" />
+          <ScalarProperty Name="CashPaid" ColumnName="CashPaid" />
+          <ScalarProperty Name="CountPerSession" ColumnName="CountPerSession" />
+          <ScalarProperty Name="KitchenPrinted" ColumnName="KitchenPrinted" />
+          <ScalarProperty Name="Printed" ColumnName="Printed" />
+          <ScalarProperty Name="Rest" ColumnName="Rest" />
+          <ScalarProperty Name="Paid" ColumnName="Paid" />
+          <ScalarProperty Name="FinalValue" ColumnName="FinalValue" />
+          <ScalarProperty Name="ChargingCost" ColumnName="ChargingCost" />
+          <ScalarProperty Name="TotalAfterVat" ColumnName="TotalAfterVat" />
+          <ScalarProperty Name="VatValue" ColumnName="VatValue" />
+          <ScalarProperty Name="VatPercent" ColumnName="VatPercent" />
+          <ScalarProperty Name="TotalAfterService" ColumnName="TotalAfterService" />
+          <ScalarProperty Name="Service" ColumnName="Service" />
+          <ScalarProperty Name="TotalAfterDiscount" ColumnName="TotalAfterDiscount" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
+          <ScalarProperty Name="Total" ColumnName="Total" />
+          <ScalarProperty Name="TableId" ColumnName="TableId" />
+          <ScalarProperty Name="YearCount" ColumnName="YearCount" />
+          <ScalarProperty Name="DailyCount" ColumnName="DailyCount" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="DeliveryManId" ColumnName="DeliveryManId" />
+          <ScalarProperty Name="IsDone" ColumnName="IsDone" />
+          <ScalarProperty Name="SalaCaptinId" ColumnName="SalaCaptinId" />
+          <ScalarProperty Name="type" ColumnName="type" />
+          <ScalarProperty Name="is_refund" ColumnName="is_refund" />
+          <ScalarProperty Name="Is_Cash" ColumnName="Is_Cash" />
+          <ScalarProperty Name="User_Id" ColumnName="User_Id" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="Client_Phone" ColumnName="Client_Phone" />
+          <ScalarProperty Name="Client_Address" ColumnName="Client_Address" />
+          <ScalarProperty Name="Client_Name" ColumnName="Client_Name" />
+          <ScalarProperty Name="Client_Id" ColumnName="Client_Id" />
+          <ScalarProperty Name="Count" ColumnName="Count" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="VersionMachineId" ColumnName="VersionMachineId" />
+          <ScalarProperty Name="VersionUserId" ColumnName="VersionUserId" />
+          <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+          <ScalarProperty Name="ActionType" ColumnName="ActionType" />
+          <ScalarProperty Name="VersionNo" ColumnName="VersionNo" />
+          <ScalarProperty Name="BillId" ColumnName="BillId" />
+          <ScalarProperty Name="VersionId" ColumnName="VersionId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_SaleBills">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_SaleBills">
+        <MappingFragment StoreEntitySet="tbl_SaleBills">
+          <ScalarProperty Name="Bill_Rest" ColumnName="Bill_Rest" />
+          <ScalarProperty Name="Bill_Paid" ColumnName="Bill_Paid" />
+          <ScalarProperty Name="IsCashVisa" ColumnName="IsCashVisa" />
+          <ScalarProperty Name="IsVisa" ColumnName="IsVisa" />
+          <ScalarProperty Name="IsManyMoneySafes" ColumnName="IsManyMoneySafes" />
+          <ScalarProperty Name="EntertainmentTaxValue" ColumnName="EntertainmentTaxValue" />
+          <ScalarProperty Name="KidsAreaEndDate" ColumnName="KidsAreaEndDate" />
+          <ScalarProperty Name="IsPermanentlyDeleted" ColumnName="IsPermanentlyDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="CarPlateNo" ColumnName="CarPlateNo" />
+          <ScalarProperty Name="CarColor" ColumnName="CarColor" />
+          <ScalarProperty Name="CarType" ColumnName="CarType" />
+          <ScalarProperty Name="InKitchen" ColumnName="InKitchen" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="DeliveryAreaCostId" ColumnName="DeliveryAreaCostId" />
+          <ScalarProperty Name="RestPaid" ColumnName="RestPaid" />
+          <ScalarProperty Name="paymentTypeId" ColumnName="paymentTypeId" />
+          <ScalarProperty Name="EMenuBillId" ColumnName="EMenuBillId" />
+          <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+          <ScalarProperty Name="RoomId" ColumnName="RoomId" />
+          <ScalarProperty Name="TableTime" ColumnName="TableTime" />
+          <ScalarProperty Name="PersonsCount" ColumnName="PersonsCount" />
+          <ScalarProperty Name="VisaPaid" ColumnName="VisaPaid" />
+          <ScalarProperty Name="KitchenDone" ColumnName="KitchenDone" />
+          <ScalarProperty Name="CollectedFromDeliver" ColumnName="CollectedFromDeliver" />
+          <ScalarProperty Name="CashPaid" ColumnName="CashPaid" />
+          <ScalarProperty Name="CountPerSession" ColumnName="CountPerSession" />
+          <ScalarProperty Name="KitchenPrinted" ColumnName="KitchenPrinted" />
+          <ScalarProperty Name="Printed" ColumnName="Printed" />
+          <ScalarProperty Name="Rest" ColumnName="Rest" />
+          <ScalarProperty Name="Paid" ColumnName="Paid" />
+          <ScalarProperty Name="FinalValue" ColumnName="FinalValue" />
+          <ScalarProperty Name="ChargingCost" ColumnName="ChargingCost" />
+          <ScalarProperty Name="TotalAfterVat" ColumnName="TotalAfterVat" />
+          <ScalarProperty Name="VatValue" ColumnName="VatValue" />
+          <ScalarProperty Name="VatPercent" ColumnName="VatPercent" />
+          <ScalarProperty Name="TotalAfterService" ColumnName="TotalAfterService" />
+          <ScalarProperty Name="Service" ColumnName="Service" />
+          <ScalarProperty Name="TotalAfterDiscount" ColumnName="TotalAfterDiscount" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
+          <ScalarProperty Name="Total" ColumnName="Total" />
+          <ScalarProperty Name="TableId" ColumnName="TableId" />
+          <ScalarProperty Name="YearCount" ColumnName="YearCount" />
+          <ScalarProperty Name="DailyCount" ColumnName="DailyCount" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="DeliveryManId" ColumnName="DeliveryManId" />
+          <ScalarProperty Name="IsDone" ColumnName="IsDone" />
+          <ScalarProperty Name="SalaCaptinId" ColumnName="SalaCaptinId" />
+          <ScalarProperty Name="type" ColumnName="type" />
+          <ScalarProperty Name="is_refund" ColumnName="is_refund" />
+          <ScalarProperty Name="Is_Cash" ColumnName="Is_Cash" />
+          <ScalarProperty Name="User_Id" ColumnName="User_Id" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="Client_Phone" ColumnName="Client_Phone" />
+          <ScalarProperty Name="Client_Address" ColumnName="Client_Address" />
+          <ScalarProperty Name="Client_Name" ColumnName="Client_Name" />
+          <ScalarProperty Name="Client_Id" ColumnName="Client_Id" />
+          <ScalarProperty Name="Count" ColumnName="Count" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_session_info">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_session_info">
+        <MappingFragment StoreEntitySet="tbl_session_info">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Is_Cash" ColumnName="Is_Cash" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="Date_Time" ColumnName="Date_Time" />
+          <ScalarProperty Name="Operation_type" ColumnName="Operation_type" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_sizes">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_sizes">
+        <MappingFragment StoreEntitySet="tbl_sizes">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="OrderNo" ColumnName="OrderNo" />
+          <ScalarProperty Name="SizeName" ColumnName="SizeName" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_stock_open_balance">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_stock_open_balance">
+        <MappingFragment StoreEntitySet="tbl_stock_open_balance">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="ComponentId" ColumnName="ComponentId" />
+          <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+          <ScalarProperty Name="StoreId" ColumnName="StoreId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_stock_permissions">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_stock_permissions">
+        <MappingFragment StoreEntitySet="tbl_stock_permissions">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="SessionId" ColumnName="SessionId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ConstraintRowId" ColumnName="ConstraintRowId" />
+          <ScalarProperty Name="ConstraintTypeId" ColumnName="ConstraintTypeId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="date" ColumnName="date" />
+          <ScalarProperty Name="store_manager" ColumnName="store_manager" />
+          <ScalarProperty Name="branch_id" ColumnName="branch_id" />
+          <ScalarProperty Name="store_id" ColumnName="store_id" />
+          <ScalarProperty Name="type" ColumnName="type" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_stock_permissions_info">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_stock_permissions_info">
+        <MappingFragment StoreEntitySet="tbl_stock_permissions_info">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="TrxUnitId" ColumnName="TrxUnitId" />
+          <ScalarProperty Name="TransactionId" ColumnName="TransactionId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="stock_permission_id" ColumnName="stock_permission_id" />
+          <ScalarProperty Name="stock_out" ColumnName="stock_out" />
+          <ScalarProperty Name="stock_in" ColumnName="stock_in" />
+          <ScalarProperty Name="component_Id" ColumnName="component_Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_stores">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_stores">
+        <MappingFragment StoreEntitySet="tbl_stores">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="branch_id" ColumnName="branch_id" />
+          <ScalarProperty Name="store_address" ColumnName="store_address" />
+          <ScalarProperty Name="store_phone" ColumnName="store_phone" />
+          <ScalarProperty Name="store_resident" ColumnName="store_resident" />
+          <ScalarProperty Name="store_name" ColumnName="store_name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Tables">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_Tables">
+        <MappingFragment StoreEntitySet="tbl_Tables">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="TableCategoryId" ColumnName="TableCategoryId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="IsAvailable" ColumnName="IsAvailable" />
+          <ScalarProperty Name="ChairsCount" ColumnName="ChairsCount" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_TablesReservations">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_TablesReservations">
+        <MappingFragment StoreEntitySet="tbl_TablesReservations">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="MoneyPaid" ColumnName="MoneyPaid" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="FromTime" ColumnName="FromTime" />
+          <ScalarProperty Name="FromDate" ColumnName="FromDate" />
+          <ScalarProperty Name="TableId" ColumnName="TableId" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_units">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_units">
+        <MappingFragment StoreEntitySet="tbl_units">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsMainUnit" ColumnName="IsMainUnit" />
+          <ScalarProperty Name="DeletedDate" ColumnName="DeletedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="QuantityFromParent" ColumnName="QuantityFromParent" />
+          <ScalarProperty Name="ParentUnitId" ColumnName="ParentUnitId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_user_permissions">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_user_permissions">
+        <MappingFragment StoreEntitySet="tbl_user_permissions">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Permission_Id" ColumnName="Permission_Id" />
+          <ScalarProperty Name="User_Id" ColumnName="User_Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_users">
+      <EntityTypeMapping TypeName="OneClickModel.tbl_users">
+        <MappingFragment StoreEntitySet="tbl_users">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="CommandsPassword" ColumnName="CommandsPassword" />
+          <ScalarProperty Name="Is_SuperAdmin" ColumnName="Is_SuperAdmin" />
+          <ScalarProperty Name="Is_Admin" ColumnName="Is_Admin" />
+          <ScalarProperty Name="Authourized" ColumnName="Authourized" />
+          <ScalarProperty Name="branch_id" ColumnName="branch_id" />
+          <ScalarProperty Name="user_email" ColumnName="user_email" />
+          <ScalarProperty Name="user_password" ColumnName="user_password" />
+          <ScalarProperty Name="user_username" ColumnName="user_username" />
+          <ScalarProperty Name="user_name" ColumnName="user_name" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tble_stock_transfers">
+      <EntityTypeMapping TypeName="OneClickModel.tble_stock_transfers">
+        <MappingFragment StoreEntitySet="tble_stock_transfers">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="branch_id" ColumnName="branch_id" />
+          <ScalarProperty Name="user_id" ColumnName="user_id" />
+          <ScalarProperty Name="Date_Time" ColumnName="Date_Time" />
+          <ScalarProperty Name="store_to_manager" ColumnName="store_to_manager" />
+          <ScalarProperty Name="store_from_manager" ColumnName="store_from_manager" />
+          <ScalarProperty Name="store_to_id" ColumnName="store_to_id" />
+          <ScalarProperty Name="store_from_id" ColumnName="store_from_id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TempSaleBills">
+      <EntityTypeMapping TypeName="OneClickModel.TempSaleBill">
+        <MappingFragment StoreEntitySet="TempSaleBills">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="BillId" ColumnName="BillId" />
+          <ScalarProperty Name="IsAccepted" ColumnName="IsAccepted" />
+          <ScalarProperty Name="FinalValue" ColumnName="FinalValue" />
+          <ScalarProperty Name="ChargingCost" ColumnName="ChargingCost" />
+          <ScalarProperty Name="TotalAfterVat" ColumnName="TotalAfterVat" />
+          <ScalarProperty Name="VatValue" ColumnName="VatValue" />
+          <ScalarProperty Name="VatPercent" ColumnName="VatPercent" />
+          <ScalarProperty Name="TotalAfterService" ColumnName="TotalAfterService" />
+          <ScalarProperty Name="Service" ColumnName="Service" />
+          <ScalarProperty Name="TotalAfterDiscount" ColumnName="TotalAfterDiscount" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
+          <ScalarProperty Name="Total" ColumnName="Total" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="type" ColumnName="type" />
+          <ScalarProperty Name="User_Id" ColumnName="User_Id" />
+          <ScalarProperty Name="Client_Phone" ColumnName="Client_Phone" />
+          <ScalarProperty Name="Client_Address" ColumnName="Client_Address" />
+          <ScalarProperty Name="Client_Name" ColumnName="Client_Name" />
+          <ScalarProperty Name="Client_Id" ColumnName="Client_Id" />
+          <ScalarProperty Name="Count" ColumnName="Count" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TempTransactions">
+      <EntityTypeMapping TypeName="OneClickModel.TempTransaction">
+        <MappingFragment StoreEntitySet="TempTransactions">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+          <ScalarProperty Name="UnitCost" ColumnName="UnitCost" />
+          <ScalarProperty Name="RelatedTransactionId" ColumnName="RelatedTransactionId" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
+          <ScalarProperty Name="TotalBeforeDiscont" ColumnName="TotalBeforeDiscont" />
+          <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+          <ScalarProperty Name="ComponentId" ColumnName="ComponentId" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Product_Id" ColumnName="Product_Id" />
+          <ScalarProperty Name="tempsale_bill_Id" ColumnName="tempsale_bill_Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UsersPermissions">
+      <EntityTypeMapping TypeName="OneClickModel.UsersPermission">
+        <MappingFragment StoreEntitySet="UsersPermissions">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="PermissionID" ColumnName="PermissionID" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserSubscriptions">
+      <EntityTypeMapping TypeName="OneClickModel.UserSubscription">
+        <MappingFragment StoreEntitySet="UserSubscription">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+          <ScalarProperty Name="PricingId" ColumnName="PricingId" />
+          <ScalarProperty Name="LicenseTypeId" ColumnName="LicenseTypeId" />
+          <ScalarProperty Name="Serial" ColumnName="Serial" />
+          <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+          <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VendorsDiscounts">
+      <EntityTypeMapping TypeName="OneClickModel.VendorsDiscount">
+        <MappingFragment StoreEntitySet="VendorsDiscounts">
+          <ScalarProperty Name="SyssLd" ColumnName="SyssLd" />
+          <ScalarProperty Name="CreatedUserId" ColumnName="CreatedUserId" />
+          <ScalarProperty Name="LastActionUserId" ColumnName="LastActionUserId" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="LastModifiedDate" ColumnName="LastModifiedDate" />
+          <ScalarProperty Name="InsertDate" ColumnName="InsertDate" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="SessionId" ColumnName="SessionId" />
+          <ScalarProperty Name="ClientPaymentId" ColumnName="ClientPaymentId" />
+          <ScalarProperty Name="VendorId" ColumnName="VendorId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ViewSoldItemsCaches">
+      <EntityTypeMapping TypeName="OneClickModel.ViewSoldItemsCache">
+        <MappingFragment StoreEntitySet="ViewSoldItemsCache">
+          <ScalarProperty Name="StoreId" ColumnName="StoreId" />
+          <ScalarProperty Name="StartSession" ColumnName="StartSession" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="IsDone" ColumnName="IsDone" />
+          <ScalarProperty Name="MenuId" ColumnName="MenuId" />
+          <ScalarProperty Name="UnitCost" ColumnName="UnitCost" />
+          <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+          <ScalarProperty Name="QuantityFromParentForSoldUnit" ColumnName="QuantityFromParentForSoldUnit" />
+          <ScalarProperty Name="SoldUnitName" ColumnName="SoldUnitName" />
+          <ScalarProperty Name="QuantityFromParentForProductUnit" ColumnName="QuantityFromParentForProductUnit" />
+          <ScalarProperty Name="ProductUnitName" ColumnName="ProductUnitName" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Is_Cash" ColumnName="Is_Cash" />
+          <ScalarProperty Name="YearCount" ColumnName="YearCount" />
+          <ScalarProperty Name="DailyCount" ColumnName="DailyCount" />
+          <ScalarProperty Name="TableId" ColumnName="TableId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="DeliveryManId" ColumnName="DeliveryManId" />
+          <ScalarProperty Name="SalaCaptinId" ColumnName="SalaCaptinId" />
+          <ScalarProperty Name="User_Id" ColumnName="User_Id" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="is_refund" ColumnName="is_refund" />
+          <ScalarProperty Name="type" ColumnName="type" />
+          <ScalarProperty Name="Client_Id" ColumnName="Client_Id" />
+          <ScalarProperty Name="Count" ColumnName="Count" />
+          <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="category_name" ColumnName="category_name" />
+          <ScalarProperty Name="Category_Id" ColumnName="Category_Id" />
+          <ScalarProperty Name="PriceList" ColumnName="PriceList" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="transactionsViews">
+      <EntityTypeMapping TypeName="OneClickModel.transactionsView">
+        <MappingFragment StoreEntitySet="transactionsView">
+          <ScalarProperty Name="item_UnitName" ColumnName="item_UnitName" />
+          <ScalarProperty Name="item_QuantityFromParent" ColumnName="item_QuantityFromParent" />
+          <ScalarProperty Name="YearCount" ColumnName="YearCount" />
+          <ScalarProperty Name="BillDiscountValue" ColumnName="BillDiscountValue" />
+          <ScalarProperty Name="VatPercent" ColumnName="VatPercent" />
+          <ScalarProperty Name="CountPerSession" ColumnName="CountPerSession" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="branch_name" ColumnName="branch_name" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="Client_Phone" ColumnName="Client_Phone" />
+          <ScalarProperty Name="Client_Name" ColumnName="Client_Name" />
+          <ScalarProperty Name="Client_Id" ColumnName="Client_Id" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Count" ColumnName="Count" />
+          <ScalarProperty Name="sale_bill_Id" ColumnName="sale_bill_Id" />
+          <ScalarProperty Name="TotalBeforeDiscount" ColumnName="TotalBeforeDiscount" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
+          <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+          <ScalarProperty Name="tr_QuantityFromParent" ColumnName="tr_QuantityFromParent" />
+          <ScalarProperty Name="ParentUnitId" ColumnName="ParentUnitId" />
+          <ScalarProperty Name="unit_name" ColumnName="unit_name" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+          <ScalarProperty Name="is_refund" ColumnName="is_refund" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="category_name" ColumnName="category_name" />
+          <ScalarProperty Name="Category_Id" ColumnName="Category_Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+          <ScalarProperty Name="Product_Id" ColumnName="Product_Id" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_PurchasedComponets">
+      <EntityTypeMapping TypeName="OneClickModel.View_PurchasedComponets">
+        <MappingFragment StoreEntitySet="View_PurchasedComponets">
+          <ScalarProperty Name="StartSession" ColumnName="StartSession" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+          <ScalarProperty Name="QuantityFromParentForPurchaseUnit" ColumnName="QuantityFromParentForPurchaseUnit" />
+          <ScalarProperty Name="PurchaseUnitName" ColumnName="PurchaseUnitName" />
+          <ScalarProperty Name="QuantityFromParentForProductUnit" ColumnName="QuantityFromParentForProductUnit" />
+          <ScalarProperty Name="ProductUnitName" ColumnName="ProductUnitName" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="IsDeletedComponentsBills" ColumnName="IsDeletedComponentsBills" />
+          <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+          <ScalarProperty Name="casher_Id" ColumnName="casher_Id" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="Is_Refund" ColumnName="Is_Refund" />
+          <ScalarProperty Name="Client_Id" ColumnName="Client_Id" />
+          <ScalarProperty Name="ExternalBillNo" ColumnName="ExternalBillNo" />
+          <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+          <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+          <ScalarProperty Name="PurchasePrice" ColumnName="PurchasePrice" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_PurchaseItems">
+      <EntityTypeMapping TypeName="OneClickModel.View_PurchaseItems">
+        <MappingFragment StoreEntitySet="View_PurchaseItems">
+          <ScalarProperty Name="Store_Id" ColumnName="Store_Id" />
+          <ScalarProperty Name="StartSession" ColumnName="StartSession" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="MenuId" ColumnName="MenuId" />
+          <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+          <ScalarProperty Name="QuantityFromParentForPurchaseUnit" ColumnName="QuantityFromParentForPurchaseUnit" />
+          <ScalarProperty Name="PurchaseUnitName" ColumnName="PurchaseUnitName" />
+          <ScalarProperty Name="QuantityFromParentForProductUnit" ColumnName="QuantityFromParentForProductUnit" />
+          <ScalarProperty Name="ProductUnitName" ColumnName="ProductUnitName" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="DeletedPurchaseBills" ColumnName="DeletedPurchaseBills" />
+          <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+          <ScalarProperty Name="casher_Id" ColumnName="casher_Id" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="Is_Refund" ColumnName="Is_Refund" />
+          <ScalarProperty Name="Client_Id" ColumnName="Client_Id" />
+          <ScalarProperty Name="ExternalBillNo" ColumnName="ExternalBillNo" />
+          <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="category_name" ColumnName="category_name" />
+          <ScalarProperty Name="Category_Id" ColumnName="Category_Id" />
+          <ScalarProperty Name="PurchasePrice" ColumnName="PurchasePrice" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="View_SoldItems">
+      <EntityTypeMapping TypeName="OneClickModel.View_SoldItems">
+        <MappingFragment StoreEntitySet="View_SoldItems">
+          <ScalarProperty Name="StoreId" ColumnName="StoreId" />
+          <ScalarProperty Name="StartSession" ColumnName="StartSession" />
+          <ScalarProperty Name="DiscountValue" ColumnName="DiscountValue" />
+          <ScalarProperty Name="IsDone" ColumnName="IsDone" />
+          <ScalarProperty Name="MenuId" ColumnName="MenuId" />
+          <ScalarProperty Name="UnitCost" ColumnName="UnitCost" />
+          <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+          <ScalarProperty Name="QuantityFromParentForSoldUnit" ColumnName="QuantityFromParentForSoldUnit" />
+          <ScalarProperty Name="SoldUnitName" ColumnName="SoldUnitName" />
+          <ScalarProperty Name="QuantityFromParentForProductUnit" ColumnName="QuantityFromParentForProductUnit" />
+          <ScalarProperty Name="ProductUnitName" ColumnName="ProductUnitName" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="Is_Cash" ColumnName="Is_Cash" />
+          <ScalarProperty Name="YearCount" ColumnName="YearCount" />
+          <ScalarProperty Name="DailyCount" ColumnName="DailyCount" />
+          <ScalarProperty Name="TableId" ColumnName="TableId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="DeliveryManId" ColumnName="DeliveryManId" />
+          <ScalarProperty Name="SalaCaptinId" ColumnName="SalaCaptinId" />
+          <ScalarProperty Name="User_Id" ColumnName="User_Id" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="is_refund" ColumnName="is_refund" />
+          <ScalarProperty Name="type" ColumnName="type" />
+          <ScalarProperty Name="Client_Id" ColumnName="Client_Id" />
+          <ScalarProperty Name="Count" ColumnName="Count" />
+          <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="category_name" ColumnName="category_name" />
+          <ScalarProperty Name="Category_Id" ColumnName="Category_Id" />
+          <ScalarProperty Name="PriceList" ColumnName="PriceList" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+          <ScalarProperty Name="No" ColumnName="No" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ViewSalesTransactionsProfits">
+      <EntityTypeMapping TypeName="OneClickModel.ViewSalesTransactionsProfit">
+        <MappingFragment StoreEntitySet="ViewSalesTransactionsProfits">
+          <ScalarProperty Name="Profit" ColumnName="Profit" />
+          <ScalarProperty Name="TotalPurchasePrice" ColumnName="TotalPurchasePrice" />
+          <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+          <ScalarProperty Name="UnitCost" ColumnName="UnitCost" />
+          <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+          <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ComponentId" ColumnName="ComponentId" />
+          <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+          <ScalarProperty Name="Session_Id" ColumnName="Session_Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="BranchId" ColumnName="BranchId" />
+          <ScalarProperty Name="BillDate" ColumnName="BillDate" />
+          <ScalarProperty Name="BillType" ColumnName="BillType" />
+          <ScalarProperty Name="BillId" ColumnName="BillId" />
+          <ScalarProperty Name="SysK" ColumnName="SysK" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

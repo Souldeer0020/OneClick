@@ -1,0 +1,1519 @@
+@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.AssetVM, OneClickBusiness.VM.AssetSummaryVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.fixedAssetListManagment;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentPageIndex = Model?.PageNumber ?? 1;
+    var currentSortCol = ViewBag.SortColumn as string ?? "";
+    var currentSortDir = ViewBag.SortDir as string ?? "true";
+    var currentSearch = ViewBag.Search as string ?? "";
+}
+<style>
+    .modal .modal-dialog .btn {
+        font-size: 14px;
+        padding: 5px 16px;
+    }
+    .table tbody tr.user-row {
+        cursor: pointer;
+        user-select: none;
+        transition: background-color 0.15s ease;
+    }
+    .table tbody tr.user-row:hover {
+        background-color: #f1f5f9;
+    }
+    .table tbody tr.user-row.selected-row {
+        background-color: #dbeafe !important;
+        position: relative;
+    }
+    .table tbody tr.user-row.selected-row td {
+        background-color: #dbeafe !important;
+        color: #1e3a8a !important;
+        font-weight: 600;
+        border-top: 1px solid #93c5fd !important;
+        border-bottom: 1px solid #93c5fd !important;
+    }
+    .table tbody tr.user-row.selected-row td:first-child {
+        border-right: 4px solid #2563eb !important;
+    }
+    .filter-cont label {
+        margin-bottom: 0;
+        white-space: nowrap;
+        text-align: right;
+        justify-content: left;
+        display: flex;
+    }
+
+    #assetModal .form-select,
+    #assetModal select {
+        background-color: #ffffff !important;
+        color: #212529 !important;
+    }
+
+    @@media (min-width: 569px) {
+        #pnlSearch .flex-nowrap-desktop {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            width: 100% !important;
+            gap: 12px !important;
+        }
+
+        #pnlSearch .flex-nowrap-desktop > div {
+            flex: 0 0 auto !important;
+        }
+    }
+
+    @@media (max-width: 568px) {
+        .container-fluid {
+            padding-left: 4px !important;
+            padding-right: 4px !important;
+        }
+
+        #assetsTableContainer .h-6 {
+            padding: 8px 4px !important;
+        }
+
+        .head {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 8px !important;
+            margin-bottom: 8px !important;
+        }
+
+        .head h4 {
+            font-size: 15px !important;
+            text-align: center !important;
+            font-weight: bold !important;
+            margin-bottom: 0 !important;
+        }
+
+        .head .no-print {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 4px !important;
+            width: 100% !important;
+        }
+
+            .head .no-print .btn-add,
+            .head .no-print .btn-add-new,
+            .head .no-print .btn-Stoggle {
+                font-size: 13px !important;
+                padding: 4px 9px !important;
+                border-radius: 4px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                min-height: 30px !important;
+                white-space: nowrap !important;
+            }
+
+        /* لوحة البحث والفلترة */
+        #pnlSearch {
+            padding: 0 !important;
+            margin-bottom: 8px !important;
+        }
+
+        #pnlSearch .col-12 > .d-flex {
+            display: grid !important;
+            grid-template-columns: 58% 42% !important;
+            gap: 2px !important;
+            padding: 2px 8px !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        /* 1. Branch Filter */
+        #pnlSearch .col-12 > .d-flex > .branch-filter {
+            grid-column: 1 / 3 !important;
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            width: 100% !important;
+            gap: 6px !important;
+            margin-bottom: 2px !important;
+            padding: 0 !important;
+        }
+
+        #pnlSearch .branch-filter label,
+        #pnlSearch .category-filter label {
+            flex: 0 0 45px !important;
+            font-size: 11.5px !important;
+            font-weight: 600 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            white-space: nowrap !important;
+            text-align: start !important;
+            justify-content: flex-start !important;
+            display: flex !important;
+            align-items: center !important;
+        }
+
+        #pnlSearch .branch-filter > div,
+        #pnlSearch .category-filter > div {
+            flex: 1 1 auto !important;
+            width: auto !important;
+            min-width: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        /* 2. Category Filter */
+        #pnlSearch .col-12 > .d-flex > .category-filter {
+            grid-column: 1 / 3 !important;
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            width: 100% !important;
+            gap: 6px !important;
+            margin-bottom: 2px !important;
+            padding: 0 !important;
+        }
+
+        /* 3. From Purchase Date (Child 3) */
+        #pnlSearch .col-12 > .d-flex > .from-date-filter,
+        #pnlSearch .col-12 > .d-flex > div:nth-child(3) {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            gap: 6px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+            #pnlSearch .col-12 > .d-flex > .from-date-filter > label,
+            #pnlSearch .col-12 > .d-flex > div:nth-child(3) > label {
+                flex: 0 0 45px !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 11.5px !important;
+                font-weight: 600 !important;
+                white-space: nowrap !important;
+                text-align: start !important;
+                justify-content: flex-start !important;
+                display: flex !important;
+                align-items: center !important;
+            }
+
+            #pnlSearch .col-12 > .d-flex > .from-date-filter > div,
+            #pnlSearch .col-12 > .d-flex > div:nth-child(3) > div {
+                flex: 1 1 auto !important;
+                width: auto !important;
+                min-width: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+        /* 4. To Purchase Date (Child 4) */
+        #pnlSearch .col-12 > .d-flex > .to-date-filter,
+        #pnlSearch .col-12 > .d-flex > div:nth-child(4) {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            gap: 4px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+            #pnlSearch .col-12 > .d-flex > .to-date-filter > label,
+            #pnlSearch .col-12 > .d-flex > div:nth-child(4) > label {
+                flex: 0 0 auto !important;
+                width: auto !important;
+                min-width: 22px !important;
+                padding: 0 2px !important;
+                margin: 0 !important;
+                font-size: 11.5px !important;
+                font-weight: 600 !important;
+                white-space: nowrap !important;
+                text-align: center !important;
+                justify-content: center !important;
+                display: flex !important;
+                align-items: center !important;
+            }
+
+            #pnlSearch .col-12 > .d-flex > .to-date-filter > div,
+            #pnlSearch .col-12 > .d-flex > div:nth-child(4) > div {
+                flex: 1 1 auto !important;
+                width: auto !important;
+                min-width: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+        #pnlSearch input[type="date"],
+        #pnlSearch select {
+            width: 100% !important;
+            min-width: 0 !important;
+            height: 31px !important;
+            font-size: 11.5px !important;
+            padding: 2px 4px !important;
+            box-sizing: border-box !important;
+        }
+
+        /* جدول الأصول والتمرير */
+        .table-responsive {
+            margin-top: 6px !important;
+            border-radius: 4px !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+
+        .table {
+            font-size: 11px !important;
+            white-space: nowrap !important;
+            margin-bottom: 6px !important;
+        }
+
+        .table th,
+        .table td {
+            padding: 5px 3px !important;
+            font-size: 11px !important;
+        }
+
+        .table .btn-sm {
+            padding: 2px 5px !important;
+            font-size: 11px !important;
+        }
+
+        /* النوافذ المنبثقة (المودال) */
+        .modal .modal-dialog {
+            margin: 8px auto !important;
+            max-width: calc(100% - 16px) !important;
+            width: calc(100% - 16px) !important;
+        }
+
+        .modal-header {
+            padding: 8px 12px !important;
+        }
+
+        .modal-header .modal-title {
+            font-size: 13.5px !important;
+        }
+
+        .modal-body {
+            padding: 10px 8px !important;
+            max-height: calc(100vh - 120px) !important;
+            overflow-y: auto !important;
+        }
+
+        .modal-footer {
+            padding: 6px 8px !important;
+        }
+
+        .modal-footer .btn {
+            font-size: 11.5px !important;
+            padding: 4px 10px !important;
+        }
+    }
+</style>
+
+<div class="modal fade Calibiri" id="calculateDepreciationModal" tabindex="-1" aria-labelledby="calcDepTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 420px;">
+        <div class="modal-content shadow-lg border-0" style="border-radius: 8px; overflow: hidden;">
+            <div class="modal-header  text-white" style="background-color:#2564d6;">
+                <h5 class="modal-title fw-bold d-flex align-items-center gap-2 m-0" id="calcDepTitle" style="font-size: 15px;">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>@Messages.calculateMonthlyDepreciationRateForAssets</span>
+                </h5>
+            </div>
+            <div class="modal-body p-3">
+                <form id="depreciationCalcForm" autocomplete="off">
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <label class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                                @Messages.SelectYear <span class="text-danger">*</span>
+                            </label>
+                            <input type="text"
+                                   id="calcYear"
+                                   name="Year"
+                                   class="form-control text-center fw-bold"
+                                   value="@DateTime.Now.Year"
+                                   maxlength="4"
+                                   placeholder="2026"
+                                   oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                                   required
+                                   style="border-color: #86b7fe; font-size: 14px;" />
+                        </div>
+
+                        <div class="col-6">
+                            <label class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                                @Messages.SelectMonth <span class="text-danger">*</span>
+                            </label>
+                            <select id="calcMonth" name="Month" class="form-select text-center fw-bold" required style="border-color: #86b7fe; background-color: white; font-size: 14px; text-align: center;">
+                                @{
+                                    var currentMonth = DateTime.Now.Month;
+                                    var monthsList = new[]
+                                    {
+                                        new { Id = 1, Name = "يناير (1)" },
+                                        new { Id = 2, Name = "فبراير (2)" },
+                                        new { Id = 3, Name = "مارس (3)" },
+                                        new { Id = 4, Name = "أبريل (4)" },
+                                        new { Id = 5, Name = "مايو (5)" },
+                                        new { Id = 6, Name = "يونيو (6)" },
+                                        new { Id = 7, Name = "يوليو (7)" },
+                                        new { Id = 8, Name = "أغسطس (8)" },
+                                        new { Id = 9, Name = "سبتمبر (9)" },
+                                        new { Id = 10, Name = "أكتوبر (10)" },
+                                        new { Id = 11, Name = "نوفمبر (11)" },
+                                        new { Id = 12, Name = "ديسمبر (12)" }
+                                    };
+                                }
+                                @foreach (var m in monthsList)
+                                {
+                                    <option value="@m.Id" @(m.Id == currentMonth ? "selected" : "")>@m.Name</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer py-1 px-1 justify-content-center gap-1">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="button"
+                        id="btnExecuteDepreciation"
+                        class="btn btn-primary fw-bold"
+                        onclick="executeDepreciationCalculation();"
+                        style="background-color: #3763b7; border-color: #3763b7;">
+                    <i class="fa-solid fa-play me-1"></i>
+                    @Messages.calculateNow
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- مودال إضافة / تعديل أصل ثابت (يتم تحميل IndexForm.cshtml بداخله عبر AJAX) -->
+<div class="modal fade Calibiri" id="assetModal" tabindex="-1" aria-labelledby="assetModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 780px;">
+        <div class="modal-content shadow-lg border-0" style="border-radius: 8px; overflow: hidden;">
+            <div class="modal-header text-white" style="background: #2564d6;">
+                <h5 class="modal-title fw-bold d-flex align-items-center gap-2 m-0" id="assetModalTitle" style="font-size: 15px;">
+                    <i class="fa-solid fa-cube"></i>
+                    <span>@Messages.fixedAssetData</span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="assetModalBody">
+            </div>
+            <div class="modal-footer py-2 px-3 justify-content-center gap-2">
+                <button type="button" class="btn btn-secondary px-3" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="button"
+                        id="btnSaveAsset"
+                        class="btn fw-bold px-4 text-white"
+                        onclick="submitAssetForm();"
+                        style="background: #2564d6; border: none;">
+                    <i class="fa-solid fa-save me-1"></i>
+                    @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- مودال استبعاد أصل ثابت -->
+<div class="modal fade Calibiri" id="disposeAssetModal" tabindex="-1" aria-labelledby="disposeAssetTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 480px;">
+        <div class="modal-content shadow-lg border-0" style="border-radius: 8px; overflow: hidden;">
+            <div class="modal-header text-white" style="background: #2564d6 ">
+                <h5 class="modal-title fw-bold d-flex align-items-center gap-2 m-0" id="disposeAssetTitle" style="font-size: 15px;">
+                    <i class="fa-solid fa-ban"></i>
+                    <span>@Messages.excludeFixedAsset</span>
+                </h5>
+            </div>
+            <div class="modal-body p-3">
+                <form id="assetDisposalForm" autocomplete="off">
+                    <input type="hidden" id="disposeAssetId" name="AssetId" />
+
+                    <div class="row g-2">
+                        <div class="col-12">
+                            <label class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                                @Messages.exclusionType <span class="text-danger">*</span>
+                            </label>
+                            <select id="disposeType" name="DisposalType" class="form-select" required style=" border-color: #86b7fe; background-color: white; font-size: 14px; text-align: center;">
+                                <option value="1">@Messages.sellAsset</option>
+                                <option value="2">@Messages.lostStolen</option>
+                                <option value="3"> @Messages.sabotageExcution</option>
+                            </select>
+                        </div>
+
+                        <!-- تاريخ العملية -->
+                        <div class="col-12">
+                            <label class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                                @Messages.TransactionDate 
+                            </label>
+                            <input type="date"
+                                   id="disposeDate"
+                                   name="DisposalDate"
+                                   class="form-control"
+                                   value="@DateTime.Now.ToString("yyyy-MM-dd")"
+                                   required
+                                   style=" border-color: #86b7fe; font-size: 14px; text-align: center;" />
+                        </div>
+
+                        <div class="col-12" id="pnlSaleAmount">
+                            <label class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                                @Messages.SellingPrice  <span class="text-danger">*</span>
+                            </label>
+                            <input type="number"
+                                   step="0.01"
+                                   min="0"
+                                   id="dispSaleAmount"
+                                   name="SaleAmount"
+                                   class="form-control fw-bold"
+                                   placeholder="0.00"
+                                   style="border-color: #86b7fe; font-size: 14px; text-align: center;" />
+                        </div>
+
+                        <div class="col-12" id="pnlSaleSafe">
+                            <label class="form-label fw-bold mb-1" style="color: #334155; font-size: 14px; text-align: center;">
+                                @Messages.Safe
+                            </label>
+                            <select id="dispSafeId" name="SafeId" class="form-select" style="border-color: #86b7fe; background-color: white; font-size: 14px; text-align: center">
+                                <option value="">--@Messages.SelectSafeLabel --</option>
+                                @if (ViewBag.Safes is SelectList safes)
+                                {
+                                    foreach (var safe in safes)
+                                    {
+                                        <option value="@safe.Value">@safe.Text</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold mb-1" style="color: #334155; font-size: 13px;">
+                                @Messages.Notes
+                            </label>
+                            <textarea id="disposeNotes"
+                                      name="Notes"
+                                      class="form-control"
+                                      rows="1"
+                                      placeholder="@Messages.notesAboutExclusion..."
+                                      style="border-color: #86b7fe; font-size: 14px; text-align: center; background-color: white; text-align: center"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer py-2 px-3 justify-content-center gap-2">
+                <button type="button" class="btn btn-secondary px-3" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="button"
+                        id="btnConfirmDisposal"
+                        class="btn fw-bold px-4"
+                        onclick="submitAssetDisposal();" style="background: #2564d6; border: none; color: white; ">
+                    <i class="fa-solid fa-check me-1"></i>
+                    @Messages.confirmExlusion
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "AssetsManager", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize Calibiri" id="assetsTableContainer">
+            <div class="h-6 p-3">
+
+                <!-- شريط العنوان والأزرار -->
+                <div class="head d-flex justify-content-between align-items-center">
+                    <h4 class="Calibiri title-print mb-0">@Messages.fixedAssetsList</h4>
+                    <div class="no-print mb-0 d-flex align-items-center gap-1">
+                        <a href="@Url.Action("AssetCategories", "AssetsManager")" class="btn btn-add Calibiri" title="تصنيفات الأصول">
+                            <i class="fa-solid fa-layer-group me-1"></i>
+                            <span>@Messages.assetsClassification</span>
+                        </a>
+
+                        <a href="javascript:void(0);" onclick="calculateDepreciation();" class="btn btn-add Calibiri" title="أحتساب الإهلاك">
+                            <i class="fa-solid fa-calculator me-1"></i>
+                            <span>@Messages.calculate</span>
+                        </a>
+                        <a href="javascript:void(0);" onclick="disposeAsset();" class="btn btn-add Calibiri" title="استبعاد أصل">
+                            <i class="fa-solid fa-ban me-1"></i>
+                            <span>@Messages.assetExclusion</span>
+                        </a>
+
+                        <a class="btn btn-add-new" onclick="addNew()" title="إضافة أصل جديد"><i class="fa fa-plus"></i></a>
+
+                        <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()" title="بحث وفلترة">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="totalToggle()" title="إظهار / إخفاء الإجماليات">
+                            <span>&#8721;</span>
+                        </a>
+                        <a href="javascript:void(0);" onclick="goToAssetsPrint();" class="btn btn-Stoggle" title="@Messages.Print">
+                            <i class="fa fa-print"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="container-fluid pt-0" id="pnlSearch" style="display:none; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); box-shadow: 0 2px 10px rgba(0,0,0,0.05); color: #333; width: 100%; max-width: 100%; border-radius: 5px;">
+                    <div class="row filter-cont Calibiri gy-2 gx-2 flex-wrap" style="margin-bottom:2px">
+
+                        <div class="col-12 filter-bar-desktop">
+                            <div class="d-flex align-items-center justify-content-start gap-2 h-100 flex-nowrap-desktop">
+
+                                <!-- 1. Branch Filter -->
+                                <div class="branch-filter d-flex align-items-center flex-shrink-0">
+                                    <label class="fw-medium fs-14 text-nowrap">
+                                        @Messages.BranchLabel
+                                    </label>
+                                    <div class="mb-0 px-1 py-1" style="min-width: 170px;">
+                                        <select id="BranchId" name="BranchId" class="fil-in form-select form-select-sm text-center Calibiri w-100">
+                                            <option value="">@Messages.All</option>
+                                            @if (ViewBag.Branches is SelectList assetbranches)
+                                            {
+                                                foreach (var item in assetbranches)
+                                                {
+                                                    <option value="@item.Value" @(item.Value == Request.QueryString["BranchId"] ? "selected" : "")>@item.Text</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- 2. Category Filter -->
+                                <div class="category-filter d-flex align-items-center flex-shrink-0">
+                                    <label class="fw-medium fs-14 text-nowrap">
+                                        @Messages.classification
+                                    </label>
+                                    <div class="mb-0 px-1 py-1" style="min-width: 170px;">
+                                        <select id="CategoryId" name="CategoryId" class="fil-in form-select form-select-sm text-center Calibiri w-100">
+                                            <option value="">@Messages.All</option>
+                                            @if (ViewBag.Categories is SelectList assetCategories)
+                                            {
+                                                foreach (var item in assetCategories)
+                                                {
+                                                    <option value="@item.Value" @(item.Value == Request.QueryString["CategoryId"] ? "selected" : "")>@item.Text</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- 3. From Purchase Date -->
+                                <div class="from-date-filter d-flex align-items-center flex-shrink-0">
+                                    <label class="fw-medium fs-14 text-nowrap">
+                                        <span class="d-none d-sm-inline">@Messages.purchaseDateFrom</span>
+                                        <span class="d-inline d-sm-none">@Messages.FromDate</span>
+                                    </label>
+                                    <div style="width: 140px;">
+                                        <input type="date"
+                                               class="fil-in form-control form-control-sm text-center input-box w-100"
+                                               id="FromPurchaseDate"
+                                               name="FromPurchaseDate"
+                                               value="@Request.QueryString["FromPurchaseDate"]" />
+                                    </div>
+                                </div>
+
+                                <!-- 4. To Purchase Date -->
+                                <div class="to-date-filter d-flex align-items-center flex-shrink-0">
+                                    <label class="fw-medium fs-14 text-nowrap">
+                                        <span class="d-none d-sm-inline">@Messages.purchaseDateTo</span>
+                                        <span class="d-inline d-sm-none">@Messages.To</span>
+                                    </label>
+                                    <div style="width: 140px;">
+                                        <input type="date"
+                                               class="fil-in form-control form-control-sm text-center input-box w-100"
+                                               id="ToPurchaseDate"
+                                               name="ToPurchaseDate"
+                                               value="@Request.QueryString["ToPurchaseDate"]" />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <input id="pageIndex" name="pageIndex" type="hidden" value="@currentPageIndex" />
+                <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                <div class="table-responsive scrollable-table">
+                    <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="assetsTable">
+                        <thead>
+                            <tr class="main-row">
+                                <th scope="col" class="sortable-header" data-column="AssetCode" style="cursor: pointer; user-select: none;">
+                                    @Messages.assetCode
+                                    @if (string.Equals(currentSortCol, "AssetCode", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                    }
+                                </th>
+                                <th scope="col" class="sortable-header" data-column="AssetName" style="cursor: pointer; user-select: none;">
+                                    @Messages.assetName
+                                    @if (string.Equals(currentSortCol, "AssetName", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                    }
+                                </th>
+                                <th scope="col" class="sortable-header" data-column="CategoryName" style="cursor: pointer; user-select: none;">
+                                    @Messages.classification
+                                    @if (string.Equals(currentSortCol, "CategoryName", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                    }
+                                </th>
+                                <th scope="col" class="sortable-header" data-column="BranchName" style="cursor: pointer; user-select: none;">
+                                    @Messages.BranchLabel
+                                    @if (string.Equals(currentSortCol, "BranchName", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                    }
+
+
+                                </th>
+                                <th scope="col">@Messages.purchaseDate</th>
+                                <th scope="col">@Messages.Cost</th>
+                                <th scope="col">@Messages.destruct %</th>
+                                <th scope="col">@Messages.MortalCount </th>
+                                <th scope="col">@Messages.bookValue</th>
+                                <th scope="col">@Messages.Status</th>
+                                <th scope="col" class="no-print" style="width: 110px;">@Messages.Actions</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="user-row fw-bold table-secondary" id="pnlTotal" style="display:none; background-color: #f0f4f9;">
+                                <td>@Messages.Total</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td id="totalAssetsCost">@(Model.Summary?.TotalAssetsCost ?? 0)</td>
+                                <td></td>
+                                <td id="totalAccDep">@(Model.Summary?.TotalAccumulatedDepreciation ?? 0)</td>
+                                <td id="totalNetVal">@(Model.Summary?.TotalNetBookValue ?? 0)</td>
+                                <td></td>
+                            </tr>
+
+                            @if (Model.Data != null && Model.Data.Any())
+                            {
+                                foreach (var item in Model.Data.ToList())
+                                {
+                        <tr class="user-row"
+                            data-id="@item.Id"
+                            data-code="@item.AssetCode"
+                            data-name="@item.AssetName"
+                            data-status="@item.Status"
+                            data-netvalue="@item.NetBookValue"
+                            data-totalcost="@item.TotalCost">
+                            <td>@item.AssetCode</td>
+                            <td>@item.AssetName</td>
+                            <td>@item.CategoryName</td>
+                            <td>@item.BranchName</td>
+                            <td>@item.PurchaseDate.ToString("yyyy-MM-dd")</td>
+                            <td>@item.TotalCost</td>
+                            <td>@item.DepreciationRate</td>
+                            <td>@item.AccumulatedDepreciation</td>
+                            <td>@item.NetBookValue</td>
+                            <td><span class="badge bg-info text-dark">@item.StatusName</span></td>
+                            <td class="no-print">
+                                <a href="javascript:void(0);"
+                                   onclick="editAsset('@item.Id');"
+                                   class="btn btn-secondary btn-sm me-1"
+                                   title="تعديل">
+                                    <i class="fa fa-edit"></i>
+                                </a>
+                                <a href="javascript:void(0);"
+                                   onclick="deleteAsset('@item.Id');"
+                                   class="btn btn-danger btn-sm"
+                                   title="حذف">
+                                    <i class="fa fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="10">@Messages.NoData</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @Html.Partial("_PaginationView")
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+
+        $('#FromPurchaseDate').val('');
+        $('#ToPurchaseDate').val('');
+        $('#CategoryId').val('');
+        $('#BranchId').val('');
+        $('#searchInput, #txtSearch').val('');
+        window.currentSearch = '';
+
+        $('#pageIndex').val('1');
+
+       window.location.href = '@Url.Action("Index", "AssetsManager")';
+    }
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (!x) return;
+        x.style.display = (x.style.display === "none" || x.style.display === "") ? "block" : "none";
+    }
+
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        if (x) {
+            x.style.display = (x.style.display === "none" || x.style.display === "") ? "table-row" : "none";
+        }
+    };
+
+    var assetsPaginationTimer = null;
+    var activeAssetsXHR = null;
+
+    function executeAssetsPaginationSearch(page) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        const pageNum = page || $('#pageIndex').val() || 1;
+        $('#pageIndex').val(pageNum);
+
+        const searchVal = $('#txtSearch').val() || window.currentSearch || '';
+        const fromDateVal = $('#FromPurchaseDate').val() || '';
+        const toDateVal = $('#ToPurchaseDate').val() || '';
+        const categoryIdVal = $('#CategoryId').val() || '';
+        const branchIdVal = $('#BranchId').val() || '';
+        const sortColumnVal = $('#sortColumn').val() || '';
+        const sortDirVal = $('#sortDir').val() || 'true';
+
+        const requestParams = {
+            pageIndex: pageNum,
+            search: searchVal,
+            "sm.FromPurchaseDate": fromDateVal,
+            "sm.ToPurchaseDate": toDateVal,
+            "sm.CategoryId": categoryIdVal,
+            "sm.BranchId": branchIdVal,
+            isAjax: true,
+            "sortingDto.ColumnName": sortColumnVal,
+            "sortingDto.Dir": sortDirVal
+        };
+
+        if (activeAssetsXHR && activeAssetsXHR.readyState !== 4) activeAssetsXHR.abort();
+        activeAssetsXHR = $.ajax({
+            url: window.location.pathname,
+            type: 'GET',
+            data: requestParams,
+            beforeSend: function () {
+                $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+            },
+            success: function (response) {
+                const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+                const summary = response.summary !== undefined ? response.summary : (response.Summary !== undefined ? response.Summary : null);
+
+                if (Array.isArray(items)) {
+                    window.updateTable(items, summary);
+                }
+
+                const totalPages = response.totalPages || response.TotalPages || 1;
+                const currentPage = response.page || response.Page || pageNum;
+
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(currentPage, totalPages);
+                }
+
+                const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                $('.count-rows-value b').text(totalCount);
+
+                const queryParams = new URLSearchParams();
+                if (pageNum && pageNum !== 1) queryParams.set("pageIndex", pageNum);
+                if (searchVal) queryParams.set("search", searchVal);
+                if (fromDateVal) queryParams.set("FromPurchaseDate", fromDateVal);
+                if (toDateVal) queryParams.set("ToPurchaseDate", toDateVal);
+                if (categoryIdVal) queryParams.set("CategoryId", categoryIdVal);
+                if (branchIdVal) queryParams.set("BranchId", branchIdVal);
+                if (sortColumnVal) {
+                    queryParams.set("sortingDto.ColumnName", sortColumnVal);
+                    queryParams.set("sortingDto.Dir", sortDirVal);
+                }
+
+                const queryString = queryParams.toString();
+                const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+                window.history.replaceState({ path: newUrl }, '', newUrl);
+            },
+            error: function (xhr, status) {
+                if (status !== 'abort') {
+                    Swal.fire({ text: '@Messages.ServerConnectionError', icon: 'error', confirmButtonText: '@Messages.Ok', confirmButtonColor: '#2c5282' });
+                }
+            },
+            complete: function () {
+                $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+            }
+        });
+    }
+
+    window.paginationSearch = function (page, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        clearTimeout(assetsPaginationTimer);
+        assetsPaginationTimer = setTimeout(function () {
+            executeAssetsPaginationSearch(page);
+        }, 60);
+    };
+
+    window.renderAssetsTableRows = function (data, summary) {
+        let html = '';
+        if (summary) {
+            $('#totalAssetsCost').text(summary.TotalAssetsCost ?? 0);
+            $('#totalAccDep').text(summary.TotalAccumulatedDepreciation ?? 0);
+            $('#totalNetVal').text(summary.TotalNetBookValue ?? 0);
+        }
+
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+
+                html += `                            <tr class="user-row fw-bold table-secondary" id="pnlTotal" style="display:none; background-color: #f0f4f9;">
+                                <td>@Messages.Total</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td id="totalAssetsCost">@(Model.Summary?.TotalAssetsCost ?? 0)</td>
+                                <td></td>
+                                <td id="totalAccDep">@(Model.Summary?.TotalAccumulatedDepreciation ?? 0)</td>
+                                <td id="totalNetVal">@(Model.Summary?.TotalNetBookValue ?? 0)</td>
+                                <td></td>
+                            </tr>`;
+
+                html += `<tr class="user-row"
+                            data-id="${item.Id ?? ''}"
+                            data-code="${item.AssetCode ?? ''}"
+                            data-name="${item.AssetName ?? ''}"
+                            data-status="${item.Status ?? 1}"
+                            data-netvalue="${item.NetBookValue ?? 0}"
+                            data-totalcost="${item.TotalCost ?? 0}">
+                            <td>${item.AssetCode ?? ''}</td>
+                            <td>${item.AssetName ?? ''}</td>
+                            <td>${item.CategoryName ?? ''}</td>
+                            <td>${item.BranchName ?? ''}</td>
+                            <td>${formatDate(item.PurchaseDate)}</td>
+                            <td>${item.TotalCost ?? 0}</td>
+                            <td>${item.DepreciationRate ?? 0}</td>
+                            <td>${item.AccumulatedDepreciation ?? 0}</td>
+                            <td>${item.NetBookValue ?? 0}</td>
+                            <td><span class="badge bg-info text-dark">${item.StatusName ?? ''}</span></td>
+                            <td class="no-print">
+                                <a href="javascript:void(0);"
+                                   onclick="editAsset('${item.Id ?? ''}');"
+                                   class="btn btn-secondary btn-sm me-1"
+                                   title="تعديل">
+                                    <i class="fa fa-edit"></i>
+                                </a>
+                                <a href="javascript:void(0);"
+                                   onclick="deleteAsset('${item.Id ?? ''}');"
+                                   class="btn btn-danger btn-sm"
+                                   title="حذف">
+                                    <i class="fa fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>`;
+            });
+        } else {
+            html = `<tr><td colspan="11">@Messages.NoData</td></tr>`;
+        }
+        return html;
+    };
+
+    window.updateTable = function (data, summary) {
+        const $table = $('table[data-table-type="assetsTable"]');
+        const tbody = $table.find('tbody');
+        tbody.html(window.renderAssetsTableRows(data, summary));
+    };
+
+    function calculateDepreciation() {
+        $('#calculateDepreciationModal').modal('show');
+    }
+
+    function executeDepreciationCalculation() {
+        var year = parseInt($('#calcYear').val(), 10);
+        var month = parseInt($('#calcMonth').val(), 10);
+        if (!year || !month) {
+            Swal.fire({ icon: 'warning', text: '@Messages.enterValidYearAndMonth', confirmButtonText: '@Messages.Ok', confirmButtonColor: '#3763b7' });
+            return;
+        }
+
+        var loadingSwal = Swal.fire({
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: function () {
+                Swal.showLoading();
+            }
+        });
+
+        $.post('@Url.Action("CalculateMonthlyDepreciationAsync", "AssetsManager")', { Year: year, Month: month })
+            .done(function (res) {
+                loadingSwal.close();
+                if (res && res.success) {
+                    $('#calculateDepreciationModal').modal('hide');
+                    Swal.fire({
+                        icon: 'success',
+                        title: '@Messages.doneSuccessfully',
+                        text: res.message || '@Messages.depreciationCalculatedSuccessfully',
+                        confirmButtonText: '@Messages.Ok',
+                        confirmButtonColor: '#3763b7'
+                    }).then(function () {
+                        window.paginationSearch(window.currentPage || 1);
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: '@Messages.Error',
+                        text: (res && res.message) ? res.message : '@Messages.depreciationCalculationFailed',
+                        confirmButtonText: '@Messages.Ok',
+                        confirmButtonColor: '#3763b7'
+                    });
+                }
+            })
+            .fail(function (xhr) {
+                loadingSwal.close();
+                var errMsg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : '@Messages.ServerConnectionError';
+                Swal.fire({ icon: 'error', title: '@Messages.Error', text: errMsg, confirmButtonText: '@Messages.Ok', confirmButtonColor: '#3763b7' });
+            });
+    }
+
+    function calculateAssetTotals() {
+        var p = parseFloat($('#assetPurchaseCost').val()) || 0;
+        var a = parseFloat($('#assetAdditionalCosts').val()) || 0;
+        var total = (p + a).toFixed(2);
+        $('#assetTotalCost').val(total);
+        $('#hiddenTotalCost').val(total);
+    }
+
+    function onLifeMonthsChanged(months) {
+        var m = parseFloat(months);
+        if (!isNaN(m) && m > 0) {
+            var annualRate = (12.0 / m) * 100.0;
+            var rounded = Math.round(annualRate * 100) / 100;
+            $('#assetDepreciationRate').val(rounded);
+        } else {
+            $('#assetDepreciationRate').val('');
+        }
+    }
+
+    function onDepreciationRateChanged(rate) {
+        var r = parseFloat(rate);
+        if (!isNaN(r) && r > 0) {
+            var months = (12.0 / r) * 100.0;
+            var rounded = Math.round(months);
+            $('#assetLifeMonths').val(rounded);
+        } else {
+            $('#assetLifeMonths').val('');
+        }
+    }
+
+    function onPurchaseDateChanged(pDate) {
+        var $startDate = $('#assetServiceStartDate');
+        if (!$startDate.val() || $startDate.val() === $('#assetPurchaseDate').data('prev')) {
+            $startDate.val(pDate);
+        }
+        $('#assetPurchaseDate').data('prev', pDate);
+    }
+
+    function onCategoryChanged(catId) {
+        if (!catId) {
+            $('#assetDepreciationRate').val('');
+            $('#assetLifeMonths').val('');
+            return;
+        }
+        $.ajax({
+            url: '@Url.Action("GetCategoryDefaults", "AssetsManager")',
+            type: 'GET',
+            data: { categoryId: catId },
+            dataType: 'json',
+            success: function (res) {
+                if (res && res.success) {
+                    var rate = parseFloat(res.rate);
+                    var months = parseInt(res.months, 10);
+
+                    var hasRate = !isNaN(rate) && rate > 0;
+                    var hasMonths = !isNaN(months) && months > 0;
+
+                    if (hasMonths && !hasRate) {
+                        rate = Math.round(((12.0 / months) * 100.0) * 100) / 100;
+                        hasRate = true;
+                    } else if (hasRate && !hasMonths) {
+                        months = Math.round((12.0 / rate) * 100.0);
+                        hasMonths = true;
+                    }
+
+                    if (hasRate) {
+                        $('#assetDepreciationRate').val(Math.round(rate * 100) / 100);
+                    }
+                    if (hasMonths) {
+                        $('#assetLifeMonths').val(months);
+                    }
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error fetching category defaults:', error);
+            }
+        });
+    }
+
+    function addNew() {
+        $('#assetModalTitle').html('<i class="fa-solid fa-cube me-1"></i> <span>@Messages.addNewAsset</span>');
+        $('#assetModalBody').html('<div class="text-center py-4"><i class="fa fa-spinner fa-spin fa-2x text-primary"></i><div class="mt-2 text-muted">@Messages.loadingTheModel...</div></div>');
+        $('#assetModal').modal('show');
+
+        $.get('@Url.Action("IndexForm", "AssetsManager")', function (data) {
+            $('#assetModalBody').html(data);
+            setTimeout(function () { $('#assetName').focus(); }, 300);
+        }).fail(function () {
+            $('#assetModalBody').html('<div class="alert alert-danger m-2">@Messages.errorLoadingModel</div>');
+        });
+    }
+
+    function editAsset(id) {
+        if (!id) return;
+        $('#assetModalTitle').html('<i class="fa-solid fa-edit me-1"></i> <span>@Messages.editAsset</span>');
+        $('#assetModalBody').html('<div class="text-center py-4"><i class="fa fa-spinner fa-spin fa-2x text-primary"></i><div class="mt-2 text-muted">@Messages.loadingAssetDat...</div></div>');
+        $('#assetModal').modal('show');
+
+        $.get('@Url.Action("IndexForm", "AssetsManager")', { id: id }, function (data) {
+            $('#assetModalBody').html(data);
+            setTimeout(function () { $('#assetName').focus(); }, 300);
+        }).fail(function () {
+            $('#assetModalBody').html('<div class="alert alert-danger m-2">@Messages.errorLoadingAssetData</div>');
+        });
+    }
+
+    function deleteAsset(id) {
+        if (!id) return;
+
+        Swal.fire({
+            title: '@Messages.ConfirmDelete',
+            text: '@Messages.ConfirmDeleteAsset',
+            icon: 'warning',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: '@Messages.YesDelete',
+            cancelButtonText: '@Messages.Cancel'
+        }).then(function (result) {
+            if (result.isConfirmed) {
+                var loadingSwal = Swal.fire({
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    showConfirmButton: false,
+                    didOpen: function () { Swal.showLoading(); }
+                });
+
+                $.post('@Url.Action("DeleteAsset", "AssetsManager")', { id: id }, function (res) {
+                    loadingSwal.close();
+                    if (res && res.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: '@Messages.doneSuccessfully',
+                            text: res.message || '@Messages.assetDeletedSuccessfully',
+                            confirmButtonColor: '#3763b7',
+                            confirmButtonText: '@Messages.Ok'
+                        }).then(function () {
+                            window.paginationSearch(window.currentPage || 1);
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: '@Messages.Error',
+                            text: (res && res.message) ? res.message : '@Messages.errordeleting',
+                            confirmButtonColor: '#3763b7',
+                            confirmButtonText: '@Messages.Ok'
+                        });
+                    }
+                }).fail(function () {
+                    loadingSwal.close();
+                    Swal.fire({
+                        icon: 'error',
+                        title: '@Messages.Error',
+                        text: '@Messages.ServerConnectionError',
+                        confirmButtonColor: '#3763b7',
+                        confirmButtonText: '@Messages.Ok'
+                    });
+                });
+            }
+        });
+    }
+
+    function submitAssetForm() {
+        var assetName = ($('#assetName').val() || '').trim();
+        if (!assetName) {
+            Swal.fire({ icon: 'warning', text: '@Messages.enterAssetName', confirmButtonText: '@Messages.Ok', confirmButtonColor: '#3763b7' });
+            $('#assetName').focus();
+            return;
+        }
+
+        var categoryId = $('#assetCategoryId').val();
+        if (!categoryId) {
+            Swal.fire({ icon: 'warning', text: '@Messages.assetSelectionRequired', confirmButtonText: '@Messages.Ok', confirmButtonColor: '#3763b7' });
+            $('#assetCategoryId').focus();
+            return;
+        }
+
+        var pCost = parseFloat($('#assetPurchaseCost').val()) || 0;
+        var aCosts = parseFloat($('#assetAdditionalCosts').val()) || 0;
+        var tCost = pCost + aCosts;
+
+        var formData = {
+            Id: $('#assetId').val(),
+            AssetCode: $('#assetCode').val(),
+            AssetName: assetName,
+            CategoryId: categoryId,
+            BranchId: $('#assetBranchId').val() || null,
+            PurchaseDate: $('#assetPurchaseDate').val(),
+            ServiceStartDate: $('#assetServiceStartDate').val(),
+            PurchaseCost: pCost,
+            AdditionalCosts: aCosts,
+            TotalCost: tCost,
+            SalvageValue: parseFloat($('#assetSalvageValue').val()) || 0,
+            LifeMonths: parseInt($('#assetLifeMonths').val(), 10) || 0,
+            DepreciationRate: parseFloat($('#assetDepreciationRate').val()) || 0,
+            Status: parseInt($('#assetStatus').val(), 10) || 1,
+            Notes: $('#assetNotes').val(),
+            SafeId: $('#assetSafeId').val() || ''
+        };
+
+        var loadingSwal = Swal.fire({
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: function () { Swal.showLoading(); }
+        });
+
+        $.ajax({
+            url: '@Url.Action("SaveAsset", "AssetsManager")',
+            type: 'POST',
+            data: formData,
+            dataType: 'json',
+            success: function (res) {
+                loadingSwal.close();
+                if (res && res.success) {
+                    $('#assetModal').modal('hide');
+                    Swal.fire({
+                        icon: 'success',
+                        title: '@Messages.doneSuccessfully',
+                        text: res.message || '@Messages.assetSavedSuccessfully',
+                        confirmButtonColor: '#3763b7',
+                        confirmButtonText: '@Messages.Ok'
+                    }).then(function () {
+                        window.paginationSearch(window.currentPage || 1);
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: '@Messages.Warning',
+                        text: (res && res.message) ? res.message : '@Messages.SaveError',
+                        confirmButtonColor: '#3763b7',
+                        confirmButtonText: '@Messages.Ok'
+                    });
+                }
+            },
+            error: function (xhr) {
+                loadingSwal.close();
+                var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : '@Messages.ServerConnectionError';
+                Swal.fire({
+                    icon: 'error',
+                    title: '@Messages.Error',
+                    text: msg,
+                    confirmButtonColor: '#3763b7',
+                    confirmButtonText: '@Messages.Ok'
+                });
+            }
+        });
+    }
+
+    function disposeAsset() {
+        var $selected = $('table[data-table-type="assetsTable"] tbody tr.user-row.selected-row');
+        if (!$selected.length) {
+            Swal.fire({
+                icon: 'warning',
+                iconColor: '#2c5282',
+                title: '@Messages.Warning',
+                text: '@Messages.assetExclusionSwal',
+                confirmButtonText: '@Messages.Ok',
+                confirmButtonColor: '#2c5282'
+            });
+            return;
+        }
+
+        var assetId = $selected.data('id');
+        var assetCode = $selected.data('code') || '';
+        var assetName = $selected.data('name') || '';
+        var assetStatus = $selected.data('status');
+        var netBookValue = $selected.data('netvalue') || 0;
+
+        if (assetStatus == 3) {
+            Swal.fire({
+                icon: 'error',
+                iconColor: '#2c5282',
+                title: '@Messages.unAvailable',
+                text: '@Messages.assetExcludedAlready',
+                confirmButtonText: '@Messages.Ok',
+                confirmButtonColor: '#2c5282'
+            });
+            return;
+        }
+
+        $('#disposeAssetId').val(assetId);
+        $('#dispAssetInfo').text(assetCode + ' - ' + assetName);
+        $('#dispNetBookValue').text(netBookValue);
+
+        $('#disposeType').val('1').trigger('change');
+        $('#disposeDate').val(new Date().toISOString().split('T')[0]);
+        $('#dispSaleAmount').val('');
+        $('#dispSafeId').val('');
+        $('#disposeNotes').val('');
+
+        $('#disposeAssetModal').modal('show');
+    }
+
+    function submitAssetDisposal() {
+        var assetId = $('#disposeAssetId').val();
+        if (!assetId) {
+            Swal.fire({ icon: 'warning', iconColor: '#2c5282', text: '@Messages.noAssetSelected', confirmButtonText: '@Messages.Ok', confirmButtonColor: '#2c5282' });
+            return;
+        }
+
+        var saleAmount = parseFloat($('#dispSaleAmount').val()) || 0;
+        var safeId = $('#dispSafeId').val() || '';
+
+        if (disposalType === 1) {
+            if (saleAmount <= 0) {
+                Swal.fire({ icon: 'warning', iconColor: '#2c5282', text: '@Messages.pleaseEnterSellPrice', confirmButtonText: '@Messages.Ok', confirmButtonColor: '#2c5282' });
+                $('#dispSaleAmount').focus();
+                return;
+            }
+        }
+
+        var notes = $('#disposeNotes').val();
+
+        Swal.fire({
+            title: '@Messages.confirmExclusion',
+            text: '@Messages.permanantlyExclude',
+            icon: 'warning',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: '@Messages.yesExclude',
+            cancelButtonText: '@Messages.Cancel'
+        }).then(function (result) {
+            if (result.isConfirmed) {
+                var loadingSwal = Swal.fire({
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    showConfirmButton: false,
+                    didOpen: function () {
+                        Swal.showLoading();
+                    }
+                });
+
+                $.ajax({
+                    url: '@Url.Action("DisposeAsset", "AssetsManager")',
+                    type: 'POST',
+                    data: {
+                        AssetId: assetId,
+                        DisposalType: disposalType,
+                        DisposalDate: disposalDate,
+                        SaleAmount: saleAmount,
+                        SafeId: safeId,
+                        Notes: notes
+                    },
+                    dataType: 'json',
+                    success: function (res) {
+                        loadingSwal.close();
+                        if (res && res.success) {
+                            $('#disposeAssetModal').modal('hide');
+                            Swal.fire({
+                                icon: 'success',
+                                iconColor: '#2c5282',
+                                title: '@Messages.doneSuccessfully',
+                                text: res.message || '@Messages.assetExcludedSuccessfully',
+                                confirmButtonColor: '#2c5282',
+                                confirmButtonText: '@Messages.Ok'
+                            }).then(function () {
+                                window.paginationSearch(window.currentPage || 1);
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                iconColor: '#2c5282',
+                                title: '@Messages.Warning',
+                                text: (res && res.message) ? res.message : '@Messages.excludingProcessFailed',
+                                confirmButtonColor: '#2c5282',
+                                confirmButtonText: '@Messages.Ok'
+                            });
+                        }
+                    },
+                    error: function (xhr) {
+                        loadingSwal.close();
+                        var errMsg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : '@Messages.ErrorConnectingToServer';
+                        Swal.fire({
+                            icon: 'error',
+                            iconColor: '#2c5282',
+                            title: '@Messages.Error',
+                            text: errMsg,
+                            confirmButtonColor: '#2c5282',
+                            confirmButtonText: '@Messages.Ok'
+                        });
+                    }
+                });
+            }
+        });
+    }
+    function formatDate(dateVal) {
+        if (!dateVal) return '';
+
+        if (typeof dateVal === 'string' && dateVal.indexOf('/Date(') !== -1) {
+            var timestamp = parseInt(dateVal.replace(/\/Date\((-?\d+)\)\//, '$1'), 10);
+            dateVal = new Date(timestamp);
+        } else {
+            dateVal = new Date(dateVal);
+        }
+
+        if (isNaN(dateVal.getTime())) return '';
+
+        var yyyy = dateVal.getFullYear();
+        var mm = String(dateVal.getMonth() + 1).padStart(2, '0');
+        var dd = String(dateVal.getDate()).padStart(2, '0');
+
+        return `${yyyy}-${mm}-${dd}`;
+    }
+    $(document).ready(function () {
+        $('#pnlSearch').hide();
+
+        window.currentPage = window.initialPage || 1;
+        window.totalPages = window.initialTotalPages || 1;
+
+        if (typeof renderPaginationLikeRazor === 'function') {
+            renderPaginationLikeRazor(window.currentPage, window.totalPages);
+        }
+
+        $(document).on('change', '#BranchId, #CategoryId, #FromPurchaseDate, #ToPurchaseDate', function () {
+            window.paginationSearch(1);
+        });
+
+        $(document).on('change', '#disposeType', function () {
+            var val = $(this).val();
+            if (val === '1') {
+                $('#pnlSaleAmount, #pnlSaleSafe').slideDown(150);
+                $('#dispSaleAmount').prop('required', true);
+                $('#dispSafeId').prop('required', true);
+            } else {
+                $('#pnlSaleAmount, #pnlSaleSafe').slideUp(150);
+                $('#dispSaleAmount').prop('required', false).val('');
+                $('#dispSafeId').prop('required', false).val('');
+            }
+        });
+
+        $(document).on('click', 'table[data-table-type="assetsTable"] tbody tr.user-row', function (e) {
+            if ($(this).attr('id') === 'pnlTotal' || $(this).find('td[colspan]').length) return;
+            if ($(e.target).is('button, a') || $(e.target).closest('button, a').length) return;
+
+            if ($(this).hasClass('selected-row')) {
+                $(this).removeClass('selected-row');
+            } else {
+                $('table[data-table-type="assetsTable"] tbody tr.user-row').removeClass('selected-row');
+                $(this).addClass('selected-row');
+            }
+        });
+
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon').removeClass('fa-sort-up fa-sort-down').addClass('fa-sort');
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+    function goToAssetsPrint() {
+    const params = new URLSearchParams();
+    const branchId = $('#BranchId').val();
+    const categoryId = $('#CategoryId').val();
+    const fromDate = $('#FromPurchaseDate').val();
+    const toDate = $('#ToPurchaseDate').val();
+    const searchVal = $('#txtSearch').val() || window.currentSearch || '';
+    const sortCol = $('#sortColumn').val();
+    const sortDir = $('#sortDir').val();
+
+    if (branchId) params.set('BranchId', branchId);
+    if (categoryId) params.set('CategoryId', categoryId);
+    if (fromDate) params.set('FromPurchaseDate', fromDate);
+    if (toDate) params.set('ToPurchaseDate', toDate);
+    if (searchVal) params.set('search', searchVal);
+    if (sortCol) {
+        params.set('sortingDto.ColumnName', sortCol);
+        params.set('sortingDto.Dir', sortDir || 'true');
+    }
+
+    const baseUrl = '@Url.Action("AssetsReport", "AssetsManager")';
+    window.location.href = baseUrl + (params.toString() ? '?' + params.toString() : '');
+}
+</script>

@@ -1,0 +1,322 @@
+﻿@model OneClickWebAndApi.WebDTO.CompanyWebDTO
+@using OneClickBusiness.Resources;
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+    ViewData["Title"] = Messages.CompanyData;
+}
+
+<style>
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+<div class="container-fluid" dir="@dir">
+    <div class="page-header-custom">
+        <div class="header-decoration"></div>
+
+        <div class="header-content">
+            <h2 class="text-center page-title" style="color: #3763b7;"> @Messages.CompanyData </h2>
+        </div>
+    </div>
+
+    <div class="company-card">
+        <form action="/Home/UpdateCompany" method="post">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="CompanyId" value="@ViewBag.CompanyId" />
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label><i class="fa fa-briefcase me-1"></i> @Messages.CompanyNameLabel</label>
+                    <input type="text" class="text-center form-control" name="Name" value="@(Model?.Name)" placeholder="@Messages.CompanyNamePlaceholder" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa fa-user-tie me-1"></i> @Messages.ManagerNameLabel</label>
+                    <input type="text" class="text-center form-control" name="Manager" value="@(Model?.Manager)" placeholder="@Messages.ManagerNamePlaceholder">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa fa-envelope me-1"></i> @Messages.EmailLabel</label>
+                    <input type="email" class="text-center form-control" name="Email" value="@(Model?.Email)" placeholder="@Messages.EmailPlaceholder" dir="ltr">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa fa-phone-alt me-1"></i> @Messages.LandlinePhoneLabel</label>
+                    <input type="number" class="text-center form-control" name="Phone" value="@(Model?.Phone)" placeholder="@Messages.LandlinePhonePlaceholder" dir="ltr">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa fa-mobile-alt me-1"></i> @Messages.Mobile1Label</label>
+                    <input type="number" class="text-center form-control" name="Mobile1" value="@(Model?.Mobile1)" placeholder="@Messages.MobilePlaceholder" required dir="ltr">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa fa-mobile-alt me-1"></i> @Messages.Mobile2Label</label>
+                    <input type="number" class="text-center form-control" name="Mobile2" value="@(Model?.Mobile2)" placeholder="@Messages.Mobile2Placeholder" dir="ltr">
+                </div>
+
+                <div class="form-group full-width">
+                    <label><i class="fa fa-map-marker-alt me-1"></i> @Messages.AddressLabel</label>
+                    <textarea class="text-center form-control" name="Address" rows="2">@(Model?.Address)</textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="/Home/Index" class="btn-cancel">
+                    <i class="fa fa-times me-1"></i> @Messages.Cancel
+                </a>
+                <button type="submit" class="btn-save">
+                    <i class="fa fa-save me-1"></i> @Messages.SaveChanges
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    :root {
+        --card-bg: #ffffff;
+        --text-main: #334155;
+        --text-muted: #64748b;
+        --border-color: #e2e8f0;
+        --input-bg: #f8fafc;
+        --primary-color: #2563eb;
+    }
+
+    .swal2-popup {
+        font-family: Calibri, sans-serif;
+    }
+
+    /* تبسيط الهيدر وإزالة الزخارف المبالغ فيها */
+    .page-header-custom {
+        padding: 10px 0;
+        margin-bottom: 15px;
+        border-bottom: 1px solid var(--border-color);
+        font-family: Calibri, sans-serif;
+    }
+
+        .page-header-custom .header-decoration {
+            display: none; /* إخفاء الدوائر الخلفية للهدوء */
+        }
+
+        .page-header-custom .page-title {
+            color: var(--text-main);
+            font-size: 26px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+    /* تبسيط الكارد وتقليل الظلال والمسافات الداخلية */
+    .company-card {
+        background: var(--card-bg);
+        padding: 20px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        box-shadow: 5px 5px 3px rgba(0, 0, 0, 0.04);
+        font-family: Calibri, Tahoma, sans-serif;
+    }
+
+    /* تقليل المسافات (Gaps) بين الحقول */
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 15px; /* مسافات أصغر */
+        margin-bottom: 20px;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 17px;
+        font-weight: bold;
+        color: var(--text-main);
+        margin-bottom: 5px;
+    }
+
+        .form-group label i {
+            color: var(--text-muted);
+        }
+
+    input.form-control {
+        background-color: #F7F7FF !important;
+    }
+
+    /* تصميم حقول الإدخال بشكل مسطح وهادئ */
+    .form-control {
+        width: 100%;
+        border: 1px solid var(--border-color);
+        border-radius: 4px; /* زوايا أهدأ */
+        font-size: 15px;
+        color: var(--text-main);
+        background-color: var(--input-bg);
+        transition: all 0.2s ease;
+        box-sizing: border-box;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #93c5fd;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1); /* تأثير فوكس ناعم جداً */
+        }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 70px; /* تقليل الارتفاع الافتراضي */
+    }
+
+    /* الأزرار بتصميم بسيط بدون حركات مبالغ فيها */
+    .form-actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        border-top: 1px solid var(--border-color);
+        padding-top: 15px;
+    }
+
+    .btn-cancel, .btn-save {
+        padding: 8px 20px;
+        border-radius: 4px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        font-family: inherit;
+    }
+
+    .btn-cancel {
+        background-color: #f1f5f9;
+        color: #475569;
+        border: 1px solid #cbd5e1;
+    }
+
+        .btn-cancel:hover {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+
+    .btn-save {
+        background: #3763b7;
+        color: white;
+        border: 1px solid var(--primary-color);
+    }
+
+        .btn-save:hover {
+            background-color: #1d4ed8;
+            color:white;
+        }
+
+    /* التجاوب مع الشاشات الصغيرة */
+    @@media (max-width: 768px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .form-actions {
+            flex-direction: column-reverse;
+        }
+
+        .btn-cancel, .btn-save {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // تحديد اللغة الحالية من سمة html
+        var currentLang = document.documentElement.getAttribute('lang') || 'ar';
+        var companyFormMessages = {
+            ar: {
+                saving: 'جاري الحفظ...',
+                successTitle: 'تم بنجاح',
+                errorTitle: 'عفواً',
+                errorTitleGeneric: 'خطأ',
+                serverError: 'حدث خطأ أثناء الاتصال بالسيرفر!',
+                ok: 'Ok'
+            },
+            en: {
+                saving: 'Saving...',
+                successTitle: 'Success',
+                errorTitle: 'Sorry',
+                errorTitleGeneric: 'Error',
+                serverError: 'An error occurred while connecting to the server!',
+                ok: 'Ok'
+            }
+        };
+
+        function getCompanyFormMessage(key) {
+            return companyFormMessages[currentLang] ? companyFormMessages[currentLang][key] : companyFormMessages['ar'][key];
+        }
+
+        $(document).ready(function () {
+            $("form").on("submit", function (e) {
+                e.preventDefault();
+
+                var form = $(this);
+                var btn = $(".btn-save");
+                var originalText = btn.html();
+
+                btn.html('<i class="fa fa-spinner fa-spin me-1"></i> ' + getCompanyFormMessage('saving'));
+                btn.prop("disabled", true);
+
+                $.ajax({
+                    type: form.attr("method"),
+                    url: form.attr("action"),
+                    data: form.serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            Swal.fire({
+                                text: response.message || getCompanyFormMessage('successTitle'),
+                                icon: 'success',
+                                timer: 1000,
+                                timerProgressBar: true,
+                                showConfirmButton: false,
+                                iconColor: '#3763b7',
+                                customClass: {
+                                    popup: 'swal-on-top'
+                                }
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: getCompanyFormMessage('errorTitle'),
+                                text: response.message,
+                                confirmButtonText: getCompanyFormMessage('ok'),
+                                confirmButtonColor: '#d33'
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire({
+                            icon: 'error',
+                            title: getCompanyFormMessage('errorTitleGeneric'),
+                            text: getCompanyFormMessage('serverError'),
+                            confirmButtonText: getCompanyFormMessage('ok'),
+                            confirmButtonColor: '#d33'
+                        });
+                    },
+                    complete: function () {
+                        btn.html(originalText);
+                        btn.prop("disabled", false);
+                    }
+                });
+            });
+        });
+    </script>
+}

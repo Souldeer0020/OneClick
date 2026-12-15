@@ -1,0 +1,3691 @@
+﻿@using OneClickBusiness.Resources;
+@using System.Globalization
+@{
+    Layout = null;
+    var currentLang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var direction = currentLang == "ar" ? "rtl" : "ltr";
+}
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@direction">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Messages.CafeSystemAndDeviceSessionManagement</title>
+    <link rel="icon" type="image/png" href="@Url.Content("~/Images/logo.ico")" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="~/Content/Site.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary-color: #3763b7;
+            --primary-hover: #2b4f93;
+            --primary-light: #f0f4fc;
+            --primary-glow: rgba(55, 99, 183, 0.08);
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --border-color: #cbd5e1;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --category-bg: #fffbeb;
+            --category-border: #fef08a;
+            --category-text: #854d0e;
+            --category-hover: #fef3c7;
+            --category-active-grad: linear-gradient(135deg, #eab308, #d97706);
+            --category-active-text: #ffffff;
+            --btn-edit-bg: #fef3c7;
+            --btn-edit-text: #b45309;
+            --btn-edit-border: #fde68a;
+            --btn-edit-hover: #fcd34d;
+            --btn-delete-bg: #fdf2f2;
+            --btn-delete-text: #dc2626;
+            --btn-delete-border: #fecaca;
+            --btn-delete-hover: #fee2e2;
+            --btn-end-bg: #fdf2f8;
+            --btn-end-text: #db2777;
+            --btn-end-border: #fbcfe8;
+            --btn-end-hover: #fbcfe8;
+            --btn-end-active: #db2777;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            direction: rtl;
+            line-height: 1.4;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 8px;
+            font-family: Calibiri !important;
+        }
+
+        html[lang="en"] .en-dir-rtl {
+            direction: rtl;
+        }
+
+        html[lang="en"] .en-dir-ltr {
+            direction: ltr;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            cursor: grab;
+        }
+
+            .table-wrapper:active {
+                cursor: grabbing;
+            }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+                background: #94a3b8;
+            }
+
+        .product-badge {
+            position: absolute;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 0.65rem;
+            box-shadow: var(--shadow-sm);
+            pointer-events: none;
+        }
+
+        .badge-size {
+            top: 5px;
+            left: 5px;
+            background: #2563eb;
+        }
+
+        .badge-additions {
+            bottom: 5px;
+            left: 5px;
+            background: #d97706;
+        }
+
+        .product-badge i {
+            font-size: 0.7rem;
+        }
+
+        @@media (max-width: 768px) {
+            .pos-main > .panel.active-mobile-panel {
+                display: flex !important;
+                flex-direction: column;
+                flex: 1 1 auto;
+                min-height: 0;
+                height: 100% !important;
+                overflow: hidden;
+            }
+
+            .panel-right.active-mobile-panel {
+                display: flex !important;
+                flex-direction: column;
+                flex: 1 1 auto;
+                min-height: 0;
+                height: 100% !important;
+                gap: 8px;
+                overflow: hidden;
+            }
+
+            .panel-right .calculator-card {
+                flex: 0 0 auto;
+            }
+
+            .panel-right .categories-card {
+                display: flex !important;
+                flex-direction: column;
+                flex: 1 1 auto;
+                min-height: 0;
+                height: auto !important;
+                overflow: hidden;
+            }
+
+            .panel-right .categories-header {
+                flex: 0 0 auto;
+            }
+
+            .panel-right .categories-list {
+                display: flex;
+                flex-direction: column;
+                flex: 1 1 auto;
+                min-height: 0;
+                height: auto !important;
+                overflow-y: auto;
+                overflow-x: hidden;
+                gap: 5px;
+                padding: 6px;
+            }
+
+            .panel-right .btn-category {
+                flex: 0 0 auto;
+                width: 100%;
+            }
+        }
+
+        .pos-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            gap: 10px;
+        }
+
+        .pos-header {
+            background: var(--bg-card);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-grow: 1;
+            flex-wrap: wrap;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .control-group label {
+                font-size: 0.8rem;
+                font-weight: 700;
+                color: var(--text-main);
+                white-space: nowrap;
+            }
+
+        .control-group input,
+        .control-group select {
+                padding: 4px 10px;
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-sm);
+                font-size: 0.8rem;
+                background-color: #f8fafc;
+                color: var(--text-main);
+                outline: none;
+                text-align: center;
+                text-align-last: center;
+                font-weight: 600;
+                transition: var(--transition);
+                min-width: 100px;
+            }
+
+        .control-group input[readonly] {
+                    background-color: #e2e8f0;
+                    color: var(--text-muted);
+                    cursor: not-allowed;
+                }
+
+        .control-group select:focus,
+        .control-group input:focus {
+                    border-color: var(--primary-color);
+                    background-color: #ffffff;
+                    box-shadow: 0 0 0 2px var(--primary-glow);
+                }
+
+        .header-search {
+            position: relative;
+            min-width: 150px;
+        }
+
+        .header-search input {
+                width: 100%;
+                padding: 6px 10px 6px 28px;
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-sm);
+                font-size: 0.8rem;
+                outline: none;
+                transition: var(--transition);
+            }
+
+         .header-search input:focus {
+                    border-color: var(--primary-color);
+                    box-shadow: 0 0 0 2px var(--primary-glow);
+                }
+
+        .search-icon {
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            pointer-events: none;
+        }
+
+        .pos-tabs {
+            display: none;
+            gap: 4px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 4px;
+            box-shadow: var(--shadow-sm);
+            direction: rtl;
+        }
+
+        .pos-tab-btn {
+            flex: 1;
+            padding: 8px 6px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 4px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .pos-tab-btn.active {
+                background-color: var(--primary-color);
+                color: #ffffff;
+                box-shadow: var(--shadow-sm);
+            }
+
+        .pos-tab-btn span {
+                background-color: var(--btn-delete-bg);
+                color: var(--btn-delete-text);
+                padding: 1px 6px;
+                border-radius: 10px;
+                font-size: 0.7rem;
+                font-weight: 800;
+            }
+
+        .pos-tab-btn.active span {
+                background-color: rgba(255, 255, 255, 0.2);
+                color: #ffffff;
+            }
+
+        .pos-main {
+            display: grid;
+            grid-template-columns: minmax(380px, 545px) 1fr minmax(220px, 260px);
+            gap: 8px;
+            flex-grow: 1;
+            min-height: 0;
+            direction: ltr;
+        }
+
+        @@media (max-width: 1024px) {
+            .pos-main {
+                grid-template-columns: minmax(320px, 400px) 1fr minmax(200px, 240px);
+                gap: 6px;
+            }
+        }
+
+        @@media (max-width: 900px) and (min-width: 769px) {
+            .panel-right {
+                grid-column: span 2;
+                max-height: none;
+            }
+        }
+
+        .mobile-categories-bar::-webkit-scrollbar {
+                height: 4px;
+            }
+
+        .mobile-categories-bar::-webkit-scrollbar-thumb {
+                background: var(--primary-color);
+                border-radius: 2px;
+            }
+
+        .mobile-categories-bar .btn-category {
+                display: inline-flex;
+                width: auto;
+                padding: 5px 12px;
+                font-size: 0.72rem;
+                border-radius: 20px;
+                flex-shrink: 0;
+            }
+
+        @@media (max-width: 768px) {
+            .pos-tabs {
+                display: flex;
+            }
+
+            .pos-main {
+                display: flex;
+                flex-direction: column;
+                flex: 1 1 auto;
+                min-height: 0;
+                overflow: hidden;
+            }
+
+/*            .mobile-categories-bar {
+                display: flex !important;
+            }*/
+
+                .pos-main > .panel {
+                    display: none !important;
+                    height: auto !important;
+                    flex: 1 1 auto;
+                    min-height: 0;
+                    overflow: hidden;
+                }
+
+                    .pos-main > .panel.active-mobile-panel {
+                        display: flex !important;
+                        flex-direction: column;
+                        flex: 1 1 auto;
+                        min-height: 0;
+                        overflow: hidden;
+                    }
+
+            .categories-list {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            direction: rtl;
+        }
+
+        .panel-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-table-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            border-bottom: 1px solid var(--border-color);
+            min-height: 100px;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+        .cart-table th {
+                background-color: var(--primary-light);
+                color: var(--primary-color);
+                font-weight: 800;
+                padding: 8px 4px;
+                border-bottom: 1px solid var(--border-color);
+                position: sticky;
+                top: 0;
+                z-index: 10;
+            }
+
+        .cart-table td {
+                padding: 6px 4px;
+                border-bottom: 1px solid var(--border-color);
+                color: var(--text-main);
+                vertical-align: middle;
+            }
+
+        .cart-table tr:hover {
+                background-color: #f8fafc;
+                cursor: pointer;
+            }
+
+        .cart-table tr.selected-cart-row {
+                background-color: rgba(55, 99, 183, 0.05) !important;
+                outline: 1px solid var(--primary-color);
+            }
+
+        .cart-table th:nth-child(1),
+        .cart-table td:nth-child(1) {
+                width: 30px !important;
+                min-width: 30px !important;
+                max-width: 30px !important;
+            }
+
+        .cart-table th:nth-child(2),
+        .cart-table td:nth-child(2) {
+                width: auto !important;
+                /*min-width: 160px !important;*/
+                max-width: 280px !important;
+                text-align: right;
+                padding-right: 8px;
+            }
+
+        .cart-table th:nth-child(3),
+        .cart-table td:nth-child(3) {
+                width: 90px !important;
+                min-width: 80px !important;
+                max-width: 100px !important;
+            }
+
+        .cart-table th:nth-child(4),
+        .cart-table td:nth-child(4) {
+                width: 60px !important;
+                min-width: 60px !important;
+                max-width: 70px !important;
+            }
+
+        .cart-table th:nth-child(5),
+        .cart-table td:nth-child(5) {
+                width: 70px !important;
+                min-width: 65px !important;
+                max-width: 75px !important;
+            }
+
+        .cart-table th:nth-child(6),
+        .cart-table td:nth-child(6) {
+                width: 80px !important;
+                min-width: 75px !important;
+                max-width: 85px !important;
+            }
+
+        .cart-table th:nth-child(7),
+        .cart-table td:nth-child(7) {
+                width: 100px !important;
+                min-width: 90px !important;
+                max-width: 110px !important;
+            }
+
+        .cart-table th:nth-child(7) input,
+        .cart-table td:nth-child(7) input {
+                    width: 100%;
+                    padding: 3px 6px;
+                    font-size: 0.75rem;
+                    border: 1px solid var(--border-color);
+                    border-radius: 4px;
+                    text-align: center;
+                }
+
+        .item-unit-select {
+            width: 60px !important;
+            padding: 3px 4px !important;
+            font-size: 0.7rem !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 4px !important;
+            background-color: #ffffff !important;
+            text-align: center !important;
+            text-align-last: center !important;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .btn-qty-adjust {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            border: 1px solid #cbd5e1;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .btn-qty-adjust:hover {
+                background-color: var(--primary-color);
+                color: #ffffff;
+                border-color: var(--primary-color);
+            }
+
+        .qty-val {
+            font-weight: 800;
+            min-width: 16px;
+            font-size: 0.75rem;
+        }
+
+        .btn-trash-row {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--danger-color);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+
+        .btn-trash-row:hover {
+                opacity: 1;
+                transform: scale(1.15);
+            }
+
+        .summary-layout {
+            padding: 10px;
+            background-color: #fafbfc;
+            border-bottom: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 100px 1fr 1fr;
+            grid-template-rows: auto auto auto;
+            gap: 8px;
+        }
+
+        .grid-end-btn {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            height: 100%;
+        }
+
+        .grid-edit-btn {
+            grid-column: 1;
+            grid-row: 3;
+        }
+
+        .grid-total-box {
+            grid-column: 2 / span 2;
+            grid-row: 1;
+        }
+
+        .grid-discount-val-box {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .grid-discount-pct-box {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .grid-net-box {
+            grid-column: 2;
+            grid-row: 3;
+        }
+
+        .grid-paid-box {
+            grid-column: 3;
+            grid-row: 3;
+        }
+
+        .summary-box {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .summary-box .box-label {
+                font-size: 0.7rem;
+                font-weight: 800;
+                color: #ffffff;
+                background-color: var(--primary-color);
+                padding: 2px 4px;
+            }
+        
+        .summary-box input {
+                width: 100%;
+                border: none;
+                padding: 5px;
+                font-size: 0.9rem;
+                font-weight: 800;
+                text-align: center;
+                color: var(--text-main);
+                outline: none;
+                background: transparent;
+            }
+
+        .summary-box input[readonly] {
+                    cursor: not-allowed;
+                }
+
+        .net-box {
+            border-color: #a7f3d0;
+        }
+
+        .net-box .box-label {
+                background-color: var(--success-color);
+            }
+
+        .net-box input {
+                background-color: #d1fae5;
+                color: #065f46;
+            }
+
+        .btn-end-session {
+            width: 100%;
+            height: 100%;
+            background-color: var(--btn-end-bg);
+            color: var(--btn-end-text);
+            border: 2px solid var(--btn-end-border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            transition: var(--transition);
+        }
+
+        .btn-end-session:hover {
+                background-color: #fce7f3;
+                border-color: #f9a8d4;
+            }
+
+        .btn-end-session .clock-icon {
+                font-size: 1.6rem;
+                line-height: 1;
+                margin-bottom: 2px;
+            }
+
+        .btn-end-session .end-text {
+                font-size: 0.85rem;
+                font-weight: 900;
+                letter-spacing: 1px;
+            }
+
+        .btn-edit-invoice {
+            width: 100%;
+            height: 100%;
+            background-color: var(--btn-edit-bg);
+            color: var(--btn-edit-text);
+            border: 1px solid var(--btn-edit-border);
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 6px;
+            transition: var(--transition);
+        }
+
+        .btn-edit-invoice:hover {
+                background-color: var(--btn-edit-hover);
+            }
+
+        .btn-edit-invoice.disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+                pointer-events: none;
+            }
+
+        .payment-methods-bar {
+            padding: 8px 12px;
+            background: #1e293b;
+            color: #ffffff;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .payment-methods-bar label.bar-title {
+                font-weight: 800;
+                color: #e2e8f0;
+            }
+
+        .payment-options {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .payment-option input {
+                cursor: pointer;
+            }
+
+        .payment-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-cash {
+            background-color: var(--success-color);
+        }
+
+        .dot-visa {
+            background-color: #38bdf8;
+        }
+
+        .dot-mixed {
+            background-color: #ec4899;
+        }
+
+        .panel-middle {
+            display: flex;
+            flex-direction: column;
+            padding: 12px;
+            gap: 10px;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .middle-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .middle-title-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .middle-header h2 {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--primary-color);
+        }
+
+        .products-grid-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            min-height: 200px;
+            padding-top: 4px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+            gap: 10px;
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-right: 4px solid var(--primary-color);
+            border-radius: var(--radius-sm);
+            padding: 10px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            min-height: 90px;
+            height: auto;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: visible;
+        }
+
+        .product-card:hover {
+                border-color: var(--primary-color);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px var(--primary-glow);
+                background-color: var(--primary-light);
+            }
+
+        .product-name {
+            width: 100%;
+            padding: 0 22px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-align: center;
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+            word-break: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-size: 0.8rem;
+            font-weight: 900;
+            color: var(--success-color);
+            background-color: #f0fdf4;
+            padding: 1px 8px;
+            border-radius: 12px;
+            border: 1px solid #bbf7d0;
+        }
+
+        .products-empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.8rem;
+        }
+
+        .panel-right {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        .calculator-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .calc-mode-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .calc-toggle-selector {
+            display: flex;
+            background-color: #f1f5f9;
+            padding: 2px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            width: 130px;
+        }
+
+        .calc-toggle-option {
+            flex: 1;
+            text-align: center;
+            padding: 3px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .calc-toggle-option.active {
+                background-color: var(--primary-color);
+                color: #ffffff;
+                box-shadow: var(--shadow-sm);
+            }
+
+        .calc-main-layout {
+            display: grid;
+            grid-template-columns: 1fr 65px;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .calc-digits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .calc-shortcuts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .btn-calc {
+            padding: 8px 4px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            border: 1px solid var(--border-color);
+            background-color: #ffffff;
+            color: var(--primary-color);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-calc:hover {
+                background-color: var(--primary-light);
+                border-color: var(--primary-color);
+            }
+
+        .btn-calc-zero {
+            grid-column: span 2;
+        }
+
+        .btn-calc.btn-shortcut {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 5px 2px;
+            border-color: rgba(55, 99, 183, 0.2);
+        }
+
+        .btn-calc.btn-shortcut:hover {
+                background-color: var(--primary-color);
+                color: #ffffff;
+            }
+
+        .btn-calc.btn-delete-action {
+            background-color: var(--btn-delete-bg);
+            color: var(--btn-delete-text);
+            border-color: var(--btn-delete-border);
+        }
+
+        .btn-calc.btn-delete-action:hover {
+                background-color: var(--danger-color);
+                color: #ffffff;
+                border-color: var(--danger-color);
+            }
+
+        .calc-bottom-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.72rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 6px;
+            margin-top: 2px;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .calc-bottom-options label {
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                font-weight: 700;
+                color: var(--text-muted);
+            }
+
+        .categories-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .categories-header {
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            background: #fafbfc;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .categories-list {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 6px;
+            gap: 5px;
+        }
+
+        @@media (min-width: 769px) {
+    .panel-right {
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .panel-right .categories-card {
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .panel-right .categories-list {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        gap: 5px;
+        padding: 6px;
+    }
+
+    .panel-right .btn-category {
+        flex: 0 0 auto;
+        flex-shrink: 0;
+        min-height: 34px;
+        width: 100%;
+    }
+}
+
+        .btn-category {
+            width: 100%;
+            padding: 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-align: center;
+            border: 1px solid var(--category-border);
+            background-color: var(--category-bg);
+            color: var(--category-text);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .btn-category:hover {
+                background-color: var(--category-hover);
+                transform: translateX(-2px);
+                border-color: #ca8a04;
+            }
+
+        .btn-category.active {
+                background: var(--category-active-grad);
+                border-color: #ca8a04;
+                color: var(--category-active-text);
+                box-shadow: 0 2px 6px rgba(202, 138, 4, 0.15);
+            }
+
+        .no-devices-alert {
+            background-color: var(--btn-delete-bg);
+            color: var(--btn-delete-text);
+            border: 1px solid var(--btn-delete-border);
+            padding: 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .no-devices-alert a {
+                color: var(--btn-delete-text);
+                font-weight: 800;
+                text-decoration: underline;
+            }
+
+        @@media (max-width: 768px) {
+            body {
+                height: 100vh;
+                overflow: hidden;
+            }
+
+            .pos-container {
+                height: 100%;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .pos-main {
+                display: flex;
+                flex: 1 1 auto;
+                min-height: 0;
+                height: auto;
+                overflow: hidden;
+            }
+
+                .pos-main > .panel {
+                    display: none !important;
+                    flex: 1 1 auto;
+                    min-height: 0;
+                    height: auto !important;
+                    overflow: hidden;
+                }
+
+                    .pos-main > .panel.active-mobile-panel {
+                        display: flex !important;
+                        flex-direction: column;
+                        flex: 1 1 auto;
+                        min-height: 0;
+                        height: auto !important;
+                        overflow: hidden;
+                    }
+
+            .panel-right {
+                display: flex;
+                flex-direction: column;
+                flex: 1 1 auto;
+                min-height: 0;
+                gap: 8px;
+                overflow: hidden;
+            }
+
+                .panel-right .calculator-card {
+                    flex: 0 0 auto;
+                }
+
+                .panel-right .categories-card {
+                    display: flex !important;
+                    flex-direction: column;
+                    flex: 1 1 auto;
+                    min-height: 0;
+                    height: auto !important;
+                    overflow: hidden;
+                }
+
+                .panel-right .categories-header {
+                    flex: 0 0 auto;
+                }
+
+                .panel-right .categories-list {
+                    display: flex;
+                    flex-direction: column;
+                    flex: 1 1 auto;
+                    min-height: 0;
+                    height: auto !important;
+                    overflow-y: auto;
+                    overflow-x: hidden;
+                    padding: 6px;
+                    gap: 5px;
+                }
+
+                .panel-right .btn-category {
+                    flex: 0 0 auto;
+                    width: 100%;
+                }
+        }
+
+        /* Modal Styles */
+        #sizes-modal, #additions-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            direction: rtl;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 10px;
+        }
+
+        .modal-header h3 {
+                color: var(--primary-color);
+                font-weight: 800;
+                margin: 0;
+            }
+
+        .modal-footer {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid var(--primary-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .modal-footer .total {
+                font-weight: 800;
+                font-size: 1.1rem;
+            }
+
+        .modal-footer .btn-group {
+                display: flex;
+                gap: 10px;
+            }
+
+        .modal-footer .btn-group button {
+                    padding: 8px 20px;
+                    border-radius: 6px;
+                    font-weight: 700;
+                    cursor: pointer;
+                    transition: var(--transition);
+                }
+
+        .btn-cancel {
+            border: 1px solid var(--border-color);
+            background: #f1f5f9;
+        }
+
+        .btn-confirm {
+            border: none;
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-confirm:hover {
+                background: var(--primary-hover);
+            }
+
+        .addition-main-item {
+            margin-bottom: 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .addition-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background: #f8fafc;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .addition-item .info {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex: 1;
+            }
+
+        .addition-item .info input[type="checkbox"] {
+                    width: 18px;
+                    height: 18px;
+                    cursor: pointer;
+                }
+
+        .addition-item .info label {
+                    font-weight: 700;
+                    font-size: 0.9rem;
+                    cursor: pointer;
+                }
+
+        .addition-item .controls {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+        .addition-item .controls .price {
+                    color: var(--success-color);
+                    font-weight: 700;
+                    font-size: 0.85rem;
+                }
+
+        .sub-additions {
+            padding: 8px 12px 8px 30px;
+            background: #fafbfc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .sub-additions .sub-title {
+                font-size: 0.7rem;
+                color: var(--text-muted);
+                margin-bottom: 4px;
+            }
+
+        .sub-addition-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .sub-addition-item .info {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex: 1;
+            }
+
+        .sub-addition-item .info input[type="checkbox"] {
+                    width: 14px;
+                    height: 14px;
+                    cursor: pointer;
+                }
+
+        .sub-addition-item .info label {
+                    font-size: 0.8rem;
+                    cursor: pointer;
+                }
+
+        .sub-addition-item .controls {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+        .sub-addition-item .controls .price {
+                    color: var(--success-color);
+                    font-weight: 600;
+                    font-size: 0.75rem;
+                }
+
+        .size-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .size-item:hover {
+                border-color: #3763b7;
+                background: #f0f4fc;
+            }
+
+        .size-item .info {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+
+        .size-item .info .name {
+                    font-weight: 700;
+                    font-size: 1rem;
+                }
+
+        .size-item .price-section {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+        .size-item .price-section .price {
+                    color: var(--success-color);
+                    font-weight: 800;
+                    font-size: 1.1rem;
+                }
+
+        .size-item .price-section .arrow {
+                    font-size: 1.2rem;
+                }
+
+        /* Mixed Payment Modal */
+        #mixed-payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+
+        #mixed-payment-modal .modal-content {
+                background: white;
+                border-radius: 16px;
+                padding: 25px;
+                max-width: 400px;
+                width: 92%;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                animation: modalSlideIn 0.3s ease;
+            }
+
+        @@keyframes modalSlideIn {
+            from {
+                transform: translateY(-30px) scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        #mixed-payment-modal input[type="number"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        #mixed-payment-modal input[type="number"]::-webkit-inner-spin-button {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Mixed Payment Modal -->
+    <div id="mixed-payment-modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 style="color: var(--primary-color); font-weight: 800;">@Messages.PayCashAndVisa</h3>
+            </div>
+            <div id="mixed-payment-body">
+                <div style="display: flex; flex-direction: column; gap: 15px; padding: 10px 0;">
+                    <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #f8fafc; border-radius: 6px;">
+                        <span style="font-weight: 700;">@Messages.InvoiceTotal:</span>
+                        <span id="mixed-total-display" style="font-weight: 800; color: var(--success-color);">0.00</span>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                        <label style="font-weight: 700; font-size: 0.9rem;">💵 @Messages.CashPaidAmount</label>
+                        <input type="number" id="mixed-cash-paid"
+                               style="padding: 10px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 1.1rem; font-weight: 700; text-align: center;"
+                               min="0" step="0.01" value="0"
+                               oninput="validateMixedPayment()">
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                        <label style="font-weight: 700; font-size: 0.9rem;">💳 @Messages.VisaPaidAmount</label>
+                        <input type="number" id="mixed-visa-paid"
+                               style="padding: 10px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 1.1rem; font-weight: 700; text-align: center;"
+                               min="0" step="0.01" value="0"
+                               oninput="validateMixedPayment()">
+                    </div>
+
+                    <div id="mixed-payment-error" style="color: #dc2626; font-weight: 700; text-align: center; display: none;">
+                        ⚠️ @Messages.CashAndVisaMustEqualTotal
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #d1fae5; border-radius: 6px; border: 1px solid #a7f3d0;">
+                        <span style="font-weight: 700;">@Messages.TotalPaid:</span>
+                        <span id="mixed-total-paid-display" style="font-weight: 800; color: #065f46;">0.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group" style="width: 100%; display: flex; gap: 10px;">
+                    <button class="btn-cancel" onclick="closeMixedPaymentModal()" style="flex: 1;">@Messages.Cancel</button>
+                    <button class="btn-confirm" id="mixed-payment-confirm-btn" onclick="confirmMixedPayment()" style="flex: 1;" disabled>@Messages.Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="sizes-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="sizes-modal-title">@Messages.SelectSize</h3>
+            </div>
+            <div id="sizes-modal-body"></div>
+        </div>
+    </div>
+
+    <div id="additions-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="additions-modal-title">@Messages.ProductAdditions</h3>
+            </div>
+            <div id="additions-modal-body"></div>
+            <div class="modal-footer">
+                <span class="total">@Messages.Total: <span id="additions-total-modal">0.00</span></span>
+                <div class="btn-group">
+                    <button class="btn-cancel" onclick="closeAdditionsModal()">@Messages.Cancel</button>
+                    <button class="btn-confirm" onclick="confirmAdditions()">@Messages.AddToInvoice</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="pos-container">
+        <!-- Header -->
+        <header class="pos-header en-dir-ltr">
+            <div class="header-controls">
+                <div class="control-group">
+                    <label>@Messages.OrderNumber:</label>
+                    <input type="text" id="order-number" readonly value="@(ViewBag.BillNo ?? Messages.New)">
+                </div>
+                <div class="control-group">
+                    <label>@Messages.Date:</label>
+                    <input type="datetime-local" id="order-date" name="OrderDate"
+                           value="@(ViewBag.BillDate ?? DateTime.Now.ToString("yyyy-MM-ddTHH:mm", System.Globalization.CultureInfo.InvariantCulture))">
+                </div>
+                <div class="control-group">
+                    <label>@Messages.Store:</label>
+                    <select id="store-select">
+                        @if (ViewBag.Stores != null)
+                        {
+                            foreach (var store in ViewBag.Stores)
+                            {
+                                <option value="@store.Id" @(ViewBag.StoreId != null && ViewBag.StoreId.ToString() == store.Id.ToString() ? "selected" : "")>@store.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>@Messages.Menu:</label>
+                    <select id="menu-select">
+                        @if (ViewBag.Menus != null)
+                        {
+                            foreach (var menu in ViewBag.Menus)
+                            {
+                                <option value="@menu.Id">@menu.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label style="color: var(--primary-color); font-weight: 800;">@Messages.Device:</label>
+                    <input type="text" id="device-name-display" readonly style="border-color: var(--primary-color); background-color: var(--primary-light); font-weight: 800; color: var(--primary-color);"
+                           value="@(ViewBag.DeviceName ?? Messages.UnknownDevice)">
+                    <input type="hidden" id="device-id-hidden" value="@ViewBag.SelectedDeviceId">
+                    <input type="hidden" id="is-edit-mode" value="@(ViewBag.IsEdit?.ToString()?.ToLower() ?? "false")">
+                    <input type="hidden" id="bill-id-hidden" value="@(ViewBag.BillId ?? "")">
+                </div>
+            </div>
+
+            <div class="header-search">
+                <input type="text" id="search-input" placeholder="@Messages.SearchPlaceholder" oninput="filterProducts()">
+                <span class="search-icon">🔍</span>
+            </div>
+        </header>
+
+        <!-- No Devices Warning -->
+        <div id="no-devices-warning" class="no-devices-alert" style="display: none;">
+            @Messages.NoDevicesFound. @Messages.GoTo <a href="@Url.Action("AddEditRooms", "PlayStation")">@Messages.DeviceManagementScreen</a> @Messages.ToSetupHallsAndDevicesFirst.
+        </div>
+
+        <!-- Mobile Tabs -->
+        <div class="pos-tabs">
+            <button class="pos-tab-btn active" id="tab-btn-products" onclick="switchMobileTab('products')">
+                🍕 @Messages.Items
+            </button>
+            <button class="pos-tab-btn" id="tab-btn-cart" onclick="switchMobileTab('cart')">
+                🛒 @Messages.Invoice (<span id="mobile-cart-count">0</span>)
+            </button>
+            <button class="pos-tab-btn" id="tab-btn-keypad" onclick="switchMobileTab('keypad')">🔢 @Messages.CategoriesAndControlPanel</button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="pos-main en-dir-rtl">
+
+            <!-- Left Panel: Cart -->
+            <section class="panel panel-left">
+                <div class="cart-table-container table-wrapper">
+                    <table class="cart-table en-dir-ltr " id="cart-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 30px; min-width: 30px; max-width: 30px;">🗑️</th>
+                                <th style="width: auto; max-width: 280px;">@Messages.ItemName</th>
+                                <th style="width: 90px; min-width: 80px; max-width: 100px;">@Messages.Quantity</th>
+                                <th style="width: 60px; min-width: 60px; max-width: 70px;">@Messages.Unit</th>
+                                <th style="width: 70px; min-width: 65px; max-width: 75px;">@Messages.Price</th>
+                                <th style="width: 80px; min-width: 75px; max-width: 85px;">@Messages.Total</th>
+                                <th style="width: 100px; min-width: 90px; max-width: 110px;">@Messages.Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-items-list">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Summary -->
+                <div class="summary-layout">
+                    <div class="grid-end-btn">
+                        <button class="btn-end-session" onclick="StartOrFinishBill()">
+                            <span class="clock-icon">⏰</span>
+                            <span class="end-text" id="btn-end-text">
+                                @(ViewBag.IsEdit == true ? "END" : "START")
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="grid-edit-btn">
+                        <button class="btn-edit-invoice @(ViewBag.IsEdit == true ? "" : "disabled")" onclick="saveBill()">
+                            <span>🔄</span>
+                            <span>@Messages.EditInvoice</span>
+                        </button>
+                    </div>
+
+                    <div class="summary-box grid-total-box">
+                        <span class="box-label">@Messages.OrderTotal</span>
+                        <input style="max-width: 100%;" type="text" id="order-total" readonly value="@(ViewBag.BillTotal?.ToString("F2") ?? "0")">
+                    </div>
+
+                    <div class="summary-box grid-discount-val-box">
+                        <span class="box-label">@Messages.DiscountAmount</span>
+                        <input type="text" id="discount-value" oninput="calculateTotalsFromInputs()" value="@(ViewBag.BillDiscountValue?.ToString("F2") ?? "0")">
+                    </div>
+
+                    <div class="summary-box grid-discount-pct-box">
+                        <span class="box-label">@Messages.DiscountPercent</span>
+                        <input type="text" id="discount-percent" oninput="calculateTotalsFromInputs()" value="@(ViewBag.BillDiscountPercent?.ToString("F1") ?? "0")">
+                    </div>
+
+                    <div class="summary-box net-box grid-net-box">
+                        <span class="box-label">@Messages.Net</span>
+                        <input type="text" id="order-net" readonly value="@(ViewBag.BillFinalValue?.ToString("F2") ?? "0")">
+                    </div>
+
+                    <div class="summary-box grid-paid-box">
+                        <span class="box-label">@Messages.Paid</span>
+                        <input type="text" id="amount-paid" oninput="calculateTotalsFromInputs()" value="@(ViewBag.BillPaid?.ToString("F2") ?? "0")">
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="payment-methods-bar">
+                    <label class="bar-title">@Messages.Payment</label>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <span class="payment-dot dot-cash"></span>
+                            <input type="radio" name="payment_type" value="cash" @(ViewBag.BillIsCash == true ? "checked" : "")> @Messages.Cash
+                        </label>
+                        <label class="payment-option">
+                            <span class="payment-dot dot-visa"></span>
+                            <input type="radio" name="payment_type" value="visa" @(ViewBag.BillIsCash == false && ViewBag.BillId != null ? "checked" : "")> @Messages.Visa
+                        </label>
+                        <label class="payment-option">
+                            <span class="payment-dot dot-mixed"></span>
+                            <input type="radio" name="payment_type" value="mixed"> @Messages.CashAndVisa
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Middle Panel: Products -->
+            <section class="panel panel-middle active-mobile-panel">
+                <div class="middle-header">
+                    <div class="middle-title-area">
+                        <h2>@Messages.Items</h2>
+                    </div>
+                </div>
+
+                <div class="products-grid-container">
+                    <div class="products-grid" id="products-grid">
+                    </div>
+
+                    <div id="products-empty-msg" class="products-empty" style="display: none;">
+                        @Messages.NoItemsMatchSearch
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Calculator & Categories -->
+            <section class="panel panel-right">
+                <div class="calculator-card">
+                    <div class="calc-mode-header">
+                        <span>@Messages.InputPanel</span>
+                        <div class="calc-toggle-selector">
+                            <div class="calc-toggle-option active" id="toggle-opt-qty" onclick="setCalcTarget('qty')">
+                                @Messages.Quantity
+                            </div>
+                            <div class="calc-toggle-option" id="toggle-opt-price" onclick="setCalcTarget('price')">
+                                @Messages.Price
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calc-main-layout">
+                        <div class="calc-digits-grid">
+                            <button class="btn-calc" onclick="pressCalcKey('7')">7</button>
+                            <button class="btn-calc" onclick="pressCalcKey('8')">8</button>
+                            <button class="btn-calc" onclick="pressCalcKey('9')">9</button>
+
+                            <button class="btn-calc" onclick="pressCalcKey('4')">4</button>
+                            <button class="btn-calc" onclick="pressCalcKey('5')">5</button>
+                            <button class="btn-calc" onclick="pressCalcKey('6')">6</button>
+
+                            <button class="btn-calc" onclick="pressCalcKey('1')">1</button>
+                            <button class="btn-calc" onclick="pressCalcKey('2')">2</button>
+                            <button class="btn-calc" onclick="pressCalcKey('3')">3</button>
+
+                            <button class="btn-calc btn-calc-zero" onclick="pressCalcKey('0')">0</button>
+                            <button class="btn-calc" onclick="pressCalcKey('.')">.</button>
+                        </div>
+
+                        <div class="calc-shortcuts-grid">
+                            <button class="btn-calc btn-shortcut" onclick="pressCalcIncrement(0.125)">0.125</button>
+                            <button class="btn-calc btn-shortcut" onclick="pressCalcIncrement(0.25)">0.25</button>
+                            <button class="btn-calc btn-shortcut" onclick="pressCalcIncrement(0.333)">0.333</button>
+                            <button class="btn-calc btn-shortcut" onclick="pressCalcIncrement(0.5)">0.5</button>
+                            <button class="btn-calc btn-shortcut" onclick="pressCalcIncrement(0.75)">0.75</button>
+                        </div>
+                    </div>
+
+                    <div class="calc-bottom-options">
+                        <label>
+                            <input type="checkbox" id="calc-append-mode"> @Messages.UseMultipleDigits
+                        </label>
+                        <div style="display: flex; gap: 4px;">
+                            <button class="btn-calc btn-delete-action" style="padding: 2px 8px; font-size: 0.75rem;" onclick="pressCalcKey('C')">
+                                C
+                            </button>
+                            <button class="btn-calc btn-delete-action" style="padding: 2px 8px; font-size: 0.75rem;" onclick="pressCalcBackspace()">
+                                ⌫
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="categories-card">
+                    <div class="categories-header">@Messages.Categories</div>
+                    <div class="categories-list" id="categories-list">
+                        @if (ViewBag.Categories != null && ViewBag.Categories.Count > 0)
+                        {
+                            foreach (var category in ViewBag.Categories)
+                            {
+                                <button class="btn-category" data-category-id="@category.Id" onclick="selectCategory('@category.Id', '@category.Name')">
+                                    @category.Name
+                                </button>
+                            }
+                        }
+                        else
+                        {
+                            <div style="text-align:center;padding:10px;color:var(--text-muted);font-size:0.8rem;">@Messages.NoCategories</div>
+                        }
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // ================= متغيرات عامة =================
+        // تم إزالة deviceSessions و localStorage بالكامل
+        // نستخدم متغير واحد فقط لحالة الفاتورة الحالية
+
+        var currentLang = $('html').attr('lang') || 'ar';
+
+        // ================= رسائل الترجمة للـ JavaScript =================
+        var posMessages = {
+            ar: {
+                cartEmpty: 'الفاتورة فارغة',
+                deleteItem: 'حذف الصنف',
+                confirmDeleteItem: 'هل تريد حذف هذا الصنف بالكامل من الفاتورة؟',
+                itemDeleted: 'تم حذف الصنف بنجاح',
+                selectDeviceFirst: 'الرجاء اختيار جهاز أولاً لإضافة المشتريات إليه.',
+                noAdditions: 'لا توجد إضافات لهذا المنتج',
+                errorLoadingAdditions: 'حدث خطأ في تحميل الإضافات',
+                mainProduct: 'المنتج الأساسي:',
+                selectAdditions: 'اختر الإضافات:',
+                subAdditions: 'الإضافات الفرعية:',
+                addedWithAdditions: function(name, summary) {
+                    return 'تم إضافة ' + name + ' مع الإضافات: ' + summary;
+                },
+                added: function(name) {
+                    return 'تم إضافة ' + name;
+                },
+                selectSize: 'اختر حجم ',
+                loadingSizes: 'جاري تحميل الأحجام...',
+                noSizesAvailable: 'لا توجد أحجام متاحة لهذا المنتج',
+                errorLoadingSizes: 'حدث خطأ في تحميل الأحجام',
+                loadingProducts: 'جاري تحميل المنتجات...',
+                errorLoadingProducts: 'حدث خطأ أثناء تحميل المنتجات',
+                noProductsInCategory: 'لا توجد منتجات في هذا القسم',
+                noCategories: 'لا توجد أقسام',
+                noProductsMatch: function(term) {
+                    return 'لا توجد منتجات تطابق "' + term + '"';
+                },
+                cartEmptyAddProducts: 'الفاتورة فارغة، أضف منتجات أولاً',
+                savedDraft: 'تم حفظ الفاتورة كمسودة بنجاح',
+                savingError: 'حدث خطأ أثناء حفظ الفاتورة',
+                serverError: 'حدث خطأ في الاتصال بالخادم',
+                selectItemFirst: 'الرجاء اختيار صنف من الفاتورة أولاً لتطبيق التغيير.',
+                confirm: 'هل أنت متأكد؟',
+                yes: 'نعم',
+                cancel: 'إلغاء',
+                ok: 'حسناً',
+                error: 'حدث خطأ',
+                success: 'تم بنجاح',
+                loading: 'جاري التحميل...',
+                unit: 'قطعة',
+                noUnits: 'لا توجد وحدات',
+                errorLoadingUnits: 'حدث خطأ في تحميل الوحدات',
+                billEmpty: 'الفاتورة فارغة',
+                mixedPaymentWarning: function (totalPaid, currentPaid) {
+                    return 'مجموع الكاش والفيزا (' +
+                        totalPaid.toFixed(2) +
+                        ') لا يساوي المدفوع (' +
+                        currentPaid.toFixed(2) + ')';
+                },
+                mixedPaymentLess: function (totalPaid, total) {
+                    return 'المبلغ المدفوع (' +
+                        totalPaid.toFixed(2) +
+                        ') أقل من إجمالي الفاتورة (' +
+                        total.toFixed(2) + ')';
+                },
+                mixedPaymentZero: '⚠️ يجب إدخال مبلغ مدفوع أكبر من صفر',
+                mixedPaymentMismatch: '⚠️ مجموع الكاش والفيزا يجب أن يساوي المدفوع',
+                paidLessThanNet: function (totalPaid, net) {
+                    return 'المبلغ المدفوع (' +
+                        totalPaid.toFixed(2) +
+                        ') أقل من صافي الفاتورة (' +
+                        net.toFixed(2) + ')';
+                },
+                finishBill: 'END',
+                startBill: 'START'
+            },
+            en: {
+                cartEmpty: 'Cart is empty',
+                deleteItem: 'Delete Item',
+                confirmDeleteItem: 'Do you want to delete this item from the invoice?',
+                itemDeleted: 'Item deleted successfully',
+                selectDeviceFirst: 'Please select a device first to add items.',
+                noAdditions: 'No additions for this product',
+                errorLoadingAdditions: 'Error loading additions',
+                mainProduct: 'Main Product:',
+                selectAdditions: 'Select additions:',
+                subAdditions: 'Sub-additions:',
+                addedWithAdditions: function(name, summary) {
+                    return 'Added ' + name + ' with additions: ' + summary;
+                },
+                added: function(name) {
+                    return 'Added ' + name;
+                },
+                selectSize: 'Select size for ',
+                loadingSizes: 'Loading sizes...',
+                noSizesAvailable: 'No sizes available for this product',
+                errorLoadingSizes: 'Error loading sizes',
+                loadingProducts: 'Loading products...',
+                errorLoadingProducts: 'Error loading products',
+                noProductsInCategory: 'No products in this category',
+                noCategories: 'No categories',
+                noProductsMatch: function(term) {
+                    return 'No products match "' + term + '"';
+                },
+                cartEmptyAddProducts: 'Cart is empty, add products first',
+                savedDraft: 'Invoice saved as draft successfully',
+                savingError: 'Error saving invoice',
+                serverError: 'Server connection error',
+                selectItemFirst: 'Please select an item from the invoice first to apply changes.',
+                confirm: 'Are you sure?',
+                yes: 'Yes',
+                cancel: 'Cancel',
+                ok: 'Ok',
+                error: 'Error',
+                success: 'Success',
+                loading: 'Loading...',
+                unit: 'Unit',
+                noUnits: 'No units available',
+                errorLoadingUnits: 'Error loading units',
+                billEmpty: 'Bill is empty',
+                mixedPaymentWarning: function (totalPaid, currentPaid) {
+                    return 'Cash and Visa total (' +
+                        totalPaid.toFixed(2) +
+                        ') does not equal paid amount (' +
+                        currentPaid.toFixed(2) + ')';
+                },
+                mixedPaymentLess: function (totalPaid, total) {
+                    return '⚠️ Paid amount (' +
+                        totalPaid.toFixed(2) +
+                        ') is less than invoice total (' +
+                        total.toFixed(2) + ')';
+                },
+
+                mixedPaymentZero:
+                    '⚠️ Please enter a paid amount greater than zero',
+
+                mixedPaymentMismatch:
+                    '⚠️ Cash and Visa total must equal paid amount',
+
+                paidLessThanNet: function (totalPaid, net) {
+                    return 'Paid amount (' +
+                        totalPaid.toFixed(2) +
+                        ') is less than net invoice (' +
+                        net.toFixed(2) + ')';
+                },
+                finishBill: 'END',
+                startBill: 'START'
+            }
+        };
+
+        function getPosMessage(key) {
+            var lang = $('html').attr('lang') || 'ar';
+
+            var msg =
+                posMessages[lang]?.[key] ||
+                posMessages.ar?.[key];
+
+            if (typeof msg === 'function') {
+                var args = Array.prototype.slice.call(arguments, 1);
+                return msg.apply(null, args);
+            }
+
+            return msg || key;
+        }
+
+        var currentCategoryId = null;
+        var selectedDeviceId = '@ViewBag.SelectedDeviceId';
+        var deviceName = '@ViewBag.DeviceName';
+        var selectedCartIndex = null;
+        var calcTarget = 'qty';
+        var currentParentProduct = null;
+        var currentProductForAdditions = null;
+
+        // ===== المتغيرات الجديدة لإدارة الفاتورة =====
+        var isEditMode = '@ViewBag.IsEdit' === 'True' || '@ViewBag.IsEdit' === 'true';
+        var currentBillId = '@(ViewBag.BillId ?? "")';
+
+        // سلة المشتريات (Cart) - مخزنة في ذاكرة JavaScript فقط
+        var cartItems = [];
+
+        // بيانات الفاتورة (خصومات، مدفوعات)
+        var billData = {
+            total: parseFloat('@(ViewBag.BillTotal?.ToString() ?? "0")') || 0,
+            discountPercent: parseFloat('@(ViewBag.BillDiscountPercent?.ToString() ?? "0")') || 0,
+            discountValue: parseFloat('@(ViewBag.BillDiscountValue?.ToString() ?? "0")') || 0,
+            finalValue: parseFloat('@(ViewBag.BillFinalValue?.ToString() ?? "0")') || 0,
+            paid: parseFloat('@(ViewBag.BillPaid?.ToString() ?? "0")') || 0,
+            isCash: '@ViewBag.BillIsCash' === 'True' || '@ViewBag.BillIsCash' === 'true',
+            cashPaid: undefined,
+            visaPaid: undefined
+        };
+
+        // ================= الرسائل =================
+        function showToast(message, isError = false) {
+            Swal.fire({
+                text: message,
+                icon: isError ? 'error' : 'success',
+                iconColor: isError ? '#dc2626' : '#10b981',
+                showConfirmButton: false,
+                timer: 1500,
+                position: 'top-end',
+                toast: true
+            });
+        }
+
+        function showConfirm(title, text, callback) {
+            Swal.fire({
+                title: title || getPosMessage('confirm'),
+                text: text || '',
+                icon: 'warning',
+                iconColor: '#dc2626',
+                showCancelButton: true,
+                confirmButtonColor: '#3763b7',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: getPosMessage('yes'),
+                cancelButtonText: getPosMessage('cancel'),
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    callback();
+                }
+            });
+        }
+
+        function showError(message) {
+            Swal.fire({
+                text: message || getPosMessage('error'),
+                icon: 'error',
+                iconColor: '#dc2626',
+                showConfirmButton: true,
+                confirmButtonText: getPosMessage('ok')
+            });
+        }
+
+        function showSuccess(message) {
+            Swal.fire({
+                text: message || getPosMessage('success'),
+                icon: 'success',
+                iconColor: '#10b981',
+                showConfirmButton: false,
+                timer: 1500
+            });
+        }
+
+        // ================= تهيئة الصفحة =================
+        $(document).ready(function() {
+            if (selectedDeviceId && selectedDeviceId !== '') {
+                if (isEditMode) {
+                    loadBillData(currentBillId);
+                } else {
+                    cartItems = [];
+                    renderCart();
+                }
+            } else {
+                var warning = document.getElementById('no-devices-warning');
+                if (warning) {
+                    warning.style.display = 'block';
+                }
+            }
+            loadCategoriesAndProducts();
+            switchMobileTab('products');
+        });
+
+        // ================= تحميل الأقسام والمنتجات =================
+        function loadCategoriesAndProducts() {
+            var categoriesElement = document.getElementById('categories-list');
+            if (categoriesElement) {
+                var categoryButtons = document.querySelectorAll('.btn-category');
+                if (categoryButtons.length > 0) {
+                    var firstCategory = categoryButtons[0];
+                    if (firstCategory) {
+                        selectCategory(firstCategory.dataset.categoryId, firstCategory.textContent.trim());
+                    }
+                }
+            }
+        }
+
+        // ================= تحميل بيانات الفاتورة (API) =================
+        function loadBillData(billId) {
+            $.ajax({
+                url: '@Url.Action("GetBillDetails", "PlayStation")',
+                type: 'GET',
+                data: { deviceId: selectedDeviceId },
+                dataType: 'json',
+                success: function (response) {
+                    if (response.success) {
+                        var bill = response.bill;
+                        var transactions = response.transactions || [];
+                        var additions = response.additions || [];
+
+                        currentBillId = bill.Id;
+                        document.getElementById('bill-id-hidden').value = currentBillId;
+                        document.getElementById('order-number').value = bill.Count;
+                        document.getElementById('store-select').value = bill.StoreId;
+                        document.getElementById('order-date').value = bill.BillDate;
+
+                        billData.total = bill.Total || 0;
+                        billData.discountPercent = bill.DiscountPercent || 0;
+                        billData.discountValue = bill.DiscountValue || 0;
+                        billData.finalValue = bill.FinalValue || 0;
+                        billData.paid = bill.Paid || 0;
+                        billData.isCash = bill.Is_Cash || true;
+
+                        cartItems = [];
+
+                        transactions.forEach(function (trans) {
+                            var itemAdditions = additions.filter(function (a) {
+                                return a.RelatedRowNo === trans.RowNo &&
+                                       a.RelatedItemId === trans.Product_Id;
+                            });
+
+                            var additionsList = itemAdditions.map(function (a) {
+                                return {
+                                    id: a.Product_Id,
+                                    name: a.Name,
+                                    price: a.UnitPrice || 0,
+                                    quantity: a.Quantity || 1
+                                };
+                            });
+
+                            cartItems.push({
+                                id: trans.Product_Id,
+                                no: trans.RowNo || 0,
+                                name: trans.Name,
+                                price: trans.UnitPrice || 0,
+                                quantity: trans.Quantity || 1,
+                                unit: '',
+                                unitId: trans.UnitId || null,
+                                notes: trans.Notes || '',
+                                additions: additionsList,
+                                hasAdditions: additionsList.length > 0,
+                                basePrice: trans.UnitPrice || 0
+                            });
+                        });
+
+                        // تحديث حقول الخلاصة
+                        document.getElementById('order-total').value = (bill.Total || 0).toFixed(2);
+                        document.getElementById('discount-percent').value = (bill.DiscountPercent || 0).toFixed(1);
+                        document.getElementById('discount-value').value = (bill.DiscountValue || 0).toFixed(2);
+                        document.getElementById('order-net').value = (bill.FinalValue || 0).toFixed(2);
+                        document.getElementById('amount-paid').value = (bill.Paid || 0).toFixed(2);
+
+                        if (bill.Is_Cash) {
+                            document.querySelector('input[name="payment_type"][value="cash"]').checked = true;
+                        } else {
+                            document.querySelector('input[name="payment_type"][value="visa"]').checked = true;
+                        }
+
+                        isEditMode = true;
+                        document.getElementById('is-edit-mode').value = 'true';
+                        document.getElementById('bill-id-hidden').value = currentBillId;
+
+                        var editBtn = document.querySelector('.btn-edit-invoice');
+                        if (editBtn) {
+                            editBtn.classList.remove('disabled');
+                        }
+                        document.getElementById('btn-end-text').textContent = getPosMessage('finishBill');
+
+                        renderCart();
+                    } else {
+                        var errorMsg = response.message || 'حدث خطأ أثناء تحميل بيانات الفاتورة';
+                        showError(errorMsg);
+                        isEditMode = false;
+                        cartItems = [];
+                        document.getElementById('is-edit-mode').value = 'false';
+                        document.getElementById('btn-end-text').textContent = getPosMessage('startBill');
+                        renderCart();
+                    }
+                },
+                error: function (xhr) {
+                    var errorMsg = getPosMessage('serverError');
+                    try {
+                        var response = JSON.parse(xhr.responseText);
+                        if (response.message) {
+                            errorMsg = response.message;
+                        }
+                    } catch (e) {
+                        if (xhr.responseText) {
+                            errorMsg = xhr.responseText.substring(0, 100);
+                        }
+                    }
+                    showError(errorMsg);
+                }
+            });
+        }
+
+        // ================= عرض الفاتورة =================
+        function renderCart() {
+            var tbody = document.getElementById('cart-items-list');
+            tbody.innerHTML = '';
+
+            if (cartItems.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 20px; color: var(--text-muted);">
+                            <i class="fa fa-shopping-cart" style="font-size: 1.5rem; display: block; margin-bottom: 8px;"></i>
+                            ${getPosMessage('cartEmpty')}
+                        </td>
+                    </tr>
+                `;
+                updateMobileCartCount(0);
+                calculateTotals();
+                return;
+            }
+
+            cartItems.forEach(function(item, index) {
+                var row = document.createElement('tr');
+                if (selectedCartIndex === index) {
+                    row.classList.add('selected-cart-row');
+                }
+
+                row.onclick = function() { selectCartRow(index); };
+
+                var itemTotal = item.price * item.quantity;
+                var notesVal = item.notes || '';
+                var priceFormatted = isNaN(item.price) ? '-' : item.price.toFixed(2);
+                var totalFormatted = isNaN(itemTotal) ? '-' : itemTotal.toFixed(2);
+
+                var displayNotes = notesVal;
+                if (item.additions && item.additions.length > 0) {
+                    var additionsText = item.additions.map(function(a) {
+                        return a.name + ' (x' + a.quantity + ')';
+                    }).join(' | ');
+                    displayNotes = additionsText + (notesVal ? ' | ' + notesVal : '');
+                }
+
+                row.innerHTML = `
+                    <td>
+                        <button class="btn-trash-row" onclick="deleteCartRow(${index}); event.stopPropagation();" title="${getPosMessage('deleteItem')}">🗑️</button>
+                    </td>
+                    <td style="text-align: right; font-weight: 700; padding-right: 8px;">${item.name}</td>
+                    <td>
+                        <div class="qty-control">
+                            <button class="btn-qty-adjust" onclick="adjustQty(${index}, -1); event.stopPropagation();">-</button>
+                            <span class="qty-val">${item.quantity}</span>
+                            <button class="btn-qty-adjust" onclick="adjustQty(${index}, 1); event.stopPropagation();">+</button>
+                        </div>
+                    </td>
+                    <td>
+                        <select class="item-unit-select"
+                                data-product-id="${item.id}"
+                                data-item-index="${index}">
+                            <option>${getPosMessage('loading')}</option>
+                        </select>
+                    </td>
+                    <td style="font-weight: 700;">${priceFormatted}</td>
+                    <td style="font-weight: 800;">${totalFormatted}</td>
+                    <td>
+                        <input type="text" value="${displayNotes.replace(/"/g, '&quot;')}"
+                               onchange="updateCartItemNotes(${index}, this.value)"
+                               onclick="event.stopPropagation();"
+                               style="width: 100%; padding: 4px 6px; font-size: 0.78rem; border: 1px solid var(--border-color); border-radius: 4px; text-align: center;">
+                    </td>
+                `;
+
+                tbody.appendChild(row);
+
+                var selectElement = row.querySelector('.item-unit-select');
+                if (selectElement) {
+                    var selectedUnitId = item.unitId || item.unit || '';
+                    setTimeout(function() {
+                        loadProductUnits(selectElement, item.id, selectedUnitId, item.price);
+                    }, 50);
+                }
+            });
+
+            updateMobileCartCount(cartItems.length);
+            calculateTotals();
+        }
+
+        function updateMobileCartCount(count) {
+            var badge = document.getElementById('mobile-cart-count');
+            if (badge) {
+                badge.textContent = count;
+            }
+        }
+
+        // ================= دوال الوحدات =================
+        function loadProductUnits(selectElement, productId, selectedUnit, currentPrice) {
+            if (!selectElement) return;
+
+            selectElement.innerHTML = '<option>' + getPosMessage('loading') + '</option>';
+            selectElement.disabled = true;
+
+            var url = '@Url.Action("GetUnitsByProductId", "PlayStation")' + '?ProductId=' + productId;
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function(result) {
+                    selectElement.disabled = false;
+                    selectElement.innerHTML = '';
+
+                    if (result.success && result.data && result.data.length > 0) {
+                        result.data.forEach(function(unit) {
+                            var option = document.createElement('option');
+                            option.value = unit.Id;
+                            option.textContent = unit.Name;
+                            option.dataset.price = unit.Price || currentPrice || 0;
+
+                            if (selectedUnit && (unit.Id == selectedUnit || unit.Name === selectedUnit)) {
+                                option.selected = true;
+                            }
+
+                            selectElement.appendChild(option);
+                        });
+
+                        if (!selectElement.value && result.data.length > 0) {
+                            selectElement.value = result.data[0].Id;
+                            updateCartItemUnitFromSelect(selectElement);
+                        }
+                    } else {
+                        var defaultOption = document.createElement('option');
+                        defaultOption.value = '';
+                        defaultOption.textContent = selectedUnit || getPosMessage('unit');
+                        defaultOption.dataset.price = currentPrice || 0;
+                        selectElement.appendChild(defaultOption);
+                    }
+
+                    selectElement.onchange = function() {
+                        updateCartItemUnitAndPrice(this);
+                    };
+                },
+                error: function() {
+                    selectElement.disabled = false;
+                    selectElement.innerHTML = '';
+                    var fallbackOption = document.createElement('option');
+                    fallbackOption.value = '';
+                    fallbackOption.textContent = selectedUnit || getPosMessage('unit');
+                    fallbackOption.dataset.price = currentPrice || 0;
+                    selectElement.appendChild(fallbackOption);
+                }
+            });
+        }
+
+        function updateCartItemUnitAndPrice(selectElement) {
+            var itemIndex = selectElement.dataset.itemIndex;
+            if (itemIndex !== undefined && cartItems[itemIndex]) {
+                var selectedOption = selectElement.options[selectElement.selectedIndex];
+                if (selectedOption) {
+                    cartItems[itemIndex].unit = selectedOption.text;
+                    cartItems[itemIndex].unitId = selectElement.value;
+
+                    var newPrice = parseFloat(selectedOption.dataset.price) || 0;
+                    if (newPrice > 0) {
+                        cartItems[itemIndex].price = newPrice;
+                    }
+
+                    renderCart();
+                }
+            }
+        }
+
+        function updateCartItemUnitFromSelect(selectElement) {
+            var itemIndex = selectElement.dataset.itemIndex;
+            if (itemIndex !== undefined && cartItems[itemIndex]) {
+                var selectedOption = selectElement.options[selectElement.selectedIndex];
+                if (selectedOption) {
+                    cartItems[itemIndex].unit = selectedOption.text;
+                    cartItems[itemIndex].unitId = selectElement.value;
+                }
+            }
+        }
+
+        // ================= دوال الإضافات =================
+        function openAdditionsModal(productId, productName, productPrice, productUnit, productUnitId, productNo) {
+            currentProductForAdditions = {
+                id: productId,
+                no: productNo || 0,
+                name: productName,
+                price: productPrice || 0,
+                unit: productUnit || '',
+                unitId: productUnitId || ''
+            };
+
+            var modal = document.getElementById('additions-modal');
+            var body = document.getElementById('additions-modal-body');
+            var title = document.getElementById('additions-modal-title');
+
+            title.textContent = 'إضافات ' + productName;
+            body.innerHTML = '<div style="text-align: center; padding: 20px; color: #64748b;">' + getPosMessage('loading') + '</div>';
+
+            modal.style.display = 'flex';
+
+            var url = '/PlayStation/GetAdditionByProductId?ProductId=' + productId;
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function(result) {
+                    if (result && result.success === true && result.data && result.data.length > 0) {
+                        renderAdditions(result.data);
+                    } else {
+                        body.innerHTML = '<div style="text-align: center; padding: 20px; color: #64748b;">' + getPosMessage('noAdditions') + '</div>';
+                        document.getElementById('additions-total-modal').textContent = (currentProductForAdditions.price || 0).toFixed(2);
+                    }
+                },
+                error: function() {
+                    body.innerHTML = '<div style="text-align: center; padding: 20px; color: #dc2626;">' + getPosMessage('errorLoadingAdditions') + '</div>';
+                    document.getElementById('additions-total-modal').textContent = (currentProductForAdditions.price || 0).toFixed(2);
+                }
+            });
+        }
+
+        function renderAdditions(additions) {
+            var body = document.getElementById('additions-modal-body');
+            if (!body) return;
+
+            if (!additions || !Array.isArray(additions) || additions.length === 0) {
+                body.innerHTML = '<div style="text-align: center; padding: 20px; color: #64748b;">' + getPosMessage('noAdditions') + '</div>';
+                document.getElementById('additions-total-modal').textContent = (currentProductForAdditions.price || 0).toFixed(2);
+                return;
+            }
+
+            var html = '';
+            var basePrice = currentProductForAdditions.price || 0;
+
+            html += `
+                <div style="margin-bottom: 10px; padding: 8px 12px; background: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0;">
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem;">
+                        <span>${getPosMessage('mainProduct')}</span>
+                        <span>${currentProductForAdditions.name} - ${basePrice.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+
+            html += `<div style="margin-bottom: 8px; font-weight: 700; color: var(--text-muted); font-size: 0.8rem;">${getPosMessage('selectAdditions')}</div>`;
+
+            additions.forEach(function (addition) {
+                var additionId = addition.Id || addition.id;
+                var additionName = addition.Name || addition.name;
+                var additionPrice = parseFloat(addition.Price || addition.price || 0);
+                var subAdditions = addition.SubAddition || addition.subAdditions || [];
+
+                html += `
+                    <div class="addition-main-item">
+                        <div class="addition-item">
+                            <div class="info">
+                                <input type="checkbox" class="addition-checkbox"
+                                       data-addition-id="${additionId}"
+                                       data-addition-name="${additionName}"
+                                       data-addition-price="${additionPrice}"
+                                       onchange="updateAdditionsTotal()">
+                                <label>${additionName}</label>
+                            </div>
+                            <div class="controls">
+                                <span class="price">${additionPrice.toFixed(2)}</span>
+                                <div class="qty-control">
+                                    <button class="btn-qty-adjust" onclick="adjustAdditionQty('${additionId}', -1)">-</button>
+                                    <span class="addition-qty-${additionId}" style="min-width:20px;text-align:center;font-weight:700;">1</span>
+                                    <button class="btn-qty-adjust" onclick="adjustAdditionQty('${additionId}', 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                `;
+
+                if (subAdditions && subAdditions.length > 0) {
+                    html += `
+                        <div class="sub-additions">
+                            <div class="sub-title">${getPosMessage('subAdditions')}:</div>
+                    `;
+
+                    subAdditions.forEach(function (sub) {
+                        var subId = sub.Id || sub.id || 'sub-' + Math.random();
+                        var subName = sub.Name || sub.name || 'إضافة فرعية';
+                        var subPrice = parseFloat(sub.Price || sub.price || 0);
+
+                        html += `
+                            <div class="sub-addition-item">
+                                <div class="info">
+                                    <input type="checkbox" class="sub-addition-checkbox"
+                                           data-parent-id="${additionId}"
+                                           data-addition-id="${subId}"
+                                           data-addition-name="${subName}"
+                                           data-addition-price="${subPrice}"
+                                           onchange="updateAdditionsTotal()">
+                                    <label>${subName}</label>
+                                </div>
+                                <div class="controls">
+                                    <span class="price">${subPrice.toFixed(2)}</span>
+                                    <div class="qty-control">
+                                        <button class="btn-qty-adjust" onclick="adjustSubAdditionQty('${subId}', -1)">-</button>
+                                        <span class="sub-addition-qty-${subId}" style="min-width:16px;text-align:center;font-weight:700;">1</span>
+                                        <button class="btn-qty-adjust" onclick="adjustSubAdditionQty('${subId}', 1)">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    html += `</div>`;
+                }
+
+                html += `</div>`;
+            });
+
+            body.innerHTML = html;
+
+            setTimeout(function () {
+                updateAdditionsTotal();
+            }, 50);
+        }
+
+        function adjustAdditionQty(additionId, delta) {
+            var qtyElement = document.querySelector('.addition-qty-' + additionId);
+            if (qtyElement) {
+                var currentQty = parseInt(qtyElement.textContent) || 1;
+                var newQty = Math.max(1, currentQty + delta);
+                qtyElement.textContent = newQty;
+                updateAdditionsTotal();
+            }
+        }
+
+        function adjustSubAdditionQty(subId, delta) {
+            var qtyElement = document.querySelector('.sub-addition-qty-' + subId);
+            if (qtyElement) {
+                var currentQty = parseInt(qtyElement.textContent) || 1;
+                var newQty = Math.max(1, currentQty + delta);
+                qtyElement.textContent = newQty;
+                updateAdditionsTotal();
+            }
+        }
+
+        function updateAdditionsTotal() {
+            var total = currentProductForAdditions.price || 0;
+
+            document.querySelectorAll('.addition-checkbox:checked').forEach(function (checkbox) {
+                var qtyElement = document.querySelector('.addition-qty-' + checkbox.dataset.additionId);
+                var qty = qtyElement ? parseInt(qtyElement.textContent) || 1 : 1;
+                var price = parseFloat(checkbox.dataset.additionPrice) || 0;
+                total += price * qty;
+            });
+
+            document.querySelectorAll('.sub-addition-checkbox:checked').forEach(function (checkbox) {
+                var qtyElement = document.querySelector('.sub-addition-qty-' + checkbox.dataset.additionId);
+                var qty = qtyElement ? parseInt(qtyElement.textContent) || 1 : 1;
+                var price = parseFloat(checkbox.dataset.additionPrice) || 0;
+                total += price * qty;
+            });
+
+            var totalElement = document.getElementById('additions-total-modal');
+            if (totalElement) {
+                totalElement.textContent = total.toFixed(2);
+            }
+        }
+
+        function confirmAdditions() {
+            var selected = [];
+
+            document.querySelectorAll('.addition-checkbox:checked').forEach(function (checkbox) {
+                var qtyElement = document.querySelector('.addition-qty-' + checkbox.dataset.additionId);
+                var qty = qtyElement ? parseInt(qtyElement.textContent) || 1 : 1;
+                selected.push({
+                    id: checkbox.dataset.additionId,
+                    name: checkbox.dataset.additionName,
+                    price: parseFloat(checkbox.dataset.additionPrice) || 0,
+                    quantity: qty,
+                    type: 'main'
+                });
+            });
+
+            document.querySelectorAll('.sub-addition-checkbox:checked').forEach(function (checkbox) {
+                var qtyElement = document.querySelector('.sub-addition-qty-' + checkbox.dataset.additionId);
+                var qty = qtyElement ? parseInt(qtyElement.textContent) || 1 : 1;
+                selected.push({
+                    id: checkbox.dataset.additionId,
+                    name: checkbox.dataset.additionName,
+                    price: parseFloat(checkbox.dataset.additionPrice) || 0,
+                    quantity: qty,
+                    type: 'sub',
+                    parentId: checkbox.dataset.parentId
+                });
+            });
+
+            var product = {
+                id: currentProductForAdditions.id,
+                no: currentProductForAdditions.no || 0,
+                name: currentProductForAdditions.name,
+                price: currentProductForAdditions.price,
+                unit: currentProductForAdditions.unit,
+                unitId: currentProductForAdditions.unitId,
+                additions: selected,
+                hasAdditions: selected.length > 0
+            };
+
+            addProductToCart(product);
+            closeAdditionsModal();
+
+            if (selected.length > 0) {
+                var additionsSummary = selected.map(function (a) {
+                    return a.name + ' (x' + a.quantity + ')';
+                }).join(', ');
+                showToast(getPosMessage('addedWithAdditions', currentProductForAdditions.name, additionsSummary));
+            } else {
+                showToast(getPosMessage('added', currentProductForAdditions.name));
+            }
+        }
+
+        function closeAdditionsModal() {
+            document.getElementById('additions-modal').style.display = 'none';
+        }
+
+        // ================= دوال الأحجام =================
+        function openSizesModal(parentId, parentName, unitId, hasAdditions, parentNo) {
+            currentParentProduct = {
+                id: parentId,
+                no: parentNo || 0,
+                name: parentName,
+                unitId: unitId,
+                hasAdditions: hasAdditions
+            };
+
+            var modal = document.getElementById('sizes-modal');
+            var body = document.getElementById('sizes-modal-body');
+            var title = document.getElementById('sizes-modal-title');
+
+            title.textContent = getPosMessage('selectSize') + parentName;
+            body.innerHTML = '<div style="text-align: center; padding: 20px; color: #64748b;">' + getPosMessage('loadingSizes') + '</div>';
+
+            modal.style.display = 'flex';
+
+            var url = '/PlayStation/GetProductSizes?ParentId=' + parentId;
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                dataType: 'json',
+                success: function (result) {
+                    if (result && result.success === true && result.data && result.data.length > 0) {
+                        renderSizes(result.data);
+                    } else {
+                        body.innerHTML = '<div style="text-align: center; padding: 20px; color: #64748b;">' + getPosMessage('noSizesAvailable') + '</div>';
+                    }
+                },
+                error: function () {
+                    body.innerHTML = '<div style="text-align: center; padding: 20px; color: #dc2626;">' + getPosMessage('errorLoadingSizes') + '</div>';
+                }
+            });
+        }
+
+        function renderSizes(sizes) {
+            var body = document.getElementById('sizes-modal-body');
+            if (!body) return;
+
+            if (!sizes || !Array.isArray(sizes) || sizes.length === 0) {
+                body.innerHTML = '<div style="text-align: center; padding: 20px; color: #64748b;">' + getPosMessage('noSizesAvailable') + '</div>';
+                return;
+            }
+
+            var html = '';
+
+            sizes.forEach(function (size) {
+                var sizeId = size.Id || size.id;
+                var sizeNo = size.No || size.no || 0;
+                var sizeName = size.Name || size.name || 'حجم';
+                var sizePrice = parseFloat(size.Price || size.price || 0);
+                var sizeUnit = size.UnitId || size.unitId || (currentParentProduct ? currentParentProduct.unitId : '') || '';
+                var hasAdditions = size.HasAdditions || (currentParentProduct ? currentParentProduct.hasAdditions : false) || false;
+
+                html += `
+                    <div class="size-item" onclick="selectSize('${sizeId}', '${sizeNo}', '${sizeName}', ${sizePrice}, '${sizeUnit}', ${hasAdditions})">
+                        <div class="info">
+                            <span class="name">${sizeName}</span>
+                        </div>
+                        <div class="price-section">
+                            <span class="price">${sizePrice.toFixed(2)}</span>
+                            <span class="arrow">➜</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            body.innerHTML = html;
+        }
+
+        function selectSize(sizeId, sizeNo, sizeName, sizePrice, sizeUnit, hasAdditions) {
+            closeSizesModal();
+
+            if (hasAdditions) {
+                openAdditionsModal(sizeId, sizeName, sizePrice, sizeUnit, sizeUnit, sizeNo);
+            } else {
+                addProductToCart({
+                    id: sizeId,
+                    no: sizeNo,
+                    name: sizeName,
+                    price: sizePrice,
+                    unit: sizeUnit,
+                    unitId: sizeUnit,
+                    additions: [],
+                    hasAdditions: false
+                });
+            }
+        }
+
+        function closeSizesModal() {
+            document.getElementById('sizes-modal').style.display = 'none';
+        }
+
+        // ================= إضافة منتج للفاتورة =================
+        function addProductToCart(product) {
+            if (!selectedDeviceId) {
+                showError(getPosMessage('selectDeviceFirst'));
+                return;
+            }
+
+            var totalPrice = product.price || 0;
+            var additionsList = [];
+
+            if (product.additions && product.additions.length > 0) {
+                product.additions.forEach(function (addition) {
+                    var additionPrice = (addition.price || 0) * (addition.quantity || 1);
+                    totalPrice += additionPrice;
+                    additionsList.push({
+                        id: addition.id,
+                        name: addition.name,
+                        price: addition.price || 0,
+                        quantity: addition.quantity || 1
+                    });
+                });
+            }
+
+            // البحث عن منتج مطابق في السلة
+            var existingItem = null;
+            for (var i = 0; i < cartItems.length; i++) {
+                var item = cartItems[i];
+                if (item.id === product.id) {
+                    if (item.additions && additionsList) {
+                        if (item.additions.length === additionsList.length) {
+                            var match = true;
+                            for (var j = 0; j < item.additions.length; j++) {
+                                if (item.additions[j].id !== additionsList[j].id ||
+                                    item.additions[j].quantity !== additionsList[j].quantity) {
+                                    match = false;
+                                    break;
+                                }
+                            }
+                            if (match) {
+                                existingItem = item;
+                                break;
+                            }
+                        }
+                    } else if (!item.additions && !additionsList.length) {
+                        existingItem = item;
+                        break;
+                    }
+                }
+            }
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cartItems.push({
+                    id: product.id,
+                    no: product.no || 0,
+                    name: product.name,
+                    price: totalPrice,
+                    quantity: 1,
+                    unit: product.unit || '',
+                    unitId: product.unitId || null,
+                    notes: '',
+                    additions: additionsList || [],
+                    hasAdditions: additionsList.length > 0,
+                    basePrice: product.price || 0
+                });
+            }
+
+            renderCart();
+
+            selectedCartIndex = cartItems.length - 1;
+            var rows = document.querySelectorAll('#cart-table tbody tr');
+            rows.forEach(function (r, idx) {
+                if (idx === selectedCartIndex) {
+                    r.classList.add('selected-cart-row');
+                } else {
+                    r.classList.remove('selected-cart-row');
+                }
+            });
+        }
+
+        // ================= حذف صف من الفاتورة =================
+        function deleteCartRow(index) {
+            cartItems.splice(index, 1);
+            selectedCartIndex = null;
+            renderCart();
+        }
+
+        // ================= تعديل الكمية =================
+        function adjustQty(index, delta) {
+            var item = cartItems[index];
+            if (!item) return;
+
+            item.quantity = parseFloat((item.quantity + delta).toFixed(3));
+            if (item.quantity <= 0) {
+                showConfirm(
+                    getPosMessage('deleteItem'),
+                    getPosMessage('confirmDeleteItem'),
+                    function() {
+                        cartItems.splice(index, 1);
+                        selectedCartIndex = null;
+                        renderCart();
+                        showToast(getPosMessage('itemDeleted'));
+                    }
+                );
+            } else {
+                renderCart();
+            }
+        }
+
+        // ================= اختيار صف =================
+        function selectCartRow(index) {
+            var rows = document.querySelectorAll('#cart-table tbody tr');
+
+            if (selectedCartIndex === index) {
+                selectedCartIndex = null;
+                if (rows[index]) {
+                    rows[index].classList.remove('selected-cart-row');
+                }
+            } else {
+                selectedCartIndex = index;
+                rows.forEach(function(row, i) {
+                    if (i === index) {
+                        row.classList.add('selected-cart-row');
+                    } else {
+                        row.classList.remove('selected-cart-row');
+                    }
+                });
+            }
+        }
+
+        // ================= تحديث الملاحظات =================
+        function updateCartItemNotes(index, value) {
+            if (cartItems[index]) {
+                cartItems[index].notes = value;
+            }
+        }
+
+        // ================= الحسابات =================
+        function calculateTotals() {
+            var subtotal = 0;
+            cartItems.forEach(function(item) {
+                var itemPrice = isNaN(item.price) ? 0 : item.price;
+                subtotal += itemPrice * item.quantity;
+            });
+
+            document.getElementById('order-total').value = subtotal.toFixed(2);
+
+            var discPercent = parseFloat(document.getElementById('discount-percent').value) || 0;
+            var discValue = parseFloat(document.getElementById('discount-value').value) || 0;
+
+            var activeId = document.activeElement ? document.activeElement.id : null;
+
+            if (activeId === 'discount-percent') {
+                discValue = subtotal * (discPercent / 100);
+                document.getElementById('discount-value').value = discValue > 0 ? discValue.toFixed(2) : '0';
+            } else if (activeId === 'discount-value') {
+                discPercent = subtotal > 0 ? (discValue / subtotal) * 100 : 0;
+                document.getElementById('discount-percent').value = discPercent > 0 ? discPercent.toFixed(1) : '0';
+            } else {
+                if (billData.discountPercent > 0) {
+                    discPercent = billData.discountPercent;
+                    discValue = subtotal * (discPercent / 100);
+                    document.getElementById('discount-value').value = discValue > 0 ? discValue.toFixed(2) : '0';
+                    document.getElementById('discount-percent').value = discPercent.toFixed(1);
+                } else if (billData.discountValue > 0) {
+                    discValue = billData.discountValue;
+                    discPercent = subtotal > 0 ? (discValue / subtotal) * 100 : 0;
+                    document.getElementById('discount-percent').value = discPercent > 0 ? discPercent.toFixed(1) : '0';
+                    document.getElementById('discount-value').value = discValue.toFixed(2);
+                } else {
+                    document.getElementById('discount-percent').value = '0';
+                    document.getElementById('discount-value').value = '0';
+                    discPercent = 0;
+                    discValue = 0;
+                }
+            }
+
+            var net = Math.max(0, subtotal - discValue);
+            document.getElementById('order-net').value = net.toFixed(2);
+
+            billData.total = subtotal;
+            billData.discountPercent = discPercent;
+            billData.discountValue = discValue;
+            billData.finalValue = net;
+            billData.paid = parseFloat(document.getElementById('amount-paid').value) || 0;
+        }
+
+        function calculateTotalsFromInputs() {
+            billData.discountPercent = parseFloat(document.getElementById('discount-percent').value) || 0;
+            billData.discountValue = parseFloat(document.getElementById('discount-value').value) || 0;
+            billData.paid = parseFloat(document.getElementById('amount-paid').value) || 0;
+            calculateTotals();
+        }
+
+        // ================= الآلة الحاسبة =================
+        function setCalcTarget(target) {
+            calcTarget = target;
+            document.getElementById('toggle-opt-qty').classList.toggle('active', target === 'qty');
+            document.getElementById('toggle-opt-price').classList.toggle('active', target === 'price');
+        }
+
+        function pressCalcKey(key) {
+            if (selectedCartIndex === null) {
+                showError(getPosMessage('selectItemFirst'));
+                return;
+            }
+
+            var item = cartItems[selectedCartIndex];
+            var isAppend = document.getElementById('calc-append-mode').checked;
+
+            if (calcTarget === 'qty') {
+                var currentValStr = item.quantity.toString();
+                if (key === 'C') {
+                    item.quantity = 1;
+                } else if (key === '.') {
+                    if (!currentValStr.includes('.')) {
+                        item.quantity = parseFloat(currentValStr + '.');
+                    }
+                } else {
+                    if (isAppend) {
+                        item.quantity = parseFloat(currentValStr + key);
+                    } else {
+                        item.quantity = parseFloat(key);
+                    }
+                }
+                if (isNaN(item.quantity) || item.quantity <= 0) item.quantity = 1;
+            } else {
+                var currentValStr = isNaN(item.price) ? '0' : item.price.toString();
+                if (key === 'C') {
+                    item.price = 0.00;
+                } else if (key === '.') {
+                    if (!currentValStr.includes('.')) {
+                        item.price = parseFloat(currentValStr + '.');
+                    }
+                } else {
+                    if (isAppend) {
+                        item.price = parseFloat(currentValStr + key);
+                    } else {
+                        item.price = parseFloat(key);
+                    }
+                }
+                if (isNaN(item.price)) item.price = 0.00;
+            }
+
+            renderCart();
+        }
+
+        function pressCalcIncrement(value) {
+            if (selectedCartIndex === null) {
+                showError(getPosMessage('selectItemFirst'));
+                return;
+            }
+
+            var item = cartItems[selectedCartIndex];
+
+            if (calcTarget === 'qty') {
+                item.quantity = parseFloat((item.quantity + value).toFixed(3));
+            } else {
+                var itemPrice = isNaN(item.price) ? 0 : item.price;
+                item.price = parseFloat((itemPrice + value).toFixed(2));
+            }
+
+            renderCart();
+        }
+
+        function pressCalcBackspace() {
+            if (selectedCartIndex === null) return;
+
+            var item = cartItems[selectedCartIndex];
+
+            if (calcTarget === 'qty') {
+                var valStr = item.quantity.toString();
+                if (valStr.length > 1) {
+                    item.quantity = parseFloat(valStr.slice(0, -1));
+                } else {
+                    showConfirm(
+                        getPosMessage('deleteItem'),
+                        getPosMessage('confirmDeleteItem'),
+                        function() {
+                            cartItems.splice(selectedCartIndex, 1);
+                            selectedCartIndex = null;
+                            renderCart();
+                            showToast(getPosMessage('itemDeleted'));
+                        }
+                    );
+                }
+            } else {
+                var valStr = isNaN(item.price) ? '0' : item.price.toString();
+                if (valStr.length > 1) {
+                    item.price = parseFloat(valStr.slice(0, -1));
+                } else {
+                    item.price = 0.00;
+                }
+            }
+
+            renderCart();
+        }
+
+        // ================= دوال الأقسام والمنتجات =================
+        function renderCategories(categories) {
+            var list = document.getElementById('categories-list');
+            var mobileList = document.getElementById('mobile-categories-list');
+
+            if (list) {
+                list.innerHTML = '';
+            }
+
+            if (mobileList) {
+                mobileList.innerHTML = '';
+            }
+
+            if (!categories || categories.length === 0) {
+                var emptyMsg = document.createElement('div');
+                emptyMsg.textContent = getPosMessage('noCategories');
+                emptyMsg.style.cssText =
+                    'text-align:center;padding:10px;color:var(--text-muted);font-size:0.8rem;';
+
+                if (list) {
+                    list.appendChild(emptyMsg.cloneNode(true));
+                }
+
+                if (mobileList) {
+                    mobileList.appendChild(emptyMsg);
+                }
+
+                return;
+            }
+
+            categories.forEach(function (category) {
+                var categoryId = category.Id;
+                var categoryName = category.Name;
+
+                if (list) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'btn-category';
+                    btn.dataset.categoryId = categoryId;
+                    btn.textContent = categoryName;
+
+                    btn.onclick = function () {
+                        selectCategory(categoryId, categoryName);
+                    };
+
+                    list.appendChild(btn);
+                }
+
+                if (mobileList) {
+                    var mobileBtn = document.createElement('button');
+                    mobileBtn.type = 'button';
+                    mobileBtn.className = 'btn-category';
+                    mobileBtn.dataset.categoryId = categoryId;
+                    mobileBtn.textContent = categoryName;
+
+                    mobileBtn.onclick = function () {
+                        selectCategory(categoryId, categoryName);
+                    };
+
+                    mobileList.appendChild(mobileBtn);
+                }
+            });
+
+            selectCategory(categories[0].Id, categories[0].Name);
+        }
+
+        function selectCategory(categoryId, categoryName) {
+            currentCategoryId = categoryId;
+
+            document.querySelectorAll('.btn-category').forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+
+            document.querySelectorAll('.btn-category').forEach(function(btn) {
+                if (btn.dataset.categoryId == categoryId) {
+                    btn.classList.add('active');
+                }
+            });
+
+            loadProductsByCategory(categoryId);
+        }
+
+        function loadProductsByCategory(categoryId) {
+            var grid = document.getElementById('products-grid');
+            var emptyMsg = document.getElementById('products-empty-msg');
+
+            grid.innerHTML = `
+                <div class="text-center p-5" style="grid-column: 1 / -1;">
+                    <i class="fa fa-spinner fa-spin fa-2x" style="color: #3763b7;"></i>
+                    <div style="margin-top: 10px; color: #64748b;">${getPosMessage('loadingProducts')}</div>
+                </div>
+            `;
+            emptyMsg.style.display = 'none';
+
+            $.ajax({
+                url: '@Url.Action("GetProductByCategoryId", "PlayStation")',
+                type: 'GET',
+                data: { CatId: categoryId },
+                success: function(response) {
+                    if (response.success) {
+                        renderProducts(response.data);
+                    } else {
+                        grid.innerHTML = `
+                            <div class="text-center p-5" style="grid-column: 1 / -1; color: #dc2626;">
+                                <i class="fa fa-exclamation-circle fa-2x"></i>
+                                <div style="margin-top: 10px;">${getPosMessage('errorLoadingProducts')}</div>
+                            </div>
+                        `;
+                        showError(getPosMessage('errorLoadingProducts'));
+                    }
+                },
+                error: function() {
+                    grid.innerHTML = `
+                        <div class="text-center p-5" style="grid-column: 1 / -1; color: #dc2626;">
+                            <i class="fa fa-exclamation-circle fa-2x"></i>
+                            <div style="margin-top: 10px;">${getPosMessage('serverError')}</div>
+                        </div>
+                    `;
+                    showError(getPosMessage('serverError'));
+                }
+            });
+        }
+
+        function renderProducts(products) {
+            var grid = document.getElementById('products-grid');
+            var emptyMsg = document.getElementById('products-empty-msg');
+
+            grid.innerHTML = '';
+
+            if (!products || products.length === 0) {
+                emptyMsg.style.display = 'flex';
+                emptyMsg.textContent = getPosMessage('noProductsInCategory');
+                return;
+            }
+
+            emptyMsg.style.display = 'none';
+
+            products.forEach(function (product) {
+                var card = document.createElement('div');
+                card.className = 'product-card';
+
+                var productId = product.Id;
+                var productNo = product.No || 0;
+                var productName = product.Name;
+                var productPrice = product.Price || product.price || 0;
+                var productUnit = product.UnitId || product.unitId || null;
+                var isParent = product.IsParent || false;
+                var hasAdditions = product.HasAdditions || false;
+
+                var sizeBadge = isParent
+                    ? '<span class="product-badge badge-size" title="متعدد الأحجام"><i class="fa fa-clone"></i></span>'
+                    : '';
+
+                var additionsBadge = hasAdditions
+                    ? '<span class="product-badge badge-additions" title="يحتوي على إضافات"><i class="fa fa-plus-circle"></i></span>'
+                    : '';
+
+                card.innerHTML = `
+                    ${sizeBadge}
+                    ${additionsBadge}
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%;">
+                        <div class="product-name" title="${productName}">${productName}</div>
+                    </div>
+                    <div class="product-price">${isParent ? 'متعدد' : parseFloat(productPrice).toFixed(2)}</div>
+                `;
+
+                card.onclick = function () {
+                    if (isParent) {
+                        openSizesModal(productId, productName, productUnit, hasAdditions, productNo);
+                    } else {
+                        if (hasAdditions) {
+                            openAdditionsModal(productId, productName, parseFloat(productPrice), productUnit, productUnit, productNo);
+                        } else {
+                            addProductToCart({
+                                id: productId,
+                                no: productNo,
+                                name: productName,
+                                price: parseFloat(productPrice),
+                                unit: productUnit,
+                                unitId: productUnit,
+                                additions: [],
+                                hasAdditions: false
+                            });
+                        }
+                    }
+                };
+
+                grid.appendChild(card);
+            });
+        }
+
+        // ================= البحث في المنتجات =================
+        function filterProducts() {
+            var searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+            var cards = document.querySelectorAll('.product-card');
+
+            if (!searchTerm) {
+                cards.forEach(function(card) {
+                    card.style.display = 'flex';
+                });
+                document.getElementById('products-empty-msg').style.display = 'none';
+                return;
+            }
+
+            var found = false;
+            cards.forEach(function(card) {
+                var name = card.querySelector('.product-name')?.textContent?.toLowerCase() || '';
+                if (name.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                    found = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.getElementById('products-empty-msg').style.display = found ? 'none' : 'flex';
+            if (!found) {
+                document.getElementById('products-empty-msg').textContent = getPosMessage('noProductsMatch', searchTerm);
+            }
+        }
+
+        // ================= التبويب للموبايل =================
+        function switchMobileTab(tabName) {
+            document.getElementById('tab-btn-products').classList.remove('active');
+            document.getElementById('tab-btn-cart').classList.remove('active');
+            document.getElementById('tab-btn-keypad').classList.remove('active');
+
+            if (tabName === 'products') {
+                document.getElementById('tab-btn-products').classList.add('active');
+            } else if (tabName === 'cart') {
+                document.getElementById('tab-btn-cart').classList.add('active');
+            } else if (tabName === 'keypad') {
+                document.getElementById('tab-btn-keypad').classList.add('active');
+            }
+
+            var leftPanel = document.querySelector('.panel-left');
+            var middlePanel = document.querySelector('.panel-middle');
+            var rightPanel = document.querySelector('.panel-right');
+
+            leftPanel.classList.remove('active-mobile-panel');
+            middlePanel.classList.remove('active-mobile-panel');
+            rightPanel.classList.remove('active-mobile-panel');
+
+            if (tabName === 'cart') {
+                leftPanel.classList.add('active-mobile-panel');
+            } else if (tabName === 'products') {
+                middlePanel.classList.add('active-mobile-panel');
+            } else if (tabName === 'keypad') {
+                rightPanel.classList.add('active-mobile-panel');
+            }
+        }
+
+        // ================= حفظ الفاتورة (مسودة) =================
+        function saveBill() {
+            if (!cartItems || cartItems.length === 0) {
+                showError(getPosMessage('cartEmptyAddProducts'));
+                return;
+            }
+
+            // التحقق من نوع الدفع
+            var paymentType = document.querySelector('input[name="payment_type"]:checked');
+            var paymentTypeValue = paymentType ? paymentType.value : 'cash';
+
+            var paid = parseFloat(document.getElementById('amount-paid').value) || 0;
+            var net = parseFloat(document.getElementById('order-net').value) || 0;
+
+            // ===== التعديل هنا =====
+            // إذا كان نوع الدفع مختلط، نفتح المودال أولاً
+            if (paymentTypeValue === 'mixed') {
+                // نتحقق إذا كانت قيم الكاش والفيزا محددة مسبقاً
+                // إذا كانت undefined أو 0، نفتح المودال
+                if (billData.cashPaid === undefined || billData.visaPaid === undefined ||
+                    (billData.cashPaid === 0 && billData.visaPaid === 0)) {
+                    // نمرر الـ paid الحالي للمودال
+                    openMixedPaymentModal(paid);
+                    return; // نوقف التنفيذ هنا، المودال هيكمل العملية
+                }
+
+                // إذا كانت القيم محددة، نتحقق من صحتها
+                var totalPaid = (billData.cashPaid || 0) + (billData.visaPaid || 0);
+                if (Math.abs(totalPaid - paid) > 0.001) {
+                    showError(
+                        getPosMessage('mixedPaymentWarning', totalPaid, paid)
+                    );
+                    openMixedPaymentModal(paid);
+                    return;
+                }
+            }
+            // ===== نهاية التعديل =====
+
+            // تحديد قيم الدفع بناءً على نوع الدفع
+            var cashPaid = 0;
+            var visaPaid = 0;
+
+            if (paymentTypeValue === 'cash') {
+                cashPaid = paid;
+                visaPaid = 0;
+            } else if (paymentTypeValue === 'visa') {
+                cashPaid = 0;
+                visaPaid = paid;
+            } else if (paymentTypeValue === 'mixed') {
+                cashPaid = billData.cashPaid || 0;
+                visaPaid = billData.visaPaid || 0;
+            }
+
+            // ... باقي الكود كما هو ...
+            var transactions = [];
+            var additions = [];
+
+            cartItems.forEach(function (item, index) {
+                var productNo = item.no || (index + 1);
+
+                var trans = {
+                    Id: '',
+                    ItemId: item.id,
+                    name: item.name,
+                    UnitId: item.unitId || '',
+                    notes: item.notes || '',
+                    RowNo: productNo,
+                    Quantity: item.quantity || 1,
+                    UnitPrice: item.basePrice || item.price || 0,
+                };
+                transactions.push(trans);
+
+                if (item.additions && item.additions.length > 0) {
+                    item.additions.forEach(function (addition) {
+                        var addTrans = {
+                            Id: '',
+                            ComponentID: '',
+                            ItemId: addition.id,
+                            name: addition.name,
+                            UnitId: '',
+                            notes: '',
+                            relatedTrxID: '',
+                            RelatedRowNo: productNo,
+                            RelatedItemId: item.id,
+                            Quantity: addition.quantity || 1,
+                            UnitPrice: addition.price || 0,
+                        };
+                        additions.push(addTrans);
+                    });
+                }
+            });
+
+            var total = parseFloat(document.getElementById('order-total').value) || 0;
+            var discountPercent = parseFloat(document.getElementById('discount-percent').value) || 0;
+            var discountValue = parseFloat(document.getElementById('discount-value').value) || 0;
+            var dateInput = document.getElementById('order-date').value;
+            var formattedDate = dateInput ? dateInput.replace('T', ' ') : '';
+
+            var billDataToSend = {
+                Id: isEditMode ? currentBillId : '',
+                BillDate: formattedDate,
+                Is_Cash: paymentTypeValue === 'cash',
+                type: -1,
+                IsDone: false,
+                IsRefund: false,
+                BranchId: 0,
+                Total: total,
+                DiscountPercent: discountPercent,
+                DiscountValue: discountValue,
+                FinalValue: net,
+                Paid: paid,
+                Rest: paid - net,
+                CashPaid: cashPaid,
+                VisaPaid: visaPaid,
+                PersonsCount: 0,
+                DeviceId: selectedDeviceId,
+                StoreId: document.getElementById('store-select') ? document.getElementById('store-select').value : '',
+                paymentTypeId: paymentTypeValue === 'cash' ? 1 : (paymentTypeValue === 'visa' ? 2 : 3),
+                Notes: '',
+                Transactions: transactions,
+                Additions: additions,
+                CreatedDate: new Date().toISOString(),
+            };
+
+            $.ajax({
+                url: '/PlayStation/Start',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(billDataToSend),
+                dataType: 'json',
+                success: function (response) {
+                    if (response.success) {
+                        showSuccess(getPosMessage('savedDraft'));
+                        // إعادة تعيين قيم الدفع المختلط بعد الحفظ
+                        billData.cashPaid = undefined;
+                        billData.visaPaid = undefined;
+                        window.location.href = '/PlayStation/GetRoomDevicesViewerAsync';
+                    } else {
+                        showError(response.message || getPosMessage('savingError'));
+                    }
+                },
+                error: function (xhr) {
+                    var errorMsg = getPosMessage('serverError');
+                    try {
+                        var response = JSON.parse(xhr.responseText);
+                        if (response.message) {
+                            errorMsg = response.message;
+                        }
+                    } catch (e) {
+                        if (xhr.responseText) {
+                            errorMsg = xhr.responseText.substring(0, 100);
+                        }
+                    }
+                    showError(errorMsg);
+                }
+            });
+        }
+        $(document).on('change', 'input[name="payment_type"]', function () {
+            var value = $(this).val();
+
+            if (value === 'mixed') {
+
+            } else {
+                billData.cashPaid = undefined;
+                billData.visaPaid = undefined;
+                closeMixedPaymentModal();
+            }
+        });
+
+        // ================= إغلاق المودال عند الضغط خارج المحتوى =================
+
+        $(document).on('click', '#mixed-payment-modal', function (e) {
+            if (e.target === this) {
+                closeMixedPaymentModal();
+            }
+        });
+
+        // ================= إنهاء الفاتورة =================
+        function StartOrFinishBill() {
+            if (!cartItems || cartItems.length === 0) {
+                showError(getPosMessage('cartEmptyAddProducts'));
+                return;
+            }
+
+            if (isEditMode) {
+                Finish();
+            } else {
+                saveBill();
+            }
+        }
+
+        function Finish() {
+            window.location.href = '/PlayStation/FinishBill?deviceId=' + encodeURIComponent(selectedDeviceId);
+        }
+
+        // ================= إغلاق الـ Modals عند الضغط خارجها =================
+        $(document).on('click', '#sizes-modal', function (e) {
+            if (e.target === this) {
+                closeSizesModal();
+            }
+        });
+
+        $(document).on('click', '#additions-modal', function (e) {
+            if (e.target === this) {
+                closeAdditionsModal();
+            }
+        });
+
+        $(document).on('click', '.modal-content', function (e) {
+            e.stopPropagation();
+        });
+        function openMixedPaymentModal(currentPaid) {
+            var total = parseFloat(document.getElementById('order-net').value) || 0;
+
+            if (currentPaid === undefined) {
+                currentPaid = parseFloat(document.getElementById('amount-paid').value) || 0;
+            }
+
+            if (currentPaid < total) {
+                currentPaid = total;
+                document.getElementById('amount-paid').value = total.toFixed(2);
+            }
+
+            // إذا كانت هناك قيم محفوظة سابقاً، نستخدمها
+            var cashPaid = billData.cashPaid || 0;
+            var visaPaid = billData.visaPaid || 0;
+
+            document.getElementById('mixed-total-display').textContent = total.toFixed(2);
+            document.getElementById('mixed-cash-paid').value = cashPaid.toFixed(2);
+            document.getElementById('mixed-visa-paid').value = visaPaid.toFixed(2);
+            document.getElementById('mixed-total-paid-display').textContent = currentPaid.toFixed(2);
+
+            document.getElementById('amount-paid').value = currentPaid.toFixed(2);
+
+            document.getElementById('mixed-payment-modal').style.display = 'flex';
+            document.getElementById('mixed-payment-error').style.display = 'none';
+            document.getElementById('mixed-payment-confirm-btn').disabled = false;
+
+            validateMixedPayment();
+        }
+
+        function closeMixedPaymentModal() {
+            document.getElementById('mixed-payment-modal').style.display = 'none';
+        }
+
+        function validateMixedPayment() {
+            var total = parseFloat(document.getElementById('mixed-total-display').textContent) || 0;
+            var cashPaid = parseFloat(document.getElementById('mixed-cash-paid').value) || 0;
+            var visaPaid = parseFloat(document.getElementById('mixed-visa-paid').value) || 0;
+            var totalPaid = cashPaid + visaPaid;
+
+            document.getElementById('mixed-total-paid-display').textContent = totalPaid.toFixed(2);
+
+            var errorElement = document.getElementById('mixed-payment-error');
+            var confirmBtn = document.getElementById('mixed-payment-confirm-btn');
+
+            if (totalPaid < total) {
+                errorElement.textContent = getPosMessage('mixedPaymentLess', totalPaid, total);
+                errorElement.style.display = 'block';
+                confirmBtn.disabled = true;
+                return false;
+            }
+
+            if (totalPaid <= 0) {
+                errorElement.textContent = getPosMessage('mixedPaymentZero');
+                errorElement.style.display = 'block';
+                confirmBtn.disabled = true;
+                return false;
+            }
+
+            var currentPaid = parseFloat(document.getElementById('amount-paid').value) || 0;
+            if (Math.abs(totalPaid - currentPaid) > 0.001) {
+                errorElement.textContent = getPosMessage('mixedPaymentMismatch');
+                errorElement.style.display = 'block';
+                confirmBtn.disabled = true;
+                return false;
+            }
+
+            errorElement.style.display = 'none';
+            confirmBtn.disabled = false;
+            return true;
+        }
+
+        function confirmMixedPayment() {
+            if (!validateMixedPayment()) {
+                return;
+            }
+
+            var cashPaid = parseFloat(document.getElementById('mixed-cash-paid').value) || 0;
+            var visaPaid = parseFloat(document.getElementById('mixed-visa-paid').value) || 0;
+            var totalPaid = cashPaid + visaPaid;
+            var net = parseFloat(document.getElementById('order-net').value) || 0;
+
+            if (totalPaid < net) {
+                showError(getPosMessage('paidLessThanNet', totalPaid, net));
+                return;
+            }
+
+            document.getElementById('amount-paid').value = totalPaid.toFixed(2);
+
+            billData.paid = totalPaid;
+            billData.cashPaid = cashPaid;
+            billData.visaPaid = visaPaid;
+
+            document.querySelector('input[name="payment_type"][value="mixed"]').checked = true;
+
+            closeMixedPaymentModal();
+            calculateTotalsFromInputs();
+            saveBill();
+        }
+
+        // Table Wrapper
+        document.addEventListener("DOMContentLoaded", function () {
+            const slider = document.querySelector('.table-wrapper');
+            if (!slider) return;
+
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            slider.addEventListener('mousedown', function (e) {
+                isDown = true;
+                slider.classList.add('dragging');
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+
+            slider.addEventListener('mouseleave', function () {
+                isDown = false;
+                slider.classList.remove('dragging');
+            });
+
+            slider.addEventListener('mouseup', function () {
+                isDown = false;
+                slider.classList.remove('dragging');
+            });
+
+            slider.addEventListener('mousemove', function (e) {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 1.2;
+                slider.scrollLeft = scrollLeft - walk;
+            });
+        });
+
+    </script>
+</body>
+</html>

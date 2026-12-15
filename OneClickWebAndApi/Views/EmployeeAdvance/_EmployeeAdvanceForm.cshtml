@@ -1,0 +1,352 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model EmployeeAdvanceVM
+
+<style>
+    #employeeAdvanceForm #modalEmployeesDropdown + .select2-container {
+        width: 100% !important;
+    }
+
+        #employeeAdvanceForm #modalEmployeesDropdown + .select2-container .select2-selection--single {
+            height: 38px !important;
+            padding: 5px 10px !important;
+            border: 1px solid #86b7fe !important;
+            border-radius: 6px !important;
+            background-color: #fff !important;
+            display: flex !important;
+            align-items: center !important;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+            #employeeAdvanceForm #modalEmployeesDropdown + .select2-container .select2-selection--single:focus,
+            #employeeAdvanceForm #modalEmployeesDropdown + .select2-container.select2-container--focus .select2-selection--single {
+                border-color: #3498db !important;
+                box-shadow: 0 0 0 3px rgba(52, 152, 219, .15) !important;
+                outline: none !important;
+            }
+
+        #employeeAdvanceForm #modalEmployeesDropdown + .select2-container .select2-selection__rendered {
+            width: 100% !important;
+            line-height: 26px !important;
+            text-align: center !important;
+            color: #212529 !important;
+            padding: 0 20px !important;
+        }
+
+        #employeeAdvanceForm #modalEmployeesDropdown + .select2-container .select2-selection__arrow {
+            height: 36px !important;
+        }
+
+    #employeeAdvanceForm #modalEmployeesDropdown:disabled + .select2-container .select2-selection--single {
+        background-color: #e9ecef !important;
+        cursor: not-allowed !important;
+    }
+
+    #employeeAdvanceModal .select2-container--open .select2-dropdown {
+        z-index: 99999 !important;
+    }
+
+    .select2-container--open .select2-dropdown {
+        z-index: 99999 !important;
+    }
+    input[type=number] {
+        width: 100% !important;
+    }
+
+    @@media (max-width: 568px) {
+        .safesTypes {
+            flex-wrap : wrap !important;
+        }
+    }
+</style>
+
+<form id="employeeAdvanceForm">
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.BranchName</label>
+        <select name="BranchId" id="modalAdvanceBranchDropdown" class="form-control text-center" style="background: white; border-color: #86b7fe;" required>
+            <option value="" disabled hidden>@Messages.SelectBranch</option>
+            @foreach (var item in (ViewBag.Branches as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+            {
+                bool isSelected = (Model != null && item.Value == Model.BranchId?.ToString()) ||
+                                  (Model == null && item.Value == ViewBag.BranchId?.ToString());
+
+                <option value="@item.Value" @(isSelected ? "selected" : "")>
+                    @item.Text
+                </option>
+            }
+        </select>
+    </div>
+
+    <input type="hidden" name="SessionId" value="@(ViewBag.SessionId ?? "")" />
+    <input type="hidden" name="UserId" value="@(ViewBag.UserId ?? "")" />
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+    <input type="hidden" name="No" value="@(ViewBag.No ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.EmployeeName</label>
+
+        <select name="EmployeeId" id="modalEmployeesDropdown"
+                class="form-control bg-white text-center"
+                style="width:100%;" required>
+            <option value="" disabled hidden @(Model == null || Model.EmployeeId == null ? "selected" : "")>
+                @Messages.SelectEmployee
+            </option>
+
+            @if (ViewBag.AllEmployees != null)
+            {
+                foreach (var item in (ViewBag.AllEmployees as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                {
+                    bool isSelected = Model != null && Model.EmployeeId != null &&
+                                      Model.EmployeeId.ToString().Trim() == item.Value?.ToString().Trim();
+
+                    <option value="@item.Value" @(isSelected ? "selected" : "")>
+                        @item.Text
+                    </option>
+                }
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color: black;">@Messages.AdvanceDate</label>
+        <input type="datetime-local" style="border-color: #86b7fe; text-align: center;"
+               class="form-control" id="dateField" name="Date"
+               value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+    </div>
+
+    @if (ViewBag.UseMoneySafeWhileSaleing == true)
+    {
+        if (ViewBag.MustUseSafes)
+        {
+            <div class="mb-3">
+                <label class="form-label en-dir-ltr" style="color:black;">@Messages.Safe</label>
+                <select id="safesDropdown" name="SafeId" class="text-center form-control" disabled style="background-color: #e9ecef; border-color: #ccc; cursor: not-allowed; opacity: 1;">
+                    <option value="" disabled selected>@Messages.SelectSafe</option>
+                    @if (ViewBag.Safes != null)
+                    {
+                        foreach (SelectListItem safe in ViewBag.Safes)
+                        {
+                            <option value="@safe.Value"
+                                    @(ViewBag.SafeId?.ToString() == safe.Value ? "selected" : "")>
+                                @safe.Text
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3" dir="rtl">
+                <fieldset class="en-dir-ltr" style="border: 1px solid #ced4da; padding: 10px 15px; border-radius: 4px; margin-top: 15px;">
+                    <legend style="font-size: 14px; color: #1f4e78; font-weight: bold; width: auto; padding: 0 8px; margin-bottom: 0; float: none; display: inline-block;">@Messages.SafeType</legend>
+
+                    <div class="d-flex justify-content-around mt-2 safesTypes">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="SafeId" id="safeCash"
+                                   value="@ViewBag.CashSafe"
+                                   @(Model?.SafeId?.ToString() == (string)ViewBag.CashSafe || Model?.SafeId == null ? "checked" : "")>
+                            <label class="form-check-label" for="safeCash" style="color: #1f4e78; font-weight: bold;">@Messages.CashType</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="SafeId" id="safeInsta"
+                                   value="@ViewBag.InstaSafe"
+                                   @(Model?.SafeId?.ToString() == (string)ViewBag.InstaSafe ? "checked" : "")>
+                            <label class="form-check-label" for="safeInsta" style="color: #1f4e78; font-weight: bold;">@Messages.InstaPay</label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="SafeId" id="safeVodafone"
+                                   value="@ViewBag.VodafoneCashSafe"
+                                   @(Model?.SafeId?.ToString() == (string)ViewBag.VodafoneCashSafe ? "checked" : "")>
+                            <label class="form-check-label" for="safeVodafone" style="color: #1f4e78; font-weight: bold;">@Messages.VodafoneCash</label>
+                        </div>
+
+                        <!-- خيار خزائن أخرى -->
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input safe-type-radio" type="radio" name="SafeId" id="safeOther" value="other"
+                                   @(Model?.SafeId != null && Model.SafeId.ToString() != (string)ViewBag.CashSafe && Model.SafeId.ToString() != (string)ViewBag.InstaSafe && Model.SafeId.ToString() != (string)ViewBag.VodafoneCashSafe ? "checked" : "")>
+                            <label class="form-check-label" for="safeOther" style="color: #1f4e78; font-weight: bold;">خزن أخرى</label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        else
+        {
+            <div>
+                <div class="mb-3">
+                    <label class="form-label" style="color:black;">@Messages.Safe</label>
+                    <select name="SafeId" id="safesDropdown" class="text-center form-control" style="background: white; border-color: #86b7fe;">
+                        <option value="" selected>@Messages.SelectSafe</option>
+                        @if (ViewBag.AllSafes != null)
+                        {
+                            foreach (var addition in ViewBag.AllSafes)
+                            {
+                                <option value="@addition.Id"
+                                        @(ViewBag.SafeId != null && addition.Id?.ToString() == ViewBag.SafeId?.ToString() ? "selected" : "")>
+                                    @addition.Name
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        }
+    }
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.AdvanceValue</label>
+        <input type="number" style="border-color: #86b7fe; text-align:center;" class="form-control" name="Value" placeholder="0" data-positive-only value="@(Model?.Value)" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color: black; white-space: nowrap;">@Messages.DueDate</label>
+        <input type="date" style="border-color: #86b7fe; text-align: center" class="form-control" name="DueDate"
+               value="@(Model?.DueDate.HasValue == true ? Model.DueDate.Value.ToString("yyyy-MM-dd") : DateTime.Today.ToString("yyyy-MM-dd"))" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Notes</label>
+        <textarea name="Notes" class="text-center form-control" style="border-color: #86b7fe; background: white; resize: vertical; text-align: center" placeholder="@Messages.EnterNotes"
+                  rows="1">@(Model?.Notes ?? "")</textarea>
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+
+        // --- Safe Radio & Dropdown Sync Logic ---
+        function setDropdown(safeId, isOther = false) {
+            var $safesDropdown = $('#employeeAdvanceForm #safesDropdown');
+            var $otherRadio = $('#employeeAdvanceForm #safeOther');
+
+            if (isOther) {
+                $safesDropdown.prop('disabled', false);
+                $safesDropdown.css({
+                    "background-color": "white",
+                    "cursor": "pointer",
+                    "opacity": "1"
+                });
+
+                if (safeId) {
+                    $safesDropdown.val(safeId);
+                    $otherRadio.val(safeId);
+                } else if ($safesDropdown.val()) {
+                    $otherRadio.val($safesDropdown.val());
+                }
+            } else {
+                if (safeId) {
+                    $safesDropdown.val(safeId);
+                } else {
+                    $safesDropdown.prop('selectedIndex', 0);
+                }
+                $safesDropdown.prop('disabled', true);
+                $safesDropdown.css({
+                    "background-color": "#e9ecef",
+                    "cursor": "not-allowed",
+                    "opacity": "1"
+                });
+            }
+        }
+
+        // Keep #safeOther radio value in sync when the user changes dropdown selection
+        $(document).off('change.safeDropdown', '#safesDropdown').on('change.safeDropdown', '#safesDropdown', function () {
+            if ($('#employeeAdvanceForm #safeOther').is(':checked')) {
+                $('#employeeAdvanceForm #safeOther').val($(this).val());
+            }
+        });
+
+        // Safe Radio button toggle
+        $(document).off('change.safeType', '.safe-type-radio').on('change.safeType', '.safe-type-radio', function () {
+            var val = $(this).val();
+            if ($(this).is(':checked')) {
+                if ($(this).attr('id') === 'safeOther') {
+                    var selectedVal = $('#employeeAdvanceForm #safesDropdown').val() ||
+                                      $('#employeeAdvanceForm #safesDropdown option:not([value=""]):first').val();
+                    $('#employeeAdvanceForm #safeOther').val(selectedVal);
+                    setDropdown(selectedVal, true);
+                } else {
+                    setDropdown(val, false);
+                }
+            }
+        });
+
+        // Initialize default safe state on page load
+        var $checkedSafeRadio = $('#employeeAdvanceForm .safe-type-radio:checked');
+        if ($checkedSafeRadio.length) {
+            var checkedVal = $checkedSafeRadio.val();
+            if ($checkedSafeRadio.attr('id') === 'safeOther') {
+                var currentSafeVal = '@(Model?.SafeId?.ToString() ?? ViewBag.ExistSafeId?.ToString() ?? ViewBag.SafeId?.ToString() ?? "")';
+                if (!currentSafeVal) {
+                    currentSafeVal = $('#employeeAdvanceForm #safesDropdown option:not([value=""]):first').val() || '';
+                }
+                $('#employeeAdvanceForm #safeOther').val(currentSafeVal);
+                setDropdown(currentSafeVal, true);
+            } else {
+                setDropdown(checkedVal, false);
+            }
+        }
+
+
+        // --- Employee Dropdown & Select2 Logic ---
+        var $employees = $('#employeeAdvanceForm #modalEmployeesDropdown');
+
+        if ($employees.length) {
+            var wasDisabled = $employees.prop('disabled');
+            $employees.prop('disabled', false);
+
+            $employees.select2({
+                placeholder: '@Messages.SelectEmployee',
+                width: '100%',
+                dir: $('html').attr('dir') || 'rtl',
+                dropdownParent: $('#employeeAdvanceForm'),
+                language: {
+                    noResults: function () {
+                        return "لا توجد نتائج";
+                    }
+                }
+            });
+
+            if (wasDisabled) {
+                $employees.prop('disabled', true);
+            }
+        }
+
+        // Filter employees on branch change
+        $(document).off('change.advanceBranch', '#modalAdvanceBranchDropdown').on('change.advanceBranch', '#modalAdvanceBranchDropdown', function () {
+            var branchId = $(this).val();
+            var $empSelect = $('#employeeAdvanceForm #modalEmployeesDropdown');
+
+            if (!$empSelect.length) return;
+
+            $empSelect.empty();
+            $empSelect.append(new Option('@Messages.SelectEmployee', '', true, true));
+            $empSelect.prop('disabled', true).trigger('change');
+
+            if (!branchId) {
+                $empSelect.prop('disabled', false).trigger('change');
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("GetEmployeesByBranch", "EmployeeAdvance")',
+                type: 'GET',
+                data: { branchId: branchId },
+                success: function (data) {
+                    if (Array.isArray(data)) {
+                        $.each(data, function (index, emp) {
+                            $empSelect.append(new Option(emp.Name, emp.Id));
+                        });
+                    }
+                    $empSelect.prop('disabled', false).trigger('change');
+                },
+                error: function (xhr, status, error) {
+                    console.error('Failed to load employees:', status, error);
+                    $empSelect.prop('disabled', false).trigger('change');
+                }
+            });
+        });
+
+    });
+</script>

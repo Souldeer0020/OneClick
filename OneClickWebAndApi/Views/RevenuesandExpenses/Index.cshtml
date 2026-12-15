@@ -1,0 +1,428 @@
+@model OneClickBusiness.VM.IncomeExpensesSummaryVM
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.RevenuesAndExpenses;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{ var width = 800; }
+
+<style>
+    
+    .btn-search {
+        background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%);
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-weight: 700;
+        box-shadow: 0 2px 8px 0 rgba(55,99,183,0.1);
+        transition: background 0.3s, transform 0.2s;
+    }
+
+        .btn-search:hover, .btn-search:focus {
+            background: linear-gradient(90deg, #295090 0%, #3763b7 100%);
+            color: #fff;
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .btn-search i {
+            color: #fff;
+            font-size: 0.9em;
+            vertical-align: middle;
+        }
+
+    @@media (max-width: 768px) {
+        /* تنسيق الفلتر على الموبايل */
+        #pnlSearch .filter-cont {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 8px !important;
+            padding: 5px 11px !important;
+        }
+
+        #pnlSearch .filter-cont > div {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+        }
+
+        #pnlSearch .filter-cont .d-flex {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            width: 100% !important;
+        }
+
+        #pnlSearch .filter-cont label {
+            flex: 0 0 40px !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            text-align: start !important;
+            white-space: nowrap !important;
+        }
+
+        #pnlSearch .filter-cont input[type="datetime-local"] {
+            flex: 1 1 auto !important;
+            width: 100% !important;
+            height: 34px !important;
+            font-size: 12px !important;
+            border-radius: 6px !important;
+        }
+
+        #pnlSearch .btn-search {
+            width: 100% !important;
+            height: 36px !important;
+            font-size: 13px !important;
+            margin-top: 2px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        /* ترتيب الأقسام على الموبايل */
+        .main-container-row {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .balances-section {
+            order: 1;
+            width: 100% !important;
+            max-width: 100% !important;
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            background: linear-gradient(135deg, #fffdf2 0%, #fdf5d6 100%) !important;
+            border: 1px solid #f6e69f !important;
+            padding: 8px 12px !important;
+            margin-bottom: 5px !important;
+            border-radius: 5px !important;
+            gap: 8px !important;
+        }
+
+        .balances-section > div {
+            flex: 1 1 50% !important;
+            text-align: center !important;
+            margin: 0 !important;
+        }
+
+        .balances-section .balance-title-prev,
+        .balances-section .balance-title-final {
+            margin-bottom: 4px !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+        }
+
+        .balances-section .balance-box-prev,
+        .balances-section .balance-box-final {
+            margin: 0 !important;
+            padding: 6px 8px !important;
+            font-size: 13.5px !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        .revenue-section {
+            order: 2;
+            width: 100% !important;
+            max-width: 100% !important;
+            background: #fff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 10px 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .expense-section {
+            order: 3;
+            width: 100% !important;
+            max-width: 100% !important;
+            background: #fff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 10px 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+    }
+</style>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "RevenuesandExpenses", FormMethod.Get))
+    {
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class="PaddingFprmate">
+                <div class="head d-flex justify-content-between align-items-center" style="margin-bottom: 6px;">
+                    <h6 class="Calibiri title-print mb-0 fw-bold">@Messages.RevenuesAndExpenses</h6>
+                    <p class="no-print mb-1">
+                        <a href="@Url.Action("Index")" class="btn btn-add Calibiri btn-sm">
+                            <i class="fa-solid fa-rotate-right" style="font-size: 12px;"></i>
+                        </a>
+                        <a class="btn btn-Stoggle btn-sm" onclick="searchToggle()">
+                            <i class="fa fa-filter" style="font-size: 12px;"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <form class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="page" type="text" hidden value="" />
+                    <div class="container-fluid py-2 px-2" style="display: none; background-color: rgb(233, 236, 239); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); color: #333; border-radius: 5px;" id="pnlSearch">
+                        <div class="row filter-cont Calibiri gy-1 gx-2 align-items-center justify-content-center justify-content-md-start">
+
+                            <!-- التاريخ من -->
+                            <div class="col-12 col-md-auto">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label for="DateFromInput" class="mb-0 text-nowrap" style="color:var(--secondary); font-weight:700; font-size: 12px;">
+                                        @Messages.FromDate
+                                    </label>
+                                    <input type="datetime-local"
+                                           class="fil-in form-control form-control-sm text-center"
+                                           id="DateFromInput"
+                                           name="FromDate"
+                                           style="font-size: 12px; width: 200px; max-width: 100%;"
+                                           value="@(Convert.ToDateTime(ViewBag.DateFrom).ToString("yyyy-MM-ddTHH:mm"))" />
+                                </div>
+                            </div>
+
+                            <!-- التاريخ إلى -->
+                            <div class="col-12 col-md-auto">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label for="DateToInput" class="mb-0 text-nowrap" style="color:var(--secondary); font-weight:700; font-size: 12px;">
+                                        @Messages.ToDate
+                                    </label>
+                                    <input type="datetime-local"
+                                           class="fil-in form-control form-control-sm text-center"
+                                           id="DateToInput"
+                                           name="ToDate"
+                                           style="font-size: 12px; width: 200px; max-width: 100%;"
+                                           value="@(Convert.ToDateTime(ViewBag.DateTo).ToString("yyyy-MM-ddTHH:mm"))" />
+                                </div>
+                            </div>
+
+                            <!-- زر البحث -->
+                            <div class="col-12 col-md-auto d-flex justify-content-center justify-content-md-start">
+                                <button type="submit" class="btn btn-search Calibiri px-3 py-1 btn-sm" style="font-size: 12px;" id="btnOpen">
+                                    @Messages.Search <i class="fa-solid fa-magnifying-glass ms-1"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="containe Calibiri text-center Calibiri mt-3">
+                        <div class="row gx-3 main-container-row">
+
+                            <!-- Revenues Section (الإيرادات) -->
+                            <div class="col-md-5 revenue-section">
+                                <h6 class="mb-3 fw-bold border-bottom pb-2" style="color: #0b4f30;">* @Messages.Revenues</h6>
+                                <div class="mb-2">
+                                    <div class="text-secondary" style="font-size: 12px;">@Messages.SalesPaid</div>
+                                    <div class="fw-bold text-dark p-2 rounded shadow-sm text-center" style="background-color: #35dc4c45; font-size: 13px;">@((Model.Income.SaleBills).ToString("0.00"))</div>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="text-secondary" style="font-size: 12px;">@Messages.PurchaseReturnPaid</div>
+                                    <div class="fw-bold text-dark p-2 rounded shadow-sm text-center" style="background-color: #35dc4c45; font-size: 13px;">@((Model.Income.RefundPurchase).ToString("0.00"))</div>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="text-secondary" style="font-size: 12px;">@Messages.CustomerPaymentsReceived</div>
+                                    <div class="fw-bold text-dark p-2 rounded shadow-sm text-center" style="background-color: #35dc4c45; font-size: 13px;">@((Model.Income.CustomerPayments).ToString("0.00"))</div>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="text-secondary" style="font-size: 12px;">@Messages.DepositedToCashBox</div>
+                                    <div class="fw-bold text-dark p-2 rounded shadow-sm text-center" style="background-color: #35dc4c45; font-size: 13px;">@((Model.Income.BoxIn).ToString("0.00"))</div>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="text-secondary" style="font-size: 12px;">@Messages.EmployeeAdvancesPayments</div>
+                                    <div class="fw-bold text-dark p-2 rounded shadow-sm text-center" style="background-color: #35dc4c45; font-size: 13px;">@((Model.Income.EmployeePayments).ToString("0.00"))</div>
+                                </div>
+                                <div class="mb-2 mt-3">
+                                    <div class="text-secondary" style="font-size: 12px;">@Messages.TotalRevenues</div>
+                                    <div class="fw-bold border-top pt-2 p-2 rounded shadow-sm text-center text-dark" style="background-color: #35dc4c45; font-size: 13px;">@((Model.Income.TotalInput).ToString("0.00"))</div>
+                                </div>
+                            </div>
+
+
+                            <!-- Balances Section (الرصيد السابق والمبلغ النهائي) -->
+                            <div class="col-md-2 d-flex flex-column align-items-center text-center balances-section">
+                                <div class="fw-semibold mb-2 text-dark balance-title-prev" style="font-size: 13px;">@Messages.PreviousBalance</div>
+                                <div class="fw-bold mb-4 px-2 py-2 rounded shadow-sm border-start border-3 border-primary text-dark balance-box-prev" style="background-color: #ffc10738; min-width: 70px; font-size: 14px;">@((Model.PreviousBalance).ToString("0.00"))</div>
+
+                                <div class="flex-grow-1 border-start border-3 border-primary d-none d-md-block"></div>
+
+                                <div class="fw-semibold mt-4 mb-2 text-dark balance-title-final" style="font-size: 13px;">@Messages.FinalBalance</div>
+                                <div class="fw-bold px-2 py-2 rounded shadow-sm border-start border-3 border-primary text-dark balance-box-final" style="background-color: #ffc10738; min-width: 70px; font-size: 14px;">@((Model.FinalBalance).ToString("0.00"))</div>
+                            </div>
+
+                            <!-- Expenses Section (المصروفات) -->
+                            <div class="col-md-4 expense-section">
+                                <h6 class="mb-3 fw-bold border-bottom pb-2" style="color: #ae0202;">* @Messages.Expenses</h6>
+                                <!-- باقي محتوى المصروفات كما هو -->
+                                <div class="mb-2">
+                                    <div class="text-secondary" style="font-size: 12px;">@Messages.Purchases</div>
+                                    <div class="fw-bold text-dark p-2 rounded shadow-sm text-center" style="background-color: #dc35455c; font-size: 13px;">@((Model.Expense.PurchaseBills).ToString("0.00"))</div>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="text-secondary" style="font-size: 12px;">@Messages.SalesReturnPaid</div>
+                                    <div class="fw-bold text-dark p-2 rounded shadow-sm text-center" style="background-color: #dc35455c; font-size: 13px;">@((Model.Expense.RefundSaleBills).ToString("0.00"))</div>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="text-secondary" style="font-size: 12px;">@Messages.VendorPaymentsPaid</div>
+                                    <div class="fw-bold text-dark p-2 rounded shadow-sm text-center" style="background-color: #dc35455c; font-size: 13px;">@((Model.Expense.VendorPayments).ToString("0.00"))</div>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="text-secondary" style="font-size: 12px;">@Messages.WithdrawnFromCashBox</div>
+                                    <div class="fw-bold text-dark p-2 rounded shadow-sm text-center" style="background-color: #dc35455c; font-size: 13px;">@((Model.Expense.BoxOut).ToString("0.00"))</div>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="text-secondary" style="font-size: 12px;">@Messages.PettyCashExpenses</div>
+                                    <div class="fw-bold text-dark p-2 rounded shadow-sm text-center" style="background-color: #dc35455c; font-size: 13px;">@((Model.Expense.Expenses).ToString("0.00"))</div>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="text-secondary" style="font-size: 12px;">@Messages.EmployeeAdvancesAndPrizes</div>
+                                    <div class="fw-bold text-dark p-2 rounded shadow-sm text-center" style="background-color: #dc35455c; font-size: 13px;">@((Model.Expense.EmploeesAdvanceAndPrize).ToString("0.00"))</div>
+                                </div>
+                                <div class="mb-2">
+                                    <div class="text-secondary" style="font-size: 12px;">@Messages.EmployeeSalariesExpense</div>
+                                    <div class="fw-bold text-dark p-2 rounded shadow-sm text-center" style="background-color: #dc35455c; font-size: 13px;">@((Model.Expense.EmployeeSalaries).ToString("0.00"))</div>
+                                </div>
+                                <div class="mb-2 mt-3">
+                                    <div class="fw-semibold border-top pt-2 text-dark" style="font-size: 12px;">@Messages.TotalExpenses</div>
+                                    <div class="fw-bold p-2 rounded shadow-sm text-center text-dark" style="background-color: #dc35455c; font-size: 13px;">@((Model.Expense.TotalOutput).ToString("0.00"))</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var revenuesExpensesMessages = {
+        ar: {
+            noData: 'لا توجد بيانات للطباعة',
+            printError: 'حدث خطأ في جلب البيانات',
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            warning: 'تنبيه',
+            PleaseSelectDateRange: 'اختر التاريخ',
+            DoYouWantToPrintReport: 'هل تريد طباعة التقرير؟',
+            Yes: 'نعم',
+            No: 'لا'
+        },
+        en: {
+            noData: 'No data to print',
+            printError: 'Error fetching data',
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            warning: 'Warning',
+            PleaseSelectDateRange: 'Please Select Date Range',
+            DoYouWantToPrintReport: 'Do You Want To Print Report?',
+            Yes: 'Yes',
+            No: 'Yes'
+        }
+    };
+
+    function getRevenuesExpensesMessage(key) {
+        return revenuesExpensesMessages[currentLang][key] || revenuesExpensesMessages['ar'][key];
+    }
+
+    let pageIndexElement = document.getElementById("pageIndex");
+    function search(pageindex) {
+        pageIndexElement.value = pageindex;
+        document.getElementById('btnOpen').click();
+    };
+
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        x.style.display = (x.style.display === "none") ? "table-row" : "none";
+    }
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
+    function printRevenuesExpensesReport() {
+    var fromDate = document.getElementById('DateFromInput').value;
+    var toDate = document.getElementById('DateToInput').value;
+
+    if (!fromDate || !toDate) {
+        Swal.fire({
+            icon: 'warning',
+            iconColor: '#2c5282',
+            title: getRevenuesExpensesMessage('warning'),
+            text: getRevenuesExpensesMessage('PleaseSelectDateRange')
+        });
+        return;
+    }
+
+    Swal.fire({
+        title: getRevenuesExpensesMessage('DoYouWantToPrintReport'),
+        icon: 'question',
+        iconColor: '#2c5282',
+        showCancelButton: true,
+        confirmButtonColor: '#2c5282',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: getRevenuesExpensesMessage('Yes'),
+        cancelButtonText: getRevenuesExpensesMessage('No'),
+        reverseButtons: true
+    }).then(function (result) {
+
+        if (!result.isConfirmed) {
+            return;
+        }
+
+        const printLoadingSwal = Swal.fire({
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: function () {
+                Swal.showLoading();
+            }
+        });
+
+        $.post('@Url.Action("PrintReport", "RevenuesandExpenses")', {
+            FromDate: fromDate,
+            ToDate: toDate
+        })
+        .done(function (res) {
+
+            printLoadingSwal.close();
+
+            if (res.success) {
+                if (res.pdfUrl) {
+                    window.open(res.pdfUrl, '_blank');
+                }
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: '@Messages.Error',
+                    text: res.message || '@Messages.ErrorOccurred'
+                });
+            }
+        })
+        .fail(function (xhr) {
+
+            printLoadingSwal.close();
+
+            Swal.fire({
+                icon: 'error',
+                title: '@Messages.Error',
+                text: xhr.responseJSON?.message ||
+                      xhr.responseText ||
+                      '@Messages.ErrorOccurred'
+            });
+        });
+    });
+}
+
+</script>

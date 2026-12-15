@@ -1,0 +1,333 @@
+﻿@media (max-width: 1381px) {
+    body {
+        overflow-y: auto;
+        height: auto;
+    }
+
+    .pos-container {
+        height: auto;
+        width: 100%;
+        overflow-y: visible;
+    }
+
+    .main-workspace {
+        overflow: visible;
+        height: auto;
+        padding: 8px;
+    }
+
+    .top-header {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 16px;
+        gap: 12px;
+    }
+
+    .header-right,
+    .header-left {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .top-half {
+        overflow: visible;
+        height: auto;
+        flex-direction: column;
+    }
+
+    .products-area {
+        max-height: 295px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+        gap: 6px;
+        scrollbar-width: thin;
+    }
+
+    .bottom-half {
+        flex-direction: column;
+        height: auto;
+        min-height: auto;
+        gap: 12px;
+    }
+
+    .workspace-toggles {
+        display: flex;
+    }
+
+    #numpad-section,
+    #cart-section,
+    #orders-section {
+        display: none !important;
+    }
+
+        #numpad-section.active-workspace {
+            display: flex !important;
+            width: 100%;
+            height: 350px;
+            padding-bottom: 12px;
+            flex-direction: column;
+        }
+
+    .numpad-grid {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 340px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    #cart-section.active-workspace,
+    #orders-section.active-workspace {
+        display: flex !important;
+        width: 100%;
+        height: 350px;
+        flex: none;
+        flex-direction: column;
+    }
+
+    .footer {
+        flex-wrap: wrap;
+        gap: 12px;
+        height: auto;
+        padding: 12px 8px;
+    }
+
+    .payment-block,
+    .totals-block,
+    .extra-actions-block {
+        flex: 1 1 45%;
+        min-width: 0 !important;
+        /* Allow shrinking without overflow */
+    }
+
+    .main-actions-block {
+        flex: 1 1 auto;
+        min-width: 0 !important;
+        flex-direction: row;
+        align-self: center;
+        padding: 6px;
+    }
+
+        .main-actions-block .f-btn {
+            flex-direction: row;
+            gap: 4px;
+            font-size: 11px;
+            padding: 8px;
+            height: 36px;
+            min-height: 0;
+        }
+
+    .far-left-actions {
+        flex: 1 1 auto;
+        min-width: 0 !important;
+        flex-direction: row;
+        align-self: center;
+        padding: 6px;
+    }
+
+        .far-left-actions .f-btn {
+            flex-direction: row;
+            gap: 4px;
+            font-size: 11px;
+            padding: 8px;
+            height: 36px;
+            min-height: 0;
+        }
+}
+
+@media (max-width: 992px) {
+    .totals-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 columns on medium screens */
+    }
+}
+
+@media (max-width: 768px) {
+    .top-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .header-right,
+    .header-left {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .selects-row {
+        width: 100%;
+        gap: 8px;
+    }
+
+        .selects-row > div {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .selects-row label {
+            white-space: nowrap;
+            font-size: 11px;
+        }
+
+        .selects-row .custom-select {
+            flex-grow: 1;
+            width: 0;
+            min-width: 60px;
+        }
+
+    .order-info-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .order-info-row .order-number {
+            white-space: nowrap;
+        }
+
+        .order-info-row .date-badge {
+            flex-grow: 1;
+            width: 0;
+            min-width: 120px;
+        }
+
+    .order-types {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .type-btn {
+        flex: 1;
+        text-align: center;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+        .search-box input {
+            flex-grow: 1;
+            width: auto;
+        }
+
+    .footer {
+        flex-direction: column;
+    }
+
+    .payment-block,
+    .totals-block,
+    .extra-actions-block,
+    .main-actions-block,
+    .far-left-actions {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 100% !important;
+    }
+
+    .totals-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .action-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .client-bar {
+        padding: 10px 12px;
+    }
+
+        .client-bar .d-flex.w-100 {
+            flex-direction: column !important;
+            align-items: center !important;
+            gap: 10px !important;
+        }
+
+    .client-field {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        width: 100%;
+        max-width: 300px;
+    }
+
+        .client-field label {
+            width: 90px;
+            flex-shrink: 0;
+            text-align: right;
+        }
+
+        .client-field .custom-select,
+        .client-field .autocomplete-container,
+        .client-field input[type="text"],
+        .client-field input#delivery-address,
+        .client-field input#table-number {
+            width: 180px !important;
+            flex-grow: 0;
+            max-width: none;
+        }
+
+    .delivery-btn-group {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        max-width: 300px;
+        margin-top: 4px;
+    }
+
+    .delivery-btn {
+        flex: 1 1 calc(50% - 6px);
+        font-size: 10px;
+        padding: 6px 8px;
+        min-width: 100px;
+        height: 30px;
+    }
+}
+
+@media (max-width: 992px) {
+    .transfer-modal-dialog {
+        max-width: 98vw !important;
+        margin: 0.5rem auto;
+    }
+
+    .transfer-header {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .transfer-header-title {
+        font-size: 1rem;
+    }
+
+    .transfer-header-hint {
+        font-size: 0.75rem;
+        padding: 2px 10px;
+        width: 100%;
+        order: 3;
+        justify-content: center;
+    }
+
+    .transfer-body {
+        flex-direction: column;
+        padding: 8px;
+        gap: 10px;
+        max-height: 82vh;
+        overflow-y: auto;
+    }
+
+    .transfer-card {
+        width: 100%;
+    }
+}

@@ -1,0 +1,2582 @@
+@using OneClickBusiness.Resources;
+
+@{
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang.StartsWith("ar", StringComparison.OrdinalIgnoreCase) ? "rtl" : "ltr";
+}
+
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Messages.Dashboard</title>
+    <link href="~/Design/css/home.css" rel="stylesheet" />
+
+    <style>
+        .stats-grid > .action-buttons {
+            grid-column: 1 / -1;
+            width: 100%;
+        }
+
+        .stat-buttons {
+            display: grid !important;
+            grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+            width: 100% !important;
+        }
+
+        input[type="number"] {
+            width: 100% !important;
+        }
+
+        /* ============ الأزرار العلوية ============ */
+        .top-action-btn {
+            position: relative;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 6px !important;
+            padding: 10px 8px !important;
+            border-radius: 10px !important;
+            font-size: 12.5px !important;
+            font-weight: 700 !important;
+            cursor: pointer !important;
+            white-space: nowrap !important;
+            background: #ffffff !important;
+            color: #1e293b !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.035) !important;
+            transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease !important;
+        }
+
+            .top-action-btn::before {
+                display: none !important;
+            }
+
+            .top-action-btn i,
+            .top-action-btn svg {
+                width: 34px !important;
+                height: 34px !important;
+                padding: 8px !important;
+                border-radius: 9px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                font-size: 16px !important;
+                flex-shrink: 0 !important;
+                background: #eef2ff !important;
+                color: #4f46e5 !important;
+                box-sizing: border-box !important;
+                transition: transform 0.18s ease !important;
+            }
+
+            .top-action-btn.btn-erp-sale {
+                background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%) !important;
+                border-color: #dbeafe !important;
+            }
+            .top-action-btn.btn-erp-sale i,
+            .top-action-btn.btn-erp-sale svg {
+                background: #eff6ff !important;
+                color: #2563eb !important;
+            }
+
+            .top-action-btn.btn-erp-purchase i,
+            .top-action-btn.btn-erp-purchase svg {
+                background: #fffbeb !important;
+                color: #d97706 !important;
+            }
+
+            .top-action-btn.btn-erp-items i,
+            .top-action-btn.btn-erp-items svg {
+                background: #eef2ff !important;
+                color: #4f46e5 !important;
+            }
+
+            .top-action-btn.btn-erp-safe i,
+            .top-action-btn.btn-erp-safe svg {
+                background: #ecfdf5 !important;
+                color: #059669 !important;
+            }
+
+            .top-action-btn.btn-erp-finance i,
+            .top-action-btn.btn-erp-finance svg {
+                background: #fef2f2 !important;
+                color: #dc2626 !important;
+            }
+
+            .top-action-btn.btn-erp-emp i,
+            .top-action-btn.btn-erp-emp svg {
+                background: #f5f3ff !important;
+                color: #7c3aed !important;
+            }
+
+            .top-action-btn:hover {
+                transform: translateY(-2px) !important;
+                box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07) !important;
+                border-color: #cbd5e1 !important;
+            }
+
+            .top-action-btn.btn-erp-sale:hover {
+                border-color: #93c5fd !important;
+            }
+
+            .top-action-btn:hover i,
+            .top-action-btn:hover svg {
+                transform: scale(1.06) !important;
+            }
+
+            .top-action-btn:active {
+                transform: translateY(-1px) scale(0.98) !important;
+            }
+
+
+
+
+        .stat-wrapper {
+            display: flex !important;
+            gap: 0px !important;
+        }
+
+            .stat-wrapper .stat-card {
+                flex: 1 !important;
+                margin-top: 0 !important;
+            }
+
+        /* ============ كارت الرسم البياني ============ */
+        .chart-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-card-header {
+            padding: 10px 14px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .chart-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .chart-legend-inline {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .chart-card-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #0f172a;
+            flex-wrap: wrap;
+        }
+
+            .chart-card-title > i,
+            .chart-card-title > svg {
+                width: 30px;
+                height: 30px;
+                padding: 7px;
+                box-sizing: border-box;
+                border-radius: 8px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                background: #eff6ff;
+                color: #3763b7;
+                font-size: 13px;
+                flex-shrink: 0;
+            }
+
+            .chart-card-title .chart-legend-item {
+                font-size: 12px;
+                font-weight: 700;
+                color: #475569;
+                padding: 4px 8px;
+                background: #f8fafc;
+                border-radius: 6px;
+                border: 1px solid #e2e8f0;
+            }
+
+        .chart-filters {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .chart-filter-group {
+            display: inline-flex;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+        }
+
+        .chart-filter-btn {
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-family: 'Cairo', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 17px;
+            cursor: pointer;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+            .chart-filter-btn:hover {
+                color: #3763b7;
+                background: #f1f5f9;
+            }
+
+            .chart-filter-btn.active {
+                background: linear-gradient(145deg, #3b6dc4 0%, #2a4f97 100%);
+                color: #ffffff;
+                box-shadow: 0 2px 6px rgba(55, 99, 183, 0.25);
+            }
+
+        .chart-date-picker {
+            position: relative;
+        }
+
+            .chart-date-picker input {
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+                padding: 7px 10px;
+                font-family: 'Cairo', sans-serif;
+                font-size: 12px;
+                font-weight: 600;
+                color: #334155;
+                background: #ffffff;
+                outline: none;
+                cursor: pointer;
+                transition: border-color 0.2s ease;
+                min-width: 140px;
+            }
+
+                .chart-date-picker input:focus {
+                    border-color: #3763b7;
+                    box-shadow: 0 0 0 3px rgba(55, 99, 183, 0.12);
+                }
+
+            .chart-date-picker i {
+                position: absolute;
+                inset-inline-start: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #64748b;
+                font-size: 13px;
+                pointer-events: none;
+            }
+
+        html[dir="rtl"] .chart-date-picker input {
+            padding-inline-start: 30px;
+        }
+
+        html[dir="ltr"] .chart-date-picker input {
+            padding-inline-start: 30px;
+        }
+
+        /* ============ Date Range Badges and Arrow ============ */
+        .chart-date-picker-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chart-date-badge {
+            font-size: 12px;
+            font-weight: 700;
+            color: #3763b7;
+            background: #eef4ff;
+            border: 1px solid #d0e0fc;
+            padding: 5px 9px;
+            border-radius: 5px;
+            white-space: nowrap;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-date-arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #3763b7;
+            font-size: 14px;
+            padding: 0 4px;
+            font-weight: bold;
+        }
+
+        /* ============ Dropdowns (شهر / سنة) ============ */
+        .chart-select-picker {
+            position: relative;
+        }
+
+            .chart-select-picker select {
+                text-align: center;
+                border: 1px solid #e2e8f0;
+                border-radius: 5px;
+                padding: 4px 0px 4px 0px !important;
+                font-size: 12px;
+                font-weight: 600;
+                color: #334155;
+                cursor: pointer;
+                min-width: 110px;
+                appearance: none;
+            }
+
+        html[dir="rtl"] .chart-select-picker select {
+            padding: 7px 10px 7px 28px;
+        }
+
+        .chart-select-picker select:focus {
+            border-color: #3763b7;
+            box-shadow: 0 0 0 3px rgba(55, 99, 183, 0.12);
+        }
+
+        .chart-select-picker select:disabled {
+            background: #f1f5f9 !important;
+            color: #94a3b8 !important;
+            cursor: not-allowed !important;
+            opacity: 0.6;
+        }
+
+        .chart-select-picker i {
+            position: absolute;
+            inset-inline-end: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 11px;
+            pointer-events: none;
+        }
+
+        /* ============ Check2 (toggle بين التواريخ والنوع) ============ */
+        .chart-toggle-check {
+            display: inline-flex;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            white-space: nowrap;
+            padding: 4px 8px;
+        }
+
+            .chart-toggle-check input[type="checkbox"] {
+                width: 15px;
+                height: 15px;
+                accent-color: #3763b7;
+                cursor: pointer;
+                margin: 0;
+            }
+
+            .chart-toggle-check:hover {
+                border-color: #3763b7;
+                color: #3763b7;
+            }
+
+            .chart-toggle-check.is-active {
+                border-color: #3763b7;
+                background: #eef4ff;
+                color: #3763b7;
+                box-shadow: 0 2px 6px rgba(55, 99, 183, 0.15);
+            }
+
+        .chart-divider {
+            width: 1px;
+            height: 24px;
+            background: #e2e8f0;
+            margin: 0 4px;
+        }
+
+        /* تعطيل أي عنصر */
+        .is-disabled {
+            opacity: 0.5 !important;
+            pointer-events: none !important;
+            cursor: not-allowed !important;
+        }
+
+        .chart-filters-group-label {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 700;
+            margin-inline-end: 4px;
+        }
+
+        .chart-legend {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 18px 0;
+            flex-wrap: wrap;
+        }
+
+        .chart-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .chart-legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+            .chart-legend-dot.sales {
+                background: #10b981;
+            }
+
+            .chart-legend-dot.expenses {
+                background: #ef4444;
+            }
+
+        .chart-body {
+            padding: 0px 6px 0px;
+            flex: 1;
+            position: relative;
+        }
+
+        .chart-scroll-wrapper {
+            position: relative;
+            width: 100%;
+            height: 372px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-color: #3763b7 #f1f5f9;
+            -webkit-overflow-scrolling: touch;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .chart-scroll-wrapper canvas {
+            cursor: grab;
+        }
+
+        .chart-scroll-wrapper.is-grabbing,
+        .chart-scroll-wrapper.is-grabbing canvas {
+            cursor: grabbing !important;
+        }
+
+        .chart-scroll-wrapper.is-grabbing canvas {
+            pointer-events: none;
+        }
+
+            /* تنسيق الـ scrollbar */
+            .chart-scroll-wrapper::-webkit-scrollbar {
+                height: 8px;
+            }
+
+            .chart-scroll-wrapper::-webkit-scrollbar-track {
+                background: #f1f5f9;
+                border-radius: 4px;
+            }
+
+            .chart-scroll-wrapper::-webkit-scrollbar-thumb {
+                background: #3763b7;
+                border-radius: 4px;
+            }
+
+                .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+                    background: #2c4f94;
+                }
+
+        .chart-canvas-wrapper {
+            position: relative;
+            height: 360px;
+            min-width: 100%;
+        }
+
+        .chart-empty-state {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #94a3b8;
+            font-family: 'Cairo', sans-serif;
+        }
+
+            .chart-empty-state i {
+                font-size: 38px;
+                opacity: 0.5;
+            }
+
+            .chart-empty-state span {
+                font-size: 13px;
+                font-weight: 600;
+            }
+
+        .chart-loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.75);
+            z-index: 5;
+        }
+
+            .chart-loading .spinner-border {
+                width: 28px;
+                height: 28px;
+                color: #3763b7;
+            }
+
+        @@media (max-width: 1024px) {
+            .container {
+                max-width: 100% !important;
+                padding: 0 10px !important;
+            }
+
+            .action-buttons {
+                margin-top: 5px;
+                grid-column: 1 / -1 !important;
+                width: 100% !important;
+            }
+
+            .stat-buttons {
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+                width: 100% !important;
+            }
+
+            .top-action-btn {
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 8px !important;
+                min-height: 44px !important;
+                padding: 6px 10px !important;
+                font-size: 12.5px !important;
+                white-space: normal !important;
+                text-align: center !important;
+                line-height: 1.25 !important;
+                border-radius: 8px !important;
+            }
+
+            .top-action-btn i,
+            .top-action-btn svg {
+                width: 28px !important;
+                height: 28px !important;
+                padding: 6px !important;
+                font-size: 13px !important;
+                border-radius: 7px !important;
+            }
+
+            .stats-grid {
+                gap: 8px !important;
+            }
+
+            .stat-card {
+                padding: 10px 12px !important;
+                border-radius: 8px !important;
+            }
+
+            .stat-title {
+                font-size: 13.5px !important;
+            }
+
+            .stat-value {
+                font-size: 22px !important;
+            }
+
+            .stat-icon {
+                width: 38px !important;
+                height: 38px !important;
+                font-size: 18px !important;
+            }
+
+            .chart-card-header {
+                padding: 8px 10px !important;
+                gap: 8px !important;
+            }
+
+            .chart-header-row {
+                flex-wrap: wrap !important;
+                gap: 8px !important;
+            }
+
+            .chart-filters {
+                gap: 6px !important;
+                flex-wrap: wrap !important;
+            }
+
+            .chart-scroll-wrapper {
+                height: 310px !important;
+            }
+
+            .chart-canvas-wrapper {
+                height: 300px !important;
+            }
+
+            /* قسم الجداول والفواتير النشطة بحيث تأخذ نفس ارتفاع الرسم البياني مع Scroll */
+            .tables-grid {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 12px !important;
+                width: 100% !important;
+                margin-bottom: 12px !important;
+            }
+
+            .table-card {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+                border-radius: 8px !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
+                height: 430px;
+                max-height: 430px;
+            }
+
+            .table-title {
+                flex-shrink: 0 !important;
+                font-size: 14px !important;
+                font-weight: 700 !important;
+                padding: 8px 12px !important;
+            }
+
+            .table-wrapper {
+                flex: 1 1 0% !important;
+                min-height: 0 !important;
+                overflow-y: auto !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+                width: 100% !important;
+                scrollbar-width: thin;
+                scrollbar-color: #cbd5e1 #f8fafc;
+            }
+
+            .table-wrapper::-webkit-scrollbar {
+                width: 6px;
+                height: 6px;
+            }
+
+            .table-wrapper::-webkit-scrollbar-thumb {
+                background-color: #cbd5e1;
+                border-radius: 4px;
+            }
+
+            .table-wrapper::-webkit-scrollbar-track {
+                background-color: #f8fafc;
+            }
+
+            .data-table thead {
+                position: sticky !important;
+                top: 0 !important;
+                z-index: 2 !important;
+                background: #f8fafc !important;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 6px 6px !important;
+                font-size: 11.5px !important;
+                white-space: nowrap !important;
+            }
+        }
+
+        @@media (min-width: 641px) and (max-width: 1024px) {
+            .stats-grid {
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                align-items: stretch !important;
+            }
+
+            .stats-grid > .stat-wrapper {
+                width: 100% !important;
+                min-width: 0 !important;
+                height: 100% !important;
+            }
+
+            .stats-grid > .stat-card {
+                width: 100% !important;
+                min-width: 0 !important;
+                height: 100% !important;
+            }
+
+            .stats-grid > .stat-card.vault,
+            .stats-grid > .vault.stat-card {
+                grid-column: 3 / -1 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                padding: 10px 18px !important;
+                margin: 0 !important;
+            }
+        }
+
+        @@media (max-width: 640px) {
+            html, body {
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+                height: auto !important;
+                min-height: 100vh !important;
+                padding: 0 !important;
+            }
+
+            .container {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 4px 6px !important;
+                margin: 0 !important;
+            }
+
+            /* أزرار العمليات السريعة العلوية */
+            .action-buttons {
+                width: 100% !important;
+                grid-column: 1 / -1 !important;
+                margin-bottom: 4px !important;
+            }
+
+            .stat-buttons {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 3px !important;
+                width: 100% !important;
+            }
+
+            .top-action-btn {
+                display: inline-flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                justify-content: right !important;
+                gap: 8px !important;
+                height: auto !important;
+                min-height: 46px !important;
+                padding: 8px 27px !important;
+                font-size: 12.5px !important;
+                border-radius: 8px !important;
+                white-space: nowrap !important;
+                text-align: center !important;
+                line-height: 1.25 !important;
+                box-sizing: border-box !important;                                                                                                                     
+            }
+
+            .top-action-btn i,
+            .top-action-btn svg {
+                width: 28px !important;
+                height: 28px !important;
+                padding: 6px !important;
+                font-size: 13px !important;
+                border-radius: 7px !important;
+                flex-shrink: 0 !important;
+            }
+
+            /* كروت الإحصائيات */
+            .stats-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+                width: 100% !important;
+                margin-bottom: 10px !important;
+            }
+
+            .stat-wrapper {
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+
+            .stat-card {
+                width: 100% !important;
+                min-width: 0 !important;
+                padding: 10px 12px !important;
+                border-radius: 8px !important;
+                box-sizing: border-box !important;
+            }
+
+            .stat-header {
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                width: 100% !important;
+                margin-bottom: 4px !important;
+            }
+
+            .stat-title {
+                font-size: 12.5px !important;
+                font-weight: 600 !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+            }
+
+            .stat-icon {
+                width: 34px !important;
+                height: 34px !important;
+                min-width: 34px !important;
+                font-size: 16px !important;
+                border-radius: 8px !important;
+            }
+
+            .stat-value {
+                font-size: 20px !important;
+                font-weight: 700 !important;
+                line-height: 1.2 !important;
+            }
+
+            .stat-card.sales,
+            .stat-card.purchases {
+                width: 100% !important;
+                min-width: 0 !important;
+                padding: 10px 12px !important;
+            }
+
+            .stat-card.sales span,
+            .stat-card.purchases span {
+                font-size: 11px !important;
+            }
+
+            .stat-card.vault,
+            .vault.stat-card {
+                grid-column: 1 / -1 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                padding: 12px !important;
+                margin: 0 !important;
+            }
+
+            .vault-content {
+                width: 100% !important;
+            }
+
+            .vault-inputs-row {
+                display: flex !important;
+                flex-direction: row !important;
+                gap: 8px !important;
+                width: 100% !important;
+            }
+
+            .input-group-half {
+                flex: 1 1 0% !important;
+                width: 50% !important;
+                min-width: 0 !important;
+            }
+
+            .input-group-half label {
+                font-size: 11.5px !important;
+                margin-bottom: 2px !important;
+                white-space: nowrap !important;
+            }
+
+            .input-group-half input {
+                height: 34px !important;
+                font-size: 13px !important;
+                font-weight: 700 !important;
+                text-align: center !important;
+                border-radius: 6px !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            .vault-actions {
+                width: 100% !important;
+            }
+
+            .btn-vault {
+                font-size: 13px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                border-radius: 5px !important;
+            }
+
+            .vault-image-container {
+                display: none !important;
+            }
+
+            /* قسم الجداول والرسوم البيانية */
+            .tables-grid {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 12px !important;
+                width: 100% !important;
+                margin-bottom: 12px !important;
+            }
+
+            .table-card {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+                border-radius: 8px !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
+                height: 380px;
+                max-height: 380px;
+            }
+
+            .table-title {
+                flex-shrink: 0 !important;
+                font-size: 13.5px !important;
+                padding: 8px 12px !important;
+            }
+
+            .table-wrapper {
+                flex: 1 1 0% !important;
+                min-height: 0 !important;
+                overflow-y: auto !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch !important;
+                width: 100% !important;
+            }
+
+            .data-table {
+                width: 100% !important;
+                min-width: 380px !important;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 6px 6px !important;
+                font-size: 11.5px !important;
+                white-space: nowrap !important;
+            }
+
+            /* كارت الرسم البياني */
+            .chart-card {
+                width: 100% !important;
+                border-radius: 8px !important;
+                overflow: hidden !important;
+            }
+
+            .chart-card-header {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                padding: 8px 10px !important;
+                gap: 8px !important;
+            }
+
+            .chart-header-row {
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                flex-wrap: wrap !important;
+                gap: 6px !important;
+            }
+
+            .chart-card-title {
+                font-size: 13px !important;
+                gap: 6px !important;
+            }
+
+            .chart-card-title > i,
+            .chart-card-title > svg {
+                width: 26px !important;
+                height: 26px !important;
+                padding: 5px !important;
+                font-size: 12px !important;
+            }
+
+            .chart-legend-inline {
+                gap: 8px !important;
+            }
+
+            .chart-legend-item {
+                font-size: 11px !important;
+                padding: 2px 6px !important;
+            }
+
+            .chart-filters {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                justify-content: space-between !important;
+                gap: 6px !important;
+                width: 100% !important;
+            }
+
+            .chart-filters .chart-filters-group-label,
+            .chart-filters .chart-divider {
+                display: none !important;
+            }
+
+            .chart-filters [style*="display: none"],
+            .chart-filters [style*="display:none"],
+            #chartStartDateWrap[style*="display: none"],
+            #chartStartDateWrap[style*="display:none"],
+            #chartEndDateWrap[style*="display: none"],
+            #chartEndDateWrap[style*="display:none"],
+            #chartDatesSeparator[style*="display: none"],
+            #chartDatesSeparator[style*="display:none"] {
+                display: none !important;
+            }
+
+            .chart-filter-group {
+                align-items: center !important;
+                flex: 1 1 auto !important;
+            }
+
+            .chart-filter-group:not([style*="display: none"]):not([style*="display:none"]) {
+                display: flex !important;
+            }
+
+            .chart-filter-btn {
+                flex: 1 1 0% !important;
+                padding: 4px 6px !important;
+                font-size: 11px !important;
+                text-align: center !important;
+            }
+
+            .chart-date-picker-container {
+                align-items: center !important;
+                gap: 5px !important;
+                flex: 1 1 auto !important;
+                min-width: 130px !important;
+            }
+
+            .chart-date-picker-container:not([style*="display: none"]):not([style*="display:none"]) {
+                display: flex !important;
+            }
+
+            .chart-date-badge {
+                font-size: 11px !important;
+                padding: 4px 7px !important;
+                min-width: 28px !important;
+                text-align: center !important;
+            }
+
+            .chart-date-picker-container .chart-date-picker {
+                flex: 1 1 auto !important;
+                width: 100% !important;
+            }
+
+            .chart-date-arrow {
+                font-size: 13px !important;
+                padding: 0 2px !important;
+                color: #3763b7 !important;
+            }
+
+            .chart-date-arrow:not([style*="display: none"]):not([style*="display:none"]) {
+                display: inline-flex !important;
+            }
+
+            .chart-select-picker {
+                flex: 1 1 auto !important;
+            }
+
+            .chart-select-picker select {
+                min-width: 80px !important;
+                flex: 1 !important;
+                height: 30px !important;
+                font-size: 11.5px !important;
+                padding: 2px 6px !important;
+            }
+
+            .chart-date-picker input {
+                min-width: 80px !important;
+                flex: 1 !important;
+                height: 30px !important;
+                font-size: 11.5px !important;
+                padding-inline-start: 28px !important;
+                padding-inline-end: 4px !important;
+                padding-top: 2px !important;
+                padding-bottom: 2px !important;
+            }
+
+            .chart-toggle-check {
+                flex: 1 1 auto !important;
+                justify-content: center !important;
+                font-size: 11.5px !important;
+                padding: 3px 6px !important;
+            }
+
+            .chart-scroll-wrapper {
+                height: 260px !important;
+            }
+
+            .chart-canvas-wrapper {
+                height: 250px !important;
+            }
+
+            /* الفوتر على الموبايل */
+            .dashboard-footer {
+                flex-direction: column !important;
+                text-align: center !important;
+                padding: 10px 8px !important;
+                gap: 8px !important;
+                margin-top: 10px !important;
+            }
+
+            .footer-company-info {
+                align-items: center !important;
+            }
+
+            .company-phone {
+                margin: 0 !important;
+                font-size: 12px !important;
+            }
+
+            .copyright-text {
+                font-size: 11px !important;
+            }
+
+            .footer-social-links {
+                justify-content: center !important;
+                gap: 8px !important;
+            }
+
+            .social-btn {
+                width: 32px !important;
+                height: 32px !important;
+                font-size: 14px !important;
+            }
+        }
+
+        /* ============ شريط إعلاني صغير نازل من فوق لحالة الاشتراك ============ */
+        @@keyframes subDropDown {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -100%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        @@keyframes subDropDownMobile {
+            from {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .home-sub-announcement {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, 0);
+            z-index: 1065;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 6px 12px;
+            border-radius: 0 0 6px 6px;
+            border-top: none !important;
+            font-family: 'Cairo', Calibri, sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            max-width: calc(100% - 20px);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+            animation: subDropDown 0.35s ease-out;
+        }
+
+        .content > .navbar .home-sub-announcement {
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translate(-50%, 0);
+            z-index: 1065;
+        }
+
+        .home-sub-banner-trial {
+            background-color: rgba(0,0,0,0);
+            color: #475569;
+        }
+
+        .home-sub-banner-active {
+            background-color: #f0fdf4;
+            border: 1.5px solid #86efac;
+            color: #166534;
+        }
+
+        .home-sub-banner-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .home-sub-banner-info svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .home-sub-banner-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0px 9px;
+            border-radius: 4px;
+            background-color: #3763b7;
+            color: #ffffff !important;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-decoration: none !important;
+            transition: background-color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .home-sub-banner-btn:hover {
+            background-color: #295090;
+        }
+
+        .home-sub-badge {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 4px;
+            font-size: 11.5px;
+            font-weight: 700;
+            background-color: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+            flex-shrink: 0;
+        }
+
+        .home-sub-close {
+            border: none;
+            background: transparent;
+            color: inherit;
+            opacity: 0.65;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 0 3px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .home-sub-close:hover {
+            opacity: 1;
+        }
+
+        @@media (max-width: 1024px) {
+            .content > .navbar .home-sub-announcement {
+                max-width: calc(100% - 220px);
+                padding: 5px 10px;
+                font-size: 12px;
+                gap: 8px;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .home-sub-announcement {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: calc(100% - 16px);
+                max-width: calc(100% - 16px);
+                margin: 0 auto 6px;
+                padding: 6px 10px;
+                gap: 8px;
+                font-size: 11.5px;
+                white-space: normal;
+                border-top: none !important;
+                border-radius: 0 0 6px 6px;
+                box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+                animation: subDropDownMobile 0.35s ease-out;
+                z-index: 10;
+            }
+
+            .home-sub-banner-info {
+                flex: 1 1 auto;
+                min-width: 0;
+                line-height: 1.35;
+            }
+
+            .home-sub-banner-info svg {
+                width: 14px;
+                height: 14px;
+            }
+
+            .home-sub-banner-btn,
+            .home-sub-badge {
+                padding: 2px 8px;
+                font-size: 11px;
+                white-space: nowrap;
+            }
+
+            .home-sub-close {
+                font-size: 16px;
+                padding: 0 2px;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .home-sub-announcement {
+                width: calc(100% - 12px);
+                max-width: calc(100% - 12px);
+                margin: 0 auto 4px;
+                padding: 5px 8px;
+                gap: 6px;
+                font-size: 11px;
+            }
+
+            .home-sub-banner-btn,
+            .home-sub-badge {
+                padding: 2px 7px;
+                font-size: 10.5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="modal fade Calibiri" id="hallModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="display: none;"></div>
+                <div class="modal-body" style="padding: 0px;" id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    @{
+        var subStatus = ViewBag.SubscriptionStatus as OneClickWebAndApi.Helpers.SubscriptionAccessStatus;
+    }
+    @if (subStatus != null && subStatus.IsFreeTrial)
+    {
+        <div id="homeSubAnnouncement" class="home-sub-announcement home-sub-banner-trial" role="status">
+            <div class="home-sub-banner-info">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                </svg>
+                <span>
+                    @Messages.YouAreInFreeTrialPeriod
+                    @if (subStatus.RemainingTrialDays > 0)
+                    {
+                        <text>(@Messages.RemainingDays @subStatus.RemainingTrialDays @Messages.Days)</text>
+                    }
+                </span>
+            </div>
+            <a href="@Url.Action("Index", "Subscription", new { IsTrialEnded = false })" class="home-sub-banner-btn">
+                @Messages.SubscribeNow
+            </a>
+            <button type="button" class="home-sub-close" onclick="closeSubAnnouncement()" aria-label="إغلاق">&times;</button>
+        </div>
+    }
+    else if (subStatus != null && subStatus.IsSubscribed)
+    {
+        <div id="homeSubAnnouncement" class="home-sub-announcement home-sub-banner-active" role="status">
+            <div class="home-sub-banner-info">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                </svg>
+                <span>
+                    أنت مشترك حالياً
+                    @if (!string.IsNullOrWhiteSpace(subStatus.PlanName))
+                    {
+                        <text>— @subStatus.PlanName</text>
+                    }
+                </span>
+            </div>
+            <span class="home-sub-badge">
+                @(subStatus.EndDate.HasValue ? $"ساري حتى {subStatus.EndDate.Value:yyyy/MM/dd}" : "اشتراك فعّال")
+            </span>
+            <button type="button" class="home-sub-close" onclick="closeSubAnnouncement()" aria-label="إغلاق">&times;</button>
+        </div>
+    }
+
+    <div class="container" style="margin-top: -5px;">
+
+        <div class="stats-grid">
+            <div class="action-buttons">
+                <div class="stat-buttons">
+                    <!-- فاتورة مبيعات -->
+                    <button class="top-action-btn btn-erp-sale" onclick="window.location.href='@Url.Action("Create", "SaleBills")'">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        @Messages.saleBill
+                    </button>
+
+                    <!-- عرض فواتير البيع -->
+                    <button class="top-action-btn btn-erp-items" onclick="window.location.href='@Url.Action("Index", "SaleBills")'">
+                        <i class="fa-solid fa-receipt"></i>
+                        @Messages.ViewSalesInvoices
+                    </button>
+
+                    <!-- فاتورة شراء -->
+                    <button class="top-action-btn btn-erp-purchase" onclick="window.location.href='@Url.Action("Create", "PurchaseBills")'">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        @Messages.PurchaseBill
+                    </button>
+
+                    <!-- عرض فواتير الشراء -->
+                    <button class="top-action-btn btn-erp-items" onclick="window.location.href='@Url.Action("Index", "PurchaseBills")'">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        @Messages.ViewPurchaseInvoices
+                    </button>
+
+                    <!-- المنتجات -->
+                    <button class="top-action-btn btn-erp-items" onclick="window.location.href='@Url.Action("Index", "Products")'">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        @Messages.Products
+                    </button>
+
+                    <!-- الخزائن -->
+                    <button class="top-action-btn btn-erp-safe" onclick="window.location.href='@Url.Action("Index", "Safes")'">
+                        <i class="fa-solid fa-vault"></i>
+                        @Messages.Safes
+                    </button>
+
+                    <!-- المصروفات -->
+                    <button class="top-action-btn btn-erp-finance" onclick="window.location.href='@Url.Action("Index", "ExpensesList")'">
+                        <i class="fa-solid fa-money-bill-transfer"></i>
+                        @Messages.Expenses
+                    </button>
+
+                    <!-- اليوميات / ورديات الكاشير -->
+                    <button class="top-action-btn btn-erp-emp" onclick="window.location.href='@Url.Action("Index", "CashierSessions")'">
+                        <i class="fa-solid fa-cash-register"></i>
+                        @Messages.CashierSessions
+                    </button>
+                </div>
+            </div>
+            <div class="stat-wrapper">
+                <div class="stat-card profit"
+                     onclick="window.location.href='@Url.Action("Index", "Vendors")'"
+                     style="cursor: pointer;">
+                    <div class="stat-header">
+                        <span class="stat-title">@Messages.Vendors</span>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-truck-field"></i>
+                        </div>
+                    </div>
+                    <div id="totalVendors" class="stat-value">0</div>
+                </div>
+            </div>
+
+            <div class="stat-wrapper">
+                <div class="stat-card customers"
+                     onclick="window.location.href='@Url.Action("Index", "Clients")'"
+                     style="cursor: pointer;">
+                    <div class="stat-header">
+                        <span class="stat-title">@Messages.Customers</span>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <div id="totalClients" class="stat-value">0</div>
+                </div>
+            </div>
+
+            <!-- Stat 3 Wrapper -->
+            <div class="stat-wrapper">
+                <div class="stat-card products"
+                     onclick="window.location.href='@Url.Action("Index", "Products")'"
+                     style="cursor: pointer;">
+                    <div class="stat-header">
+                        <span class="stat-title">@Messages.Products</span>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                    </div>
+                    <div id="totalProducts" class="stat-value">0</div>
+                </div>
+            </div>
+
+            <!-- Stat 4 Wrapper -->
+            <div class="stat-wrapper">
+                <div class="stat-card invoices">
+                    <div class="stat-header">
+                        <span class="stat-title">@Messages.NumberOfInvoices</span>
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                    </div>
+                    <div id="totalBills" class="stat-value">0</div>
+                </div>
+            </div>
+
+            <!-- Total Sales -->
+            <div class="stat-card sales"
+                 onclick="window.location.href='@Url.Action("Index", "SaleBills")'"
+                 style="cursor: pointer;">
+                <div class="stat-header">
+                    <span class="stat-title">@Messages.TotalSales</span>
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-money-bill-trend-up"></i>
+                    </div>
+                </div>
+                <div id="totalSales" class="stat-value">0</div>
+                <span style="color: #64748b; font-size: 11.5px; font-weight: 600;">
+                    (@Messages.CurrentMonth)
+                </span>
+            </div>
+
+            <!-- Total Purchases -->
+            <div class="stat-card purchases"
+                 onclick="window.location.href='@Url.Action("Index", "PurchaseBills")'"
+                 style="cursor: pointer;">
+                <div class="stat-header">
+                    <span class="stat-title">@Messages.TotalPurchases</span>
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-cart-arrow-down"></i>
+                    </div>
+                </div>
+                <div id="totalPurchases" class="stat-value">0</div>
+                <span style="color: #64748b; font-size: 11.5px; font-weight: 600;">
+                    (@Messages.CurrentMonth)
+                </span>
+            </div>
+
+            <!-- Vault -->
+            <div class="stat-card vault">
+                <div class="vault-content">
+                    <div class="vault-inputs-row">
+                        <div class="input-group-half">
+                            <label>@Messages.OpeningBalance</label>
+                            <input type="text"
+                                   value="@(ViewBag.OpenBalance?.ToString("0.00"))"
+                                   readonly>
+                        </div>
+                        <div class="input-group-half">
+                            <label>@Messages.CurrentBalance</label>
+                            <input type="text"
+                                   value="@((ViewBag.Balance ?? 0).ToString("0.00"))"
+                                   readonly
+                                   style="color: #10b981;">
+                        </div>
+                    </div>
+                    <div class="vault-actions">
+                        @if (ViewBag.IsExistSession == true)
+                        {
+                            <button type="button"
+                                    class="btn-vault btn-close"
+                                    onclick="handleSession('close')">
+                                <i class="fa-solid fa-lock" style="margin-right: 5px;"></i>
+                                @Messages.CloseCurrentSession
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="button"
+                                    class="btn-vault btn-open"
+                                    onclick="handleSession('open')">
+                                <i class="fa-solid fa-lock-open" style="margin-right: 5px;"></i>
+                                @Messages.OpenNewSession
+                            </button>
+                        }
+                    </div>
+                </div>
+                <div class="vault-image-container">
+                    <img src="~/Images/safe_box.png" alt="Safe Box">
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="tables-grid">
+            <div class="table-card">
+                <div class="table-title">
+                    <span class="table-title-icon" aria-hidden="true">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </span>
+                    <span style="color: #0f172a;">@Messages.ActiveSalesInvoices</span>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table table table-striped">
+
+                        <thead>
+                            <tr>
+                                <th>@Messages.InvoiceNumber</th>
+                                <th>@Messages.Client</th>
+                                <th>@Messages.Amount</th>
+                                <th>@Messages.Date</th>
+                                <th>@Messages.Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="salesTableBody">
+                            <tr>
+                                <td colspan="4" style="text-align: center;">
+                                    @Messages.LoadingData
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-card-header">
+                    <div class="chart-header-row">
+                        <div class="chart-card-title">
+                            <i class="fa-solid fa-chart-column"></i>
+                            <span style="color: #0f172a;">@Messages.salesAgainstExpenses</span>
+                        </div>
+
+                        <div class="chart-legend-inline">
+                            <span class="chart-legend-item">
+                                <span class="chart-legend-dot sales"></span>
+                                <span>@Messages.Sales</span>
+                            </span>
+                            <span class="chart-legend-item">
+                                <span class="chart-legend-dot expenses"></span>
+                                <span>@Messages.Expenses</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="chart-filters">
+                        <div class="chart-filter-group" id="chartPeriodGroup" role="group" aria-label="chart-filter">
+                            <button type="button" class="chart-filter-btn active" data-period="daily">@Messages.Daily</button>
+                            <button type="button" class="chart-filter-btn" data-period="monthly">@Messages.Monthly</button>
+                            <button type="button" class="chart-filter-btn" data-period="yearly">@Messages.Yearly</button>
+                        </div>
+
+                        <div class="chart-divider" id="chartTypeDivider1"></div>
+
+                        <span class="chart-filters-group-label" id="chartTypeLabel">@Messages.Type:</span>
+                        <div class="chart-select-picker" id="chartMonthPickerWrap" style="display:none;">
+                            <select id="chartMonthFilter"></select>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="chart-select-picker" id="chartYearPickerWrap">
+                            <select id="chartYearFilter"></select>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+
+                        <div class="chart-divider" id="chartTypeDivider2"></div>
+
+                        <label class="chart-toggle-check" id="chartUseDatesCheck">
+                            <input type="checkbox" id="chartUseDatesToggle" />
+                            <span>@Messages.filterByDate</span>
+                        </label>
+
+                        <div class="chart-date-picker-container" id="chartStartDateWrap" style="display:none;">
+                            <span class="chart-date-badge from-badge">@Messages.From</span>
+                            <div class="chart-date-picker">
+                                <input type="date" id="chartStartDateFilter" title="@Messages.FromDate" />
+                            </div>
+                        </div>
+
+                        <span class="chart-date-arrow" id="chartDatesSeparator" style="display:none;" title="@Messages.To">
+                            @if (dir == "rtl")
+                            {
+                                <i class="fa-solid fa-arrow-left-long"></i>
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-arrow-right-long"></i>
+                            }
+                        </span>
+
+                        <div class="chart-date-picker-container" id="chartEndDateWrap" style="display:none;">
+                            <span class="chart-date-badge to-badge">@Messages.To</span>
+                            <div class="chart-date-picker">
+                                <input type="date" id="chartEndDateFilter" title="@Messages.ToDate" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-body">
+                    <div class="chart-scroll-wrapper" id="chartScrollWrapper">
+                        <div class="chart-canvas-wrapper" id="chartCanvasWrapper">
+                            <canvas id="salesExpensesChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-empty-state" id="chartEmptyState" style="display:none;">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <span>@Messages.noDataToShow</span>
+                    </div>
+                    <div class="chart-loading" id="chartLoading" style="display:none;">
+                        <div class="spinner-border" role="status"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <footer class="dashboard-footer">
+            <div class="footer-company-info">
+                <h6 class="Calibiri company-title">
+                    <i class="fa fa-user-edit me-2"></i>
+
+                    @Messages.CompanyNameLine1
+                    @Messages.CompanyNameLine2
+                </h6>
+
+                <div class="company-phone">
+                    <i class="fa fa-phone me-2"></i>
+
+                    <span dir="ltr">
+                        @Messages.CompanyPhone
+                    </span>
+                </div>
+            </div>
+
+
+            <div class="footer-copyright">
+                <p class="copyright-text">
+                    © @DateTime.Now.Year
+                    @Messages.AllRightsReserved
+                </p>
+            </div>
+
+
+            <div class="footer-social-links">
+                <a href="https://www.facebook.com/Zahran4it?locale=ar_AR"
+                   class="social-btn btn-facebook"
+                   target="_blank"
+                   title="Facebook">
+
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="@("https://youtube.com/@zahran4ti?si=X5vEqXmjpEu61-0X")"
+                   class="social-btn btn-youtube"
+                   target="_blank"
+                   title="YouTube">
+
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://wa.me/201063917687"
+                   class="social-btn btn-whatsapp"
+                   target="_blank"
+                   title="WhatsApp">
+
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="@("https://www.tiktok.com/@zahran4itsolutions?is_from_webapp=1&sender_device=pc")"
+                   class="social-btn btn-tiktok"
+                   target="_blank"
+                   title="TikTok">
+
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+
+        </footer>
+
+
+
+    </div>
+
+    <!-- Modal تفاصيل الفاتورة السريعة (محدث) -->
+    <div class="modal fade Calibiri" id="quickBillDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 10px; overflow: hidden;">
+
+                <!-- Modal Header -->
+                <div class="modal-header text-white px-3 py-3" style="background: linear-gradient(135deg, #3763b7 0%, #254687 100%);">
+                    <h5 class="modal-title fw-bold d-flex align-items-center gap-1 m-0">
+                        <i class="fa-solid fa-file-invoice-dollar" style=" font-size: 15px;"></i>
+                        <span style=" font-size: 15px;">تفاصيل الفاتورة رقم: <span id="modalBillNo">-</span></span>
+                    </h5>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body p-3">
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-4">
+                            <div class="p-2 px-3 bg-white rounded-3 shadow-sm border h-100 d-flex align-items-center justify-content-between">
+                                <span class="text-muted small"><i class="fa-solid fa-user me-1" style="color: #3763b7"></i> اسم العميل:</span>
+                                <strong id="modalClientName"  style=" font-size: 14px; color: #3763b7;"></strong>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-2 px-3 bg-white rounded-3 shadow-sm border h-100 d-flex align-items-center justify-content-between">
+                                <span class="text-muted small"><i class="fa-solid fa-phone me-1" style="color: #3763b7"></i> رقم الهاتف:</span>
+                                <strong id="modalClientPhone" style=" font-size: 14px; color: #3763b7;" dir="ltr">-</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-2 px-3 bg-white rounded-3 shadow-sm border h-100 d-flex align-items-center justify-content-between">
+                                <span class="text-muted small"><i class="fa-solid fa-money-bill-wave me-1 text-success"></i> الإجمالي:</span>
+                                <strong id="modalFinalValue"  style=" font-size: 14px; color: #3763b7;">-</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm rounded-3">
+                        <div class="table-responsive bg-white mb-0" style="max-height: 320px; overflow-y: auto;">
+                            <table class="table table-hover table-striped text-center align-middle mb-0">
+                                <thead class="table-light sticky-top">
+                                    <tr>
+                                        <th style="color: #3763b7; text-align: center !important; padding: 5px 0px !important; ">الرقم</th>
+                                        <th style="color: #3763b7; text-align: center !important; padding: 5px 0px !important; " class="text-start">اسم الصنف</th>
+                                        <th style="color: #3763b7; text-align: center !important; padding: 5px 0px !important; ">الكمية</th>
+                                        <th style="color: #3763b7; text-align: center !important; padding: 5px 0px !important; ">الوحدة</th>
+                                        <th style="color: #3763b7; text-align: center !important; padding: 5px 0px !important; ">السعر</th>
+                                        <th style="color: #3763b7; text-align: center !important; padding: 5px 0px !important; ">الإجمالي</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="modalDetailsTableBody">
+                                    <tr>
+                                        <td colspan="6" class="text-muted py-4">جاري التحميل...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer bg-white" style=" padding: 2px 0px !important;">
+                    <button type="button" class="btn btn-secondary fw-bold" style="border-radius: 5px; background: linear-gradient(135deg, #3763b7 0%, #254687 100%); padding: 5px 40px " data-bs-dismiss="modal">
+                        إغلاق
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="~/Design/lib/chart.umd/chart.umd.min.js"></script>
+    <script>
+        var dashboardMessages = {
+            loading: "جارٍ تحميل بيانات الوردية...",
+            connectionError: "حدث خطأ في الاتصال",
+            dataError: "حدث خطأ في تحميل البيانات",
+            chartError: "حدث خطأ في تحميل بيانات الرسم البياني"
+        };
+
+        function getDashboardMessage(key) {
+            return dashboardMessages[key] || '';
+        }
+
+        function handleSession(action) {
+            Swal.fire({
+                text: getDashboardMessage('loading'),
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: '/Home/OpenCloseSession',
+                type: 'POST',
+                data: { action: action },
+                dataType: 'html'
+            })
+                .done((html) => {
+                    Swal.close();
+                    $('#modalBody').html(html);
+                    $('#hallModal').modal('show');
+                })
+                .fail(() => {
+                    Swal.close();
+                    let errorMsg = (action === 'open') ? 'connectionError' : 'dataError';
+                    Swal.fire({
+                        text: getDashboardMessage(errorMsg),
+                        icon: 'error'
+                    });
+                });
+        }
+
+        /* ===================== الرسم البياني للمبيعات والمصروفات ===================== */
+        var salesExpensesChart = null;
+
+        var chartLabels = {
+            sales: 'المبيعات',
+            expenses: 'المصروفات',
+            daily: 'يومي',
+            monthly: 'شهري',
+            yearly: 'سنوي'
+        };
+
+        function getChartLabel(key) {
+            return chartLabels[key] || '';
+        }
+
+        function initSalesExpensesChart() {
+            var ctx = document.getElementById('salesExpensesChart').getContext('2d');
+
+            salesExpensesChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [
+                        {
+                            label: getChartLabel('sales'),
+                            data: [],
+                            backgroundColor: '#10b981',
+                            borderColor: '#059669',
+                            borderWidth: 1,
+                            borderRadius: 6,
+                            borderSkipped: false,
+                            barPercentage: 0.7,
+                            categoryPercentage: 0.6
+                        },
+                        {
+                            label: getChartLabel('expenses'),
+                            data: [],
+                            backgroundColor: '#ef4444',
+                            borderColor: '#dc2626',
+                            borderWidth: 1,
+                            borderRadius: 6,
+                            borderSkipped: false,
+                            barPercentage: 0.7,
+                            categoryPercentage: 0.6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: {
+                        duration: 600,
+                        easing: 'easeOutQuart'
+                    },
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#e2e8f0',
+                            padding: 12,
+                            cornerRadius: 8,
+                            titleFont: { family: 'Calibiri ', size: 13, weight: '700' },
+                            bodyFont: { family: 'Calibiri ', size: 12 },
+                            callbacks: {
+                                label: function (ctx) {
+                                    var val = ctx.parsed.y;
+                                    var formatted = Number(val).toLocaleString('en-EG');
+                                    var shortLabel = '';
+
+                                    if (val >= 1000000) {
+                                        shortLabel = ' (' + (val / 1000000).toFixed(2) + 'M)';
+                                    } else if (val >= 1000) {
+                                        shortLabel = ' (' + (val / 1000).toFixed(1) + 'K)';
+                                    }
+
+                                    return ' ' + ctx.dataset.label + ': ' + formatted + shortLabel;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                color: '#64748b',
+                                font: { family: 'Calibiri ', size: 11, weight: '600' },
+                                autoSkip: false,
+                                maxRotation: 45,
+                                minRotation: 0
+                            },
+                            border: { color: '#e2e8f0' }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(226, 232, 240, 0.6)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: '#64748b',
+                                font: { family: 'Calibiri ', size: 11 },
+                                callback: function (value) {
+                                    if (value >= 1000000) {
+                                        return (value / 1000000).toFixed(1) + 'M';
+                                    }
+                                    if (value >= 1000) {
+                                        return (value / 1000).toFixed(1) + 'K';
+                                    }
+                                    return value;
+                                }
+                            },
+                            border: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        var periodToTypeMap = {
+            daily: 0,
+            monthly: 1,
+            yearly: 2
+        };
+
+        var arabicMonths = [
+            'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+            'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+        ];
+
+        var chartCurrentPeriod = 'daily';
+        var chartCurrentMonth = new Date().getMonth();
+        var chartCurrentYear = new Date().getFullYear();
+        var chartUseDates = false;
+        var chartStartDate = null;
+        var chartEndDate = null;
+
+        function buildYearOptions() {
+            var currentYear = new Date().getFullYear();
+            var years = [];
+            for (var y = currentYear - 4; y <= currentYear; y++) years.push(y);
+            return years;
+        }
+
+        function populateMonthFilter(selectedMonth) {
+            var $sel = $('#chartMonthFilter');
+            $sel.empty();
+            $.each(arabicMonths, function (idx, name) {
+                var $opt = $('<option></option>').val(idx).text(name);
+                if (idx === selectedMonth) $opt.prop('selected', true);
+                $sel.append($opt);
+            });
+        }
+
+        function populateYearFilter(selectedYear) {
+            var $sel = $('#chartYearFilter');
+            $sel.empty();
+            var years = buildYearOptions();
+            $.each(years, function (_, y) {
+                var $opt = $('<option></option>').val(y).text(y);
+                if (y === selectedYear) $opt.prop('selected', true);
+                $sel.append($opt);
+            });
+        }
+
+        function updateFilterVisibility() {
+            if (chartUseDates) {
+                $('#chartPeriodGroup').hide();
+                $('#chartMonthPickerWrap').hide();
+                $('#chartYearPickerWrap').hide();
+                $('#chartTypeLabel').hide();
+                $('#chartTypeDivider1').hide();
+                $('#chartTypeDivider2').hide();
+
+                $('#chartStartDateWrap').show();
+                $('#chartEndDateWrap').show();
+                $('#chartDatesSeparator').show();
+                $('#chartUseDatesCheck').addClass('is-active');
+                return;
+            }
+
+            $('#chartPeriodGroup').show();
+            $('#chartUseDatesCheck').removeClass('is-active');
+
+            if (chartCurrentPeriod === 'daily') {
+                $('#chartMonthPickerWrap').show();
+                $('#chartYearPickerWrap').show();
+                $('#chartTypeLabel').show();
+                $('#chartTypeDivider1').show();
+                $('#chartTypeDivider2').show();
+            } else if (chartCurrentPeriod === 'monthly') {
+                $('#chartMonthPickerWrap').hide();
+                $('#chartYearPickerWrap').show();
+                $('#chartTypeLabel').show();
+                $('#chartTypeDivider1').show();
+                $('#chartTypeDivider2').show();
+            } else {
+                $('#chartMonthPickerWrap').hide();
+                $('#chartYearPickerWrap').hide();
+                $('#chartTypeLabel').hide();
+                $('#chartTypeDivider1').hide();
+                $('#chartTypeDivider2').show();
+            }
+
+            $('#chartStartDateWrap').hide();
+            $('#chartEndDateWrap').hide();
+            $('#chartDatesSeparator').hide();
+            $('#chartStartDateFilter').val('');
+            $('#chartEndDateFilter').val('');
+            chartStartDate = null;
+            chartEndDate = null;
+        }
+
+        function buildDateRangeFromType(period, month, year) {
+            var from, to;
+
+            if (period === 'daily') {
+                from = new Date(year, month, 1, 0, 0, 0);
+                to = new Date(year, month + 1, 0, 23, 59, 59);
+            } else if (period === 'monthly') {
+                from = new Date(year, 0, 1, 0, 0, 0);
+                to = new Date(year, 11, 31, 23, 59, 59);
+            } else {
+                var years = buildYearOptions();
+                from = new Date(years[0], 0, 1, 0, 0, 0);
+                to = new Date(years[years.length - 1], 11, 31, 23, 59, 59);
+            }
+
+            return {
+                fromDate: from.toISOString(),
+                toDate: to.toISOString()
+            };
+        }
+
+        function buildDateRangeFromDates(startDate, endDate) {
+            if (!startDate && !endDate) return { fromDate: null, toDate: null };
+
+            var from = startDate ? new Date(startDate + 'T00:00:00') : null;
+            var to = endDate ? new Date(endDate + 'T23:59:59') : null;
+
+            return {
+                fromDate: from ? from.toISOString() : null,
+                toDate: to ? to.toISOString() : null
+            };
+        }
+
+        function loadChartData() {
+            if (!salesExpensesChart) return;
+
+            $('#chartLoading').show();
+            $('#chartEmptyState').hide();
+
+            var type = periodToTypeMap[chartCurrentPeriod];
+            if (type === undefined) type = 0;
+
+            var range;
+            if (chartUseDates) {
+                range = buildDateRangeFromDates(chartStartDate, chartEndDate);
+            } else {
+                range = buildDateRangeFromType(chartCurrentPeriod, chartCurrentMonth, chartCurrentYear);
+            }
+
+            var requestData = {
+                type: type,
+                fromDate: range.fromDate,
+                toDate: range.toDate
+            };
+
+            $.ajax({
+                url: '/Home/GetSalesAndExpencesStatics',
+                type: 'GET',
+                data: requestData,
+                dataType: 'json',
+                cache: false
+            })
+                .done(function (response) {
+                    $('#chartLoading').hide();
+
+                    var labels = (response && response.labels) || [];
+                    var salesData = (response && response.sales) || [];
+                    var expensesData = (response && response.expenses) || [];
+
+                    salesExpensesChart.data.labels = labels;
+                    salesExpensesChart.data.datasets[0].data = salesData;
+                    salesExpensesChart.data.datasets[1].data = expensesData;
+                    salesExpensesChart.update();
+
+                    updateChartScrollWidth(labels.length);
+
+
+
+                    var $scrollWrapper = $('#chartScrollWrapper');
+                    if ($scrollWrapper.length) {
+
+                        setTimeout(function () {
+                            var el = $scrollWrapper[0];
+                            if (document.dir === 'rtl' || $('html').attr('dir') === 'rtl') {
+
+                                el.scrollLeft = -el.scrollWidth;
+                            } else {
+                                el.scrollLeft = 0;
+                            }
+                        }, 50);
+                    }
+
+                    if (labels.length === 0) {
+                        $('#chartEmptyState').show();
+                    }
+                })
+                .fail(function () {
+                    $('#chartLoading').hide();
+                    salesExpensesChart.data.labels = [];
+                    salesExpensesChart.data.datasets[0].data = [];
+                    salesExpensesChart.data.datasets[1].data = [];
+                    salesExpensesChart.update();
+                    updateChartScrollWidth(0);
+                    $('#chartEmptyState').show();
+                    toastr.error(getDashboardMessage('chartError'));
+                });
+        }
+
+        function updateChartScrollWidth(labelsCount) {
+            var $wrapper = $('#chartCanvasWrapper');
+            var $scrollWrapper = $('#chartScrollWrapper');
+
+            if (!labelsCount || labelsCount <= 0) {
+                $wrapper.css('width', '100%');
+                $scrollWrapper.css('overflow-x', 'hidden');
+                return;
+            }
+
+            var pixelsPerLabel = 50;
+            var maxVisibleLabels = 10;
+            var containerWidth = $scrollWrapper.width() || 600;
+
+            if (labelsCount <= maxVisibleLabels) {
+                $wrapper.css('width', '100%');
+                $scrollWrapper.css('overflow-x', 'hidden');
+            } else {
+                var totalWidth = labelsCount * pixelsPerLabel;
+                $wrapper.css('width', totalWidth + 'px');
+                $scrollWrapper.css('overflow-x', 'auto');
+            }
+
+            if (salesExpensesChart) {
+                salesExpensesChart.resize();
+            }
+        }
+
+        function bindChartFilters() {
+            $(document).on('click', '.chart-filter-btn', function (e) {
+                if ($('#chartUseDatesToggle').is(':checked')) {
+                    e.preventDefault();
+                    return;
+                }
+                $('.chart-filter-btn').removeClass('active');
+                $(this).addClass('active');
+                chartCurrentPeriod = $(this).data('period');
+                updateFilterVisibility();
+                loadChartData();
+            });
+
+            $('#chartMonthFilter').on('change', function () {
+                chartCurrentMonth = parseInt($(this).val(), 10) || 0;
+                loadChartData();
+            });
+
+            $('#chartYearFilter').on('change', function () {
+                chartCurrentYear = parseInt($(this).val(), 10) || new Date().getFullYear();
+                loadChartData();
+            });
+
+            $('#chartUseDatesToggle').on('change', function () {
+                chartUseDates = $(this).is(':checked');
+                updateFilterVisibility();
+                loadChartData();
+            });
+
+            $('#chartStartDateFilter').on('change', function () {
+                chartStartDate = $(this).val() || null;
+                loadChartData();
+            });
+
+            $('#chartEndDateFilter').on('change', function () {
+                chartEndDate = $(this).val() || null;
+                loadChartData();
+            });
+
+            var resizeTimer;
+            $(window).on('resize', function () {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function () {
+                    if (salesExpensesChart) {
+                        salesExpensesChart.resize();
+                    }
+                    syncTableCardHeightWithChart();
+                }, 150);
+            });
+        }
+
+        function syncTableCardHeightWithChart() {
+            if (window.innerWidth <= 1024) {
+                var $chartCard = $('.chart-card');
+                var $tableCard = $('.table-card');
+                if ($chartCard.length && $tableCard.length) {
+                    var chartHeight = $chartCard.outerHeight();
+                    if (chartHeight && chartHeight > 100) {
+                        $tableCard.css({
+                            'height': chartHeight + 'px',
+                            'max-height': chartHeight + 'px'
+                        });
+                    }
+                }
+            } else {
+                $('.table-card').css({
+                    'height': '',
+                    'max-height': ''
+                });
+            }
+        }
+
+        function openBillDetailsModal(billId) {
+            if (!billId) return;
+
+            $('#modalDetailsTableBody').html('<tr><td colspan="6" class="text-center text-muted py-3"><div class="spinner-border spinner-border-sm text-primary" role="status"></div> جاري تحميل التفاصيل...</td></tr>');
+            $('#quickBillDetailsModal').modal('show');
+
+            $.ajax({
+                url: '/SaleBills/GetBillById',
+                type: 'GET',
+                data: { BillId: billId },
+                success: function (response) {
+                    if (response && response.success) {
+                        var header = response.header;
+                        var details = response.details;
+
+                        $('#modalBillNo').text(header.Count);
+                        $('#modalClientName').text(header.Client_Name);
+                        $('#modalClientPhone').text(header.Client_Phone);
+                        $('#modalFinalValue').text(formatNumber(header.FinalValue));
+
+                        var rowsHtml = '';
+                        if (details && details.length > 0) {
+                            $.each(details, function (index, item) {
+                                rowsHtml += `
+                                            <tr>
+                                                <td style="color:black;text-align: center !important;padding: 5px 0px !important;">${index + 1}</td>
+                                                <td style="text-align: center !important;color:black;padding: 5px 0px !important;" class="text-start">${escapeHtml(item.itemName)}</td>
+                                                <td style="text-align: center !important;color:black;padding: 5px 0px !important;" >${formatNumber(item.quantity)}</td>
+                                                <td style="text-align: center !important;color:black;padding: 5px 0px !important;">${escapeHtml(item.unit || '')}</td>
+                                                <td style="text-align: center !important;color:black;padding: 5px 0px !important;">${formatNumber(item.price)}</td>
+                                                <td  class="fw-bold text-success" style="padding: 5px 0px !important;">${formatNumber(item.totalAfterDiscount)}</td>
+                                            </tr>
+                                        `;
+                            });
+                        } else {
+                            rowsHtml = '<tr><td colspan="6" class="text-center text-danger">لا توجد أصناف لهذه الفاتورة</td></tr>';
+                        }
+
+                        $('#modalDetailsTableBody').html(rowsHtml);
+
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            text: response.message || 'حدث خطأ أثناء جلب بيانات الفاتورة',
+                            confirmButtonColor: '#3763b7'
+                        });
+                        $('#quickBillDetailsModal').modal('hide');
+                    }
+                },
+                error: function () {
+                    Swal.fire({
+                        icon: 'error',
+                        text: 'تعذر الاتصال بالخادم',
+                        confirmButtonColor: '#3763b7'
+                    });
+                    $('#quickBillDetailsModal.modal').modal('hide');
+                }
+            });
+        }
+    </script>
+
+    @section Scripts {
+        <script>
+            $(document).ready(function () {
+                mountSubAnnouncementBar();
+                initChartDragScroll();
+                initSalesExpensesChart();
+                populateMonthFilter(chartCurrentMonth);
+                populateYearFilter(chartCurrentYear);
+                bindChartFilters();
+                updateFilterVisibility();
+                loadHomeStatistics();
+                loadChartData();
+                setTimeout(syncTableCardHeightWithChart, 200);
+
+                if (window.ResizeObserver && $('.chart-card').length) {
+                    var chartObserver = new ResizeObserver(function () {
+                        syncTableCardHeightWithChart();
+                    });
+                    chartObserver.observe(document.querySelector('.chart-card'));
+                }
+            });
+
+            function loadHomeStatistics() {
+                $.ajax({
+                    url: '/Home/GetHomeStatistics',
+                    type: 'GET',
+                    dataType: 'json',
+                    cache: false
+                })
+                    .done(function (data) {
+                        console.log('Home statistics:', data);
+
+                        $('#totalVendors').text(
+                            formatNumber(data.TotalVendores)
+                        );
+
+                        $('#totalClients').text(
+                            formatNumber(data.TotalClients)
+                        );
+
+                        $('#totalProducts').text(
+                            formatNumber(data.TotalProducts)
+                        );
+
+                        $('#totalBills').text(
+                            formatNumber(data.TotalBills)
+                        );
+
+                        $('#totalSales').text(
+                            formatNumber(data.TotalSales)
+                        );
+
+                        $('#totalPurchases').text(
+                            formatNumber(data.TotalPurchase)
+                        );
+
+                        fillSalesTable(data.SaleBills);
+                    })
+                    .fail(function (xhr) {
+                        toastr.error(getDashboardMessage('dataError'));
+
+                    });
+            }
+
+            function formatNumber(value) {
+                return Number(value || 0).toLocaleString('en-EG');
+            }
+
+            function fillSalesTable(items) {
+                var html = '';
+
+                $.each(items || [], function (_, item) {
+                    html += `
+                                                <tr>
+                                                    <td>
+                                                        <a href="javascript:void(0);" onclick="openBillDetailsModal('${item.BillId}')" class="d-inline-flex align-items-center gap-1 text-decoration-none fw-bold" style="color: #3763b7;" title="عرض التفاصيل">
+                                                            <i class="fa-regular fa-eye"></i>
+                                                            <span>${escapeHtml(item.No)}</span>
+                                                        </a>
+                                                    </td>
+                                                    <td>${escapeHtml(item.ClientName)}</td>
+                                                    <td>${formatNumber(item.FinalValue)}</td>
+                                                    <td>${item.Date}</td>
+                                                    <td>${item.Time}</td>
+                                                </tr>
+                                            `;
+                });
+
+                if (!html) {
+                    html = `
+                                                <tr>
+                                                    <td colspan="5" style="text-align: center;">
+                                                         ${window.AppMessages.NoData}
+                                                    </td>
+                                                </tr>
+                                            `;
+                }
+
+                $('#salesTableBody').html(html);
+                setTimeout(syncTableCardHeightWithChart, 50);
+            }
+            function escapeHtml(value) {
+                return $('<div>')
+                    .text(value == null ? '' : value)
+                    .html();
+            }
+
+            function initChartDragScroll() {
+                var container = document.getElementById('chartScrollWrapper');
+                if (!container) return;
+
+                var isPointerDown = false;
+                var isDragging = false;
+                var startX = 0;
+                var startScrollLeft = 0;
+
+                container.addEventListener('mousedown', function (e) {
+                    if (e.button !== 0) return;
+                    if (container.scrollWidth <= container.clientWidth + 1) return;
+
+                    isPointerDown = true;
+                    isDragging = false;
+                    startX = e.clientX;
+                    startScrollLeft = container.scrollLeft;
+                });
+
+                window.addEventListener('mousemove', function (e) {
+                    if (!isPointerDown) return;
+
+                    var dx = e.clientX - startX;
+                    if (!isDragging && Math.abs(dx) > 3) {
+                        isDragging = true;
+                        container.classList.add('is-grabbing');
+                    }
+
+                    if (isDragging) {
+                        e.preventDefault();
+                        container.scrollLeft = startScrollLeft - dx;
+                    }
+                });
+
+                function stopChartDrag() {
+                    if (!isPointerDown) return;
+                    isPointerDown = false;
+                    container.classList.remove('is-grabbing');
+                    setTimeout(function () {
+                        isDragging = false;
+                    }, 0);
+                }
+
+                window.addEventListener('mouseup', stopChartDrag);
+                window.addEventListener('blur', stopChartDrag);
+
+                container.addEventListener('click', function (e) {
+                    if (isDragging) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+                }, true);
+            }
+
+            function mountSubAnnouncementBar() {
+                var $strip = $('#homeSubAnnouncement');
+                if (!$strip.length || $strip.data('closed')) return;
+                var $navbar = $('.content > .navbar').first();
+                var $container = $('.content > .container').first();
+
+                if (window.matchMedia('(max-width: 768px)').matches) {
+                    if ($container.length && !$strip.next().is($container)) {
+                        $strip.insertBefore($container);
+                    }
+                } else if ($navbar.length && !$strip.parent().is($navbar)) {
+                    $strip.appendTo($navbar);
+                }
+            }
+
+            $(window).on('resize', mountSubAnnouncementBar);
+
+            function closeSubAnnouncement() {
+                $('#homeSubAnnouncement').data('closed', true).fadeOut(180);
+            }
+        </script>
+    }
+
+
+</body>
+</html>

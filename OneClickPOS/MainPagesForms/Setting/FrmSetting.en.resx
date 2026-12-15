@@ -1,0 +1,1794 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="btnCancel.Text" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="lblHeaderTitle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>461, 2</value>
+  </data>
+  <data name="lblHeaderTitle.Size" type="System.Drawing.Size, System.Drawing">
+    <value>92, 30</value>
+  </data>
+  <data name="lblHeaderTitle.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="btnSave.Text" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="btnSafeSettings.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 0, 0, 0</value>
+  </data>
+  <data name="btnSafeSettings.Text" xml:space="preserve">
+    <value>Safe Settings</value>
+  </data>
+  <data name="btnGeneralSettings.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 0, 0, 0</value>
+  </data>
+  <data name="btnGeneralSettings.Text" xml:space="preserve">
+    <value>General Settings</value>
+  </data>
+  <data name="btnStore.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 0, 0, 0</value>
+  </data>
+  <data name="btnStore.Text" xml:space="preserve">
+    <value>Store</value>
+  </data>
+  <data name="btnBranch.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 0, 0, 0</value>
+  </data>
+  <data name="btnBranch.Text" xml:space="preserve">
+    <value>Branch</value>
+  </data>
+  <data name="btnCompany.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 0, 0, 0</value>
+  </data>
+  <data name="btnCompany.Text" xml:space="preserve">
+    <value>Company</value>
+  </data>
+  <data name="btnDeleteHeader.CheckedImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABGdBTUEAALGPC/xhBQAAAcJJREFUOE+V
+        lEsrRGEYx0e5ZNyGlAYbC3wM5TIWWE5kYSRN+QBqyn2nLLG3YCO2iGJSWJDLVj4BJZcopPH7n3nOMOOM
+        Gb/6Nc/zvM975rznvO/x5SKRSFRhk1lp5f/BxGqcwzM8wBUzjqc4iwFr/xsa+/ECh9Bv5RSqYcR6wlb2
+        hoYYrmO5lbJCTwVu4LiV0mFgEHWxAgxhpw39grEujVvvJvbbUBIKevBaQhkG8RlfsQc7MGy2Yy9q7Anr
+        UHequd8vjGQCIxZHMV9Gbc4IxhQ7kJxgqcVjmC9Rm6MXdaRYiW457iRAPID5knp2xIfoV9CCq1ZXvofi
+        HbU9hvHDIxe7Nk3z1rBZQSs6F+S3Fj9RXDudQHzjkQv11lhNF2xRkFoyv934k0VcSoYOmbkI2VwtuUyx
+        kmOsRC3Ji3nTC50oHdXkSxEk2jbaLgHU2c3k3sxkH7WHtTPSto2Kl6iNXYQ6/I+YjQecwULUI7vC9C8R
+        BffoleAC6nn24RQum4p1UjSmnmL8ffRcGNDH4RxdbnEb9UdyB+/QRUfO++PgQsM0vqk7B+qZtGl/Q2MD
+        6s5eMBPVtjBo7f+DiY3YZtZbOQs+3xcwqLQ+pE6R4AAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnDeleteHeader.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAABGdBTUEAALGPC/xhBQAAAI1JREFUSEvt
+        jcEJgDAQBNOMqdOabEetRQncI8hiNs5HSAbu4eBs0mRSc+R8vV389h01Si5m26iYXMy22XNe67B899yz
+        jVmPOg5lQ9p/PUycjYqJs1ExcTYqJs5GxcTZqJg4GxUTZ6Ni4mxUTJyNiomzUTFxNiQm7YAPn8uy1QNf
+        rmzEXB9qrOdiZjIkKd2PCTC7kNko8QAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnDeleteHeader.Location" type="System.Drawing.Point, System.Drawing">
+    <value>208, 267</value>
+  </data>
+  <data name="btnDeleteHeader.Text" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="btnUploadHeader.CheckedImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABGdBTUEAALGPC/xhBQAAAcJJREFUOE+V
+        lEsrRGEYx0e5ZNyGlAYbC3wM5TIWWE5kYSRN+QBqyn2nLLG3YCO2iGJSWJDLVj4BJZcopPH7n3nOMOOM
+        Gb/6Nc/zvM975rznvO/x5SKRSFRhk1lp5f/BxGqcwzM8wBUzjqc4iwFr/xsa+/ECh9Bv5RSqYcR6wlb2
+        hoYYrmO5lbJCTwVu4LiV0mFgEHWxAgxhpw39grEujVvvJvbbUBIKevBaQhkG8RlfsQc7MGy2Yy9q7Anr
+        UHequd8vjGQCIxZHMV9Gbc4IxhQ7kJxgqcVjmC9Rm6MXdaRYiW457iRAPID5knp2xIfoV9CCq1ZXvofi
+        HbU9hvHDIxe7Nk3z1rBZQSs6F+S3Fj9RXDudQHzjkQv11lhNF2xRkFoyv934k0VcSoYOmbkI2VwtuUyx
+        kmOsRC3Ji3nTC50oHdXkSxEk2jbaLgHU2c3k3sxkH7WHtTPSto2Kl6iNXYQ6/I+YjQecwULUI7vC9C8R
+        BffoleAC6nn24RQum4p1UjSmnmL8ffRcGNDH4RxdbnEb9UdyB+/QRUfO++PgQsM0vqk7B+qZtGl/Q2MD
+        6s5eMBPVtjBo7f+DiY3YZtZbOQs+3xcwqLQ+pE6R4AAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnUploadHeader.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 267</value>
+  </data>
+  <data name="btnUploadHeader.Text" xml:space="preserve">
+    <value>Upload Photo</value>
+  </data>
+  <data name="label11.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 4</value>
+  </data>
+  <data name="label11.Size" type="System.Drawing.Size, System.Drawing">
+    <value>151, 37</value>
+  </data>
+  <data name="label11.Text" xml:space="preserve">
+    <value>Page Footer Image</value>
+  </data>
+  <data name="picHeader.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 52</value>
+  </data>
+  <data name="gunaElipsePanel15.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 383</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="gunaElipsePanel15.TabIndex" type="System.Int32, mscorlib">
+    <value>342</value>
+  </data>
+  <data name="txtPhone.Location" type="System.Drawing.Point, System.Drawing">
+    <value>406, 234</value>
+  </data>
+  <data name="txtMobile2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>406, 275</value>
+  </data>
+  <data name="txtEmail.Location" type="System.Drawing.Point, System.Drawing">
+    <value>120, 275</value>
+  </data>
+  <data name="label9.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 4</value>
+  </data>
+  <data name="label9.Size" type="System.Drawing.Size, System.Drawing">
+    <value>153, 37</value>
+  </data>
+  <data name="label9.Text" xml:space="preserve">
+    <value>Basic Information</value>
+  </data>
+  <data name="txtMobile.Location" type="System.Drawing.Point, System.Drawing">
+    <value>120, 234</value>
+  </data>
+  <data name="txtAddress.Location" type="System.Drawing.Point, System.Drawing">
+    <value>120, 143</value>
+  </data>
+  <data name="txtManager.Location" type="System.Drawing.Point, System.Drawing">
+    <value>120, 102</value>
+  </data>
+  <data name="txtCompanyName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>120, 61</value>
+  </data>
+  <data name="label14.Location" type="System.Drawing.Point, System.Drawing">
+    <value>101, 63</value>
+  </data>
+  <data name="label26.Location" type="System.Drawing.Point, System.Drawing">
+    <value>305, 279</value>
+  </data>
+  <data name="label26.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 23</value>
+  </data>
+  <data name="label26.Text" xml:space="preserve">
+    <value>Landline Number</value>
+  </data>
+  <data name="label23.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 279</value>
+  </data>
+  <data name="label23.Size" type="System.Drawing.Size, System.Drawing">
+    <value>39, 23</value>
+  </data>
+  <data name="label23.Text" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="label22.Location" type="System.Drawing.Point, System.Drawing">
+    <value>305, 238</value>
+  </data>
+  <data name="label22.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 23</value>
+  </data>
+  <data name="label22.Text" xml:space="preserve">
+    <value>Mobile Number 2</value>
+  </data>
+  <data name="label18.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 238</value>
+  </data>
+  <data name="label18.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 23</value>
+  </data>
+  <data name="label18.Text" xml:space="preserve">
+    <value>Mobile Number 1</value>
+  </data>
+  <data name="label17.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 142</value>
+  </data>
+  <data name="label17.Size" type="System.Drawing.Size, System.Drawing">
+    <value>53, 23</value>
+  </data>
+  <data name="label17.Text" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="label16.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 106</value>
+  </data>
+  <data name="label16.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 23</value>
+  </data>
+  <data name="label16.Text" xml:space="preserve">
+    <value>Manager Name</value>
+  </data>
+  <data name="label29.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 65</value>
+  </data>
+  <data name="label29.Size" type="System.Drawing.Size, System.Drawing">
+    <value>92, 23</value>
+  </data>
+  <data name="label29.Text" xml:space="preserve">
+    <value>Company Name</value>
+  </data>
+  <data name="pnlCompanyInfoCard.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 55</value>
+  </data>
+  <data name="pnlCompanyInfoCard.TabIndex" type="System.Int32, mscorlib">
+    <value>340</value>
+  </data>
+  <data name="label8.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 4</value>
+  </data>
+  <data name="label8.Size" type="System.Drawing.Size, System.Drawing">
+    <value>130, 37</value>
+  </data>
+  <data name="label8.TabIndex" type="System.Int32, mscorlib">
+    <value>259</value>
+  </data>
+  <data name="label8.Text" xml:space="preserve">
+    <value>Company Data</value>
+  </data>
+  <data name="gunaElipsePanel1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 6</value>
+  </data>
+  <data name="gunaElipsePanel1.TabIndex" type="System.Int32, mscorlib">
+    <value>339</value>
+  </data>
+  <data name="btnDeleteLogo.CheckedImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABGdBTUEAALGPC/xhBQAAAcJJREFUOE+V
+        lEsrRGEYx0e5ZNyGlAYbC3wM5TIWWE5kYSRN+QBqyn2nLLG3YCO2iGJSWJDLVj4BJZcopPH7n3nOMOOM
+        Gb/6Nc/zvM975rznvO/x5SKRSFRhk1lp5f/BxGqcwzM8wBUzjqc4iwFr/xsa+/ECh9Bv5RSqYcR6wlb2
+        hoYYrmO5lbJCTwVu4LiV0mFgEHWxAgxhpw39grEujVvvJvbbUBIKevBaQhkG8RlfsQc7MGy2Yy9q7Anr
+        UHequd8vjGQCIxZHMV9Gbc4IxhQ7kJxgqcVjmC9Rm6MXdaRYiW457iRAPID5knp2xIfoV9CCq1ZXvofi
+        HbU9hvHDIxe7Nk3z1rBZQSs6F+S3Fj9RXDudQHzjkQv11lhNF2xRkFoyv934k0VcSoYOmbkI2VwtuUyx
+        kmOsRC3Ji3nTC50oHdXkSxEk2jbaLgHU2c3k3sxkH7WHtTPSto2Kl6iNXYQ6/I+YjQecwULUI7vC9C8R
+        BffoleAC6nn24RQum4p1UjSmnmL8ffRcGNDH4RxdbnEb9UdyB+/QRUfO++PgQsM0vqk7B+qZtGl/Q2MD
+        6s5eMBPVtjBo7f+DiY3YZtZbOQs+3xcwqLQ+pE6R4AAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnDeleteLogo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>150, 276</value>
+  </data>
+  <data name="btnDeleteLogo.Text" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="btnUploadLogo.CheckedImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABGdBTUEAALGPC/xhBQAAAcJJREFUOE+V
+        lEsrRGEYx0e5ZNyGlAYbC3wM5TIWWE5kYSRN+QBqyn2nLLG3YCO2iGJSWJDLVj4BJZcopPH7n3nOMOOM
+        Gb/6Nc/zvM975rznvO/x5SKRSFRhk1lp5f/BxGqcwzM8wBUzjqc4iwFr/xsa+/ECh9Bv5RSqYcR6wlb2
+        hoYYrmO5lbJCTwVu4LiV0mFgEHWxAgxhpw39grEujVvvJvbbUBIKevBaQhkG8RlfsQc7MGy2Yy9q7Anr
+        UHequd8vjGQCIxZHMV9Gbc4IxhQ7kJxgqcVjmC9Rm6MXdaRYiW457iRAPID5knp2xIfoV9CCq1ZXvofi
+        HbU9hvHDIxe7Nk3z1rBZQSs6F+S3Fj9RXDudQHzjkQv11lhNF2xRkFoyv934k0VcSoYOmbkI2VwtuUyx
+        kmOsRC3Ji3nTC50oHdXkSxEk2jbaLgHU2c3k3sxkH7WHtTPSto2Kl6iNXYQ6/I+YjQecwULUI7vC9C8R
+        BffoleAC6nn24RQum4p1UjSmnmL8ffRcGNDH4RxdbnEb9UdyB+/QRUfO++PgQsM0vqk7B+qZtGl/Q2MD
+        6s5eMBPVtjBo7f+DiY3YZtZbOQs+3xcwqLQ+pE6R4AAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnUploadLogo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>13, 276</value>
+  </data>
+  <data name="btnUploadLogo.Text" xml:space="preserve">
+    <value>Upload Photo</value>
+  </data>
+  <data name="label10.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 5</value>
+  </data>
+  <data name="label10.Size" type="System.Drawing.Size, System.Drawing">
+    <value>155, 36</value>
+  </data>
+  <data name="label10.Text" xml:space="preserve">
+    <value>Company Logo</value>
+  </data>
+  <data name="label10.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="pnlLogoCard.Location" type="System.Drawing.Point, System.Drawing">
+    <value>608, 55</value>
+  </data>
+  <data name="pnlLogoCard.TabIndex" type="System.Int32, mscorlib">
+    <value>341</value>
+  </data>
+  <data name="label32.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 4</value>
+  </data>
+  <data name="label32.Size" type="System.Drawing.Size, System.Drawing">
+    <value>143, 37</value>
+  </data>
+  <data name="label32.Text" xml:space="preserve">
+    <value>Branches Data</value>
+  </data>
+  <data name="gunaElipsePanel2.TabIndex" type="System.Int32, mscorlib">
+    <value>338</value>
+  </data>
+  <data name="btnDeleteBranch.CheckedImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABGdBTUEAALGPC/xhBQAAAcJJREFUOE+V
+        lEsrRGEYx0e5ZNyGlAYbC3wM5TIWWE5kYSRN+QBqyn2nLLG3YCO2iGJSWJDLVj4BJZcopPH7n3nOMOOM
+        Gb/6Nc/zvM975rznvO/x5SKRSFRhk1lp5f/BxGqcwzM8wBUzjqc4iwFr/xsa+/ECh9Bv5RSqYcR6wlb2
+        hoYYrmO5lbJCTwVu4LiV0mFgEHWxAgxhpw39grEujVvvJvbbUBIKevBaQhkG8RlfsQc7MGy2Yy9q7Anr
+        UHequd8vjGQCIxZHMV9Gbc4IxhQ7kJxgqcVjmC9Rm6MXdaRYiW457iRAPID5knp2xIfoV9CCq1ZXvofi
+        HbU9hvHDIxe7Nk3z1rBZQSs6F+S3Fj9RXDudQHzjkQv11lhNF2xRkFoyv934k0VcSoYOmbkI2VwtuUyx
+        kmOsRC3Ji3nTC50oHdXkSxEk2jbaLgHU2c3k3sxkH7WHtTPSto2Kl6iNXYQ6/I+YjQecwULUI7vC9C8R
+        BffoleAC6nn24RQum4p1UjSmnmL8ffRcGNDH4RxdbnEb9UdyB+/QRUfO++PgQsM0vqk7B+qZtGl/Q2MD
+        6s5eMBPVtjBo7f+DiY3YZtZbOQs+3xcwqLQ+pE6R4AAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnDeleteBranch.Location" type="System.Drawing.Point, System.Drawing">
+    <value>251, 55</value>
+  </data>
+  <data name="btnDeleteBranch.Text" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="btnEditBranch.CheckedImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABGdBTUEAALGPC/xhBQAAAcJJREFUOE+V
+        lEsrRGEYx0e5ZNyGlAYbC3wM5TIWWE5kYSRN+QBqyn2nLLG3YCO2iGJSWJDLVj4BJZcopPH7n3nOMOOM
+        Gb/6Nc/zvM975rznvO/x5SKRSFRhk1lp5f/BxGqcwzM8wBUzjqc4iwFr/xsa+/ECh9Bv5RSqYcR6wlb2
+        hoYYrmO5lbJCTwVu4LiV0mFgEHWxAgxhpw39grEujVvvJvbbUBIKevBaQhkG8RlfsQc7MGy2Yy9q7Anr
+        UHequd8vjGQCIxZHMV9Gbc4IxhQ7kJxgqcVjmC9Rm6MXdaRYiW457iRAPID5knp2xIfoV9CCq1ZXvofi
+        HbU9hvHDIxe7Nk3z1rBZQSs6F+S3Fj9RXDudQHzjkQv11lhNF2xRkFoyv934k0VcSoYOmbkI2VwtuUyx
+        kmOsRC3Ji3nTC50oHdXkSxEk2jbaLgHU2c3k3sxkH7WHtTPSto2Kl6iNXYQ6/I+YjQecwULUI7vC9C8R
+        BffoleAC6nn24RQum4p1UjSmnmL8ffRcGNDH4RxdbnEb9UdyB+/QRUfO++PgQsM0vqk7B+qZtGl/Q2MD
+        6s5eMBPVtjBo7f+DiY3YZtZbOQs+3xcwqLQ+pE6R4AAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnEditBranch.Text" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="label35.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 5</value>
+  </data>
+  <data name="label35.Text" xml:space="preserve">
+    <value>Branches List</value>
+  </data>
+  <data name="btnNewBranch.CheckedImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABGdBTUEAALGPC/xhBQAAAcJJREFUOE+V
+        lEsrRGEYx0e5ZNyGlAYbC3wM5TIWWE5kYSRN+QBqyn2nLLG3YCO2iGJSWJDLVj4BJZcopPH7n3nOMOOM
+        Gb/6Nc/zvM975rznvO/x5SKRSFRhk1lp5f/BxGqcwzM8wBUzjqc4iwFr/xsa+/ECh9Bv5RSqYcR6wlb2
+        hoYYrmO5lbJCTwVu4LiV0mFgEHWxAgxhpw39grEujVvvJvbbUBIKevBaQhkG8RlfsQc7MGy2Yy9q7Anr
+        UHequd8vjGQCIxZHMV9Gbc4IxhQ7kJxgqcVjmC9Rm6MXdaRYiW457iRAPID5knp2xIfoV9CCq1ZXvofi
+        HbU9hvHDIxe7Nk3z1rBZQSs6F+S3Fj9RXDudQHzjkQv11lhNF2xRkFoyv934k0VcSoYOmbkI2VwtuUyx
+        kmOsRC3Ji3nTC50oHdXkSxEk2jbaLgHU2c3k3sxkH7WHtTPSto2Kl6iNXYQ6/I+YjQecwULUI7vC9C8R
+        BffoleAC6nn24RQum4p1UjSmnmL8ffRcGNDH4RxdbnEb9UdyB+/QRUfO++PgQsM0vqk7B+qZtGl/Q2MD
+        6s5eMBPVtjBo7f+DiY3YZtZbOQs+3xcwqLQ+pE6R4AAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnNewBranch.Location" type="System.Drawing.Point, System.Drawing">
+    <value>30, 55</value>
+  </data>
+  <data name="btnNewBranch.Text" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Branch_Name.HeaderText" xml:space="preserve">
+    <value>Branch Name</value>
+  </data>
+  <data name="Resedent.HeaderText" xml:space="preserve">
+    <value>Responsible Person</value>
+  </data>
+  <data name="Resedent.Width" type="System.Int32, mscorlib">
+    <value>147</value>
+  </data>
+  <data name="txtSearchBranches.Text" xml:space="preserve">
+    <value>Search branches...</value>
+  </data>
+  <data name="pnlBranchListCard.Location" type="System.Drawing.Point, System.Drawing">
+    <value>474, 54</value>
+  </data>
+  <data name="pnlBranchListCard.TabIndex" type="System.Int32, mscorlib">
+    <value>340</value>
+  </data>
+  <data name="txtBranchMobile2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>121, 397</value>
+  </data>
+  <data name="txtBranchName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>121, 62</value>
+  </data>
+  <data name="label34.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 5</value>
+  </data>
+  <data name="label34.Size" type="System.Drawing.Size, System.Drawing">
+    <value>162, 37</value>
+  </data>
+  <data name="label34.Text" xml:space="preserve">
+    <value>Branch Information</value>
+  </data>
+  <data name="txtBranchAddress.Location" type="System.Drawing.Point, System.Drawing">
+    <value>121, 152</value>
+  </data>
+  <data name="label36.Location" type="System.Drawing.Point, System.Drawing">
+    <value>19, 66</value>
+  </data>
+  <data name="label36.Size" type="System.Drawing.Size, System.Drawing">
+    <value>79, 23</value>
+  </data>
+  <data name="label36.Text" xml:space="preserve">
+    <value>Branch Name</value>
+  </data>
+  <data name="txtBranchMobile1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>121, 352</value>
+  </data>
+  <data name="label42.Location" type="System.Drawing.Point, System.Drawing">
+    <value>19, 111</value>
+  </data>
+  <data name="label42.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 23</value>
+  </data>
+  <data name="label42.Text" xml:space="preserve">
+    <value>Manager Name</value>
+  </data>
+  <data name="txtBranchPhone.Location" type="System.Drawing.Point, System.Drawing">
+    <value>121, 307</value>
+  </data>
+  <data name="label45.Location" type="System.Drawing.Point, System.Drawing">
+    <value>19, 152</value>
+  </data>
+  <data name="label45.Size" type="System.Drawing.Size, System.Drawing">
+    <value>53, 23</value>
+  </data>
+  <data name="label45.Text" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="txtBranchEmail.Location" type="System.Drawing.Point, System.Drawing">
+    <value>121, 262</value>
+  </data>
+  <data name="label46.Location" type="System.Drawing.Point, System.Drawing">
+    <value>19, 266</value>
+  </data>
+  <data name="label46.Size" type="System.Drawing.Size, System.Drawing">
+    <value>39, 23</value>
+  </data>
+  <data name="label46.Text" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="label49.Location" type="System.Drawing.Point, System.Drawing">
+    <value>19, 401</value>
+  </data>
+  <data name="label49.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 23</value>
+  </data>
+  <data name="label49.Text" xml:space="preserve">
+    <value>Mobile Number 2</value>
+  </data>
+  <data name="label52.Location" type="System.Drawing.Point, System.Drawing">
+    <value>19, 311</value>
+  </data>
+  <data name="label52.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 23</value>
+  </data>
+  <data name="label52.Text" xml:space="preserve">
+    <value>Landline Number</value>
+  </data>
+  <data name="txtBranchManager.Location" type="System.Drawing.Point, System.Drawing">
+    <value>121, 107</value>
+  </data>
+  <data name="label54.Location" type="System.Drawing.Point, System.Drawing">
+    <value>19, 356</value>
+  </data>
+  <data name="label54.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 23</value>
+  </data>
+  <data name="label54.Text" xml:space="preserve">
+    <value>Mobile Number 1</value>
+  </data>
+  <data name="pnlBranchInfoCard.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 54</value>
+  </data>
+  <data name="pnlBranchInfoCard.TabIndex" type="System.Int32, mscorlib">
+    <value>339</value>
+  </data>
+  <data name="label55.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 4</value>
+  </data>
+  <data name="label55.Text" xml:space="preserve">
+    <value>Stores Data</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn2.HeaderText" xml:space="preserve">
+    <value>Store Name</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn3.HeaderText" xml:space="preserve">
+    <value>Storekeeper</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn3.Width" type="System.Int32, mscorlib">
+    <value>97</value>
+  </data>
+  <data name="gunaElipsePanel17.Location" type="System.Drawing.Point, System.Drawing">
+    <value>29, 137</value>
+  </data>
+  <data name="gunaElipsePanel17.TabIndex" type="System.Int32, mscorlib">
+    <value>336</value>
+  </data>
+  <data name="txtSearchStores.Location" type="System.Drawing.Point, System.Drawing">
+    <value>29, 101</value>
+  </data>
+  <data name="txtSearchStores.TabIndex" type="System.Int32, mscorlib">
+    <value>335</value>
+  </data>
+  <data name="txtSearchStores.Text" xml:space="preserve">
+    <value>Search stores...</value>
+  </data>
+  <data name="btnDeleteStore.CheckedImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABGdBTUEAALGPC/xhBQAAAcJJREFUOE+V
+        lEsrRGEYx0e5ZNyGlAYbC3wM5TIWWE5kYSRN+QBqyn2nLLG3YCO2iGJSWJDLVj4BJZcopPH7n3nOMOOM
+        Gb/6Nc/zvM975rznvO/x5SKRSFRhk1lp5f/BxGqcwzM8wBUzjqc4iwFr/xsa+/ECh9Bv5RSqYcR6wlb2
+        hoYYrmO5lbJCTwVu4LiV0mFgEHWxAgxhpw39grEujVvvJvbbUBIKevBaQhkG8RlfsQc7MGy2Yy9q7Anr
+        UHequd8vjGQCIxZHMV9Gbc4IxhQ7kJxgqcVjmC9Rm6MXdaRYiW457iRAPID5knp2xIfoV9CCq1ZXvofi
+        HbU9hvHDIxe7Nk3z1rBZQSs6F+S3Fj9RXDudQHzjkQv11lhNF2xRkFoyv934k0VcSoYOmbkI2VwtuUyx
+        kmOsRC3Ji3nTC50oHdXkSxEk2jbaLgHU2c3k3sxkH7WHtTPSto2Kl6iNXYQ6/I+YjQecwULUI7vC9C8R
+        BffoleAC6nn24RQum4p1UjSmnmL8ffRcGNDH4RxdbnEb9UdyB+/QRUfO++PgQsM0vqk7B+qZtGl/Q2MD
+        6s5eMBPVtjBo7f+DiY3YZtZbOQs+3xcwqLQ+pE6R4AAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnDeleteStore.Location" type="System.Drawing.Point, System.Drawing">
+    <value>250, 58</value>
+  </data>
+  <data name="btnDeleteStore.TabIndex" type="System.Int32, mscorlib">
+    <value>334</value>
+  </data>
+  <data name="btnDeleteStore.Text" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="label60.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 5</value>
+  </data>
+  <data name="label60.Text" xml:space="preserve">
+    <value>Stores List</value>
+  </data>
+  <data name="btnEditStore.CheckedImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABGdBTUEAALGPC/xhBQAAAcJJREFUOE+V
+        lEsrRGEYx0e5ZNyGlAYbC3wM5TIWWE5kYSRN+QBqyn2nLLG3YCO2iGJSWJDLVj4BJZcopPH7n3nOMOOM
+        Gb/6Nc/zvM975rznvO/x5SKRSFRhk1lp5f/BxGqcwzM8wBUzjqc4iwFr/xsa+/ECh9Bv5RSqYcR6wlb2
+        hoYYrmO5lbJCTwVu4LiV0mFgEHWxAgxhpw39grEujVvvJvbbUBIKevBaQhkG8RlfsQc7MGy2Yy9q7Anr
+        UHequd8vjGQCIxZHMV9Gbc4IxhQ7kJxgqcVjmC9Rm6MXdaRYiW457iRAPID5knp2xIfoV9CCq1ZXvofi
+        HbU9hvHDIxe7Nk3z1rBZQSs6F+S3Fj9RXDudQHzjkQv11lhNF2xRkFoyv934k0VcSoYOmbkI2VwtuUyx
+        kmOsRC3Ji3nTC50oHdXkSxEk2jbaLgHU2c3k3sxkH7WHtTPSto2Kl6iNXYQ6/I+YjQecwULUI7vC9C8R
+        BffoleAC6nn24RQum4p1UjSmnmL8ffRcGNDH4RxdbnEb9UdyB+/QRUfO++PgQsM0vqk7B+qZtGl/Q2MD
+        6s5eMBPVtjBo7f+DiY3YZtZbOQs+3xcwqLQ+pE6R4AAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnEditStore.Location" type="System.Drawing.Point, System.Drawing">
+    <value>139, 58</value>
+  </data>
+  <data name="btnEditStore.TabIndex" type="System.Int32, mscorlib">
+    <value>333</value>
+  </data>
+  <data name="btnEditStore.Text" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="btnNewStore.CheckedImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABGdBTUEAALGPC/xhBQAAAcJJREFUOE+V
+        lEsrRGEYx0e5ZNyGlAYbC3wM5TIWWE5kYSRN+QBqyn2nLLG3YCO2iGJSWJDLVj4BJZcopPH7n3nOMOOM
+        Gb/6Nc/zvM975rznvO/x5SKRSFRhk1lp5f/BxGqcwzM8wBUzjqc4iwFr/xsa+/ECh9Bv5RSqYcR6wlb2
+        hoYYrmO5lbJCTwVu4LiV0mFgEHWxAgxhpw39grEujVvvJvbbUBIKevBaQhkG8RlfsQc7MGy2Yy9q7Anr
+        UHequd8vjGQCIxZHMV9Gbc4IxhQ7kJxgqcVjmC9Rm6MXdaRYiW457iRAPID5knp2xIfoV9CCq1ZXvofi
+        HbU9hvHDIxe7Nk3z1rBZQSs6F+S3Fj9RXDudQHzjkQv11lhNF2xRkFoyv934k0VcSoYOmbkI2VwtuUyx
+        kmOsRC3Ji3nTC50oHdXkSxEk2jbaLgHU2c3k3sxkH7WHtTPSto2Kl6iNXYQ6/I+YjQecwULUI7vC9C8R
+        BffoleAC6nn24RQum4p1UjSmnmL8ffRcGNDH4RxdbnEb9UdyB+/QRUfO++PgQsM0vqk7B+qZtGl/Q2MD
+        6s5eMBPVtjBo7f+DiY3YZtZbOQs+3xcwqLQ+pE6R4AAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnNewStore.Location" type="System.Drawing.Point, System.Drawing">
+    <value>29, 58</value>
+  </data>
+  <data name="btnNewStore.TabIndex" type="System.Int32, mscorlib">
+    <value>332</value>
+  </data>
+  <data name="btnNewStore.Text" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="pnlStoreListCard.Location" type="System.Drawing.Point, System.Drawing">
+    <value>474, 54</value>
+  </data>
+  <data name="gunaElipsePanel35.Location" type="System.Drawing.Point, System.Drawing">
+    <value>141, 63</value>
+  </data>
+  <data name="gunaElipsePanel35.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="label59.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 5</value>
+  </data>
+  <data name="label59.Text" xml:space="preserve">
+    <value>Store Data</value>
+  </data>
+  <data name="txtStoreAddress.Location" type="System.Drawing.Point, System.Drawing">
+    <value>141, 160</value>
+  </data>
+  <data name="label61.Location" type="System.Drawing.Point, System.Drawing">
+    <value>26, 65</value>
+  </data>
+  <data name="label61.Size" type="System.Drawing.Size, System.Drawing">
+    <value>94, 26</value>
+  </data>
+  <data name="label61.Text" xml:space="preserve">
+    <value>Branch Name</value>
+  </data>
+  <data name="label63.Location" type="System.Drawing.Point, System.Drawing">
+    <value>26, 119</value>
+  </data>
+  <data name="label63.Size" type="System.Drawing.Size, System.Drawing">
+    <value>70, 23</value>
+  </data>
+  <data name="label63.Text" xml:space="preserve">
+    <value>Store Name</value>
+  </data>
+  <data name="txtStorePhone.Location" type="System.Drawing.Point, System.Drawing">
+    <value>141, 315</value>
+  </data>
+  <data name="label64.Location" type="System.Drawing.Point, System.Drawing">
+    <value>26, 160</value>
+  </data>
+  <data name="label64.Size" type="System.Drawing.Size, System.Drawing">
+    <value>53, 23</value>
+  </data>
+  <data name="label64.Text" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="txtStoreResident.Location" type="System.Drawing.Point, System.Drawing">
+    <value>141, 270</value>
+  </data>
+  <data name="label65.Location" type="System.Drawing.Point, System.Drawing">
+    <value>26, 274</value>
+  </data>
+  <data name="label65.Size" type="System.Drawing.Size, System.Drawing">
+    <value>105, 23</value>
+  </data>
+  <data name="label65.Text" xml:space="preserve">
+    <value>Storekeeper Name</value>
+  </data>
+  <data name="label67.Location" type="System.Drawing.Point, System.Drawing">
+    <value>26, 319</value>
+  </data>
+  <data name="label67.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 23</value>
+  </data>
+  <data name="label67.Text" xml:space="preserve">
+    <value>Mobile Number</value>
+  </data>
+  <data name="txtStoreName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>141, 115</value>
+  </data>
+  <data name="pnlStoreInfoCard.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 54</value>
+  </data>
+  <data name="label3.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 5</value>
+  </data>
+  <data name="label3.Text" xml:space="preserve">
+    <value>Profit Margin</value>
+  </data>
+  <data name="gunaElipsePanel20.Size" type="System.Drawing.Size, System.Drawing">
+    <value>290, 39</value>
+  </data>
+  <data name="rdbLIFO.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="rdbLIFO.Size" type="System.Drawing.Size, System.Drawing">
+    <value>203, 19</value>
+  </data>
+  <data name="rdbLIFO.Text" xml:space="preserve">
+    <value>Profit Margin Using LIFO Method</value>
+  </data>
+  <data name="rdbAverageProfit.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 69</value>
+  </data>
+  <data name="rdbAverageProfit.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="rdbAverageProfit.Size" type="System.Drawing.Size, System.Drawing">
+    <value>281, 19</value>
+  </data>
+  <data name="rdbAverageProfit.Text" xml:space="preserve">
+    <value>Profit Margin Using Weighted Average Method</value>
+  </data>
+  <data name="rdbProfitFIFO.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 45</value>
+  </data>
+  <data name="rdbProfitFIFO.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="rdbProfitFIFO.Size" type="System.Drawing.Size, System.Drawing">
+    <value>203, 19</value>
+  </data>
+  <data name="rdbProfitFIFO.Text" xml:space="preserve">
+    <value>Profit Margin Using FIFO Method</value>
+  </data>
+  <data name="gunaElipsePanel12.Location" type="System.Drawing.Point, System.Drawing">
+    <value>567, 535</value>
+  </data>
+  <data name="gunaElipsePanel12.Size" type="System.Drawing.Size, System.Drawing">
+    <value>290, 162</value>
+  </data>
+  <data name="cmbLang.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="cmbLang.Size" type="System.Drawing.Size, System.Drawing">
+    <value>147, 22</value>
+  </data>
+  <data name="gunaElipsePanel22.Location" type="System.Drawing.Point, System.Drawing">
+    <value>96, 158</value>
+  </data>
+  <data name="gunaElipsePanel22.Size" type="System.Drawing.Size, System.Drawing">
+    <value>155, 30</value>
+  </data>
+  <data name="label6.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 163</value>
+  </data>
+  <data name="label6.Size" type="System.Drawing.Size, System.Drawing">
+    <value>60, 23</value>
+  </data>
+  <data name="label6.Text" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="label39.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label39.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 5</value>
+  </data>
+  <data name="label39.Size" type="System.Drawing.Size, System.Drawing">
+    <value>110, 30</value>
+  </data>
+  <data name="label39.Text" xml:space="preserve">
+    <value>Other Data</value>
+  </data>
+  <data name="gunaElipsePanel30.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 39</value>
+  </data>
+  <data name="cmbCatOffers.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="cmbCatOffers.Size" type="System.Drawing.Size, System.Drawing">
+    <value>148, 22</value>
+  </data>
+  <data name="gunaElipsePanel10.Location" type="System.Drawing.Point, System.Drawing">
+    <value>95, 121</value>
+  </data>
+  <data name="gunaElipsePanel10.Size" type="System.Drawing.Size, System.Drawing">
+    <value>156, 30</value>
+  </data>
+  <data name="txtCurruncy.Location" type="System.Drawing.Point, System.Drawing">
+    <value>95, 48</value>
+  </data>
+  <data name="txtCurruncy.Size" type="System.Drawing.Size, System.Drawing">
+    <value>156, 30</value>
+  </data>
+  <data name="dtpTimeStart.Location" type="System.Drawing.Point, System.Drawing">
+    <value>95, 196</value>
+  </data>
+  <data name="dtpTimeStart.Size" type="System.Drawing.Size, System.Drawing">
+    <value>156, 25</value>
+  </data>
+  <data name="dtpTimeENd.Location" type="System.Drawing.Point, System.Drawing">
+    <value>95, 228</value>
+  </data>
+  <data name="dtpTimeENd.Size" type="System.Drawing.Size, System.Drawing">
+    <value>156, 25</value>
+  </data>
+  <data name="label7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 126</value>
+  </data>
+  <data name="label7.Size" type="System.Drawing.Size, System.Drawing">
+    <value>83, 23</value>
+  </data>
+  <data name="label7.Text" xml:space="preserve">
+    <value>Offers Section</value>
+  </data>
+  <data name="label30.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 229</value>
+  </data>
+  <data name="label30.Size" type="System.Drawing.Size, System.Drawing">
+    <value>82, 23</value>
+  </data>
+  <data name="label30.Text" xml:space="preserve">
+    <value>Day End Time</value>
+  </data>
+  <data name="label28.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 197</value>
+  </data>
+  <data name="label28.Size" type="System.Drawing.Size, System.Drawing">
+    <value>86, 23</value>
+  </data>
+  <data name="label28.Text" xml:space="preserve">
+    <value>Day Start Time</value>
+  </data>
+  <data name="txtWhatsNo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>95, 85</value>
+  </data>
+  <data name="txtWhatsNo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>156, 30</value>
+  </data>
+  <data name="label47.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 52</value>
+  </data>
+  <data name="label47.Size" type="System.Drawing.Size, System.Drawing">
+    <value>89, 23</value>
+  </data>
+  <data name="label47.Text" xml:space="preserve">
+    <value>Currency Name</value>
+  </data>
+  <data name="label31.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 89</value>
+  </data>
+  <data name="label31.Size" type="System.Drawing.Size, System.Drawing">
+    <value>136, 23</value>
+  </data>
+  <data name="label31.Text" xml:space="preserve">
+    <value>Manager Phone Number</value>
+  </data>
+  <data name="gunaElipsePanel29.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 434</value>
+  </data>
+  <data name="gunaElipsePanel29.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 263</value>
+  </data>
+  <data name="cmbBackUpIndex.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="gunaElipsePanel9.Location" type="System.Drawing.Point, System.Drawing">
+    <value>111, 44</value>
+  </data>
+  <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 48</value>
+  </data>
+  <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>97, 23</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value>Load Backup File</value>
+  </data>
+  <data name="label33.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 12</value>
+  </data>
+  <data name="label33.Size" type="System.Drawing.Size, System.Drawing">
+    <value>75, 23</value>
+  </data>
+  <data name="label33.Text" xml:space="preserve">
+    <value>Backup Path</value>
+  </data>
+  <data name="btnBrowseBackup.Location" type="System.Drawing.Point, System.Drawing">
+    <value>241, 6</value>
+  </data>
+  <data name="txtBackupPath.Location" type="System.Drawing.Point, System.Drawing">
+    <value>111, 8</value>
+  </data>
+  <data name="tpBackup.Size" type="System.Drawing.Size, System.Drawing">
+    <value>279, 83</value>
+  </data>
+  <data name="tpBackup.Text" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="btnUpdateEMenu.Location" type="System.Drawing.Point, System.Drawing">
+    <value>66, 23</value>
+  </data>
+  <data name="btnUpdateEMenu.Text" xml:space="preserve">
+    <value>Update Online Menu</value>
+  </data>
+  <data name="tabPage2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>279, 83</value>
+  </data>
+  <data name="tabPage2.Text" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="tcOtherData.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="tcOtherData.Size" type="System.Drawing.Size, System.Drawing">
+    <value>287, 119</value>
+  </data>
+  <data name="label25.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label25.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 5</value>
+  </data>
+  <data name="label25.Size" type="System.Drawing.Size, System.Drawing">
+    <value>106, 30</value>
+  </data>
+  <data name="label25.Text" xml:space="preserve">
+    <value>Scale Data</value>
+  </data>
+  <data name="gunaElipsePanel32.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 39</value>
+  </data>
+  <data name="txtStartCodeOfWeightBarcode.Location" type="System.Drawing.Point, System.Drawing">
+    <value>120, 44</value>
+  </data>
+  <data name="txtStartCodeOfWeightBarcode.Size" type="System.Drawing.Size, System.Drawing">
+    <value>131, 30</value>
+  </data>
+  <data name="cmbBarcodeType.Properties.Items" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="cmbBarcodeType.Properties.Items1" xml:space="preserve">
+    <value>Weight</value>
+  </data>
+  <data name="cmbBarcodeType.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="cmbBarcodeType.Size" type="System.Drawing.Size, System.Drawing">
+    <value>123, 22</value>
+  </data>
+  <data name="gunaElipsePanel31.Location" type="System.Drawing.Point, System.Drawing">
+    <value>120, 78</value>
+  </data>
+  <data name="gunaElipsePanel31.Size" type="System.Drawing.Size, System.Drawing">
+    <value>131, 30</value>
+  </data>
+  <data name="label24.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 48</value>
+  </data>
+  <data name="label24.Size" type="System.Drawing.Size, System.Drawing">
+    <value>114, 23</value>
+  </data>
+  <data name="label24.Text" xml:space="preserve">
+    <value>Scale Barcode Prefix</value>
+  </data>
+  <data name="label38.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 82</value>
+  </data>
+  <data name="label38.Size" type="System.Drawing.Size, System.Drawing">
+    <value>108, 23</value>
+  </data>
+  <data name="label38.Text" xml:space="preserve">
+    <value>Scale Barcode Type</value>
+  </data>
+  <data name="gunaElipsePanel23.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 318</value>
+  </data>
+  <data name="gunaElipsePanel23.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 113</value>
+  </data>
+  <data name="label5.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 4</value>
+  </data>
+  <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
+    <value>132, 31</value>
+  </data>
+  <data name="label5.Text" xml:space="preserve">
+    <value>Sales Settings</value>
+  </data>
+  <data name="cbUseNumbersForNotes.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbUseNumbersForNotes.Location" type="System.Drawing.Point, System.Drawing">
+    <value>335, 406</value>
+  </data>
+  <data name="cbUseNumbersForNotes.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 29</value>
+  </data>
+  <data name="cbUseNumbersForNotes.Text" xml:space="preserve">
+    <value>Use Numbers in Notes</value>
+  </data>
+  <data name="CbNoSessions.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="CbNoSessions.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="CbNoSessions.Location" type="System.Drawing.Point, System.Drawing">
+    <value>335, 376</value>
+  </data>
+  <data name="CbNoSessions.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 29</value>
+  </data>
+  <data name="CbNoSessions.Text" xml:space="preserve">
+    <value>Cancel Shift System</value>
+  </data>
+  <data name="cbNoTrxWithOutMoneySafe.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbNoTrxWithOutMoneySafe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>335, 346</value>
+  </data>
+  <data name="cbNoTrxWithOutMoneySafe.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 29</value>
+  </data>
+  <data name="cbNoTrxWithOutMoneySafe.Text" xml:space="preserve">
+    <value>No Financial Transactions Without Safe</value>
+  </data>
+  <data name="cbUseMoneySafesWhileSalling.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbUseMoneySafesWhileSalling.Location" type="System.Drawing.Point, System.Drawing">
+    <value>335, 316</value>
+  </data>
+  <data name="cbUseMoneySafesWhileSalling.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 29</value>
+  </data>
+  <data name="cbUseMoneySafesWhileSalling.Text" xml:space="preserve">
+    <value>Use Main Safes</value>
+  </data>
+  <data name="cbUseSameProductMultiTimsInSaleBill.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbUseSameProductMultiTimsInSaleBill.Location" type="System.Drawing.Point, System.Drawing">
+    <value>335, 286</value>
+  </data>
+  <data name="cbUseSameProductMultiTimsInSaleBill.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 29</value>
+  </data>
+  <data name="cbUseSameProductMultiTimsInSaleBill.Text" xml:space="preserve">
+    <value>Duplicate Item Notes in Invoice</value>
+  </data>
+  <data name="cbAlwaysShowCategoriesinSaleScreen.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbAlwaysShowCategoriesinSaleScreen.Location" type="System.Drawing.Point, System.Drawing">
+    <value>335, 256</value>
+  </data>
+  <data name="cbAlwaysShowCategoriesinSaleScreen.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 29</value>
+  </data>
+  <data name="cbAlwaysShowCategoriesinSaleScreen.Text" xml:space="preserve">
+    <value>Display Categories Always in Sales Screen</value>
+  </data>
+  <data name="cbUseSmallSizeInTableViewer.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbUseSmallSizeInTableViewer.Location" type="System.Drawing.Point, System.Drawing">
+    <value>335, 166</value>
+  </data>
+  <data name="cbUseSmallSizeInTableViewer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 29</value>
+  </data>
+  <data name="cbUseSmallSizeInTableViewer.Text" xml:space="preserve">
+    <value>Display Table Images in Small Size in Hall Screen</value>
+  </data>
+  <data name="cbIsSaleCash.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbIsSaleCash.Location" type="System.Drawing.Point, System.Drawing">
+    <value>335, 136</value>
+  </data>
+  <data name="cbIsSaleCash.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 29</value>
+  </data>
+  <data name="cbIsSaleCash.Text" xml:space="preserve">
+    <value>Enable Deferred Invoices</value>
+  </data>
+  <data name="cbSaleBySession.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbSaleBySession.Location" type="System.Drawing.Point, System.Drawing">
+    <value>335, 76</value>
+  </data>
+  <data name="cbSaleBySession.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 29</value>
+  </data>
+  <data name="cbSaleBySession.Text" xml:space="preserve">
+    <value>Each Cashier is responsible for their own price lists</value>
+  </data>
+  <data name="cbSaleByStoreBalance.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbSaleByStoreBalance.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="cbSaleByStoreBalance.Location" type="System.Drawing.Point, System.Drawing">
+    <value>335, 46</value>
+  </data>
+  <data name="cbSaleByStoreBalance.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 29</value>
+  </data>
+  <data name="cbSaleByStoreBalance.Text" xml:space="preserve">
+    <value>Issue Items with Stock Only</value>
+  </data>
+  <data name="cbPointsActive.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbPointsActive.Location" type="System.Drawing.Point, System.Drawing">
+    <value>335, 196</value>
+  </data>
+  <data name="cbPointsActive.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 29</value>
+  </data>
+  <data name="cbPointsActive.Text" xml:space="preserve">
+    <value>Activate Points System on Invoice</value>
+  </data>
+  <data name="chShowItemDiscount.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="chShowItemDiscount.Location" type="System.Drawing.Point, System.Drawing">
+    <value>335, 226</value>
+  </data>
+  <data name="chShowItemDiscount.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 29</value>
+  </data>
+  <data name="chShowItemDiscount.Text" xml:space="preserve">
+    <value>Show Item Discount in Sales Screen</value>
+  </data>
+  <data name="cbShowPaymentType.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbShowPaymentType.Location" type="System.Drawing.Point, System.Drawing">
+    <value>335, 106</value>
+  </data>
+  <data name="cbShowPaymentType.Size" type="System.Drawing.Size, System.Drawing">
+    <value>248, 29</value>
+  </data>
+  <data name="cbShowPaymentType.Text" xml:space="preserve">
+    <value>Show Payment Type</value>
+  </data>
+  <data name="cbCaptinOrderNotRecieveBoon.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 494</value>
+  </data>
+  <data name="cbCaptinOrderNotRecieveBoon.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbCaptinOrderNotRecieveBoon.Text" xml:space="preserve">
+    <value>Captain Order Instead of Receipt</value>
+  </data>
+  <data name="cbAutoFinishDelivery.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbAutoFinishDelivery.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 346</value>
+  </data>
+  <data name="cbAutoFinishDelivery.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbAutoFinishDelivery.Text" xml:space="preserve">
+    <value>End Delivery Invoice Immediately</value>
+  </data>
+  <data name="cbShowPriceAfterVat.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbShowPriceAfterVat.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 466</value>
+  </data>
+  <data name="cbShowPriceAfterVat.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbShowPriceAfterVat.Text" xml:space="preserve">
+    <value>Show Price After Tax</value>
+  </data>
+  <data name="cbShowVisa.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbShowVisa.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 436</value>
+  </data>
+  <data name="cbShowVisa.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbShowVisa.Text" xml:space="preserve">
+    <value>Show Delivery Fee in Sales Screen</value>
+  </data>
+  <data name="cbShowTotalSession.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbShowTotalSession.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 406</value>
+  </data>
+  <data name="cbShowTotalSession.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbShowTotalSession.Text" xml:space="preserve">
+    <value>Show Shift Total for Cashier</value>
+  </data>
+  <data name="cbAutoPrintTakeaway.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbAutoPrintTakeaway.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 376</value>
+  </data>
+  <data name="cbAutoPrintTakeaway.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbAutoPrintTakeaway.Text" xml:space="preserve">
+    <value>Print Takeaway Invoice Immediately on Completion</value>
+  </data>
+  <data name="cbIsCountPerSession.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbIsCountPerSession.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 196</value>
+  </data>
+  <data name="cbIsCountPerSession.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbIsCountPerSession.Text" xml:space="preserve">
+    <value>Enable Daily Invoice Auto-Numbering</value>
+  </data>
+  <data name="cbUseBillType.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbUseBillType.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 256</value>
+  </data>
+  <data name="cbUseBillType.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbUseBillType.Text" xml:space="preserve">
+    <value>Daily Numbering Based on Order Type</value>
+  </data>
+  <data name="CBCountBySessionOnly.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="CBCountBySessionOnly.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 226</value>
+  </data>
+  <data name="CBCountBySessionOnly.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="CBCountBySessionOnly.Text" xml:space="preserve">
+    <value>Daily Numbering Based on Shift and Not Time</value>
+  </data>
+  <data name="cbAutoFinishSala.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbAutoFinishSala.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 286</value>
+  </data>
+  <data name="cbAutoFinishSala.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbAutoFinishSala.Text" xml:space="preserve">
+    <value>Finish Hall Invoice Immediately</value>
+  </data>
+  <data name="cbAutoFinishTakeaway.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbAutoFinishTakeaway.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 316</value>
+  </data>
+  <data name="cbAutoFinishTakeaway.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbAutoFinishTakeaway.Text" xml:space="preserve">
+    <value>End Takeaway Invoice Immediately</value>
+  </data>
+  <data name="cbShowCategoryIcon.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbShowCategoryIcon.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 166</value>
+  </data>
+  <data name="cbShowCategoryIcon.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbShowCategoryIcon.Text" xml:space="preserve">
+    <value>Display Category Images</value>
+  </data>
+  <data name="cbShowbigPicture.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbShowbigPicture.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 136</value>
+  </data>
+  <data name="cbShowbigPicture.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbShowbigPicture.Text" xml:space="preserve">
+    <value>Display Large Images in Sales Screen</value>
+  </data>
+  <data name="cbShowProductPicture.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbShowProductPicture.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 106</value>
+  </data>
+  <data name="cbShowProductPicture.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbShowProductPicture.Text" xml:space="preserve">
+    <value>Display Item Images</value>
+  </data>
+  <data name="cbShowTikwayClientName.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbShowTikwayClientName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 76</value>
+  </data>
+  <data name="cbShowTikwayClientName.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbShowTikwayClientName.Text" xml:space="preserve">
+    <value>Display Client Name on Takeaway</value>
+  </data>
+  <data name="cbShowPaymentScreen.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbShowPaymentScreen.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="cbShowPaymentScreen.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 46</value>
+  </data>
+  <data name="cbShowPaymentScreen.Size" type="System.Drawing.Size, System.Drawing">
+    <value>291, 29</value>
+  </data>
+  <data name="cbShowPaymentScreen.Text" xml:space="preserve">
+    <value>Show Payment Screen</value>
+  </data>
+  <data name="gunaElipsePanel7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>270, 6</value>
+  </data>
+  <data name="label4.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 5</value>
+  </data>
+  <data name="label4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 29</value>
+  </data>
+  <data name="label4.Text" xml:space="preserve">
+    <value>Backup</value>
+  </data>
+  <data name="gunaElipsePanel21.Size" type="System.Drawing.Size, System.Drawing">
+    <value>295, 39</value>
+  </data>
+  <data name="gunaElipsePanel11.Size" type="System.Drawing.Size, System.Drawing">
+    <value>295, 162</value>
+  </data>
+  <data name="label21.Location" type="System.Drawing.Point, System.Drawing">
+    <value>231, 51</value>
+  </data>
+  <data name="label20.Location" type="System.Drawing.Point, System.Drawing">
+    <value>231, 85</value>
+  </data>
+  <data name="label13.Location" type="System.Drawing.Point, System.Drawing">
+    <value>231, 119</value>
+  </data>
+  <data name="txtVatPercent.Location" type="System.Drawing.Point, System.Drawing">
+    <value>160, 46</value>
+  </data>
+  <data name="txtVatPercent.Size" type="System.Drawing.Size, System.Drawing">
+    <value>70, 28</value>
+  </data>
+  <data name="txtDiscountPercent.Location" type="System.Drawing.Point, System.Drawing">
+    <value>160, 80</value>
+  </data>
+  <data name="txtDiscountPercent.Size" type="System.Drawing.Size, System.Drawing">
+    <value>70, 28</value>
+  </data>
+  <data name="txtChargingCost.Location" type="System.Drawing.Point, System.Drawing">
+    <value>160, 148</value>
+  </data>
+  <data name="txtChargingCost.Size" type="System.Drawing.Size, System.Drawing">
+    <value>70, 28</value>
+  </data>
+  <data name="txtServicePercent.Location" type="System.Drawing.Point, System.Drawing">
+    <value>160, 114</value>
+  </data>
+  <data name="txtServicePercent.Size" type="System.Drawing.Size, System.Drawing">
+    <value>70, 28</value>
+  </data>
+  <data name="label2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 5</value>
+  </data>
+  <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>201, 29</value>
+  </data>
+  <data name="label2.Text" xml:space="preserve">
+    <value>Tax and Financial Settings</value>
+  </data>
+  <data name="gunaElipsePanel19.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 39</value>
+  </data>
+  <data name="label43.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 83</value>
+  </data>
+  <data name="label43.Size" type="System.Drawing.Size, System.Drawing">
+    <value>157, 23</value>
+  </data>
+  <data name="label43.Text" xml:space="preserve">
+    <value>Default Discount Percentage</value>
+  </data>
+  <data name="label57.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 151</value>
+  </data>
+  <data name="label57.Size" type="System.Drawing.Size, System.Drawing">
+    <value>133, 23</value>
+  </data>
+  <data name="label57.Text" xml:space="preserve">
+    <value>Default Delivery Service</value>
+  </data>
+  <data name="label58.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 117</value>
+  </data>
+  <data name="label58.Size" type="System.Drawing.Size, System.Drawing">
+    <value>148, 23</value>
+  </data>
+  <data name="label58.Text" xml:space="preserve">
+    <value>Default Service Percentage</value>
+  </data>
+  <data name="label27.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 49</value>
+  </data>
+  <data name="label27.Size" type="System.Drawing.Size, System.Drawing">
+    <value>128, 23</value>
+  </data>
+  <data name="label27.Text" xml:space="preserve">
+    <value>Default Tax Percentage</value>
+  </data>
+  <data name="gunaElipsePanel13.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 131</value>
+  </data>
+  <data name="gunaElipsePanel13.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 184</value>
+  </data>
+  <data name="cmbPurchaseStore.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="gunaElipsePanel28.Location" type="System.Drawing.Point, System.Drawing">
+    <value>92, 46</value>
+  </data>
+  <data name="cmbSaleStores.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="gunaElipsePanel27.Location" type="System.Drawing.Point, System.Drawing">
+    <value>92, 82</value>
+  </data>
+  <data name="label66.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label66.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 5</value>
+  </data>
+  <data name="label66.Size" type="System.Drawing.Size, System.Drawing">
+    <value>161, 30</value>
+  </data>
+  <data name="label66.Text" xml:space="preserve">
+    <value>Branch Information</value>
+  </data>
+  <data name="gunaElipsePanel25.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 39</value>
+  </data>
+  <data name="label53.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label53.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 50</value>
+  </data>
+  <data name="label53.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 23</value>
+  </data>
+  <data name="label53.Text" xml:space="preserve">
+    <value>Purchase Store</value>
+  </data>
+  <data name="label44.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label44.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 86</value>
+  </data>
+  <data name="label44.Size" type="System.Drawing.Size, System.Drawing">
+    <value>68, 23</value>
+  </data>
+  <data name="label44.Text" xml:space="preserve">
+    <value>Sales Store</value>
+  </data>
+  <data name="gunaElipsePanel18.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 6</value>
+  </data>
+  <data name="gunaElipsePanel18.Size" type="System.Drawing.Size, System.Drawing">
+    <value>259, 122</value>
+  </data>
+  <data name="cmbKitBoon.Properties.Items" xml:space="preserve">
+    <value>Print Kitchen Ticket</value>
+  </data>
+  <data name="cmbKitBoon.Properties.Items1" xml:space="preserve">
+    <value>Do Not Print Kitchen Ticket</value>
+  </data>
+  <data name="cmbKitBoon.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="gunaElipsePanel55.Location" type="System.Drawing.Point, System.Drawing">
+    <value>193, 85</value>
+  </data>
+  <data name="gunaElipsePanel40.Location" type="System.Drawing.Point, System.Drawing">
+    <value>193, 353</value>
+  </data>
+  <data name="gunaElipsePanel40.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="cbIsdelivery.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="cbIsdelivery.Location" type="System.Drawing.Point, System.Drawing">
+    <value>27, 354</value>
+  </data>
+  <data name="cbIsdelivery.Text" xml:space="preserve">
+    <value>Delivery Printer</value>
+  </data>
+  <data name="gunaElipsePanel34.Location" type="System.Drawing.Point, System.Drawing">
+    <value>193, 263</value>
+  </data>
+  <data name="gunaElipsePanel34.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="label12.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label12.Location" type="System.Drawing.Point, System.Drawing">
+    <value>27, 267</value>
+  </data>
+  <data name="label12.Size" type="System.Drawing.Size, System.Drawing">
+    <value>122, 23</value>
+  </data>
+  <data name="label12.Text" xml:space="preserve">
+    <value>Barcode Printer Name</value>
+  </data>
+  <data name="label71.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label71.Location" type="System.Drawing.Point, System.Drawing">
+    <value>27, 312</value>
+  </data>
+  <data name="label71.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 23</value>
+  </data>
+  <data name="label71.Text" xml:space="preserve">
+    <value>Barcode Sticker Size</value>
+  </data>
+  <data name="gunaElipsePanel43.Location" type="System.Drawing.Point, System.Drawing">
+    <value>193, 308</value>
+  </data>
+  <data name="gunaElipsePanel43.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="pictureBox2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>561, 76</value>
+  </data>
+  <data name="label78.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label78.Location" type="System.Drawing.Point, System.Drawing">
+    <value>27, 443</value>
+  </data>
+  <data name="label78.Size" type="System.Drawing.Size, System.Drawing">
+    <value>114, 23</value>
+  </data>
+  <data name="label78.Text" xml:space="preserve">
+    <value>Invoice Footer Notes</value>
+  </data>
+  <data name="label80.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label80.Location" type="System.Drawing.Point, System.Drawing">
+    <value>27, 402</value>
+  </data>
+  <data name="label80.Size" type="System.Drawing.Size, System.Drawing">
+    <value>111, 23</value>
+  </data>
+  <data name="label80.Text" xml:space="preserve">
+    <value>Receipt Copy Count</value>
+  </data>
+  <data name="label81.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label81.Location" type="System.Drawing.Point, System.Drawing">
+    <value>27, 221</value>
+  </data>
+  <data name="label81.Size" type="System.Drawing.Size, System.Drawing">
+    <value>164, 23</value>
+  </data>
+  <data name="label81.Text" xml:space="preserve">
+    <value>Receipt Voucher Printer Name</value>
+  </data>
+  <data name="label82.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label82.Location" type="System.Drawing.Point, System.Drawing">
+    <value>27, 177</value>
+  </data>
+  <data name="label82.Size" type="System.Drawing.Size, System.Drawing">
+    <value>165, 23</value>
+  </data>
+  <data name="label82.Text" xml:space="preserve">
+    <value>Kitchen Voucher Printer Name</value>
+  </data>
+  <data name="label83.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label83.Location" type="System.Drawing.Point, System.Drawing">
+    <value>27, 133</value>
+  </data>
+  <data name="label83.Size" type="System.Drawing.Size, System.Drawing">
+    <value>117, 23</value>
+  </data>
+  <data name="label83.Text" xml:space="preserve">
+    <value>Invoice Printer Name</value>
+  </data>
+  <data name="label85.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label85.Location" type="System.Drawing.Point, System.Drawing">
+    <value>27, 89</value>
+  </data>
+  <data name="label85.Size" type="System.Drawing.Size, System.Drawing">
+    <value>110, 23</value>
+  </data>
+  <data name="label85.Text" xml:space="preserve">
+    <value>Print Kitchen Ticket</value>
+  </data>
+  <data name="label87.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label87.Location" type="System.Drawing.Point, System.Drawing">
+    <value>27, 45</value>
+  </data>
+  <data name="label87.Size" type="System.Drawing.Size, System.Drawing">
+    <value>109, 23</value>
+  </data>
+  <data name="label87.Text" xml:space="preserve">
+    <value>Print Receipt Ticket</value>
+  </data>
+  <data name="txtBillNotes.Location" type="System.Drawing.Point, System.Drawing">
+    <value>193, 443</value>
+  </data>
+  <data name="txtBillCopies.Location" type="System.Drawing.Point, System.Drawing">
+    <value>193, 398</value>
+  </data>
+  <data name="cmbReciveBoon.Properties.Items" xml:space="preserve">
+    <value>Print Receiving Ticket</value>
+  </data>
+  <data name="cmbReciveBoon.Properties.Items1" xml:space="preserve">
+    <value>Do Not Print Receiving Ticket</value>
+  </data>
+  <data name="cmbReciveBoon.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="gunaElipsePanel41.Location" type="System.Drawing.Point, System.Drawing">
+    <value>193, 41</value>
+  </data>
+  <data name="cmbRecietPrinters.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="gunaElipsePanel39.Location" type="System.Drawing.Point, System.Drawing">
+    <value>193, 129</value>
+  </data>
+  <data name="gunaElipsePanel38.Location" type="System.Drawing.Point, System.Drawing">
+    <value>193, 217</value>
+  </data>
+  <data name="gunaElipsePanel38.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="gunaElipsePanel37.Location" type="System.Drawing.Point, System.Drawing">
+    <value>193, 173</value>
+  </data>
+  <data name="gunaElipsePanel37.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="$this.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="$this.RightToLeftLayout" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+</root>

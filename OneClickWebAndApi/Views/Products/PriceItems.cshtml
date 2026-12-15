@@ -1,0 +1,463 @@
+﻿@using OneClickBusiness.Resources;
+@{
+    Layout = null;
+    var currentLang = Request.Cookies["lang"]?.Value == "en" ? "en" : "ar";
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+}
+@model dynamic
+
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Messages.BulkPriceUpdate</title>
+    <style>
+        .price-header {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #3763b7;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eef2f7;
+        }
+
+        .radio-row {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        .radio-box {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+            .radio-box:hover:not(.disabled) {
+                border-color: #3763b7;
+                background: #fff;
+                transform: translateY(-2px);
+            }
+
+            .radio-box.selected {
+                background: linear-gradient(135deg, rgba(55, 99, 183, 0.05), rgba(55, 99, 183, 0.1));
+                box-shadow: 0 5px 15px rgba(55, 99, 183, 0.15);
+            }
+
+            .radio-box.disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+                background: #e9ecef;
+                border-color: #dee2e6;
+            }
+
+                .radio-box.disabled:hover {
+                    transform: none;
+                    background: #e9ecef;
+                }
+
+            .radio-box input[type="radio"] {
+                width: 20px;
+                height: 20px;
+                margin: 0;
+                accent-color: #3763b7;
+                cursor: pointer;
+            }
+
+            .radio-box.disabled input[type="radio"] {
+                cursor: not-allowed;
+            }
+
+            .radio-box label {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                cursor: pointer;
+                margin: 0;
+                font-weight: 600;
+                font-size: 1.1rem;
+                color: #333;
+            }
+
+            .radio-box.disabled label {
+                cursor: not-allowed;
+            }
+
+        /* Group Box Style */
+        .group-box {
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px solid #ced4da;
+            border-radius: 12px;
+            background: #fff;
+            text-align: right;
+        }
+
+        .group-box-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #3763b7;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e9ecef;
+            text-align: center;
+        }
+
+        /* Updated style: horizontal form group with label next to input */
+        .form-group-custom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+            .form-group-custom label {
+                font-weight: 600;
+                color: #333;
+                font-size: 0.9rem;
+                min-width: 100px;
+                text-align: right;
+                margin: 0;
+            }
+
+        .form-control-custom {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+            text-align: center;
+        }
+
+            .form-control-custom:focus {
+                border-color: #3763b7;
+                outline: none;
+                box-shadow: 0 0 0 2px rgba(55, 99, 183, 0.1);
+            }
+
+            .form-control-custom[readonly] {
+                background-color: #e9ecef;
+                cursor: not-allowed;
+                text-align: center;
+            }
+
+        /* Price Inputs Section */
+        .price-inputs-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+        }
+
+        .price-inputs-title {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #3763b7;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .btn-confirm {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #3763b7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+            .btn-confirm:hover {
+                background: #2a4f9e;
+                transform: translateY(-1px);
+            }
+
+        /* Responsive: stack labels on top for small screens */
+        @@media (max-width: 576px) {
+            .form-group-custom {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+                .form-group-custom label {
+                    text-align: center;
+                    margin-bottom: 5px;
+                }
+        }
+
+        @@media (max-width: 768px) {
+            .radio-row {
+                flex-direction: column;
+            }
+        }
+        /* تنسيق الحاوية لتكون على سطر واحد */
+        .horizontal-inputs-container {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+        }
+
+        .flex-1 {
+            flex: 1;
+        }
+
+        /* لضمان بقاء الرمز بجانب الحقل بشكل أنيق */
+        .input-with-symbol {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .symbol {
+            color: black;
+            font-weight: bold;
+        }
+
+        @@media (max-width: 480px) {
+            .horizontal-inputs-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <form id="priceItemsForm">
+            @Html.AntiForgeryToken()
+
+            <div class="radio-row">
+                <div class="radio-box" id="rightBox" onclick="selectBox('right')">
+                    <label>
+                        <input type="radio" name="pricingOption" value="category" id="radioCategory">
+                        <span>@Messages.UpdateWholeCategoryPrices</span>
+                    </label>
+
+                    <div id="rightContent">
+                        <div class="group-box">
+                            <div class="group-box-title">
+                                <i class="fa-solid fa-folder-open"></i> @Messages.CategoryData
+                            </div>
+
+                            <div class="form-group-custom">
+                                <label>@Messages.SelectCategory</label>
+                                <select id="categorySelect" class="form-control-custom" onchange="getCategoryItemsCount()">
+                                    <option value="" hidden disabled selected>-- @Messages.SelectCategory --</option>
+                                    @if (ViewBag.AllCatergory != null)
+                                    {
+                                        foreach (var cat in ViewBag.AllCatergory)
+                                        {
+                                            <option value="@cat.Id">@cat.Name</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="form-group-custom">
+                                <label>@Messages.NumberOfItems</label>
+                                <input type="text" id="itemsCount" class="form-control-custom" readonly placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="radio-box" id="leftBox" onclick="selectBox('left')">
+                    <label>
+                        <input type="radio" name="pricingOption" value="purchaseInvoice" id="radioInvoice">
+                        <span>@Messages.UpdateItemsPricesFromPurchaseInvoice</span>
+                    </label>
+
+                    <div id="leftContent">
+                        <div class="group-box">
+                            <div class="group-box-title">
+                                <i class="fa-solid fa-file-invoice"></i> @Messages.InvoiceData
+                            </div>
+
+                            <div class="form-group-custom">
+                                <label>@Messages.InvoiceNumber</label>
+                                <input type="text" id="invoiceNumber" class="form-control-custom" placeholder="@Messages.EnterInvoiceNumber">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="price-inputs-section">
+                <div class="horizontal-inputs-container">
+                    <div class="form-group-custom flex-1">
+                        <label> @Messages.AddPercentageToSellingPrice</label>
+                        <div class="input-with-symbol">
+                            <input type="number" style="margin-right: 4px; background-color: gainsboro; " id="percentageValue" class="form-control-custom" step="0.01">
+                            <span class="symbol">%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group-custom flex-1">
+                        <label>@Messages.AddFixedAmountToSellingPrice</label>
+                        <div class="input-with-symbol">
+                            <input type="number" id="fixedValue" style="margin-right: 4px; background-color: gainsboro; " class="form-control-custom" step="0.01">
+                            <span class="symbol">$</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let selectedBox = null;
+
+        function selectBox(side) {
+            if (side === 'right' && document.getElementById('rightBox').classList.contains('disabled')) return;
+            if (side === 'left' && document.getElementById('leftBox').classList.contains('disabled')) return;
+
+            selectedBox = side;
+
+            // إزالة التحديد من الكل
+            document.getElementById('rightBox').classList.remove('selected');
+            document.getElementById('leftBox').classList.remove('selected');
+
+            // إضافة التحديد للصندوق المختار
+            if (side === 'right') {
+                document.getElementById('rightBox').classList.add('selected');
+                document.getElementById('radioCategory').checked = true;
+                document.getElementById('radioInvoice').checked = false;
+
+            } else {
+                document.getElementById('leftBox').classList.add('selected');
+                document.getElementById('radioInvoice').checked = true;
+                document.getElementById('radioCategory').checked = false;
+            }
+        }
+
+        function getCategoryItemsCount() {
+            var categoryId = $('#categorySelect').val();
+            if (categoryId) {
+                $.ajax({
+                    url: '/Products/GetCountProductByCategoryId',
+                    type: 'GET',
+                    data: { CategoryId: categoryId },
+                    success: function (response) {
+                        $('#itemsCount').val(response.data || 0);
+                    },
+                    error: function () {
+                        $('#itemsCount').val('@Messages.Error');
+                    }
+                });
+            } else {
+                $('#itemsCount').val('0');
+            }
+        }
+
+
+
+        function resetSelection() {
+            selectedBox = null;
+            document.getElementById('rightBox').classList.remove('selected', 'disabled');
+            document.getElementById('leftBox').classList.remove('selected', 'disabled');
+            document.getElementById('radioCategory').checked = false;
+            document.getElementById('radioInvoice').checked = false;
+            document.getElementById('rightContent').classList.add('hidden-content');
+            document.getElementById('leftContent').classList.add('hidden-content');
+            $('#categorySelect').val('');
+            $('#itemsCount').val('0');
+            $('#invoiceNumber').val('');
+            $('#percentageValue').val('');
+            $('#fixedValue').val('');
+        }
+
+        const percentageInput = document.getElementById('percentageValue');
+        const fixedValueInput = document.getElementById('fixedValue');
+
+        function toggleInputsBasedOnValue() {
+            const hasPercentage = percentageInput.value !== null && percentageInput.value !== undefined && percentageInput.value !== '';
+            const hasFixedValue = fixedValueInput.value !== null && fixedValueInput.value !== undefined && fixedValueInput.value !== '';
+
+            if (hasPercentage) {
+                fixedValueInput.disabled = true;
+                fixedValueInput.style.backgroundColor = '#e9ecef';
+                fixedValueInput.style.cursor = 'not-allowed';
+            } else {
+                fixedValueInput.disabled = false;
+                fixedValueInput.style.backgroundColor = '';
+                fixedValueInput.style.cursor = '';
+            }
+
+            if (hasFixedValue) {
+                percentageInput.disabled = true;
+                percentageInput.style.backgroundColor = '#e9ecef';
+                percentageInput.style.cursor = 'not-allowed';
+            } else {
+                percentageInput.disabled = false;
+                percentageInput.style.backgroundColor = '';
+                percentageInput.style.cursor = '';
+            }
+
+            if (!hasPercentage && !hasFixedValue) {
+                percentageInput.disabled = false;
+                fixedValueInput.disabled = false;
+                percentageInput.style.backgroundColor = '';
+                fixedValueInput.style.backgroundColor = '';
+            }
+        }
+
+        percentageInput.addEventListener('input', function () {
+            if (this.value !== '') {
+                fixedValueInput.value = '';   
+                fixedValueInput.disabled = true;
+                fixedValueInput.style.backgroundColor = '#e9ecef';
+                fixedValueInput.style.cursor = 'not-allowed';
+                percentageInput.disabled = false;
+                percentageInput.style.backgroundColor = '';
+            } else {
+                if (fixedValueInput.value === '') {
+                    fixedValueInput.disabled = false;
+                    fixedValueInput.style.backgroundColor = '';
+                }
+            }
+            toggleInputsBasedOnValue();
+        });
+
+        fixedValueInput.addEventListener('input', function () {
+
+            if (this.value !== '') {
+                percentageInput.value = '';
+                percentageInput.disabled = true;
+                percentageInput.style.backgroundColor = '#e9ecef';
+                percentageInput.style.cursor = 'not-allowed';
+                fixedValueInput.disabled = false;
+                fixedValueInput.style.backgroundColor = '';
+            } else {
+
+                if (percentageInput.value === '') {
+                    percentageInput.disabled = false;
+                    percentageInput.style.backgroundColor = '';
+                }
+            }
+            toggleInputsBasedOnValue();
+        });
+
+        window.addEventListener('DOMContentLoaded', function () {
+            toggleInputsBasedOnValue();
+        });
+    </script>
+</body>
+</html>

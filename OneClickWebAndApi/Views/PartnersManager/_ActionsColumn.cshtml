@@ -1,0 +1,13 @@
+@model OneClickBusiness.VM.PartnerVM
+
+<td class="no-print">
+    <a href="javascript:void(0);" onclick="editPartner('@Model.Id');" class="btn btn-secondary btn-sm me-1" title="تعديل">
+        <i class="fa fa-edit"></i>
+    </a>
+    <a href="javascript:void(0);" onclick="showPartnerTransactions('@Model.Id');" class="btn btn-info btn-sm me-1 text-white" style="background: #2564d6;" title="كشف الحركات">
+        <i class="fa fa-list"></i>
+    </a>
+    <a href="javascript:void(0);" onclick="deletePartner('@Model.Id');" class="btn btn-danger btn-sm" title="حذف">
+        <i class="fa fa-trash"></i>
+    </a>
+</td>

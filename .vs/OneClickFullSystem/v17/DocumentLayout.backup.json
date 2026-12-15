@@ -1,0 +1,306 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B97D052A-22DA-4AB4-8BDE-E7605FE03B89}|OneClickPOS\\OneClickPOS.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickpos\\mainpagesforms\\vendors\\frmvendordepitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{B97D052A-22DA-4AB4-8BDE-E7605FE03B89}|OneClickPOS\\OneClickPOS.csproj|solutionrelative:oneclickpos\\mainpagesforms\\vendors\\frmvendordepitor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B97D052A-22DA-4AB4-8BDE-E7605FE03B89}|OneClickPOS\\OneClickPOS.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickpos\\mainpagesforms\\accounts\\frmmonthaccounts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B97D052A-22DA-4AB4-8BDE-E7605FE03B89}|OneClickPOS\\OneClickPOS.csproj|solutionrelative:oneclickpos\\mainpagesforms\\accounts\\frmmonthaccounts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickbusiness\\business\\moneysafesbusiness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|solutionrelative:oneclickbusiness\\business\\moneysafesbusiness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickbusiness\\business\\billbusiness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|solutionrelative:oneclickbusiness\\business\\billbusiness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickbusiness\\business\\userbusiness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|solutionrelative:oneclickbusiness\\business\\userbusiness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickbusiness\\business\\vendorbusiness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|solutionrelative:oneclickbusiness\\business\\vendorbusiness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickbusiness\\business\\wbbusiness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|solutionrelative:oneclickbusiness\\business\\wbbusiness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickbusiness\\business\\companybusiness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|solutionrelative:oneclickbusiness\\business\\companybusiness.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B97D052A-22DA-4AB4-8BDE-E7605FE03B89}|OneClickPOS\\OneClickPOS.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickpos\\mainpagesforms\\offers\\frmofferaddedit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{B97D052A-22DA-4AB4-8BDE-E7605FE03B89}|OneClickPOS\\OneClickPOS.csproj|solutionrelative:oneclickpos\\mainpagesforms\\offers\\frmofferaddedit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B97D052A-22DA-4AB4-8BDE-E7605FE03B89}|OneClickPOS\\OneClickPOS.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickpos\\mainpagesforms\\productmultisize\\frmaddproductmultisize.resx||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{B97D052A-22DA-4AB4-8BDE-E7605FE03B89}|OneClickPOS\\OneClickPOS.csproj|solutionrelative:oneclickpos\\mainpagesforms\\productmultisize\\frmaddproductmultisize.resx||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickbusiness\\resources\\messages.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|solutionrelative:oneclickbusiness\\resources\\messages.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickbusiness\\menuhatbusiness\\menuhat\\emenuservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3AD7CE91-055F-44DA-A9F3-6A805C0ADF14}|OneClickBusiness\\OneClickBusiness.csproj|solutionrelative:oneclickbusiness\\menuhatbusiness\\menuhat\\emenuservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EF87AFB5-48BF-40CF-9E1F-72DFD9F6F615}|OneClickWebAndApi\\OneClickWebAndApi.csproj|d:\\dev_caches\\tfs\\new oneclick\\oneclickfullversion\\oneclickwebandapi\\views\\partnersmanager\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EF87AFB5-48BF-40CF-9E1F-72DFD9F6F615}|OneClickWebAndApi\\OneClickWebAndApi.csproj|solutionrelative:oneclickwebandapi\\views\\partnersmanager\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EF87AFB5-48BF-40CF-9E1F-72DFD9F6F615}|OneClickWebAndApi\\OneClickWebAndApi.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickwebandapi\\views\\products\\productform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EF87AFB5-48BF-40CF-9E1F-72DFD9F6F615}|OneClickWebAndApi\\OneClickWebAndApi.csproj|solutionrelative:oneclickwebandapi\\views\\products\\productform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EF87AFB5-48BF-40CF-9E1F-72DFD9F6F615}|OneClickWebAndApi\\OneClickWebAndApi.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickwebandapi\\views\\products\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EF87AFB5-48BF-40CF-9E1F-72DFD9F6F615}|OneClickWebAndApi\\OneClickWebAndApi.csproj|solutionrelative:oneclickwebandapi\\views\\products\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EF87AFB5-48BF-40CF-9E1F-72DFD9F6F615}|OneClickWebAndApi\\OneClickWebAndApi.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickwebandapi\\views\\profitmargin\\profitmargindetailed_index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EF87AFB5-48BF-40CF-9E1F-72DFD9F6F615}|OneClickWebAndApi\\OneClickWebAndApi.csproj|solutionrelative:oneclickwebandapi\\views\\profitmargin\\profitmargindetailed_index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EF87AFB5-48BF-40CF-9E1F-72DFD9F6F615}|OneClickWebAndApi\\OneClickWebAndApi.csproj|D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\oneclickwebandapi\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{EF87AFB5-48BF-40CF-9E1F-72DFD9F6F615}|OneClickWebAndApi\\OneClickWebAndApi.csproj|solutionrelative:oneclickwebandapi\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 17,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickWebAndApi\\Views\\PartnersManager\\Index.cshtml",
+              "RelativeDocumentMoniker": "OneClickWebAndApi\\Views\\PartnersManager\\Index.cshtml",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickWebAndApi\\Views\\PartnersManager\\Index.cshtml [Read Only]",
+              "RelativeToolTip": "OneClickWebAndApi\\Views\\PartnersManager\\Index.cshtml [Read Only]",
+              "ViewState": "AgIAAD0DAAAAAAAAAAAwwF4DAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-08T10:55:25.056Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{a975660a-81e4-4830-aa25-1b824c3bf732}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "EMenuServices.cs",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\MenuhatBusiness\\Menuhat\\EMenuServices.cs",
+              "RelativeDocumentMoniker": "OneClickBusiness\\MenuhatBusiness\\Menuhat\\EMenuServices.cs",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\MenuhatBusiness\\Menuhat\\EMenuServices.cs [Read Only]",
+              "RelativeToolTip": "OneClickBusiness\\MenuhatBusiness\\Menuhat\\EMenuServices.cs [Read Only]",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAAAFYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T11:27:16.502Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickWebAndApi\\Views\\Products\\Index.cshtml",
+              "RelativeDocumentMoniker": "OneClickWebAndApi\\Views\\Products\\Index.cshtml",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickWebAndApi\\Views\\Products\\Index.cshtml [Read Only]",
+              "RelativeToolTip": "OneClickWebAndApi\\Views\\Products\\Index.cshtml [Read Only]",
+              "ViewState": "AgIAANAAAAAAAAAAAAAAwOwAAABhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-08T08:51:08.856Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "frmAddProductMultiSize.resx",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickPOS\\MainPagesForms\\ProductMultiSize\\frmAddProductMultiSize.resx",
+              "RelativeDocumentMoniker": "OneClickPOS\\MainPagesForms\\ProductMultiSize\\frmAddProductMultiSize.resx",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickPOS\\MainPagesForms\\ProductMultiSize\\frmAddProductMultiSize.resx [Read Only]",
+              "RelativeToolTip": "OneClickPOS\\MainPagesForms\\ProductMultiSize\\frmAddProductMultiSize.resx [Read Only]",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAAAMkAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-12-08T08:50:34.423Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ProductForm.cshtml",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickWebAndApi\\Views\\Products\\ProductForm.cshtml",
+              "RelativeDocumentMoniker": "OneClickWebAndApi\\Views\\Products\\ProductForm.cshtml",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickWebAndApi\\Views\\Products\\ProductForm.cshtml [Read Only]",
+              "RelativeToolTip": "OneClickWebAndApi\\Views\\Products\\ProductForm.cshtml [Read Only]",
+              "ViewState": "AgIAANoCAAAAAAAAAAA3wPMCAAB0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-08T08:48:14.669Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ProfitMarginDetailed_Index.cshtml",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickWebAndApi\\Views\\ProfitMargin\\ProfitMarginDetailed_Index.cshtml",
+              "RelativeDocumentMoniker": "OneClickWebAndApi\\Views\\ProfitMargin\\ProfitMarginDetailed_Index.cshtml",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickWebAndApi\\Views\\ProfitMargin\\ProfitMarginDetailed_Index.cshtml [Read Only]",
+              "RelativeToolTip": "OneClickWebAndApi\\Views\\ProfitMargin\\ProfitMarginDetailed_Index.cshtml [Read Only]",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvx8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-08T08:44:18.857Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Web.config",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickWebAndApi\\Web.config",
+              "RelativeDocumentMoniker": "OneClickWebAndApi\\Web.config",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickWebAndApi\\Web.config",
+              "RelativeToolTip": "OneClickWebAndApi\\Web.config",
+              "ViewState": "AgIAAGEAAAAAAAAAAAAAwH8AAADLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-12-08T08:20:39.687Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "frmOfferAddEdit.cs [Design]",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickPOS\\MainPagesForms\\Offers\\frmOfferAddEdit.cs",
+              "RelativeDocumentMoniker": "OneClickPOS\\MainPagesForms\\Offers\\frmOfferAddEdit.cs",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickPOS\\MainPagesForms\\Offers\\frmOfferAddEdit.cs [Design]",
+              "RelativeToolTip": "OneClickPOS\\MainPagesForms\\Offers\\frmOfferAddEdit.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T15:45:34.742Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CompanyBusiness.cs",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Business\\CompanyBusiness.cs",
+              "RelativeDocumentMoniker": "OneClickBusiness\\Business\\CompanyBusiness.cs",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Business\\CompanyBusiness.cs",
+              "RelativeToolTip": "OneClickBusiness\\Business\\CompanyBusiness.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T14:03:44.956Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "WBBusiness.cs",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Business\\WBBusiness.cs",
+              "RelativeDocumentMoniker": "OneClickBusiness\\Business\\WBBusiness.cs",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Business\\WBBusiness.cs",
+              "RelativeToolTip": "OneClickBusiness\\Business\\WBBusiness.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAswGcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T14:03:24.077Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Messages.resx",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Resources\\Messages.resx",
+              "RelativeDocumentMoniker": "OneClickBusiness\\Resources\\Messages.resx",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Resources\\Messages.resx",
+              "RelativeToolTip": "OneClickBusiness\\Resources\\Messages.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-12-07T14:02:01.191Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "VendorBusiness.cs",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Business\\VendorBusiness.cs",
+              "RelativeDocumentMoniker": "OneClickBusiness\\Business\\VendorBusiness.cs",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Business\\VendorBusiness.cs [Read Only]",
+              "RelativeToolTip": "OneClickBusiness\\Business\\VendorBusiness.cs [Read Only]",
+              "ViewState": "AgIAAI8GAAAAAAAAAAAAAI4GAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T14:00:40.97Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "UserBusiness.cs",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Business\\UserBusiness.cs",
+              "RelativeDocumentMoniker": "OneClickBusiness\\Business\\UserBusiness.cs",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Business\\UserBusiness.cs",
+              "RelativeToolTip": "OneClickBusiness\\Business\\UserBusiness.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T14:00:38.128Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BillBusiness.cs",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Business\\BillBusiness.cs",
+              "RelativeDocumentMoniker": "OneClickBusiness\\Business\\BillBusiness.cs",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Business\\BillBusiness.cs [Read Only]",
+              "RelativeToolTip": "OneClickBusiness\\Business\\BillBusiness.cs [Read Only]",
+              "ViewState": "AgIAAFwIAAAAAAAAAAAAAFsIAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T12:05:19.72Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MoneySafesBusiness.cs",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Business\\MoneySafesBusiness.cs",
+              "RelativeDocumentMoniker": "OneClickBusiness\\Business\\MoneySafesBusiness.cs",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickBusiness\\Business\\MoneySafesBusiness.cs [Read Only]",
+              "RelativeToolTip": "OneClickBusiness\\Business\\MoneySafesBusiness.cs [Read Only]",
+              "ViewState": "AgIAADQDAAAAAAAAAAAAAHwCAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T08:55:57.645Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "frmMonthAccounts.cs",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickPOS\\MainPagesForms\\Accounts\\frmMonthAccounts.cs",
+              "RelativeDocumentMoniker": "OneClickPOS\\MainPagesForms\\Accounts\\frmMonthAccounts.cs",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickPOS\\MainPagesForms\\Accounts\\frmMonthAccounts.cs [Read Only]",
+              "RelativeToolTip": "OneClickPOS\\MainPagesForms\\Accounts\\frmMonthAccounts.cs [Read Only]",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAAAEEAAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T08:55:07.858Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FrmVendorDepitor.cs [Design]",
+              "DocumentMoniker": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickPOS\\MainPagesForms\\Vendors\\FrmVendorDepitor.cs",
+              "RelativeDocumentMoniker": "OneClickPOS\\MainPagesForms\\Vendors\\FrmVendorDepitor.cs",
+              "ToolTip": "D:\\Dev_Caches\\TFS\\New OneClick\\OneClickFullVersion\\OneClickPOS\\MainPagesForms\\Vendors\\FrmVendorDepitor.cs [Design]",
+              "RelativeToolTip": "OneClickPOS\\MainPagesForms\\Vendors\\FrmVendorDepitor.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T15:54:11.741Z",
+              "EditorCaption": " [Design]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

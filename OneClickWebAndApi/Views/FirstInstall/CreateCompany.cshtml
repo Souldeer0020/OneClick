@@ -1,0 +1,655 @@
+﻿@model OneClickBusiness.DTOS.CompanyDTO
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Click - إعدادات الشركة</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-y: auto;
+            background: linear-gradient(180deg, #86b7fe73 0%, #ffffff 100%) !important;
+            color: var(--text-dark);
+            font-family: Calibri, Cairo, Tahoma, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            position: relative;
+        }
+
+        .setup-card {
+            position: relative;
+            z-index: 1;
+            background: #eff6ff;
+            width: 800px;
+            max-width: 100%;
+            height: 710px;
+            border-radius: 5px;
+            box-shadow: 0 20px 60px rgba(37, 99, 235, 0.12), 0 4px 12px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            padding: 28px 33px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--border);
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 33.33%;
+            background: linear-gradient(90deg, var(--primary), #60a5fa);
+            border-radius: 4px;
+        }
+
+        .top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: end;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .step-badge {
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 5px 14px;
+            border-radius: 5px;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: bold;
+            color: #3b82f6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 18px;
+        }
+
+            .form-grid .full {
+                grid-column: 1 / -1;
+            }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .field label {
+                font-size: 13px;
+                font-weight: 600;
+                color: #334155;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+
+                .field label .req {
+                    color: var(--danger);
+                    font-size: 14px;
+                }
+
+            .field input {
+                width: 100%;
+                padding: 11px 14px;
+                font-size: 14px;
+                font-family: inherit;
+                color: var(--text-dark);
+                background: #fff;
+                border: 1.5px solid var(--border);
+                border-radius: 5px;
+                outline: none;
+                transition: all 0.2s;
+                text-align: center;
+            }
+
+                .field input:focus {
+                    border-color: #b4dbed;
+                    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+                }
+
+        /* رسالة التحقق من رقم الهاتف */
+        .phone-feedback {
+            font-size: 12px;
+            font-weight: 600;
+            min-height: 16px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+
+            .phone-feedback.valid {
+                color: #16a34a;
+            }
+
+            .phone-feedback.invalid {
+                color: var(--danger);
+            }
+
+            .phone-feedback.checking {
+                color: var(--text-muted);
+            }
+
+        .field input.is-invalid {
+            border-color: var(--danger);
+            background: #fef2f2;
+        }
+
+        .field input.is-valid {
+            border-color: #16a34a;
+            background: #f0fdf4;
+        }
+
+        .button-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 24px;
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            background-color: #ffffff;
+            color: var(--text-dark);
+            border: 1.5px solid var(--border);
+            padding: 7px 55px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none !important;
+        }
+
+            .btn:hover {
+                background-color: #f8fafc;
+                border-color: #cbd5e1;
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #3b82f6);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+            .btn-primary:hover {
+                background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+            border-color: transparent;
+        }
+
+            .btn-danger:hover {
+                background: #dc2626;
+            }
+
+        .btn-group-right {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-link {
+            position: relative;
+            z-index: 1;
+            width: 800px;
+            max-width: 100%;
+            margin-top: 18px;
+            font-size: 12.5px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+            .footer-link a {
+                color: var(--primary);
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+                .footer-link a:hover {
+                    text-decoration: underline;
+                }
+
+        @@media (max-width: 850px) {
+            .setup-card {
+                width: 100%;
+                height: auto;
+                min-height: 710px;
+                padding: 28px 22px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-bar {
+                flex-direction: column-reverse;
+            }
+
+            .btn-group-right {
+                width: 100%;
+            }
+
+                .btn-group-right .btn {
+                    flex: 1;
+                    justify-content: center;
+                }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-link {
+                width: 100%;
+            }
+        }
+
+        .btn-primary:disabled,
+        .btn-primary.disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+            opacity: 0.6;
+            transform: none;
+        }
+
+            .btn-primary:disabled:hover,
+            .btn-primary.disabled:hover {
+                background: #94a3b8;
+                transform: none;
+                box-shadow: none;
+            }
+    </style>
+</head>
+<body>
+
+    @using (Html.BeginForm("CreateCompany", "FirstInstall", FormMethod.Post, new { id = "companyForm", @class = "setup-card", onsubmit = "return false;" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="top-bar">
+            <span class="step-badge">الخطوة 2 من 6</span>
+        </div>
+
+        <!-- بيانات الشركة -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">🏢 بيانات الشركة</div>
+                <input type="hidden" name="SysK" id="sysK" value="@Model?.SysK" />
+            </div>
+
+            <div class="form-grid">
+                <div class="field full">
+                    <label for="companyName">اسم الشركة <span class="req">*</span></label>
+                    <input type="text" id="companyName" name="Name" value="@(Model?.Name)" required />
+                </div>
+
+                <div class="field">
+                    <label for="managerName">اسم المدير</label>
+                    <input type="text" id="managerName" name="Manager" value="@(Model?.Manager)" />
+                </div>
+
+                <div class="field">
+                    <label for="address">العنوان</label>
+                    <input type="text" id="address" name="Address" value="@(Model?.Address)" />
+                </div>
+            </div>
+        </div>
+
+        <!-- بيانات الاتصال -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">📞 بيانات الاتصال</div>
+            </div>
+
+            <div class="form-grid">
+                <div class="field full">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" name="Email" value="@(Model?.Email)" />
+                </div>
+
+                <div class="field">
+                    <label for="landline">رقم الأرضي</label>
+                    <input type="tel" id="landline" name="Phone" value="@(Model?.Phone)" />
+                </div>
+
+                <div class="field">
+                    <label for="mobile1">
+                        رقم محمول 1 <span class="req">*</span>
+                        <span class="req">سوف يتم تفعيل رقم الهاتف عند الضغط على زر التالي</span>
+                    </label>
+                    <input type="tel" id="mobile1" name="Mobile1" maxlength="11" value="@(Model?.Mobile1)" oninput="validatePhoneInput(this);" required />
+                    <span id="phoneFeedback" class="phone-feedback"></span>
+                </div>
+
+                <div class="field full">
+                    <label for="mobile2">رقم محمول 2</label>
+                    <input type="tel" id="mobile2" name="Mobile2" value="@(Model?.Mobile2)" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-bar">
+            <button type="button" class="btn btn-primary disabled" id="nextBtn" disabled onclick="nextStep()">التالي</button>
+            <div class="btn-group-right">
+                <button type="button" class="btn btn-danger" onclick="confirmExit()">إلغاء</button>
+                <a href="@Url.Action("WelcomeScreen", "FirstInstall")" class="btn btn-primary">السابق</a>
+            </div>
+        </div>
+    }
+
+    <div class="footer-link">
+        لمزيد من المعلومات يرجى زيارة موقعنا
+        <a href="http://www.zahran4it.com" target="_blank" rel="noopener">www.zahran4it.com</a>
+    </div>
+
+    <script src="~/Design/lib/sweetalert2/sweetalert2.all.min.js" defer></script>
+    <script>
+        let phoneCheckTimeout = null;
+        let isPhoneAvailable = false;
+
+        const nextBtn = document.getElementById('nextBtn');
+        const companyNameInput = document.getElementById('companyName');
+        const mobile1Input = document.getElementById('mobile1');
+
+        function setNextButtonDisabled(disabled) {
+            if (!nextBtn) return;
+            nextBtn.disabled = disabled;
+            if (disabled) {
+                nextBtn.classList.add('disabled');
+            } else {
+                nextBtn.classList.remove('disabled');
+            }
+        }
+
+        function checkFormValidity() {
+            const isNameValid = companyNameInput.value.trim().length > 0;
+            if (isNameValid && isPhoneAvailable) {
+                setNextButtonDisabled(false);
+            } else {
+                setNextButtonDisabled(true);
+            }
+        }
+
+        companyNameInput.addEventListener('input', function () {
+            checkFormValidity();
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            setNextButtonDisabled(true);
+            if (mobile1Input.value.trim().length === 11) {
+                mobile1Input.dispatchEvent(new Event('input'));
+            }
+        });
+
+        function confirmExit() {
+            Swal.fire({
+                title: 'هل أنت متأكد؟',
+                text: "سيتم إلغاء العملية وحذف كافة البيانات المدخلة!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'نعم، أخرج',
+                cancelButtonText: 'تراجع',
+                reverseButtons: true,
+                heightAuto: false,
+                scrollbarPadding: false
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const sysKInput = document.getElementById('sysK');
+                    const sysK = sysKInput ? sysKInput.value : '';
+                    const token = document.querySelector('input[name="__RequestVerificationToken"]');
+                    const tokenVal = token ? token.value : '';
+
+                    fetch('@Url.Action("CancelSetup", "FirstInstall")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'RequestVerificationToken': tokenVal
+                        },
+                        body: 'sysK=' + encodeURIComponent(sysK)
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        window.location.href = data.redirectUrl || '@Url.Action("Index", "Home")';
+                    })
+                    .catch(err => {
+                        console.error('Error cancelling setup:', err);
+                        window.location.href = '@Url.Action("Index", "Home")';
+                    });
+                }
+            });
+        }
+
+        function validatePhoneInput(input) {
+            input.value = input.value.replace(/[^0-9]/g, '');
+        }
+
+        mobile1Input.addEventListener('input', function () {
+            const phone = this.value.trim();
+            const feedback = document.getElementById('phoneFeedback');
+            const input = this;
+
+            isPhoneAvailable = false;
+            checkFormValidity();
+
+            input.classList.remove('is-valid', 'is-invalid');
+
+            if (phoneCheckTimeout) {
+                clearTimeout(phoneCheckTimeout);
+            }
+
+            if (!phone) {
+                feedback.textContent = '';
+                feedback.className = 'phone-feedback';
+                return;
+            }
+
+            if (phone.length < 11) {
+                feedback.textContent = 'يجب أن يكون الرقم 11 رقمًا';
+                feedback.className = 'phone-feedback invalid';
+                input.classList.add('is-invalid');
+                return;
+            }
+
+            const mobileRegex = /^01[0125][0-9]{8}$/;
+            if (!mobileRegex.test(phone)) {
+                feedback.textContent = 'صيغة الرقم غير صحيحة (مثال: 01012345678)';
+                feedback.className = 'phone-feedback invalid';
+                input.classList.add('is-invalid');
+                return;
+            }
+
+            feedback.textContent = '⏳ جاري التحقق من الرقم...';
+            feedback.className = 'phone-feedback checking';
+
+            phoneCheckTimeout = setTimeout(function () {
+                const url = '@Url.Action("CheckPhoneExists", "FirstInstall")' + '?phone=' + encodeURIComponent(phone);
+
+                fetch(url, { method: 'GET' })
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.exists) {
+                            feedback.textContent = '⚠️ ' + data.message;
+                            feedback.className = 'phone-feedback invalid';
+                            input.classList.add('is-invalid');
+                            isPhoneAvailable = false;
+                        } else {
+                            feedback.textContent = '✓ الرقم متاح للتسجيل';
+                            feedback.className = 'phone-feedback valid';
+                            input.classList.add('is-valid');
+                            isPhoneAvailable = true;
+                        }
+                        checkFormValidity();
+                    })
+                    .catch(err => {
+                        console.error('Phone check error:', err);
+                        feedback.textContent = 'تعذر التحقق من الرقم حالياً';
+                        feedback.className = 'phone-feedback invalid';
+                        isPhoneAvailable = false;
+                        checkFormValidity();
+                    });
+            }, 400);
+        });
+
+        function nextStep() {
+            const CompanyName = companyNameInput.value.trim();
+            const CompanyMobile = mobile1Input.value.trim();
+
+            if (!CompanyName) {
+                Swal.fire({
+                    text: 'يرجى إدخال اسم الشركة',
+                    icon: 'error',
+                    confirmButtonColor: '#2563eb',
+                    confirmButtonText: 'حسناً',
+                    heightAuto: false
+                });
+                return;
+            }
+
+            if (!CompanyMobile) {
+                Swal.fire({
+                    text: 'يرجى إدخال رقم الهاتف',
+                    icon: 'error',
+                    confirmButtonColor: '#2563eb',
+                    confirmButtonText: 'حسناً',
+                    heightAuto: false
+                });
+                return;
+            }
+
+            const mobileRegex = /^01[0125][0-9]{8}$/;
+            if (!mobileRegex.test(CompanyMobile)) {
+                Swal.fire({
+                    text: 'يرجى إدخال رقم محمول صحيح مكون من 11 رقمًا (مثال: 01012345678)',
+                    icon: 'error',
+                    confirmButtonColor: '#2563eb',
+                    confirmButtonText: 'حسناً',
+                    heightAuto: false
+                });
+                return;
+            }
+
+            if (!isPhoneAvailable) {
+                Swal.fire({
+                    text: 'هذا الرقم مسجل بالفعل أو غير متاح. يرجى استخدام رقم آخر.',
+                    icon: 'error',
+                    confirmButtonColor: '#2563eb',
+                    confirmButtonText: 'حسناً',
+                    heightAuto: false
+                });
+                return;
+            }
+
+            const form = document.getElementById('companyForm');
+            const formData = new FormData(form);
+            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+            Swal.fire({
+                title: 'جاري إرسال رمز التحقق...',
+                allowOutsideClick: false,
+                didOpen: () => Swal.showLoading(),
+                heightAuto: false
+            });
+
+            fetch('@Url.Action("CreateCompany", "FirstInstall")', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'RequestVerificationToken': token
+                }
+            })
+                .then(response => response.json().then(data => ({ status: response.status, body: data })))
+                .then(({ status, body }) => {
+                    if (body.success) {
+                        window.location.href = '@Url.Action("ValidateOtp", "FirstInstall")' + '?phone=' + encodeURIComponent(body.phone);
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            text: body.message || 'حدث خطأ أثناء الإرسال',
+                            confirmButtonColor: '#2563eb',
+                            confirmButtonText: 'حسناً',
+                            heightAuto: false
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    Swal.fire({
+                        icon: 'error',
+                        text: 'تعذّر الاتصال بالخادم',
+                        confirmButtonColor: '#2563eb',
+                        confirmButtonText: 'حسناً',
+                        heightAuto: false
+                    });
+                });
+        }
+    </script>
+</body>
+</html>

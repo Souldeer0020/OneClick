@@ -1,0 +1,3823 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>472, 7</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="label2.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>162, 19</value>
+  </data>
+  <data name="label2.Text" xml:space="preserve">
+    <value>Device real-time event</value>
+  </data>
+  <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 7</value>
+  </data>
+  <data name="label1.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>142, 19</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value>Experimental Event</value>
+  </data>
+  <data name="lbRTOutputInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>472, 32</value>
+  </data>
+  <data name="lbRTOutputInfo.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="PrgSTA.Location" type="System.Drawing.Point, System.Drawing">
+    <value>654, 172</value>
+  </data>
+  <data name="lbSysOutputInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 32</value>
+  </data>
+  <data name="lbSysOutputInfo.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="lbVer.Location" type="System.Drawing.Point, System.Drawing">
+    <value>586, 173</value>
+  </data>
+  <data name="lbVer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>59, 19</value>
+  </data>
+  <data name="lbVer.Text" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="PnlBottom.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="btnGetSystemInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>836, 55</value>
+  </data>
+  <data name="btnGetSystemInfo.Text" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="txtFaceAlg.Location" type="System.Drawing.Point, System.Drawing">
+    <value>682, 58</value>
+  </data>
+  <data name="txtFaceAlg.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="txtFaceAlg.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 25</value>
+  </data>
+  <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>316, 61</value>
+  </data>
+  <data name="label4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>115, 19</value>
+  </data>
+  <data name="label4.Text" xml:space="preserve">
+    <value>Face Processing</value>
+  </data>
+  <data name="txtPlatForm.Location" type="System.Drawing.Point, System.Drawing">
+    <value>436, 19</value>
+  </data>
+  <data name="txtPlatForm.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="txtPlatForm.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 25</value>
+  </data>
+  <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
+    <value>30, 22</value>
+  </data>
+  <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
+    <value>98, 19</value>
+  </data>
+  <data name="label5.Text" xml:space="preserve">
+    <value>Device Name</value>
+  </data>
+  <data name="txtMac.Location" type="System.Drawing.Point, System.Drawing">
+    <value>436, 58</value>
+  </data>
+  <data name="txtMac.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="txtMac.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 25</value>
+  </data>
+  <data name="txtDeviceName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>130, 19</value>
+  </data>
+  <data name="txtDeviceName.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="txtDeviceName.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 25</value>
+  </data>
+  <data name="label21.Location" type="System.Drawing.Point, System.Drawing">
+    <value>638, 61</value>
+  </data>
+  <data name="label6.Location" type="System.Drawing.Point, System.Drawing">
+    <value>611, 22</value>
+  </data>
+  <data name="label6.Size" type="System.Drawing.Size, System.Drawing">
+    <value>68, 19</value>
+  </data>
+  <data name="label6.Text" xml:space="preserve">
+    <value>Platform</value>
+  </data>
+  <data name="txtSerialNumber.Location" type="System.Drawing.Point, System.Drawing">
+    <value>130, 97</value>
+  </data>
+  <data name="txtSerialNumber.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="txtSerialNumber.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 25</value>
+  </data>
+  <data name="label7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>273, 22</value>
+  </data>
+  <data name="label7.Size" type="System.Drawing.Size, System.Drawing">
+    <value>158, 19</value>
+  </data>
+  <data name="label7.Text" xml:space="preserve">
+    <value>Fingerprint Algorithm</value>
+  </data>
+  <data name="label20.Location" type="System.Drawing.Point, System.Drawing">
+    <value>21, 100</value>
+  </data>
+  <data name="label20.Size" type="System.Drawing.Size, System.Drawing">
+    <value>107, 19</value>
+  </data>
+  <data name="label20.Text" xml:space="preserve">
+    <value>Serial Number</value>
+  </data>
+  <data name="txtFPAlg.Location" type="System.Drawing.Point, System.Drawing">
+    <value>682, 19</value>
+  </data>
+  <data name="txtFPAlg.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="txtFPAlg.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 25</value>
+  </data>
+  <data name="txtManufacturer.Location" type="System.Drawing.Point, System.Drawing">
+    <value>436, 97</value>
+  </data>
+  <data name="txtManufacturer.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="txtManufacturer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 25</value>
+  </data>
+  <data name="label13.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 61</value>
+  </data>
+  <data name="label13.Size" type="System.Drawing.Size, System.Drawing">
+    <value>124, 19</value>
+  </data>
+  <data name="label13.Text" xml:space="preserve">
+    <value>Software Version</value>
+  </data>
+  <data name="label19.Location" type="System.Drawing.Point, System.Drawing">
+    <value>575, 100</value>
+  </data>
+  <data name="label19.Size" type="System.Drawing.Size, System.Drawing">
+    <value>104, 19</value>
+  </data>
+  <data name="label19.Text" xml:space="preserve">
+    <value>Manufacturer</value>
+  </data>
+  <data name="txtFirmwareVer.Location" type="System.Drawing.Point, System.Drawing">
+    <value>130, 58</value>
+  </data>
+  <data name="txtFirmwareVer.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="txtFirmwareVer.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 25</value>
+  </data>
+  <data name="txtManufactureTime.Location" type="System.Drawing.Point, System.Drawing">
+    <value>682, 97</value>
+  </data>
+  <data name="txtManufactureTime.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="txtManufactureTime.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 25</value>
+  </data>
+  <data name="label14.Location" type="System.Drawing.Point, System.Drawing">
+    <value>283, 100</value>
+  </data>
+  <data name="label14.Size" type="System.Drawing.Size, System.Drawing">
+    <value>148, 19</value>
+  </data>
+  <data name="label14.Text" xml:space="preserve">
+    <value>Manufacturing Time</value>
+  </data>
+  <data name="tabPage7.Text" xml:space="preserve">
+    <value>Device Information</value>
+  </data>
+  <data name="btnGetDataInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>806, 53</value>
+  </data>
+  <data name="btnGetDataInfo.Text" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="label9.Location" type="System.Drawing.Point, System.Drawing">
+    <value>100, 97</value>
+  </data>
+  <data name="label9.Size" type="System.Drawing.Size, System.Drawing">
+    <value>82, 18</value>
+  </data>
+  <data name="label9.Text" xml:space="preserve">
+    <value>Faces Count</value>
+  </data>
+  <data name="txtFaceCnt.Location" type="System.Drawing.Point, System.Drawing">
+    <value>184, 96</value>
+  </data>
+  <data name="txtAdminCnt.Location" type="System.Drawing.Point, System.Drawing">
+    <value>696, 22</value>
+  </data>
+  <data name="label24.Location" type="System.Drawing.Point, System.Drawing">
+    <value>77, 26</value>
+  </data>
+  <data name="label24.Size" type="System.Drawing.Size, System.Drawing">
+    <value>105, 18</value>
+  </data>
+  <data name="label24.Text" xml:space="preserve">
+    <value>Numbers Count</value>
+  </data>
+  <data name="txtUserCnt.Location" type="System.Drawing.Point, System.Drawing">
+    <value>184, 22</value>
+  </data>
+  <data name="label25.Location" type="System.Drawing.Point, System.Drawing">
+    <value>574, 26</value>
+  </data>
+  <data name="label25.Size" type="System.Drawing.Size, System.Drawing">
+    <value>120, 18</value>
+  </data>
+  <data name="label25.Text" xml:space="preserve">
+    <value>Supervisors Count</value>
+  </data>
+  <data name="label26.Location" type="System.Drawing.Point, System.Drawing">
+    <value>346, 26</value>
+  </data>
+  <data name="label26.Size" type="System.Drawing.Size, System.Drawing">
+    <value>113, 18</value>
+  </data>
+  <data name="label26.Text" xml:space="preserve">
+    <value>Passwords Count</value>
+  </data>
+  <data name="txtPWDCnt.Location" type="System.Drawing.Point, System.Drawing">
+    <value>461, 22</value>
+  </data>
+  <data name="txtOpLogCnt.Location" type="System.Drawing.Point, System.Drawing">
+    <value>461, 56</value>
+  </data>
+  <data name="label27.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 60</value>
+  </data>
+  <data name="label27.Size" type="System.Drawing.Size, System.Drawing">
+    <value>172, 18</value>
+  </data>
+  <data name="label27.Text" xml:space="preserve">
+    <value>	Attendance Records Count</value>
+  </data>
+  <data name="label28.Location" type="System.Drawing.Point, System.Drawing">
+    <value>296, 60</value>
+  </data>
+  <data name="label28.Size" type="System.Drawing.Size, System.Drawing">
+    <value>163, 18</value>
+  </data>
+  <data name="label28.Text" xml:space="preserve">
+    <value>Command Records Count</value>
+  </data>
+  <data name="txtAttLogCnt.Location" type="System.Drawing.Point, System.Drawing">
+    <value>184, 56</value>
+  </data>
+  <data name="txtFPCnt.Location" type="System.Drawing.Point, System.Drawing">
+    <value>696, 56</value>
+  </data>
+  <data name="label29.Location" type="System.Drawing.Point, System.Drawing">
+    <value>571, 60</value>
+  </data>
+  <data name="label29.Size" type="System.Drawing.Size, System.Drawing">
+    <value>123, 18</value>
+  </data>
+  <data name="label29.Text" xml:space="preserve">
+    <value>Fingerprints Count</value>
+  </data>
+  <data name="tabPage8.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage8.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="tabPage8.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 281</value>
+  </data>
+  <data name="tabPage8.Text" xml:space="preserve">
+    <value>Device Capacity</value>
+  </data>
+  <data name="tabControl2.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="txtCommKey1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>636, 25</value>
+  </data>
+  <data name="label15.Location" type="System.Drawing.Point, System.Drawing">
+    <value>550, 29</value>
+  </data>
+  <data name="txtPort.Location" type="System.Drawing.Point, System.Drawing">
+    <value>395, 25</value>
+  </data>
+  <data name="labPort.Location" type="System.Drawing.Point, System.Drawing">
+    <value>331, 29</value>
+  </data>
+  <data name="txtIP.Location" type="System.Drawing.Point, System.Drawing">
+    <value>105, 25</value>
+  </data>
+  <data name="labIP.Location" type="System.Drawing.Point, System.Drawing">
+    <value>60, 29</value>
+  </data>
+  <data name="btnTCPConnect.Location" type="System.Drawing.Point, System.Drawing">
+    <value>808, 23</value>
+  </data>
+  <data name="btnTCPConnect.Text" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="tabPage9.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="txtCommKey2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>712, 26</value>
+  </data>
+  <data name="label8.Location" type="System.Drawing.Point, System.Drawing">
+    <value>618, 30</value>
+  </data>
+  <data name="btnRSConnect.Location" type="System.Drawing.Point, System.Drawing">
+    <value>818, 24</value>
+  </data>
+  <data name="btnRSConnect.Text" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="cbBaudRate.Location" type="System.Drawing.Point, System.Drawing">
+    <value>512, 26</value>
+  </data>
+  <data name="label10.Location" type="System.Drawing.Point, System.Drawing">
+    <value>30, 30</value>
+  </data>
+  <data name="labSerialPort.Location" type="System.Drawing.Point, System.Drawing">
+    <value>220, 30</value>
+  </data>
+  <data name="txtDeviceID1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>119, 26</value>
+  </data>
+  <data name="cbSerialPort.Location" type="System.Drawing.Point, System.Drawing">
+    <value>318, 26</value>
+  </data>
+  <data name="labRate.Location" type="System.Drawing.Point, System.Drawing">
+    <value>420, 30</value>
+  </data>
+  <data name="tabPage10.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage10.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 83</value>
+  </data>
+  <data name="rbVUSB.Location" type="System.Drawing.Point, System.Drawing">
+    <value>25, 13</value>
+  </data>
+  <data name="rbUSB.Location" type="System.Drawing.Point, System.Drawing">
+    <value>25, 46</value>
+  </data>
+  <data name="btnUSBConnect.Location" type="System.Drawing.Point, System.Drawing">
+    <value>805, 24</value>
+  </data>
+  <data name="btnUSBConnect.Text" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="txtCommKey3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>654, 25</value>
+  </data>
+  <data name="label11.Location" type="System.Drawing.Point, System.Drawing">
+    <value>515, 29</value>
+  </data>
+  <data name="txtDeviceID2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>364, 26</value>
+  </data>
+  <data name="label12.Location" type="System.Drawing.Point, System.Drawing">
+    <value>230, 29</value>
+  </data>
+  <data name="tabPage11.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage11.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 83</value>
+  </data>
+  <data name="tabControl3.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="tabPage1.Text" xml:space="preserve">
+    <value>Control Panel</value>
+  </data>
+  <data name="cbUserID7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>127, 32</value>
+  </data>
+  <data name="label37.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 71</value>
+  </data>
+  <data name="label37.Size" type="System.Drawing.Size, System.Drawing">
+    <value>123, 18</value>
+  </data>
+  <data name="label37.Text" xml:space="preserve">
+    <value>Verification Mode:</value>
+  </data>
+  <data name="label38.Location" type="System.Drawing.Point, System.Drawing">
+    <value>69, 35</value>
+  </data>
+  <data name="label38.Size" type="System.Drawing.Size, System.Drawing">
+    <value>57, 18</value>
+  </data>
+  <data name="label38.Text" xml:space="preserve">
+    <value>User ID:</value>
+  </data>
+  <data name="cbVerifyStyle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>127, 68</value>
+  </data>
+  <data name="btSetUserVerifyStyl.Location" type="System.Drawing.Point, System.Drawing">
+    <value>658, 52</value>
+  </data>
+  <data name="btSetUserVerifyStyl.Size" type="System.Drawing.Size, System.Drawing">
+    <value>185, 25</value>
+  </data>
+  <data name="btSetUserVerifyStyl.Text" xml:space="preserve">
+    <value>Set User Verification Mode</value>
+  </data>
+  <data name="btGetUserVerifyStyle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>455, 52</value>
+  </data>
+  <data name="btGetUserVerifyStyle.Size" type="System.Drawing.Size, System.Drawing">
+    <value>193, 25</value>
+  </data>
+  <data name="btGetUserVerifyStyle.Text" xml:space="preserve">
+    <value>Get User Verification Mode</value>
+  </data>
+  <data name="groupBox14.Text" xml:space="preserve">
+    <value>Verification Method</value>
+  </data>
+  <data name="groupBox3.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="label127.Location" type="System.Drawing.Point, System.Drawing">
+    <value>33, 129</value>
+  </data>
+  <data name="label127.Size" type="System.Drawing.Size, System.Drawing">
+    <value>70, 18</value>
+  </data>
+  <data name="label127.Text" xml:space="preserve">
+    <value>Employee</value>
+  </data>
+  <data name="cmbEmployee.Location" type="System.Drawing.Point, System.Drawing">
+    <value>105, 126</value>
+  </data>
+  <data name="cmbEmployee.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="GetUserInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>105, 162</value>
+  </data>
+  <data name="GetUserInfo.Text" xml:space="preserve">
+    <value>Get User Information</value>
+  </data>
+  <data name="txtUserID.Location" type="System.Drawing.Point, System.Drawing">
+    <value>105, 30</value>
+  </data>
+  <data name="txtUserID.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="txtName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>311, 30</value>
+  </data>
+  <data name="label23.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 33</value>
+  </data>
+  <data name="label23.Text" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="label30.Location" type="System.Drawing.Point, System.Drawing">
+    <value>257, 34</value>
+  </data>
+  <data name="label30.Text" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="btnSetUserInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>267, 162</value>
+  </data>
+  <data name="btnSetUserInfo.Text" xml:space="preserve">
+    <value>Set User Information</value>
+  </data>
+  <data name="label90.Location" type="System.Drawing.Point, System.Drawing">
+    <value>36, 98</value>
+  </data>
+  <data name="label90.Text" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="txtCardnumber.Location" type="System.Drawing.Point, System.Drawing">
+    <value>311, 62</value>
+  </data>
+  <data name="txtPassword.Location" type="System.Drawing.Point, System.Drawing">
+    <value>105, 94</value>
+  </data>
+  <data name="txtPassword.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="label55.Location" type="System.Drawing.Point, System.Drawing">
+    <value>217, 66</value>
+  </data>
+  <data name="label55.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 18</value>
+  </data>
+  <data name="label55.Text" xml:space="preserve">
+    <value>Card Number</value>
+  </data>
+  <data name="Privilege.Location" type="System.Drawing.Point, System.Drawing">
+    <value>42, 65</value>
+  </data>
+  <data name="Privilege.Text" xml:space="preserve">
+    <value>Validity</value>
+  </data>
+  <data name="cbPrivilege.Location" type="System.Drawing.Point, System.Drawing">
+    <value>105, 62</value>
+  </data>
+  <data name="cbPrivilege.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>Inherit</value>
+  </data>
+  <data name="groupBox3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>458, 13</value>
+  </data>
+  <data name="groupBox3.Text" xml:space="preserve">
+    <value>Upload Card Number (part of user information)</value>
+  </data>
+  <data name="groupBox9.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="txtID2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>112, 34</value>
+  </data>
+  <data name="label40.Location" type="System.Drawing.Point, System.Drawing">
+    <value>385, 145</value>
+  </data>
+  <data name="cbExpires.Location" type="System.Drawing.Point, System.Drawing">
+    <value>112, 63</value>
+  </data>
+  <data name="dtStartDate.Location" type="System.Drawing.Point, System.Drawing">
+    <value>112, 92</value>
+  </data>
+  <data name="dtEndDate.Location" type="System.Drawing.Point, System.Drawing">
+    <value>112, 121</value>
+  </data>
+  <data name="btnGetVD.Location" type="System.Drawing.Point, System.Drawing">
+    <value>241, 142</value>
+  </data>
+  <data name="btnGetVD.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 25</value>
+  </data>
+  <data name="btnGetVD.Text" xml:space="preserve">
+    <value>Get Expiration Date</value>
+  </data>
+  <data name="label35.Location" type="System.Drawing.Point, System.Drawing">
+    <value>53, 38</value>
+  </data>
+  <data name="label35.Size" type="System.Drawing.Size, System.Drawing">
+    <value>57, 18</value>
+  </data>
+  <data name="label35.Text" xml:space="preserve">
+    <value>User ID:</value>
+  </data>
+  <data name="btnSetVD.Location" type="System.Drawing.Point, System.Drawing">
+    <value>241, 111</value>
+  </data>
+  <data name="btnSetVD.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 25</value>
+  </data>
+  <data name="btnSetVD.Text" xml:space="preserve">
+    <value>Set Expiration Date</value>
+  </data>
+  <data name="label22.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label22.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 67</value>
+  </data>
+  <data name="label22.Size" type="System.Drawing.Size, System.Drawing">
+    <value>107, 18</value>
+  </data>
+  <data name="label22.Text" xml:space="preserve">
+    <value>Expiration Date:</value>
+  </data>
+  <data name="label18.Location" type="System.Drawing.Point, System.Drawing">
+    <value>237, 20</value>
+  </data>
+  <data name="label18.Size" type="System.Drawing.Size, System.Drawing">
+    <value>207, 72</value>
+  </data>
+  <data name="label18.Text" xml:space="preserve">
+    <value>0 → No Limit
+1 → Expiry Date
+2 → Login Count
+3 → Expiry Date and Login Count</value>
+  </data>
+  <data name="txtCount.Location" type="System.Drawing.Point, System.Drawing">
+    <value>112, 150</value>
+  </data>
+  <data name="label16.Location" type="System.Drawing.Point, System.Drawing">
+    <value>61, 154</value>
+  </data>
+  <data name="label16.Size" type="System.Drawing.Size, System.Drawing">
+    <value>49, 18</value>
+  </data>
+  <data name="label16.Text" xml:space="preserve">
+    <value>Count:</value>
+  </data>
+  <data name="label17.Location" type="System.Drawing.Point, System.Drawing">
+    <value>43, 125</value>
+  </data>
+  <data name="label17.Size" type="System.Drawing.Size, System.Drawing">
+    <value>67, 18</value>
+  </data>
+  <data name="label17.Text" xml:space="preserve">
+    <value>End Date:</value>
+  </data>
+  <data name="label36.Location" type="System.Drawing.Point, System.Drawing">
+    <value>37, 96</value>
+  </data>
+  <data name="label36.Size" type="System.Drawing.Size, System.Drawing">
+    <value>73, 18</value>
+  </data>
+  <data name="label36.Text" xml:space="preserve">
+    <value>Start Date:</value>
+  </data>
+  <data name="groupBox9.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 13</value>
+  </data>
+  <data name="groupBox9.Text" xml:space="preserve">
+    <value>Expiration Date</value>
+  </data>
+  <data name="tabPage28.Text" xml:space="preserve">
+    <value>User Information</value>
+  </data>
+  <data name="label34.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10.25pt, style=Bold</value>
+  </data>
+  <data name="label34.Location" type="System.Drawing.Point, System.Drawing">
+    <value>305, 44</value>
+  </data>
+  <data name="label34.Size" type="System.Drawing.Size, System.Drawing">
+    <value>95, 17</value>
+  </data>
+  <data name="label34.Text" xml:space="preserve">
+    <value>Finger Number</value>
+  </data>
+  <data name="label32.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 22</value>
+  </data>
+  <data name="label32.Size" type="System.Drawing.Size, System.Drawing">
+    <value>381, 36</value>
+  </data>
+  <data name="label32.Text" xml:space="preserve">
+    <value>0-9: The fingerprint number to delete the specified template
+13: Delete all of the user's fingerprint templates</value>
+  </data>
+  <data name="label33.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 77</value>
+  </data>
+  <data name="label33.Size" type="System.Drawing.Size, System.Drawing">
+    <value>53, 18</value>
+  </data>
+  <data name="label33.Text" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="btnDelUserTmp.Location" type="System.Drawing.Point, System.Drawing">
+    <value>237, 72</value>
+  </data>
+  <data name="btnDelUserTmp.Size" type="System.Drawing.Size, System.Drawing">
+    <value>223, 28</value>
+  </data>
+  <data name="btnDelUserTmp.Text" xml:space="preserve">
+    <value>Delete User Fingerprint Template</value>
+  </data>
+  <data name="cbFingerIndex1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>403, 40</value>
+  </data>
+  <data name="cbFingerIndex1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>57, 26</value>
+  </data>
+  <data name="cbUserID3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>57, 73</value>
+  </data>
+  <data name="groupBox2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>417, 232</value>
+  </data>
+  <data name="groupBox2.Text" xml:space="preserve">
+    <value>Delete User Fingerprint Templates</value>
+  </data>
+  <data name="label31.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 34</value>
+  </data>
+  <data name="label31.Size" type="System.Drawing.Size, System.Drawing">
+    <value>188, 18</value>
+  </data>
+  <data name="label31.Text" xml:space="preserve">
+    <value>Get Last Scanned Card ID/HID</value>
+  </data>
+  <data name="btnGetHIDEventCardNumAsStr.Location" type="System.Drawing.Point, System.Drawing">
+    <value>191, 58</value>
+  </data>
+  <data name="btnGetHIDEventCardNumAsStr.Size" type="System.Drawing.Size, System.Drawing">
+    <value>200, 25</value>
+  </data>
+  <data name="btnGetHIDEventCardNumAsStr.Text" xml:space="preserve">
+    <value>Get Event Card Number</value>
+  </data>
+  <data name="groupBox12.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 232</value>
+  </data>
+  <data name="groupBox12.Text" xml:space="preserve">
+    <value>Get Event Card Number</value>
+  </data>
+  <data name="label39.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 18</value>
+  </data>
+  <data name="label39.Size" type="System.Drawing.Size, System.Drawing">
+    <value>462, 126</value>
+  </data>
+  <data name="label39.Text" xml:space="preserve">
+    <value>Delete recorded data by backup number
+0-9: Fingerprint index; deletes the specified fingerprint template
+If there are no other fingerprints and the password is blank,
+the user will be deleted
+10: Clears the password; if there is no fingerprint, the user will be deleted
+11: Clears all of the user’s fingerprint templates
+12: Deletes the user</value>
+  </data>
+  <data name="label41.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 152</value>
+  </data>
+  <data name="label41.Size" type="System.Drawing.Size, System.Drawing">
+    <value>53, 18</value>
+  </data>
+  <data name="label41.Text" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="btnDeleteEnrollData.Location" type="System.Drawing.Point, System.Drawing">
+    <value>153, 182</value>
+  </data>
+  <data name="btnDeleteEnrollData.Size" type="System.Drawing.Size, System.Drawing">
+    <value>176, 30</value>
+  </data>
+  <data name="btnDeleteEnrollData.Text" xml:space="preserve">
+    <value>Delete Registration Data</value>
+  </data>
+  <data name="cbUserID2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>74, 148</value>
+  </data>
+  <data name="label42.Location" type="System.Drawing.Point, System.Drawing">
+    <value>253, 152</value>
+  </data>
+  <data name="label42.Size" type="System.Drawing.Size, System.Drawing">
+    <value>106, 18</value>
+  </data>
+  <data name="label42.Text" xml:space="preserve">
+    <value>Backup Number</value>
+  </data>
+  <data name="cbBackupDE.Location" type="System.Drawing.Point, System.Drawing">
+    <value>367, 148</value>
+  </data>
+  <data name="groupBox7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>417, 8</value>
+  </data>
+  <data name="groupBox7.Text" xml:space="preserve">
+    <value>Delete Saved Data</value>
+  </data>
+  <data name="btnStartEnroll.Size" type="System.Drawing.Size, System.Drawing">
+    <value>137, 31</value>
+  </data>
+  <data name="btnStartEnroll.Text" xml:space="preserve">
+    <value>Registration Begins</value>
+  </data>
+  <data name="label43.Location" type="System.Drawing.Point, System.Drawing">
+    <value>247, 91</value>
+  </data>
+  <data name="label43.Size" type="System.Drawing.Size, System.Drawing">
+    <value>153, 36</value>
+  </data>
+  <data name="label43.Text" xml:space="preserve">
+    <value>0/1: Normal Fingerprint
+3: Duress Fingerprint</value>
+  </data>
+  <data name="cbFlag.Location" type="System.Drawing.Point, System.Drawing">
+    <value>149, 101</value>
+  </data>
+  <data name="label44.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label44.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 105</value>
+  </data>
+  <data name="label44.Size" type="System.Drawing.Size, System.Drawing">
+    <value>33, 18</value>
+  </data>
+  <data name="label44.Text" xml:space="preserve">
+    <value>Flag</value>
+  </data>
+  <data name="cbFingerIndex.Location" type="System.Drawing.Point, System.Drawing">
+    <value>150, 69</value>
+  </data>
+  <data name="txtUserID1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 34</value>
+  </data>
+  <data name="label46.Location" type="System.Drawing.Point, System.Drawing">
+    <value>29, 37</value>
+  </data>
+  <data name="label46.Text" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="label45.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 73</value>
+  </data>
+  <data name="label45.Size" type="System.Drawing.Size, System.Drawing">
+    <value>101, 18</value>
+  </data>
+  <data name="label45.Text" xml:space="preserve">
+    <value>Finger Number</value>
+  </data>
+  <data name="groupBox13.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 8</value>
+  </data>
+  <data name="groupBox13.Text" xml:space="preserve">
+    <value>Online Registration</value>
+  </data>
+  <data name="tabPage29.Text" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="tabControl8.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="tabPage12.Text" xml:space="preserve">
+    <value>User Info</value>
+  </data>
+  <data name="checkBox1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>824, 353</value>
+  </data>
+  <data name="checkBox1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>97, 22</value>
+  </data>
+  <data name="checkBox1.Text" xml:space="preserve">
+    <value>High Speed</value>
+  </data>
+  <data name="btnSetAllUserFPInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>579, 351</value>
+  </data>
+  <data name="btnSetAllUserFPInfo.Text" xml:space="preserve">
+    <value>Set All Users Fingerprints Info</value>
+  </data>
+  <data name="btnGetAllUserFPInfo.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="btnGetAllUserFPInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 351</value>
+  </data>
+  <data name="btnGetAllUserFPInfo.Text" xml:space="preserve">
+    <value>Get All Users Fingerprints Info</value>
+  </data>
+  <data name="columnHeader13.Text" xml:space="preserve">
+    <value>User Code</value>
+  </data>
+  <data name="columnHeader18.Text" xml:space="preserve">
+    <value>Activate</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="columnHeader18.Width" type="System.Int32, mscorlib">
+    <value>71</value>
+  </data>
+  <data name="columnHeader19.Text" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="columnHeader20.Text" xml:space="preserve">
+    <value>Card Number</value>
+  </data>
+  <data name="columnHeader21.Text" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="columnHeader22.Text" xml:space="preserve">
+    <value>Entered Finger</value>
+  </data>
+  <data name="columnHeader23.Text" xml:space="preserve">
+    <value>The Mark</value>
+  </data>
+  <data name="columnHeader24.Text" xml:space="preserve">
+    <value>Fingerprint</value>
+  </data>
+  <data name="columnHeader25.Text" xml:space="preserve">
+    <value>Validity</value>
+  </data>
+  <data name="lvUserInfo.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="tabPage14.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage14.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 390</value>
+  </data>
+  <data name="tabPage14.Text" xml:space="preserve">
+    <value>User Fingerprint</value>
+  </data>
+  <data name="btnSetAllUserFaceInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>303, 354</value>
+  </data>
+  <data name="btnSetAllUserFaceInfo.Text" xml:space="preserve">
+    <value>Set All Users Faces Info</value>
+  </data>
+  <data name="btnGetAllUserFaceInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>58, 354</value>
+  </data>
+  <data name="btnGetAllUserFaceInfo.Text" xml:space="preserve">
+    <value>Get All Users Faces Info</value>
+  </data>
+  <data name="columnHeader26.Text" xml:space="preserve">
+    <value>User Code</value>
+  </data>
+  <data name="columnHeader27.Text" xml:space="preserve">
+    <value>Activate</value>
+  </data>
+  <data name="columnHeader27.Width" type="System.Int32, mscorlib">
+    <value>70</value>
+  </data>
+  <data name="columnHeader28.Text" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="columnHeader29.Text" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="columnHeader30.Text" xml:space="preserve">
+    <value>Validity</value>
+  </data>
+  <data name="columnHeader31.Text" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="columnHeader32.Text" xml:space="preserve">
+    <value>Face</value>
+  </data>
+  <data name="listUserInfo.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="tabPage22.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage22.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 390</value>
+  </data>
+  <data name="tabPage22.Text" xml:space="preserve">
+    <value>User Face</value>
+  </data>
+  <data name="btnSetUserRole.Text" xml:space="preserve">
+    <value>Set</value>
+  </data>
+  <data name="btnGetUserRole.Text" xml:space="preserve">
+    <value>Get</value>
+  </data>
+  <data name="clbSysInfo.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbSysInfo.Items" xml:space="preserve">
+    <value>Device Capacity</value>
+  </data>
+  <data name="clbSysInfo.Items1" xml:space="preserve">
+    <value>Device Information</value>
+  </data>
+  <data name="clbSysInfo.Items2" xml:space="preserve">
+    <value>Firmware Information</value>
+  </data>
+  <data name="clbSysInfo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>155, 61</value>
+  </data>
+  <data name="clbAutotest.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbAutotest.Items" xml:space="preserve">
+    <value>Full Test</value>
+  </data>
+  <data name="clbAutotest.Items1" xml:space="preserve">
+    <value>LCD Screen Test</value>
+  </data>
+  <data name="clbAutotest.Items2" xml:space="preserve">
+    <value>Audio Test</value>
+  </data>
+  <data name="clbAutotest.Items3" xml:space="preserve">
+    <value>Keyboard Test</value>
+  </data>
+  <data name="clbAutotest.Items4" xml:space="preserve">
+    <value>Fingerprint Sensor Test</value>
+  </data>
+  <data name="clbAutotest.Items5" xml:space="preserve">
+    <value>RTC Clock Test</value>
+  </data>
+  <data name="clbAutotest.Items6" xml:space="preserve">
+    <value>Camera Test</value>
+  </data>
+  <data name="clbAutotest.Size" type="System.Drawing.Size, System.Drawing">
+    <value>162, 137</value>
+  </data>
+  <data name="clbWorkCode.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbWorkCode.Items" xml:space="preserve">
+    <value>New Work Code</value>
+  </data>
+  <data name="clbWorkCode.Items1" xml:space="preserve">
+    <value>All Work Codes</value>
+  </data>
+  <data name="clbWorkCode.Items2" xml:space="preserve">
+    <value>Work Code Options</value>
+  </data>
+  <data name="clbWorkCode.Size" type="System.Drawing.Size, System.Drawing">
+    <value>141, 61</value>
+  </data>
+  <data name="clbSMS.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbSMS.Items" xml:space="preserve">
+    <value>New Message</value>
+  </data>
+  <data name="clbSMS.Items1" xml:space="preserve">
+    <value>All Messages</value>
+  </data>
+  <data name="clbSMS.Size" type="System.Drawing.Size, System.Drawing">
+    <value>141, 42</value>
+  </data>
+  <data name="clbPrint.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbPrint.Items" xml:space="preserve">
+    <value>Setting Up Data Fields</value>
+  </data>
+  <data name="clbPrint.Items1" xml:space="preserve">
+    <value>Printer Options</value>
+  </data>
+  <data name="clbPrint.Location" type="System.Drawing.Point, System.Drawing">
+    <value>405, 304</value>
+  </data>
+  <data name="clbPrint.Size" type="System.Drawing.Size, System.Drawing">
+    <value>152, 42</value>
+  </data>
+  <data name="clbAttendanceSearch.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbAttendanceSearch.Items" xml:space="preserve">
+    <value>Attendance Record</value>
+  </data>
+  <data name="clbAttendanceSearch.Items1" xml:space="preserve">
+    <value>Attendance Photo</value>
+  </data>
+  <data name="clbAttendanceSearch.Items2" xml:space="preserve">
+    <value>Attendance Photo for the Blacklist</value>
+  </data>
+  <data name="clbAttendanceSearch.Location" type="System.Drawing.Point, System.Drawing">
+    <value>177, 304</value>
+  </data>
+  <data name="clbAttendanceSearch.Size" type="System.Drawing.Size, System.Drawing">
+    <value>225, 61</value>
+  </data>
+  <data name="clbUSBManager.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbUSBManager.Items" xml:space="preserve">
+    <value>Upload Data</value>
+  </data>
+  <data name="clbUSBManager.Items1" xml:space="preserve">
+    <value>Download Data</value>
+  </data>
+  <data name="clbUSBManager.Items2" xml:space="preserve">
+    <value>Download Options</value>
+  </data>
+  <data name="clbUSBManager.Location" type="System.Drawing.Point, System.Drawing">
+    <value>177, 233</value>
+  </data>
+  <data name="clbUSBManager.Size" type="System.Drawing.Size, System.Drawing">
+    <value>185, 61</value>
+  </data>
+  <data name="clbDataMgt.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbDataMgt.Items" xml:space="preserve">
+    <value>Delete Data</value>
+  </data>
+  <data name="clbDataMgt.Items1" xml:space="preserve">
+    <value>Back Up Data</value>
+  </data>
+  <data name="clbDataMgt.Items2" xml:space="preserve">
+    <value>Restore Data</value>
+  </data>
+  <data name="clbDataMgt.Location" type="System.Drawing.Point, System.Drawing">
+    <value>177, 161</value>
+  </data>
+  <data name="clbDataMgt.Size" type="System.Drawing.Size, System.Drawing">
+    <value>185, 61</value>
+  </data>
+  <data name="clbSystem.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbSystem.Items" xml:space="preserve">
+    <value>Date and Time</value>
+  </data>
+  <data name="clbSystem.Items1" xml:space="preserve">
+    <value>Attendance</value>
+  </data>
+  <data name="clbSystem.Items2" xml:space="preserve">
+    <value>Fingerprint</value>
+  </data>
+  <data name="clbSystem.Items3" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="clbSystem.Items4" xml:space="preserve">
+    <value>Update via USB</value>
+  </data>
+  <data name="clbSystem.Location" type="System.Drawing.Point, System.Drawing">
+    <value>405, 188</value>
+  </data>
+  <data name="clbSystem.Size" type="System.Drawing.Size, System.Drawing">
+    <value>141, 99</value>
+  </data>
+  <data name="clbComm.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbComm.Items1" xml:space="preserve">
+    <value>Serial Connection</value>
+  </data>
+  <data name="clbComm.Items2" xml:space="preserve">
+    <value>Computer Connection</value>
+  </data>
+  <data name="clbComm.Items3" xml:space="preserve">
+    <value>Cellular Data Network</value>
+  </data>
+  <data name="clbComm.Items4" xml:space="preserve">
+    <value>Wireless Network</value>
+  </data>
+  <data name="clbComm.Items6" xml:space="preserve">
+    <value>Wiegand Setup</value>
+  </data>
+  <data name="clbComm.Location" type="System.Drawing.Point, System.Drawing">
+    <value>405, 31</value>
+  </data>
+  <data name="clbComm.Size" type="System.Drawing.Size, System.Drawing">
+    <value>163, 137</value>
+  </data>
+  <data name="clbICCard.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbICCard.Items" xml:space="preserve">
+    <value>Register as an ID Card</value>
+  </data>
+  <data name="clbICCard.Items1" xml:space="preserve">
+    <value>Register as a Fingerprint Card</value>
+  </data>
+  <data name="clbICCard.Items2" xml:space="preserve">
+    <value>Erase Card Data</value>
+  </data>
+  <data name="clbICCard.Items3" xml:space="preserve">
+    <value>Copy Card Data</value>
+  </data>
+  <data name="clbICCard.Items4" xml:space="preserve">
+    <value>IC Card Options</value>
+  </data>
+  <data name="clbICCard.Location" type="System.Drawing.Point, System.Drawing">
+    <value>572, 262</value>
+  </data>
+  <data name="clbICCard.Size" type="System.Drawing.Size, System.Drawing">
+    <value>195, 99</value>
+  </data>
+  <data name="clbAccessControl.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbAccessControl.Items" xml:space="preserve">
+    <value>Time Schedule</value>
+  </data>
+  <data name="clbAccessControl.Items1" xml:space="preserve">
+    <value>Holidays</value>
+  </data>
+  <data name="clbAccessControl.Items2" xml:space="preserve">
+    <value>Access Groups</value>
+  </data>
+  <data name="clbAccessControl.Items3" xml:space="preserve">
+    <value>Integrated Verification</value>
+  </data>
+  <data name="clbAccessControl.Items4" xml:space="preserve">
+    <value>Access Control Options</value>
+  </data>
+  <data name="clbAccessControl.Items5" xml:space="preserve">
+    <value>Enforcement Options</value>
+  </data>
+  <data name="clbAccessControl.Items6" xml:space="preserve">
+    <value>Anti-Passback Configuration</value>
+  </data>
+  <data name="clbAccessControl.Location" type="System.Drawing.Point, System.Drawing">
+    <value>574, 105</value>
+  </data>
+  <data name="clbAccessControl.Size" type="System.Drawing.Size, System.Drawing">
+    <value>193, 137</value>
+  </data>
+  <data name="clbUserMgt.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbUserMgt.Items" xml:space="preserve">
+    <value>New User</value>
+  </data>
+  <data name="clbUserMgt.Items1" xml:space="preserve">
+    <value>All Users</value>
+  </data>
+  <data name="clbUserMgt.Items2" xml:space="preserve">
+    <value>View Mode</value>
+  </data>
+  <data name="clbUserMgt.Location" type="System.Drawing.Point, System.Drawing">
+    <value>572, 32</value>
+  </data>
+  <data name="clbUserMgt.Size" type="System.Drawing.Size, System.Drawing">
+    <value>137, 61</value>
+  </data>
+  <data name="clbMenu.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbMenu.Items" xml:space="preserve">
+    <value>User Management</value>
+  </data>
+  <data name="clbMenu.Items1" xml:space="preserve">
+    <value>Access Control</value>
+  </data>
+  <data name="clbMenu.Items2" xml:space="preserve">
+    <value>IC Card</value>
+  </data>
+  <data name="clbMenu.Items3" xml:space="preserve">
+    <value>Communication</value>
+  </data>
+  <data name="clbMenu.Items4" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="clbMenu.Items5" xml:space="preserve">
+    <value>Customization</value>
+  </data>
+  <data name="clbMenu.Items6" xml:space="preserve">
+    <value>Data Management</value>
+  </data>
+  <data name="clbMenu.Items7" xml:space="preserve">
+    <value>USB Manager</value>
+  </data>
+  <data name="clbMenu.Items8" xml:space="preserve">
+    <value>Attendance Search</value>
+  </data>
+  <data name="clbMenu.Items9" xml:space="preserve">
+    <value>Printing</value>
+  </data>
+  <data name="clbMenu.Items10" xml:space="preserve">
+    <value>SMS</value>
+  </data>
+  <data name="clbMenu.Items11" xml:space="preserve">
+    <value>Work Code</value>
+  </data>
+  <data name="clbMenu.Items12" xml:space="preserve">
+    <value>Automatic Testing</value>
+  </data>
+  <data name="clbMenu.Items13" xml:space="preserve">
+    <value>System Information</value>
+  </data>
+  <data name="clbMenu.Location" type="System.Drawing.Point, System.Drawing">
+    <value>775, 73</value>
+  </data>
+  <data name="clbMenu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>140, 289</value>
+  </data>
+  <data name="clbPersonalize.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Calibri, 10pt, style=Bold</value>
+  </data>
+  <data name="clbPersonalize.Items" xml:space="preserve">
+    <value>User Interface</value>
+  </data>
+  <data name="clbPersonalize.Items1" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="clbPersonalize.Items2" xml:space="preserve">
+    <value>Ringer Schedule</value>
+  </data>
+  <data name="clbPersonalize.Items3" xml:space="preserve">
+    <value>Set Shortcut Keys</value>
+  </data>
+  <data name="clbPersonalize.Items4" xml:space="preserve">
+    <value>Punch State Options</value>
+  </data>
+  <data name="clbPersonalize.Items5" xml:space="preserve">
+    <value>Turn Terminal On/Off</value>
+  </data>
+  <data name="clbPersonalize.Location" type="System.Drawing.Point, System.Drawing">
+    <value>177, 25</value>
+  </data>
+  <data name="clbPersonalize.Size" type="System.Drawing.Size, System.Drawing">
+    <value>221, 118</value>
+  </data>
+  <data name="tabPage23.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage23.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="tabPage23.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 390</value>
+  </data>
+  <data name="tabPage23.Text" xml:space="preserve">
+    <value>User Role</value>
+  </data>
+  <data name="btnGetAllUserPhoto.Location" type="System.Drawing.Point, System.Drawing">
+    <value>67, 138</value>
+  </data>
+  <data name="btnGetAllUserPhoto.Size" type="System.Drawing.Size, System.Drawing">
+    <value>274, 25</value>
+  </data>
+  <data name="btnGetAllUserPhoto.Text" xml:space="preserve">
+    <value>Download all user photos from the device</value>
+  </data>
+  <data name="btnPhotopath1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnPhotopath1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>332, 47</value>
+  </data>
+  <data name="btnUploadAllUserPhoto.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnUploadAllUserPhoto.Location" type="System.Drawing.Point, System.Drawing">
+    <value>70, 196</value>
+  </data>
+  <data name="btnUploadAllUserPhoto.Size" type="System.Drawing.Size, System.Drawing">
+    <value>269, 25</value>
+  </data>
+  <data name="btnUploadAllUserPhoto.Text" xml:space="preserve">
+    <value>Upload all user photos</value>
+  </data>
+  <data name="txtAllPhotoPath.Location" type="System.Drawing.Point, System.Drawing">
+    <value>90, 46</value>
+  </data>
+  <data name="label67.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 50</value>
+  </data>
+  <data name="label67.Size" type="System.Drawing.Size, System.Drawing">
+    <value>77, 18</value>
+  </data>
+  <data name="label67.Text" xml:space="preserve">
+    <value>Image Path</value>
+  </data>
+  <data name="groupBox15.Location" type="System.Drawing.Point, System.Drawing">
+    <value>50, 48</value>
+  </data>
+  <data name="groupBox15.Text" xml:space="preserve">
+    <value>Everyone</value>
+  </data>
+  <data name="pictureBox1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>283, 97</value>
+  </data>
+  <data name="btnUploadOneUserPhoto.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 138</value>
+  </data>
+  <data name="btnUploadOneUserPhoto.Size" type="System.Drawing.Size, System.Drawing">
+    <value>270, 25</value>
+  </data>
+  <data name="btnUploadOneUserPhoto.Text" xml:space="preserve">
+    <value>Upload Single User Photo to Device</value>
+  </data>
+  <data name="label66.Location" type="System.Drawing.Point, System.Drawing">
+    <value>26, 37</value>
+  </data>
+  <data name="label66.Size" type="System.Drawing.Size, System.Drawing">
+    <value>77, 18</value>
+  </data>
+  <data name="label66.Text" xml:space="preserve">
+    <value>Image Path</value>
+  </data>
+  <data name="btnDownloadOneUserPhoto.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 182</value>
+  </data>
+  <data name="btnDownloadOneUserPhoto.Size" type="System.Drawing.Size, System.Drawing">
+    <value>270, 25</value>
+  </data>
+  <data name="btnDownloadOneUserPhoto.Text" xml:space="preserve">
+    <value>Download Single User Photo from Device</value>
+  </data>
+  <data name="btnDeleteOneUserPhoto.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 226</value>
+  </data>
+  <data name="btnDeleteOneUserPhoto.Size" type="System.Drawing.Size, System.Drawing">
+    <value>270, 25</value>
+  </data>
+  <data name="btnDeleteOneUserPhoto.Text" xml:space="preserve">
+    <value>Delete User Photo from Device</value>
+  </data>
+  <data name="btnPhotopath.Location" type="System.Drawing.Point, System.Drawing">
+    <value>347, 34</value>
+  </data>
+  <data name="cbUserID4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>110, 72</value>
+  </data>
+  <data name="tbGetPhotoPath.Location" type="System.Drawing.Point, System.Drawing">
+    <value>110, 34</value>
+  </data>
+  <data name="label65.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label65.Location" type="System.Drawing.Point, System.Drawing">
+    <value>50, 76</value>
+  </data>
+  <data name="label65.Size" type="System.Drawing.Size, System.Drawing">
+    <value>53, 18</value>
+  </data>
+  <data name="label65.Text" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="groupBox11.Location" type="System.Drawing.Point, System.Drawing">
+    <value>461, 48</value>
+  </data>
+  <data name="groupBox11.Text" xml:space="preserve">
+    <value>By user ID</value>
+  </data>
+  <data name="tabPage24.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage24.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 390</value>
+  </data>
+  <data name="tabPage24.Text" xml:space="preserve">
+    <value>User Photo</value>
+  </data>
+  <data name="dtStartTime.Location" type="System.Drawing.Point, System.Drawing">
+    <value>121, 121</value>
+  </data>
+  <data name="txtSMSID.Location" type="System.Drawing.Point, System.Drawing">
+    <value>121, 24</value>
+  </data>
+  <data name="label73.Location" type="System.Drawing.Point, System.Drawing">
+    <value>260, 91</value>
+  </data>
+  <data name="label73.Size" type="System.Drawing.Size, System.Drawing">
+    <value>158, 18</value>
+  </data>
+  <data name="label73.Text" xml:space="preserve">
+    <value>From 0 to 65535 minutes</value>
+  </data>
+  <data name="label74.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 91</value>
+  </data>
+  <data name="label74.Size" type="System.Drawing.Size, System.Drawing">
+    <value>65, 18</value>
+  </data>
+  <data name="label74.Text" xml:space="preserve">
+    <value>End Time</value>
+  </data>
+  <data name="label75.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 28</value>
+  </data>
+  <data name="label75.Size" type="System.Drawing.Size, System.Drawing">
+    <value>115, 18</value>
+  </data>
+  <data name="label75.Text" xml:space="preserve">
+    <value>Short Message ID</value>
+  </data>
+  <data name="label76.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 58</value>
+  </data>
+  <data name="label76.Size" type="System.Drawing.Size, System.Drawing">
+    <value>96, 18</value>
+  </data>
+  <data name="label76.Text" xml:space="preserve">
+    <value>Message Type</value>
+  </data>
+  <data name="btnGetSMS.Location" type="System.Drawing.Point, System.Drawing">
+    <value>259, 324</value>
+  </data>
+  <data name="btnGetSMS.Size" type="System.Drawing.Size, System.Drawing">
+    <value>139, 25</value>
+  </data>
+  <data name="btnGetSMS.Text" xml:space="preserve">
+    <value>Get Short Message</value>
+  </data>
+  <data name="label77.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 125</value>
+  </data>
+  <data name="label77.Size" type="System.Drawing.Size, System.Drawing">
+    <value>71, 18</value>
+  </data>
+  <data name="label77.Text" xml:space="preserve">
+    <value>Start Time</value>
+  </data>
+  <data name="btnSetSMS.Location" type="System.Drawing.Point, System.Drawing">
+    <value>86, 324</value>
+  </data>
+  <data name="btnSetSMS.Size" type="System.Drawing.Size, System.Drawing">
+    <value>152, 25</value>
+  </data>
+  <data name="btnSetSMS.Text" xml:space="preserve">
+    <value>Assign Short Message</value>
+  </data>
+  <data name="label78.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 152</value>
+  </data>
+  <data name="label78.Size" type="System.Drawing.Size, System.Drawing">
+    <value>63, 18</value>
+  </data>
+  <data name="label78.Text" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="cbTag.Location" type="System.Drawing.Point, System.Drawing">
+    <value>121, 54</value>
+  </data>
+  <data name="txtContent.Location" type="System.Drawing.Point, System.Drawing">
+    <value>69, 155</value>
+  </data>
+  <data name="txtValidMins.Location" type="System.Drawing.Point, System.Drawing">
+    <value>121, 87</value>
+  </data>
+  <data name="groupBox19.Location" type="System.Drawing.Point, System.Drawing">
+    <value>462, 18</value>
+  </data>
+  <data name="groupBox19.Text" xml:space="preserve">
+    <value>Get or Assign Short Messages</value>
+  </data>
+  <data name="btnClearSMS.Location" type="System.Drawing.Point, System.Drawing">
+    <value>219, 20</value>
+  </data>
+  <data name="btnClearSMS.Size" type="System.Drawing.Size, System.Drawing">
+    <value>171, 31</value>
+  </data>
+  <data name="btnClearSMS.Text" xml:space="preserve">
+    <value>Erase All Short Messages</value>
+  </data>
+  <data name="btnClearUserSMS.Location" type="System.Drawing.Point, System.Drawing">
+    <value>41, 20</value>
+  </data>
+  <data name="btnClearUserSMS.Text" xml:space="preserve">
+    <value>Erase User Messages</value>
+  </data>
+  <data name="groupBox16.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 312</value>
+  </data>
+  <data name="groupBox16.Text" xml:space="preserve">
+    <value>Erase</value>
+  </data>
+  <data name="txtSMSID2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>123, 33</value>
+  </data>
+  <data name="cbUserID1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>307, 33</value>
+  </data>
+  <data name="label68.Location" type="System.Drawing.Point, System.Drawing">
+    <value>252, 37</value>
+  </data>
+  <data name="label68.Size" type="System.Drawing.Size, System.Drawing">
+    <value>53, 18</value>
+  </data>
+  <data name="label68.Text" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="btnDeleteUserSMS.Location" type="System.Drawing.Point, System.Drawing">
+    <value>159, 83</value>
+  </data>
+  <data name="btnDeleteUserSMS.Text" xml:space="preserve">
+    <value>Delete User Message</value>
+  </data>
+  <data name="label69.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 37</value>
+  </data>
+  <data name="label69.Size" type="System.Drawing.Size, System.Drawing">
+    <value>115, 18</value>
+  </data>
+  <data name="label69.Text" xml:space="preserve">
+    <value>Short Message ID</value>
+  </data>
+  <data name="btnDeleteSMS.Location" type="System.Drawing.Point, System.Drawing">
+    <value>302, 83</value>
+  </data>
+  <data name="btnDeleteSMS.Text" xml:space="preserve">
+    <value>Delete Short Message</value>
+  </data>
+  <data name="groupBox17.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 191</value>
+  </data>
+  <data name="groupBox17.Text" xml:space="preserve">
+    <value>Delete Short Message or User Message</value>
+  </data>
+  <data name="label70.Location" type="System.Drawing.Point, System.Drawing">
+    <value>62, 36</value>
+  </data>
+  <data name="label70.Size" type="System.Drawing.Size, System.Drawing">
+    <value>340, 18</value>
+  </data>
+  <data name="label70.Text" xml:space="preserve">
+    <value>Please ensure this short message is of a personal type</value>
+  </data>
+  <data name="txtSMSID1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>123, 76</value>
+  </data>
+  <data name="btnSetUserSMS.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnSetUserSMS.Location" type="System.Drawing.Point, System.Drawing">
+    <value>123, 135</value>
+  </data>
+  <data name="btnSetUserSMS.Size" type="System.Drawing.Size, System.Drawing">
+    <value>218, 28</value>
+  </data>
+  <data name="btnSetUserSMS.Text" xml:space="preserve">
+    <value>Assign Short Message to User</value>
+  </data>
+  <data name="cbUserID.Location" type="System.Drawing.Point, System.Drawing">
+    <value>307, 76</value>
+  </data>
+  <data name="label71.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label71.Location" type="System.Drawing.Point, System.Drawing">
+    <value>7, 80</value>
+  </data>
+  <data name="label71.Size" type="System.Drawing.Size, System.Drawing">
+    <value>115, 18</value>
+  </data>
+  <data name="label71.Text" xml:space="preserve">
+    <value>Short Message ID</value>
+  </data>
+  <data name="label72.Location" type="System.Drawing.Point, System.Drawing">
+    <value>252, 80</value>
+  </data>
+  <data name="label72.Size" type="System.Drawing.Size, System.Drawing">
+    <value>53, 18</value>
+  </data>
+  <data name="label72.Text" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="groupBox18.Location" type="System.Drawing.Point, System.Drawing">
+    <value>9, 10</value>
+  </data>
+  <data name="groupBox18.Text" xml:space="preserve">
+    <value>Assign Short Messages to Users</value>
+  </data>
+  <data name="tabPage25.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage25.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 390</value>
+  </data>
+  <data name="tabPage25.Text" xml:space="preserve">
+    <value>Short Messages</value>
+  </data>
+  <data name="label79.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label79.Location" type="System.Drawing.Point, System.Drawing">
+    <value>598, 77</value>
+  </data>
+  <data name="label79.Size" type="System.Drawing.Size, System.Drawing">
+    <value>125, 18</value>
+  </data>
+  <data name="label79.Text" xml:space="preserve">
+    <value>From 1 to 99999999</value>
+  </data>
+  <data name="txtWorkcodeID.Location" type="System.Drawing.Point, System.Drawing">
+    <value>360, 73</value>
+  </data>
+  <data name="label80.Location" type="System.Drawing.Point, System.Drawing">
+    <value>224, 77</value>
+  </data>
+  <data name="label80.Size" type="System.Drawing.Size, System.Drawing">
+    <value>92, 18</value>
+  </data>
+  <data name="label80.Text" xml:space="preserve">
+    <value>Work Code ID</value>
+  </data>
+  <data name="label81.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label81.Location" type="System.Drawing.Point, System.Drawing">
+    <value>224, 138</value>
+  </data>
+  <data name="label81.Size" type="System.Drawing.Size, System.Drawing">
+    <value>45, 18</value>
+  </data>
+  <data name="label81.Text" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="btnGetWorkCode.Location" type="System.Drawing.Point, System.Drawing">
+    <value>291, 223</value>
+  </data>
+  <data name="btnGetWorkCode.Text" xml:space="preserve">
+    <value>Get Work Code</value>
+  </data>
+  <data name="btnDeleteWorkCode.Location" type="System.Drawing.Point, System.Drawing">
+    <value>477, 281</value>
+  </data>
+  <data name="btnDeleteWorkCode.Text" xml:space="preserve">
+    <value>Delete Work Code</value>
+  </data>
+  <data name="btnSetWorkCode.Location" type="System.Drawing.Point, System.Drawing">
+    <value>477, 223</value>
+  </data>
+  <data name="btnSetWorkCode.Text" xml:space="preserve">
+    <value>Assign Work Code</value>
+  </data>
+  <data name="btnClearWorkCode.Location" type="System.Drawing.Point, System.Drawing">
+    <value>291, 281</value>
+  </data>
+  <data name="btnClearWorkCode.Text" xml:space="preserve">
+    <value>Erase Work Code</value>
+  </data>
+  <data name="tabPage26.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage26.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 390</value>
+  </data>
+  <data name="tabPage26.Text" xml:space="preserve">
+    <value>Work Code</value>
+  </data>
+  <data name="columnHeader34.Text" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="columnHeader35.Text" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="columnHeader36.Text" xml:space="preserve">
+    <value>Validity</value>
+  </data>
+  <data name="columnHeader37.Text" xml:space="preserve">
+    <value>Card Number</value>
+  </data>
+  <data name="lstUsers.Size" type="System.Drawing.Size, System.Drawing">
+    <value>912, 316</value>
+  </data>
+  <data name="btnUpload.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="btnUpload.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 8</value>
+  </data>
+  <data name="btnUpload.Text" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="btnDownloadUser.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="btnDownloadUser.Location" type="System.Drawing.Point, System.Drawing">
+    <value>85, 8</value>
+  </data>
+  <data name="btnDownloadUser.Size" type="System.Drawing.Size, System.Drawing">
+    <value>81, 27</value>
+  </data>
+  <data name="btnDownloadUser.Text" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="tabPage30.Size" type="System.Drawing.Size, System.Drawing">
+    <value>918, 359</value>
+  </data>
+  <data name="tabPage30.Text" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="listView4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>912, 315</value>
+  </data>
+  <data name="btnUploadBio.Location" type="System.Drawing.Point, System.Drawing">
+    <value>453, 6</value>
+  </data>
+  <data name="btnUploadBio.Text" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="btnClear.Location" type="System.Drawing.Point, System.Drawing">
+    <value>364, 6</value>
+  </data>
+  <data name="btnClear.Text" xml:space="preserve">
+    <value>Erase</value>
+  </data>
+  <data name="btnDownloadBio.Location" type="System.Drawing.Point, System.Drawing">
+    <value>264, 6</value>
+  </data>
+  <data name="btnDownloadBio.Size" type="System.Drawing.Size, System.Drawing">
+    <value>86, 29</value>
+  </data>
+  <data name="btnDownloadBio.Text" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="cmbBiometricType.Location" type="System.Drawing.Point, System.Drawing">
+    <value>137, 7</value>
+  </data>
+  <data name="label82.Location" type="System.Drawing.Point, System.Drawing">
+    <value>13, 11</value>
+  </data>
+  <data name="label82.Size" type="System.Drawing.Size, System.Drawing">
+    <value>101, 18</value>
+  </data>
+  <data name="label82.Text" xml:space="preserve">
+    <value>Biometric Type</value>
+  </data>
+  <data name="tabPage31.Size" type="System.Drawing.Size, System.Drawing">
+    <value>918, 364</value>
+  </data>
+  <data name="tabPage31.Text" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="tabControl9.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 390</value>
+  </data>
+  <data name="tabPage27.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage27.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 390</value>
+  </data>
+  <data name="tabPage27.Text" xml:space="preserve">
+    <value>User Info</value>
+  </data>
+  <data name="tabControl7.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="tabPage15.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage15.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 339</value>
+  </data>
+  <data name="tabPage16.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage16.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 339</value>
+  </data>
+  <data name="tabPage17.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage17.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 339</value>
+  </data>
+  <data name="tabPage18.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage18.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 339</value>
+  </data>
+  <data name="tabPage19.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage19.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 339</value>
+  </data>
+  <data name="tabPage20.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage20.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 339</value>
+  </data>
+  <data name="tabPageUser.Size" type="System.Drawing.Size, System.Drawing">
+    <value>912, 302</value>
+  </data>
+  <data name="lstBiometric.Size" type="System.Drawing.Size, System.Drawing">
+    <value>906, 267</value>
+  </data>
+  <data name="tabPageTemplate.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPageTemplate.Size" type="System.Drawing.Size, System.Drawing">
+    <value>912, 307</value>
+  </data>
+  <data name="tabControl6.Size" type="System.Drawing.Size, System.Drawing">
+    <value>920, 333</value>
+  </data>
+  <data name="tabPage21.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage21.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 339</value>
+  </data>
+  <data name="tabPage2.Text" xml:space="preserve">
+    <value>Users Management</value>
+  </data>
+  <data name="btn_getAllBell.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="btn_getAllBell.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 209</value>
+  </data>
+  <data name="btn_getAllBell.Text" xml:space="preserve">
+    <value>Get All Bells</value>
+  </data>
+  <data name="dt_time.Location" type="System.Drawing.Point, System.Drawing">
+    <value>452, 16</value>
+  </data>
+  <data name="label53.Location" type="System.Drawing.Point, System.Drawing">
+    <value>744, 105</value>
+  </data>
+  <data name="comb_waveIndex.Location" type="System.Drawing.Point, System.Drawing">
+    <value>731, 16</value>
+  </data>
+  <data name="btn_addEditBell.Location" type="System.Drawing.Point, System.Drawing">
+    <value>803, 101</value>
+  </data>
+  <data name="btn_addEditBell.Text" xml:space="preserve">
+    <value>Add / Edit</value>
+  </data>
+  <data name="label54.Location" type="System.Drawing.Point, System.Drawing">
+    <value>484, 106</value>
+  </data>
+  <data name="cb_Sun.Location" type="System.Drawing.Point, System.Drawing">
+    <value>191, 56</value>
+  </data>
+  <data name="cb_Sun.Size" type="System.Drawing.Size, System.Drawing">
+    <value>72, 22</value>
+  </data>
+  <data name="cb_Sun.Text" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="cb_Sat.Location" type="System.Drawing.Point, System.Drawing">
+    <value>263, 56</value>
+  </data>
+  <data name="cb_Sat.Size" type="System.Drawing.Size, System.Drawing">
+    <value>81, 22</value>
+  </data>
+  <data name="cb_Sat.Text" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="tb_ExtDelay.Location" type="System.Drawing.Point, System.Drawing">
+    <value>710, 101</value>
+  </data>
+  <data name="label56.Location" type="System.Drawing.Point, System.Drawing">
+    <value>543, 105</value>
+  </data>
+  <data name="label56.Size" type="System.Drawing.Size, System.Drawing">
+    <value>161, 18</value>
+  </data>
+  <data name="label56.Text" xml:space="preserve">
+    <value>External Delay (Seconds)</value>
+  </data>
+  <data name="label57.Location" type="System.Drawing.Point, System.Drawing">
+    <value>12, 20</value>
+  </data>
+  <data name="label57.Size" type="System.Drawing.Size, System.Drawing">
+    <value>48, 18</value>
+  </data>
+  <data name="label57.Text" xml:space="preserve">
+    <value>Bell ID</value>
+  </data>
+  <data name="label58.Location" type="System.Drawing.Point, System.Drawing">
+    <value>285, 106</value>
+  </data>
+  <data name="label58.Size" type="System.Drawing.Size, System.Drawing">
+    <value>159, 18</value>
+  </data>
+  <data name="label58.Text" xml:space="preserve">
+    <value>Internal Delay (Seconds)</value>
+  </data>
+  <data name="tb_InerDelay.Location" type="System.Drawing.Point, System.Drawing">
+    <value>450, 102</value>
+  </data>
+  <data name="cb_Fri.Location" type="System.Drawing.Point, System.Drawing">
+    <value>344, 56</value>
+  </data>
+  <data name="cb_Fri.Text" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="tb_bellID.Location" type="System.Drawing.Point, System.Drawing">
+    <value>62, 16</value>
+  </data>
+  <data name="cb_Thu.Location" type="System.Drawing.Point, System.Drawing">
+    <value>409, 56</value>
+  </data>
+  <data name="cb_Thu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>83, 22</value>
+  </data>
+  <data name="cb_Thu.Text" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="label59.Location" type="System.Drawing.Point, System.Drawing">
+    <value>207, 20</value>
+  </data>
+  <data name="label59.Size" type="System.Drawing.Size, System.Drawing">
+    <value>46, 18</value>
+  </data>
+  <data name="label59.Text" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="cb_Wed.Location" type="System.Drawing.Point, System.Drawing">
+    <value>492, 56</value>
+  </data>
+  <data name="cb_Wed.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 22</value>
+  </data>
+  <data name="cb_Wed.Text" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="cb_status.Location" type="System.Drawing.Point, System.Drawing">
+    <value>261, 18</value>
+  </data>
+  <data name="cb_status.Size" type="System.Drawing.Size, System.Drawing">
+    <value>77, 22</value>
+  </data>
+  <data name="cb_status.Text" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="cb_Tue.Location" type="System.Drawing.Point, System.Drawing">
+    <value>592, 56</value>
+  </data>
+  <data name="cb_Tue.Size" type="System.Drawing.Size, System.Drawing">
+    <value>77, 22</value>
+  </data>
+  <data name="cb_Tue.Text" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="label60.Location" type="System.Drawing.Point, System.Drawing">
+    <value>408, 20</value>
+  </data>
+  <data name="label60.Size" type="System.Drawing.Size, System.Drawing">
+    <value>39, 18</value>
+  </data>
+  <data name="label60.Text" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="cb_Mon.Location" type="System.Drawing.Point, System.Drawing">
+    <value>669, 56</value>
+  </data>
+  <data name="cb_Mon.Size" type="System.Drawing.Size, System.Drawing">
+    <value>78, 22</value>
+  </data>
+  <data name="cb_Mon.Text" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="label61.Location" type="System.Drawing.Point, System.Drawing">
+    <value>12, 54</value>
+  </data>
+  <data name="label61.Size" type="System.Drawing.Size, System.Drawing">
+    <value>74, 18</value>
+  </data>
+  <data name="label61.Text" xml:space="preserve">
+    <value>Repetition</value>
+  </data>
+  <data name="label62.Location" type="System.Drawing.Point, System.Drawing">
+    <value>632, 20</value>
+  </data>
+  <data name="label62.Size" type="System.Drawing.Size, System.Drawing">
+    <value>96, 18</value>
+  </data>
+  <data name="label62.Text" xml:space="preserve">
+    <value>Tone Indicator</value>
+  </data>
+  <data name="label63.Location" type="System.Drawing.Point, System.Drawing">
+    <value>12, 106</value>
+  </data>
+  <data name="label63.Text" xml:space="preserve">
+    <value>Bell Type</value>
+  </data>
+  <data name="comb_bellType.Location" type="System.Drawing.Point, System.Drawing">
+    <value>83, 102</value>
+  </data>
+  <data name="UserName.HeaderText" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="UserName.Width" type="System.Int32, mscorlib">
+    <value>75</value>
+  </data>
+  <data name="UserCard.HeaderText" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="UserCard.Width" type="System.Int32, mscorlib">
+    <value>64</value>
+  </data>
+  <data name="UserPasswd.HeaderText" xml:space="preserve">
+    <value>Sound Indicator</value>
+  </data>
+  <data name="UserPasswd.Width" type="System.Int32, mscorlib">
+    <value>119</value>
+  </data>
+  <data name="UserPrivilege.HeaderText" xml:space="preserve">
+    <value>Bell Type</value>
+  </data>
+  <data name="UserPrivilege.Width" type="System.Int32, mscorlib">
+    <value>83</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn4.HeaderText" xml:space="preserve">
+    <value>Internal Delay Time</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn4.Width" type="System.Int32, mscorlib">
+    <value>113</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn5.HeaderText" xml:space="preserve">
+    <value>External Delay Time</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn5.Width" type="System.Int32, mscorlib">
+    <value>114</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn6.HeaderText" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn6.Width" type="System.Int32, mscorlib">
+    <value>84</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn7.HeaderText" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn7.Width" type="System.Int32, mscorlib">
+    <value>83</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn10.HeaderText" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn10.Width" type="System.Int32, mscorlib">
+    <value>106</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn15.HeaderText" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn15.Width" type="System.Int32, mscorlib">
+    <value>89</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn16.HeaderText" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn17.HeaderText" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn17.Width" type="System.Int32, mscorlib">
+    <value>87</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn18.HeaderText" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn18.Width" type="System.Int32, mscorlib">
+    <value>78</value>
+  </data>
+  <data name="tabPage39.Text" xml:space="preserve">
+    <value>Bells</value>
+  </data>
+  <data name="dt_Sun.Location" type="System.Drawing.Point, System.Drawing">
+    <value>105, 240</value>
+  </data>
+  <data name="dt_Sat.Location" type="System.Drawing.Point, System.Drawing">
+    <value>105, 214</value>
+  </data>
+  <data name="dt_Fri.Location" type="System.Drawing.Point, System.Drawing">
+    <value>105, 188</value>
+  </data>
+  <data name="dt_Thu.Location" type="System.Drawing.Point, System.Drawing">
+    <value>105, 162</value>
+  </data>
+  <data name="dt_Wed.Location" type="System.Drawing.Point, System.Drawing">
+    <value>105, 136</value>
+  </data>
+  <data name="dt_Tue.Location" type="System.Drawing.Point, System.Drawing">
+    <value>105, 110</value>
+  </data>
+  <data name="dt_Mon.Location" type="System.Drawing.Point, System.Drawing">
+    <value>105, 84</value>
+  </data>
+  <data name="label64.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 19</value>
+  </data>
+  <data name="label64.Size" type="System.Drawing.Size, System.Drawing">
+    <value>157, 18</value>
+  </data>
+  <data name="label64.Text" xml:space="preserve">
+    <value>Installation Status Value</value>
+  </data>
+  <data name="label83.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 54</value>
+  </data>
+  <data name="label83.Size" type="System.Drawing.Size, System.Drawing">
+    <value>197, 18</value>
+  </data>
+  <data name="label83.Text" xml:space="preserve">
+    <value>Installation Status Switch Time</value>
+  </data>
+  <data name="label84.Location" type="System.Drawing.Point, System.Drawing">
+    <value>252, 19</value>
+  </data>
+  <data name="label84.Size" type="System.Drawing.Size, System.Drawing">
+    <value>159, 18</value>
+  </data>
+  <data name="label84.Text" xml:space="preserve">
+    <value>Installation Status Name</value>
+  </data>
+  <data name="label85.Location" type="System.Drawing.Point, System.Drawing">
+    <value>511, 19</value>
+  </data>
+  <data name="tb_statekeyValue.Location" type="System.Drawing.Point, System.Drawing">
+    <value>160, 15</value>
+  </data>
+  <data name="tb_statekeyName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>411, 15</value>
+  </data>
+  <data name="checkBox_Mon.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 86</value>
+  </data>
+  <data name="checkBox_Mon.Size" type="System.Drawing.Size, System.Drawing">
+    <value>78, 22</value>
+  </data>
+  <data name="checkBox_Mon.Text" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="checkBox_Tue.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 112</value>
+  </data>
+  <data name="checkBox_Tue.Size" type="System.Drawing.Size, System.Drawing">
+    <value>77, 22</value>
+  </data>
+  <data name="checkBox_Tue.Text" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="checkBox_Sun.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 242</value>
+  </data>
+  <data name="checkBox_Sun.Size" type="System.Drawing.Size, System.Drawing">
+    <value>72, 22</value>
+  </data>
+  <data name="checkBox_Sun.Text" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="checkBox_Wed.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 138</value>
+  </data>
+  <data name="checkBox_Wed.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 22</value>
+  </data>
+  <data name="checkBox_Wed.Text" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="checkBox_Sat.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 216</value>
+  </data>
+  <data name="checkBox_Sat.Size" type="System.Drawing.Size, System.Drawing">
+    <value>81, 22</value>
+  </data>
+  <data name="checkBox_Sat.Text" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="checkBox_Thu.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 164</value>
+  </data>
+  <data name="checkBox_Thu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>83, 22</value>
+  </data>
+  <data name="checkBox_Thu.Text" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="checkBox_Fri.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 190</value>
+  </data>
+  <data name="checkBox_Fri.Text" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="btn_setShortKey.Location" type="System.Drawing.Point, System.Drawing">
+    <value>678, 41</value>
+  </data>
+  <data name="btn_setShortKey.Text" xml:space="preserve">
+    <value>Set</value>
+  </data>
+  <data name="btn_GetShortkey.Location" type="System.Drawing.Point, System.Drawing">
+    <value>757, 41</value>
+  </data>
+  <data name="btn_GetShortkey.Text" xml:space="preserve">
+    <value>Get</value>
+  </data>
+  <data name="cb_function.Location" type="System.Drawing.Point, System.Drawing">
+    <value>467, 43</value>
+  </data>
+  <data name="label86.Location" type="System.Drawing.Point, System.Drawing">
+    <value>115, 47</value>
+  </data>
+  <data name="label86.Size" type="System.Drawing.Size, System.Drawing">
+    <value>126, 18</value>
+  </data>
+  <data name="label86.Text" xml:space="preserve">
+    <value>Shortcut Key Name</value>
+  </data>
+  <data name="cb_stkeyName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>244, 43</value>
+  </data>
+  <data name="label87.Location" type="System.Drawing.Point, System.Drawing">
+    <value>435, 47</value>
+  </data>
+  <data name="label87.Size" type="System.Drawing.Size, System.Drawing">
+    <value>29, 18</value>
+  </data>
+  <data name="label87.Text" xml:space="preserve">
+    <value>Job</value>
+  </data>
+  <data name="tabPage40.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage40.Size" type="System.Drawing.Size, System.Drawing">
+    <value>932, 396</value>
+  </data>
+  <data name="tabPage40.Text" xml:space="preserve">
+    <value>Shortcut Key</value>
+  </data>
+  <data name="label88.Location" type="System.Drawing.Point, System.Drawing">
+    <value>42, 47</value>
+  </data>
+  <data name="label88.Size" type="System.Drawing.Size, System.Drawing">
+    <value>106, 18</value>
+  </data>
+  <data name="label88.Text" xml:space="preserve">
+    <value>Ad Image Name</value>
+  </data>
+  <data name="cb_adpic.Location" type="System.Drawing.Point, System.Drawing">
+    <value>151, 43</value>
+  </data>
+  <data name="btn_uploadAdvertise.Text" xml:space="preserve">
+    <value>Upload Ad Image</value>
+  </data>
+  <data name="btn_adpicturepath.Location" type="System.Drawing.Point, System.Drawing">
+    <value>868, 43</value>
+  </data>
+  <data name="tb_adpicName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>545, 43</value>
+  </data>
+  <data name="label89.Location" type="System.Drawing.Point, System.Drawing">
+    <value>455, 47</value>
+  </data>
+  <data name="label89.Size" type="System.Drawing.Size, System.Drawing">
+    <value>87, 18</value>
+  </data>
+  <data name="label89.Text" xml:space="preserve">
+    <value>Select Image</value>
+  </data>
+  <data name="tabPage41.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage41.Size" type="System.Drawing.Size, System.Drawing">
+    <value>932, 396</value>
+  </data>
+  <data name="tabPage41.Text" xml:space="preserve">
+    <value>Declare</value>
+  </data>
+  <data name="lbWallpaperNotice.Location" type="System.Drawing.Point, System.Drawing">
+    <value>667, 143</value>
+  </data>
+  <data name="lbWallpaperNotice.Size" type="System.Drawing.Size, System.Drawing">
+    <value>174, 90</value>
+  </data>
+  <data name="lbWallpaperNotice.Text" xml:space="preserve">
+    <value>Recommended image size:
+
+3-inch screen: 400x218
+3.5-inch screen: 320x218
+4.3-inch screen: 480x240</value>
+  </data>
+  <data name="label91.Location" type="System.Drawing.Point, System.Drawing">
+    <value>97, 48</value>
+  </data>
+  <data name="label91.Size" type="System.Drawing.Size, System.Drawing">
+    <value>120, 18</value>
+  </data>
+  <data name="label91.Text" xml:space="preserve">
+    <value>Background Name</value>
+  </data>
+  <data name="cb_wallpaper.Location" type="System.Drawing.Point, System.Drawing">
+    <value>217, 44</value>
+  </data>
+  <data name="btn_uploadwallpaper.Text" xml:space="preserve">
+    <value>Upload Background Image</value>
+  </data>
+  <data name="btn_wallPath.Location" type="System.Drawing.Point, System.Drawing">
+    <value>843, 44</value>
+  </data>
+  <data name="tb_wallName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>521, 44</value>
+  </data>
+  <data name="label92.Size" type="System.Drawing.Size, System.Drawing">
+    <value>87, 18</value>
+  </data>
+  <data name="label92.Text" xml:space="preserve">
+    <value>Select Image</value>
+  </data>
+  <data name="tabPage42.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage42.Size" type="System.Drawing.Size, System.Drawing">
+    <value>932, 396</value>
+  </data>
+  <data name="tabPage42.Text" xml:space="preserve">
+    <value>Background</value>
+  </data>
+  <data name="tabPage3.Text" xml:space="preserve">
+    <value>Personal Settings</value>
+  </data>
+  <data name="btnReadAttendanceFromSmart.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="btnReadAttendanceFromSmart.Location" type="System.Drawing.Point, System.Drawing">
+    <value>52, 155</value>
+  </data>
+  <data name="btnReadAttendanceFromSmart.Text" xml:space="preserve">
+    <value>Check-in/out on ONECLICK</value>
+  </data>
+  <data name="btn_readnewlog.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="btn_readnewlog.Location" type="System.Drawing.Point, System.Drawing">
+    <value>52, 277</value>
+  </data>
+  <data name="btn_readnewlog.Text" xml:space="preserve">
+    <value>Read New Attendance Records</value>
+  </data>
+  <data name="btn_deloldlog.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="btn_deloldlog.Location" type="System.Drawing.Point, System.Drawing">
+    <value>52, 318</value>
+  </data>
+  <data name="btn_deloldlog.Text" xml:space="preserve">
+    <value>Delete Old Attendance Records by Time</value>
+  </data>
+  <data name="btn_delAttLog.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="btn_delAttLog.Location" type="System.Drawing.Point, System.Drawing">
+    <value>52, 236</value>
+  </data>
+  <data name="btn_delAttLog.Text" xml:space="preserve">
+    <value>Delete Attendance Log</value>
+  </data>
+  <data name="btn_readAttLog.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="btn_readAttLog.Location" type="System.Drawing.Point, System.Drawing">
+    <value>52, 195</value>
+  </data>
+  <data name="btn_readAttLog.Text" xml:space="preserve">
+    <value>Read Attendance Data</value>
+  </data>
+  <data name="checkBox_timePeriod.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="checkBox_timePeriod.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 21</value>
+  </data>
+  <data name="checkBox_timePeriod.Size" type="System.Drawing.Size, System.Drawing">
+    <value>110, 23</value>
+  </data>
+  <data name="checkBox_timePeriod.Text" xml:space="preserve">
+    <value>Time Period</value>
+  </data>
+  <data name="stime_log.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="stime_log.Location" type="System.Drawing.Point, System.Drawing">
+    <value>52, 58</value>
+  </data>
+  <data name="label47.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label47.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 62</value>
+  </data>
+  <data name="label47.Size" type="System.Drawing.Size, System.Drawing">
+    <value>44, 19</value>
+  </data>
+  <data name="label47.Text" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="etime_log.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="etime_log.Location" type="System.Drawing.Point, System.Drawing">
+    <value>52, 93</value>
+  </data>
+  <data name="label48.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label48.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 97</value>
+  </data>
+  <data name="label48.Size" type="System.Drawing.Size, System.Drawing">
+    <value>25, 19</value>
+  </data>
+  <data name="label48.Text" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="gv_Attlog.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
+  <data name="ID.HeaderText" xml:space="preserve">
+    <value>User Code</value>
+  </data>
+  <data name="ID.Width" type="System.Int32, mscorlib">
+    <value>97</value>
+  </data>
+  <data name="Date.HeaderText" xml:space="preserve">
+    <value>Check Date</value>
+  </data>
+  <data name="Date.Width" type="System.Int32, mscorlib">
+    <value>102</value>
+  </data>
+  <data name="VType.HeaderText" xml:space="preserve">
+    <value>Check Type</value>
+  </data>
+  <data name="VType.Width" type="System.Int32, mscorlib">
+    <value>103</value>
+  </data>
+  <data name="VState.HeaderText" xml:space="preserve">
+    <value>Status Check</value>
+  </data>
+  <data name="VState.Width" type="System.Int32, mscorlib">
+    <value>111</value>
+  </data>
+  <data name="Workcode.HeaderText" xml:space="preserve">
+    <value>Employee Code</value>
+  </data>
+  <data name="gv_Attlog.Location" type="System.Drawing.Point, System.Drawing">
+    <value>308, 14</value>
+  </data>
+  <data name="tabPage32.Text" xml:space="preserve">
+    <value>Attendance Management</value>
+  </data>
+  <data name="btnClearAllAttPhoto.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="btnClearAllAttPhoto.Location" type="System.Drawing.Point, System.Drawing">
+    <value>54, 330</value>
+  </data>
+  <data name="btnClearAllAttPhoto.Size" type="System.Drawing.Size, System.Drawing">
+    <value>214, 35</value>
+  </data>
+  <data name="btnClearAllAttPhoto.Text" xml:space="preserve">
+    <value>Erase All Attendance Photos</value>
+  </data>
+  <data name="btn_GetAllAttPhoto.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="btn_GetAllAttPhoto.Location" type="System.Drawing.Point, System.Drawing">
+    <value>54, 189</value>
+  </data>
+  <data name="btn_GetAllAttPhoto.Size" type="System.Drawing.Size, System.Drawing">
+    <value>214, 35</value>
+  </data>
+  <data name="btn_GetAllAttPhoto.Text" xml:space="preserve">
+    <value>Get All Attendance Photos</value>
+  </data>
+  <data name="datetime_from.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="datetime_from.Location" type="System.Drawing.Point, System.Drawing">
+    <value>153, 100</value>
+  </data>
+  <data name="btn_GetAllPassPhoto.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="btn_GetAllPassPhoto.Location" type="System.Drawing.Point, System.Drawing">
+    <value>54, 236</value>
+  </data>
+  <data name="btn_GetAllPassPhoto.Size" type="System.Drawing.Size, System.Drawing">
+    <value>214, 35</value>
+  </data>
+  <data name="btn_GetAllPassPhoto.Text" xml:space="preserve">
+    <value>Get All Passage Photos</value>
+  </data>
+  <data name="btn_GetAllBadPhoto.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="btn_GetAllBadPhoto.Location" type="System.Drawing.Point, System.Drawing">
+    <value>54, 283</value>
+  </data>
+  <data name="btn_GetAllBadPhoto.Size" type="System.Drawing.Size, System.Drawing">
+    <value>214, 35</value>
+  </data>
+  <data name="btn_GetAllBadPhoto.Text" xml:space="preserve">
+    <value>Get All Failed Verification Photos</value>
+  </data>
+  <data name="label49.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label49.Location" type="System.Drawing.Point, System.Drawing">
+    <value>109, 104</value>
+  </data>
+  <data name="label49.Size" type="System.Drawing.Size, System.Drawing">
+    <value>44, 19</value>
+  </data>
+  <data name="label49.Text" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="checkBox_timePeriodPic.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="checkBox_timePeriodPic.Location" type="System.Drawing.Point, System.Drawing">
+    <value>97, 68</value>
+  </data>
+  <data name="checkBox_timePeriodPic.Size" type="System.Drawing.Size, System.Drawing">
+    <value>110, 23</value>
+  </data>
+  <data name="checkBox_timePeriodPic.Text" xml:space="preserve">
+    <value>Time Period</value>
+  </data>
+  <data name="datetime_to.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="datetime_to.Location" type="System.Drawing.Point, System.Drawing">
+    <value>153, 133</value>
+  </data>
+  <data name="label50.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left</value>
+  </data>
+  <data name="label50.Location" type="System.Drawing.Point, System.Drawing">
+    <value>108, 137</value>
+  </data>
+  <data name="label50.Size" type="System.Drawing.Size, System.Drawing">
+    <value>25, 19</value>
+  </data>
+  <data name="label50.Text" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="btn_attphotopath.Location" type="System.Drawing.Point, System.Drawing">
+    <value>709, 26</value>
+  </data>
+  <data name="tb_attphotopath.Location" type="System.Drawing.Point, System.Drawing">
+    <value>151, 27</value>
+  </data>
+  <data name="label51.Location" type="System.Drawing.Point, System.Drawing">
+    <value>65, 31</value>
+  </data>
+  <data name="label51.Size" type="System.Drawing.Size, System.Drawing">
+    <value>86, 19</value>
+  </data>
+  <data name="label51.Text" xml:space="preserve">
+    <value>Image Path</value>
+  </data>
+  <data name="tabPage33.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage33.Size" type="System.Drawing.Size, System.Drawing">
+    <value>932, 396</value>
+  </data>
+  <data name="tabPage33.Text" xml:space="preserve">
+    <value>Attendance Photo</value>
+  </data>
+  <data name="btn_ClearOplog.Location" type="System.Drawing.Point, System.Drawing">
+    <value>466, 360</value>
+  </data>
+  <data name="btn_ClearOplog.Text" xml:space="preserve">
+    <value>Erase Operation Log</value>
+  </data>
+  <data name="btn_GetOpLog.Location" type="System.Drawing.Point, System.Drawing">
+    <value>313, 360</value>
+  </data>
+  <data name="btn_GetOpLog.Text" xml:space="preserve">
+    <value>Get Operation Logs</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn1.HeaderText" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn2.HeaderText" xml:space="preserve">
+    <value>Device No.</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn3.HeaderText" xml:space="preserve">
+    <value>Responsible</value>
+  </data>
+  <data name="Operation.HeaderText" xml:space="preserve">
+    <value>Operation</value>
+  </data>
+  <data name="DateTime.HeaderText" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Param1.HeaderText" xml:space="preserve">
+    <value>Parameter 1</value>
+  </data>
+  <data name="Param2.HeaderText" xml:space="preserve">
+    <value>Parameter 2</value>
+  </data>
+  <data name="Param3.HeaderText" xml:space="preserve">
+    <value>Parameter 3</value>
+  </data>
+  <data name="Column17.HeaderText" xml:space="preserve">
+    <value>Parameter 4</value>
+  </data>
+  <data name="tabPage34.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage34.Size" type="System.Drawing.Size, System.Drawing">
+    <value>932, 396</value>
+  </data>
+  <data name="tabPage34.Text" xml:space="preserve">
+    <value>Operation Logs Management</value>
+  </data>
+  <data name="label52.Location" type="System.Drawing.Point, System.Drawing">
+    <value>384, 25</value>
+  </data>
+  <data name="label52.Size" type="System.Drawing.Size, System.Drawing">
+    <value>52, 18</value>
+  </data>
+  <data name="label52.Text" xml:space="preserve">
+    <value>Export:</value>
+  </data>
+  <data name="btn_ExportEmployee.Location" type="System.Drawing.Point, System.Drawing">
+    <value>643, 64</value>
+  </data>
+  <data name="btn_ExportEmployee.Text" xml:space="preserve">
+    <value>Export Employee Data</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn9.HeaderText" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn9.Width" type="System.Int32, mscorlib">
+    <value>65</value>
+  </data>
+  <data name="Column11.HeaderText" xml:space="preserve">
+    <value>Fingerprint Code</value>
+  </data>
+  <data name="Column11.Width" type="System.Int32, mscorlib">
+    <value>125</value>
+  </data>
+  <data name="Column10.HeaderText" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Column10.Width" type="System.Int32, mscorlib">
+    <value>58</value>
+  </data>
+  <data name="Column16.HeaderText" xml:space="preserve">
+    <value>Valid</value>
+  </data>
+  <data name="Column16.Width" type="System.Int32, mscorlib">
+    <value>64</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn14.HeaderText" xml:space="preserve">
+    <value>Fingerprints</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn14.Width" type="System.Int32, mscorlib">
+    <value>108</value>
+  </data>
+  <data name="dataGridView_Templates.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 107</value>
+  </data>
+  <data name="btn_importEmployee.Location" type="System.Drawing.Point, System.Drawing">
+    <value>396, 65</value>
+  </data>
+  <data name="btn_importEmployee.Text" xml:space="preserve">
+    <value>Import Employee Data</value>
+  </data>
+  <data name="Column4.HeaderText" xml:space="preserve">
+    <value>Code 2</value>
+  </data>
+  <data name="Enable.HeaderText" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="Pin.HeaderText" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Column5.HeaderText" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Column6.HeaderText" xml:space="preserve">
+    <value>Card Number</value>
+  </data>
+  <data name="Column6.Width" type="System.Int32, mscorlib">
+    <value>105</value>
+  </data>
+  <data name="Column12.HeaderText" xml:space="preserve">
+    <value>Validity Level</value>
+  </data>
+  <data name="Column12.Width" type="System.Int32, mscorlib">
+    <value>106</value>
+  </data>
+  <data name="Column13.HeaderText" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Column14.HeaderText" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="UseUserTZ.HeaderText" xml:space="preserve">
+    <value>Apply User Timing / Time Zone</value>
+  </data>
+  <data name="UseUserTZ.Width" type="System.Int32, mscorlib">
+    <value>175</value>
+  </data>
+  <data name="Column15.HeaderText" xml:space="preserve">
+    <value>Time Zone 1</value>
+  </data>
+  <data name="Column15.Width" type="System.Int32, mscorlib">
+    <value>90</value>
+  </data>
+  <data name="Column18.HeaderText" xml:space="preserve">
+    <value>Time Zone 3</value>
+  </data>
+  <data name="Column18.Width" type="System.Int32, mscorlib">
+    <value>90</value>
+  </data>
+  <data name="dataGridView_UserInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>464, 107</value>
+  </data>
+  <data name="Column1.HeaderText" xml:space="preserve">
+    <value>Serial</value>
+  </data>
+  <data name="Column2.HeaderText" xml:space="preserve">
+    <value>Download Time</value>
+  </data>
+  <data name="Column3.HeaderText" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="gridControlDiskFile.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 8</value>
+  </data>
+  <data name="tabPage36.Size" type="System.Drawing.Size, System.Drawing">
+    <value>918, 359</value>
+  </data>
+  <data name="tabPage36.Text" xml:space="preserve">
+    <value>Users Management</value>
+  </data>
+  <data name="btn_importRecords.Location" type="System.Drawing.Point, System.Drawing">
+    <value>382, 77</value>
+  </data>
+  <data name="btn_importRecords.Text" xml:space="preserve">
+    <value>Import Logs</value>
+  </data>
+  <data name="dataGridView_Records.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 112</value>
+  </data>
+  <data name="dataGridView_diskFiles.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 7</value>
+  </data>
+  <data name="tabPage37.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage37.Size" type="System.Drawing.Size, System.Drawing">
+    <value>918, 364</value>
+  </data>
+  <data name="tabPage37.Text" xml:space="preserve">
+    <value>Logs Management</value>
+  </data>
+  <data name="tabControlUDisk.Size" type="System.Drawing.Size, System.Drawing">
+    <value>926, 390</value>
+  </data>
+  <data name="tabPage35.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage35.Size" type="System.Drawing.Size, System.Drawing">
+    <value>932, 396</value>
+  </data>
+  <data name="tabPage35.Text" xml:space="preserve">
+    <value>USB Storage</value>
+  </data>
+  <data name="btn_clearAllData.Text" xml:space="preserve">
+    <value>Delete All Data</value>
+  </data>
+  <data name="btn_clearAllUser.Text" xml:space="preserve">
+    <value>Delete All Users</value>
+  </data>
+  <data name="btn_clearAllFp.Text" xml:space="preserve">
+    <value>Delete All Fingerprints</value>
+  </data>
+  <data name="btn_clearAllLogs.Text" xml:space="preserve">
+    <value>Delete All Logs</value>
+  </data>
+  <data name="btn_clearAdmin.Text" xml:space="preserve">
+    <value>Remove Responsible</value>
+  </data>
+  <data name="tabPage38.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage38.Size" type="System.Drawing.Size, System.Drawing">
+    <value>932, 396</value>
+  </data>
+  <data name="tabPage38.Text" xml:space="preserve">
+    <value>Clear Data</value>
+  </data>
+  <data name="tabPage4.Text" xml:space="preserve">
+    <value>Device Data</value>
+  </data>
+  <data name="comboBox1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>267, 71</value>
+  </data>
+  <data name="label93.Location" type="System.Drawing.Point, System.Drawing">
+    <value>111, 24</value>
+  </data>
+  <data name="txtTZIndex2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>336, 20</value>
+  </data>
+  <data name="txtTZIndex3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>368, 20</value>
+  </data>
+  <data name="lblACGroupNo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 24</value>
+  </data>
+  <data name="lblACGroupNo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>63, 18</value>
+  </data>
+  <data name="lblACGroupNo.Text" xml:space="preserve">
+    <value>Group ID</value>
+  </data>
+  <data name="txtACGroupNo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>66, 20</value>
+  </data>
+  <data name="txtTZIndex1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>304, 20</value>
+  </data>
+  <data name="btnACSSR_GetGroupTZ.Location" type="System.Drawing.Point, System.Drawing">
+    <value>451, 72</value>
+  </data>
+  <data name="btnACSSR_GetGroupTZ.Text" xml:space="preserve">
+    <value>Get</value>
+  </data>
+  <data name="cboACValidHoliday.Location" type="System.Drawing.Point, System.Drawing">
+    <value>103, 71</value>
+  </data>
+  <data name="btnACSSR_SetGroupTZ.Location" type="System.Drawing.Point, System.Drawing">
+    <value>400, 21</value>
+  </data>
+  <data name="btnACSSR_SetGroupTZ.Size" type="System.Drawing.Size, System.Drawing">
+    <value>133, 25</value>
+  </data>
+  <data name="btnACSSR_SetGroupTZ.Text" xml:space="preserve">
+    <value>Assign Group Combination</value>
+  </data>
+  <data name="lblACVerifyStyle.Location" type="System.Drawing.Point, System.Drawing">
+    <value>148, 75</value>
+  </data>
+  <data name="lblACVerifyStyle.Size" type="System.Drawing.Size, System.Drawing">
+    <value>119, 18</value>
+  </data>
+  <data name="lblACVerifyStyle.Text" xml:space="preserve">
+    <value>Verification Mode</value>
+  </data>
+  <data name="lblACValidHoliday.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 75</value>
+  </data>
+  <data name="lblACValidHoliday.Text" xml:space="preserve">
+    <value>Valid Holiday</value>
+  </data>
+  <data name="lblACTZ.Location" type="System.Drawing.Point, System.Drawing">
+    <value>145, 24</value>
+  </data>
+  <data name="lblACTZ.Size" type="System.Drawing.Size, System.Drawing">
+    <value>159, 18</value>
+  </data>
+  <data name="lblACTZ.Text" xml:space="preserve">
+    <value>Time Schedule Index 1-3</value>
+  </data>
+  <data name="grpACGroup.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 8</value>
+  </data>
+  <data name="grpACGroup.Text" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="label95.Location" type="System.Drawing.Point, System.Drawing">
+    <value>140, 35</value>
+  </data>
+  <data name="txtTZIndex.Location" type="System.Drawing.Point, System.Drawing">
+    <value>90, 31</value>
+  </data>
+  <data name="label96.Location" type="System.Drawing.Point, System.Drawing">
+    <value>221, 130</value>
+  </data>
+  <data name="label96.Size" type="System.Drawing.Size, System.Drawing">
+    <value>22, 18</value>
+  </data>
+  <data name="label96.Text" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="label97.Location" type="System.Drawing.Point, System.Drawing">
+    <value>221, 287</value>
+  </data>
+  <data name="label97.Size" type="System.Drawing.Size, System.Drawing">
+    <value>22, 18</value>
+  </data>
+  <data name="label97.Text" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="label98.Location" type="System.Drawing.Point, System.Drawing">
+    <value>221, 256</value>
+  </data>
+  <data name="label98.Size" type="System.Drawing.Size, System.Drawing">
+    <value>22, 18</value>
+  </data>
+  <data name="label98.Text" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="label99.Location" type="System.Drawing.Point, System.Drawing">
+    <value>221, 225</value>
+  </data>
+  <data name="label99.Size" type="System.Drawing.Size, System.Drawing">
+    <value>22, 18</value>
+  </data>
+  <data name="label99.Text" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="label100.Location" type="System.Drawing.Point, System.Drawing">
+    <value>221, 193</value>
+  </data>
+  <data name="label100.Size" type="System.Drawing.Size, System.Drawing">
+    <value>22, 18</value>
+  </data>
+  <data name="label100.Text" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="label101.Location" type="System.Drawing.Point, System.Drawing">
+    <value>221, 162</value>
+  </data>
+  <data name="label101.Size" type="System.Drawing.Size, System.Drawing">
+    <value>22, 18</value>
+  </data>
+  <data name="label101.Text" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="label102.Location" type="System.Drawing.Point, System.Drawing">
+    <value>221, 100</value>
+  </data>
+  <data name="label102.Size" type="System.Drawing.Size, System.Drawing">
+    <value>22, 18</value>
+  </data>
+  <data name="label102.Text" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="dtMONe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>252, 126</value>
+  </data>
+  <data name="dtTUEe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>252, 158</value>
+  </data>
+  <data name="dtWENe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>252, 189</value>
+  </data>
+  <data name="dtTHUe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>253, 221</value>
+  </data>
+  <data name="dtSTAe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>253, 283</value>
+  </data>
+  <data name="dtFRIe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>253, 252</value>
+  </data>
+  <data name="dtSUNe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>252, 96</value>
+  </data>
+  <data name="label103.Location" type="System.Drawing.Point, System.Drawing">
+    <value>45, 287</value>
+  </data>
+  <data name="label103.Size" type="System.Drawing.Size, System.Drawing">
+    <value>69, 18</value>
+  </data>
+  <data name="label103.Text" xml:space="preserve">
+    <value>Saturday :</value>
+  </data>
+  <data name="label104.Location" type="System.Drawing.Point, System.Drawing">
+    <value>61, 256</value>
+  </data>
+  <data name="label104.Text" xml:space="preserve">
+    <value>Friday :</value>
+  </data>
+  <data name="label105.Location" type="System.Drawing.Point, System.Drawing">
+    <value>43, 225</value>
+  </data>
+  <data name="label105.Size" type="System.Drawing.Size, System.Drawing">
+    <value>71, 18</value>
+  </data>
+  <data name="label105.Text" xml:space="preserve">
+    <value>Thursday :</value>
+  </data>
+  <data name="label106.Location" type="System.Drawing.Point, System.Drawing">
+    <value>26, 193</value>
+  </data>
+  <data name="label106.Size" type="System.Drawing.Size, System.Drawing">
+    <value>88, 18</value>
+  </data>
+  <data name="label106.Text" xml:space="preserve">
+    <value>Wednesday :</value>
+  </data>
+  <data name="label107.Location" type="System.Drawing.Point, System.Drawing">
+    <value>49, 162</value>
+  </data>
+  <data name="label107.Size" type="System.Drawing.Size, System.Drawing">
+    <value>65, 18</value>
+  </data>
+  <data name="label107.Text" xml:space="preserve">
+    <value>Tuesday :</value>
+  </data>
+  <data name="label108.Location" type="System.Drawing.Point, System.Drawing">
+    <value>48, 130</value>
+  </data>
+  <data name="label108.Size" type="System.Drawing.Size, System.Drawing">
+    <value>66, 18</value>
+  </data>
+  <data name="label108.Text" xml:space="preserve">
+    <value>Monday :</value>
+  </data>
+  <data name="label109.Location" type="System.Drawing.Point, System.Drawing">
+    <value>54, 100</value>
+  </data>
+  <data name="label109.Size" type="System.Drawing.Size, System.Drawing">
+    <value>60, 18</value>
+  </data>
+  <data name="label109.Text" xml:space="preserve">
+    <value>Sunday :</value>
+  </data>
+  <data name="dtMONs.Location" type="System.Drawing.Point, System.Drawing">
+    <value>140, 126</value>
+  </data>
+  <data name="dtTUEs.Location" type="System.Drawing.Point, System.Drawing">
+    <value>140, 158</value>
+  </data>
+  <data name="dtWENs.Location" type="System.Drawing.Point, System.Drawing">
+    <value>140, 189</value>
+  </data>
+  <data name="dtTHUs.Location" type="System.Drawing.Point, System.Drawing">
+    <value>140, 221</value>
+  </data>
+  <data name="dtSTAs.Location" type="System.Drawing.Point, System.Drawing">
+    <value>140, 283</value>
+  </data>
+  <data name="dtFRIs.Location" type="System.Drawing.Point, System.Drawing">
+    <value>140, 252</value>
+  </data>
+  <data name="dtSUNs.Location" type="System.Drawing.Point, System.Drawing">
+    <value>140, 96</value>
+  </data>
+  <data name="lblACTZindex.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 35</value>
+  </data>
+  <data name="lblACTZindex.Size" type="System.Drawing.Size, System.Drawing">
+    <value>81, 18</value>
+  </data>
+  <data name="lblACTZindex.Text" xml:space="preserve">
+    <value>Schedule ID</value>
+  </data>
+  <data name="btnACGetTZInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>178, 32</value>
+  </data>
+  <data name="btnACGetTZInfo.Text" xml:space="preserve">
+    <value>Get</value>
+  </data>
+  <data name="lblACTimeZone.Location" type="System.Drawing.Point, System.Drawing">
+    <value>238, 67</value>
+  </data>
+  <data name="lblACTimeZone.Size" type="System.Drawing.Size, System.Drawing">
+    <value>99, 18</value>
+  </data>
+  <data name="lblACTimeZone.Text" xml:space="preserve">
+    <value>Time Schedule</value>
+  </data>
+  <data name="btnACSetTZInfo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>253, 32</value>
+  </data>
+  <data name="btnACSetTZInfo.Text" xml:space="preserve">
+    <value>Assign</value>
+  </data>
+  <data name="grpACTimeZone.Location" type="System.Drawing.Point, System.Drawing">
+    <value>570, 8</value>
+  </data>
+  <data name="grpACTimeZone.Text" xml:space="preserve">
+    <value>Time Schedule</value>
+  </data>
+  <data name="dateTimePicker1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>441, 68</value>
+  </data>
+  <data name="dateTimePicker2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>186, 68</value>
+  </data>
+  <data name="txtTimeZoneId.Location" type="System.Drawing.Point, System.Drawing">
+    <value>440, 25</value>
+  </data>
+  <data name="label110.Location" type="System.Drawing.Point, System.Drawing">
+    <value>324, 29</value>
+  </data>
+  <data name="label110.Size" type="System.Drawing.Size, System.Drawing">
+    <value>81, 18</value>
+  </data>
+  <data name="label110.Text" xml:space="preserve">
+    <value>Schedule ID</value>
+  </data>
+  <data name="txtHolidayId.Location" type="System.Drawing.Point, System.Drawing">
+    <value>186, 25</value>
+  </data>
+  <data name="label111.Location" type="System.Drawing.Point, System.Drawing">
+    <value>85, 29</value>
+  </data>
+  <data name="label111.Size" type="System.Drawing.Size, System.Drawing">
+    <value>71, 18</value>
+  </data>
+  <data name="label111.Text" xml:space="preserve">
+    <value>Holiday ID</value>
+  </data>
+  <data name="label112.Location" type="System.Drawing.Point, System.Drawing">
+    <value>324, 72</value>
+  </data>
+  <data name="label112.Size" type="System.Drawing.Size, System.Drawing">
+    <value>63, 18</value>
+  </data>
+  <data name="label112.Text" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="btnGetHoliday.Location" type="System.Drawing.Point, System.Drawing">
+    <value>125, 112</value>
+  </data>
+  <data name="btnGetHoliday.Text" xml:space="preserve">
+    <value>Get Holiday</value>
+  </data>
+  <data name="label113.Location" type="System.Drawing.Point, System.Drawing">
+    <value>85, 72</value>
+  </data>
+  <data name="label113.Size" type="System.Drawing.Size, System.Drawing">
+    <value>69, 18</value>
+  </data>
+  <data name="label113.Text" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="btnSetHoliday.Location" type="System.Drawing.Point, System.Drawing">
+    <value>296, 112</value>
+  </data>
+  <data name="btnSetHoliday.Text" xml:space="preserve">
+    <value>Assign Holiday</value>
+  </data>
+  <data name="groupBox4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 234</value>
+  </data>
+  <data name="groupBox4.Text" xml:space="preserve">
+    <value>Holiday</value>
+  </data>
+  <data name="lblGroup.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 63</value>
+  </data>
+  <data name="lblGroup.Size" type="System.Drawing.Size, System.Drawing">
+    <value>47, 18</value>
+  </data>
+  <data name="lblGroup.Text" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="lblACComNo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 30</value>
+  </data>
+  <data name="lblACComNo.Size" type="System.Drawing.Size, System.Drawing">
+    <value>104, 18</value>
+  </data>
+  <data name="lblACComNo.Text" xml:space="preserve">
+    <value>Combination ID</value>
+  </data>
+  <data name="cboACComNo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>125, 26</value>
+  </data>
+  <data name="btnACSSR_SetUnLockGroup.Location" type="System.Drawing.Point, System.Drawing">
+    <value>332, 25</value>
+  </data>
+  <data name="btnACSSR_SetUnLockGroup.Size" type="System.Drawing.Size, System.Drawing">
+    <value>184, 29</value>
+  </data>
+  <data name="btnACSSR_SetUnLockGroup.Text" xml:space="preserve">
+    <value>Assign Group Combination</value>
+  </data>
+  <data name="btnACSSR_GetUnLockGroup.Location" type="System.Drawing.Point, System.Drawing">
+    <value>406, 59</value>
+  </data>
+  <data name="btnACSSR_GetUnLockGroup.Text" xml:space="preserve">
+    <value>Get Group</value>
+  </data>
+  <data name="cboACGroup1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>66, 59</value>
+  </data>
+  <data name="cboACGroup2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>104, 59</value>
+  </data>
+  <data name="cboACGroup5.Location" type="System.Drawing.Point, System.Drawing">
+    <value>218, 59</value>
+  </data>
+  <data name="cboACGroup4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>180, 59</value>
+  </data>
+  <data name="cboACGroup3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>142, 59</value>
+  </data>
+  <data name="grpACUnlockCom.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 127</value>
+  </data>
+  <data name="grpACUnlockCom.Text" xml:space="preserve">
+    <value>Unlock Combination</value>
+  </data>
+  <data name="tabPage43.Text" xml:space="preserve">
+    <value>Access Control</value>
+  </data>
+  <data name="cbUserTZtype.Location" type="System.Drawing.Point, System.Drawing">
+    <value>198, 30</value>
+  </data>
+  <data name="txtUTZIndex2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>416, 31</value>
+  </data>
+  <data name="txtUTZIndex3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>458, 31</value>
+  </data>
+  <data name="txtUTZIndex1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>374, 31</value>
+  </data>
+  <data name="btnUAUseGroupTimeZone.Text" xml:space="preserve">
+    <value>Use Group Time Schedule?</value>
+  </data>
+  <data name="lblUATimeZoneType.Location" type="System.Drawing.Point, System.Drawing">
+    <value>45, 22</value>
+  </data>
+  <data name="lblUATimeZoneType.Size" type="System.Drawing.Size, System.Drawing">
+    <value>346, 18</value>
+  </data>
+  <data name="lblUATimeZoneType.Text" xml:space="preserve">
+    <value>To specify whether the user uses group time schedules</value>
+  </data>
+  <data name="groupBox1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>119, 126</value>
+  </data>
+  <data name="cboUAUserIDTZ.Location" type="System.Drawing.Point, System.Drawing">
+    <value>82, 30</value>
+  </data>
+  <data name="lblUATUserID.Location" type="System.Drawing.Point, System.Drawing">
+    <value>19, 34</value>
+  </data>
+  <data name="lblUATUserID.Size" type="System.Drawing.Size, System.Drawing">
+    <value>53, 18</value>
+  </data>
+  <data name="lblUATUserID.Text" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="btnUASetUserTZStr.Location" type="System.Drawing.Point, System.Drawing">
+    <value>216, 95</value>
+  </data>
+  <data name="btnUASetUserTZStr.Text" xml:space="preserve">
+    <value>Assign User Time Schedule</value>
+  </data>
+  <data name="btnUAGetUserTZStr.Location" type="System.Drawing.Point, System.Drawing">
+    <value>39, 95</value>
+  </data>
+  <data name="btnUAGetUserTZStr.Text" xml:space="preserve">
+    <value>Get User Time Schedule</value>
+  </data>
+  <data name="grpUAUserTimeZone.Text" xml:space="preserve">
+    <value>User Time Schedule</value>
+  </data>
+  <data name="label114.Location" type="System.Drawing.Point, System.Drawing">
+    <value>490, 29</value>
+  </data>
+  <data name="txtGroupNo1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>441, 25</value>
+  </data>
+  <data name="label115.Location" type="System.Drawing.Point, System.Drawing">
+    <value>339, 29</value>
+  </data>
+  <data name="label115.Size" type="System.Drawing.Size, System.Drawing">
+    <value>101, 18</value>
+  </data>
+  <data name="label115.Text" xml:space="preserve">
+    <value>Group Number</value>
+  </data>
+  <data name="cboUAUserIDGroup.Location" type="System.Drawing.Point, System.Drawing">
+    <value>140, 25</value>
+  </data>
+  <data name="lblUAUserID.Location" type="System.Drawing.Point, System.Drawing">
+    <value>84, 29</value>
+  </data>
+  <data name="lblUAUserID.Size" type="System.Drawing.Size, System.Drawing">
+    <value>53, 18</value>
+  </data>
+  <data name="lblUAUserID.Text" xml:space="preserve">
+    <value>User ID</value>
+  </data>
+  <data name="btnUAGetUserGroup.Location" type="System.Drawing.Point, System.Drawing">
+    <value>87, 78</value>
+  </data>
+  <data name="btnUAGetUserGroup.Text" xml:space="preserve">
+    <value>Get User Group</value>
+  </data>
+  <data name="btnUASetUserGroup.Location" type="System.Drawing.Point, System.Drawing">
+    <value>242, 78</value>
+  </data>
+  <data name="btnUASetUserGroup.Text" xml:space="preserve">
+    <value>Assign User Group</value>
+  </data>
+  <data name="grpUAUserGroup.Text" xml:space="preserve">
+    <value>User Group</value>
+  </data>
+  <data name="tabPage44.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage44.Size" type="System.Drawing.Size, System.Drawing">
+    <value>932, 396</value>
+  </data>
+  <data name="tabPage44.Text" xml:space="preserve">
+    <value>User Permissions</value>
+  </data>
+  <data name="label116.Location" type="System.Drawing.Point, System.Drawing">
+    <value>262, 42</value>
+  </data>
+  <data name="label116.Size" type="System.Drawing.Size, System.Drawing">
+    <value>156, 19</value>
+  </data>
+  <data name="label116.Text" xml:space="preserve">
+    <value>Disable External Alert</value>
+  </data>
+  <data name="label117.Location" type="System.Drawing.Point, System.Drawing">
+    <value>320, 132</value>
+  </data>
+  <data name="btnCloseAlarm.Location" type="System.Drawing.Point, System.Drawing">
+    <value>47, 35</value>
+  </data>
+  <data name="btnCloseAlarm.Text" xml:space="preserve">
+    <value>Disable Alert</value>
+  </data>
+  <data name="label118.Location" type="System.Drawing.Point, System.Drawing">
+    <value>47, 129</value>
+  </data>
+  <data name="label118.Size" type="System.Drawing.Size, System.Drawing">
+    <value>155, 18</value>
+  </data>
+  <data name="label118.Text" xml:space="preserve">
+    <value>Delay Time (in seconds)</value>
+  </data>
+  <data name="btnACUnlock.Location" type="System.Drawing.Point, System.Drawing">
+    <value>400, 129</value>
+  </data>
+  <data name="btnACUnlock.Text" xml:space="preserve">
+    <value>Open Lock</value>
+  </data>
+  <data name="txtDelay.Location" type="System.Drawing.Point, System.Drawing">
+    <value>211, 126</value>
+  </data>
+  <data name="groupBox6.Text" xml:space="preserve">
+    <value>Device Control</value>
+  </data>
+  <data name="btnGetNCTimeZone.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 66</value>
+  </data>
+  <data name="btnGetNCTimeZone.Text" xml:space="preserve">
+    <value>Get Time Zone for NC</value>
+  </data>
+  <data name="btnSetNCTimeZone.Location" type="System.Drawing.Point, System.Drawing">
+    <value>307, 66</value>
+  </data>
+  <data name="btnSetNCTimeZone.Text" xml:space="preserve">
+    <value>Set Time Zone for NC</value>
+  </data>
+  <data name="txtGetNcTZ.Location" type="System.Drawing.Point, System.Drawing">
+    <value>191, 65</value>
+  </data>
+  <data name="txtSetNcTZ.Location" type="System.Drawing.Point, System.Drawing">
+    <value>474, 65</value>
+  </data>
+  <data name="txtGetNoTZ.Location" type="System.Drawing.Point, System.Drawing">
+    <value>191, 28</value>
+  </data>
+  <data name="btnSetNOTimeZone.Location" type="System.Drawing.Point, System.Drawing">
+    <value>306, 29</value>
+  </data>
+  <data name="btnSetNOTimeZone.Text" xml:space="preserve">
+    <value>Set Time Zone for NO</value>
+  </data>
+  <data name="txtSetNoTZ.Location" type="System.Drawing.Point, System.Drawing">
+    <value>473, 28</value>
+  </data>
+  <data name="btnGetNOTimeZone.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 29</value>
+  </data>
+  <data name="btnGetNOTimeZone.Text" xml:space="preserve">
+    <value>Get Time Zone for NO</value>
+  </data>
+  <data name="groupBox8.Text" xml:space="preserve">
+    <value>Timing Setup for Open &amp; Close Circuits</value>
+  </data>
+  <data name="tabPage45.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 22</value>
+  </data>
+  <data name="tabPage45.Size" type="System.Drawing.Size, System.Drawing">
+    <value>932, 396</value>
+  </data>
+  <data name="tabPage45.Text" xml:space="preserve">
+    <value>Parameters</value>
+  </data>
+  <data name="tabPage5.Text" xml:space="preserve">
+    <value>Receipt Settings</value>
+  </data>
+  <data name="btnBrowser1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>346, 26</value>
+  </data>
+  <data name="btnBrowser1.Text" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="txtFirmwareFile.Location" type="System.Drawing.Point, System.Drawing">
+    <value>107, 27</value>
+  </data>
+  <data name="label121.Location" type="System.Drawing.Point, System.Drawing">
+    <value>10, 31</value>
+  </data>
+  <data name="label121.Size" type="System.Drawing.Size, System.Drawing">
+    <value>93, 18</value>
+  </data>
+  <data name="label121.Text" xml:space="preserve">
+    <value>Firmware File</value>
+  </data>
+  <data name="btnUpdateFirmware.Location" type="System.Drawing.Point, System.Drawing">
+    <value>414, 26</value>
+  </data>
+  <data name="btnUpdateFirmware.Text" xml:space="preserve">
+    <value>Update Firmware</value>
+  </data>
+  <data name="groupBox21.Text" xml:space="preserve">
+    <value>Firmware Update</value>
+  </data>
+  <data name="label122.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 122</value>
+  </data>
+  <data name="label122.Size" type="System.Drawing.Size, System.Drawing">
+    <value>217, 36</value>
+  </data>
+  <data name="label122.Text" xml:space="preserve">
+    <value>Write the file to /mnt/mtdblock
+Read the file from /mnt/mtdblock</value>
+  </data>
+  <data name="label123.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 86</value>
+  </data>
+  <data name="label123.Size" type="System.Drawing.Size, System.Drawing">
+    <value>71, 18</value>
+  </data>
+  <data name="label123.Text" xml:space="preserve">
+    <value>File Name</value>
+  </data>
+  <data name="txtReadFileName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>346, 81</value>
+  </data>
+  <data name="btnReadFile.Location" type="System.Drawing.Point, System.Drawing">
+    <value>442, 82</value>
+  </data>
+  <data name="btnReadFile.Text" xml:space="preserve">
+    <value>Read File</value>
+  </data>
+  <data name="txtFilePath.Location" type="System.Drawing.Point, System.Drawing">
+    <value>84, 81</value>
+  </data>
+  <data name="label124.Location" type="System.Drawing.Point, System.Drawing">
+    <value>246, 85</value>
+  </data>
+  <data name="label124.Size" type="System.Drawing.Size, System.Drawing">
+    <value>94, 18</value>
+  </data>
+  <data name="label124.Text" xml:space="preserve">
+    <value>Save File Path</value>
+  </data>
+  <data name="btnSendFile.Location" type="System.Drawing.Point, System.Drawing">
+    <value>445, 44</value>
+  </data>
+  <data name="btnSendFile.Text" xml:space="preserve">
+    <value>Send File</value>
+  </data>
+  <data name="btnBrowser2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>371, 44</value>
+  </data>
+  <data name="btnBrowser2.Text" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="label125.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 47</value>
+  </data>
+  <data name="label125.Size" type="System.Drawing.Size, System.Drawing">
+    <value>71, 18</value>
+  </data>
+  <data name="label125.Text" xml:space="preserve">
+    <value>File Name</value>
+  </data>
+  <data name="txtSendFileName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>84, 43</value>
+  </data>
+  <data name="groupBox22.Text" xml:space="preserve">
+    <value>Send / Receive File</value>
+  </data>
+  <data name="label126.Location" type="System.Drawing.Point, System.Drawing">
+    <value>88, 31</value>
+  </data>
+  <data name="label126.Size" type="System.Drawing.Size, System.Drawing">
+    <value>97, 18</value>
+  </data>
+  <data name="label126.Text" xml:space="preserve">
+    <value>Serial Number</value>
+  </data>
+  <data name="cbWavIndex.Location" type="System.Drawing.Point, System.Drawing">
+    <value>185, 27</value>
+  </data>
+  <data name="btnPlayWavByIndex.Location" type="System.Drawing.Point, System.Drawing">
+    <value>281, 28</value>
+  </data>
+  <data name="btnPlayWavByIndex.Text" xml:space="preserve">
+    <value>Play WAV File by Number</value>
+  </data>
+  <data name="groupBox23.Location" type="System.Drawing.Point, System.Drawing">
+    <value>372, 311</value>
+  </data>
+  <data name="groupBox23.Text" xml:space="preserve">
+    <value>WAV File Playback</value>
+  </data>
+  <data name="label119.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 36</value>
+  </data>
+  <data name="label119.Size" type="System.Drawing.Size, System.Drawing">
+    <value>204, 18</value>
+  </data>
+  <data name="label119.Text" xml:space="preserve">
+    <value>Restart or shut down the device</value>
+  </data>
+  <data name="btnPowerOffDevice.Location" type="System.Drawing.Point, System.Drawing">
+    <value>47, 76</value>
+  </data>
+  <data name="btnPowerOffDevice.Text" xml:space="preserve">
+    <value>Shutdown Device</value>
+  </data>
+  <data name="btnRestartDevice.Location" type="System.Drawing.Point, System.Drawing">
+    <value>194, 76</value>
+  </data>
+  <data name="btnRestartDevice.Text" xml:space="preserve">
+    <value>Restart Device</value>
+  </data>
+  <data name="groupBox10.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 237</value>
+  </data>
+  <data name="groupBox10.Text" xml:space="preserve">
+    <value>Device Control</value>
+  </data>
+  <data name="label120.Location" type="System.Drawing.Point, System.Drawing">
+    <value>135, 36</value>
+  </data>
+  <data name="label120.Size" type="System.Drawing.Size, System.Drawing">
+    <value>211, 18</value>
+  </data>
+  <data name="label120.Text" xml:space="preserve">
+    <value>Sync Computer Time with Device</value>
+  </data>
+  <data name="dtDeviceTime.Location" type="System.Drawing.Point, System.Drawing">
+    <value>160, 101</value>
+  </data>
+  <data name="btnSetDeviceTime.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 100</value>
+  </data>
+  <data name="btnSetDeviceTime.Size" type="System.Drawing.Size, System.Drawing">
+    <value>119, 28</value>
+  </data>
+  <data name="btnSetDeviceTime.Text" xml:space="preserve">
+    <value>Set Device Time</value>
+  </data>
+  <data name="lbDeviceTime.Location" type="System.Drawing.Point, System.Drawing">
+    <value>135, 61</value>
+  </data>
+  <data name="lbDeviceTime.Text" xml:space="preserve">
+    <value>Display Time</value>
+  </data>
+  <data name="lbDeviceTime.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="btnGetDeviceTime.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 65</value>
+  </data>
+  <data name="btnGetDeviceTime.Size" type="System.Drawing.Size, System.Drawing">
+    <value>118, 28</value>
+  </data>
+  <data name="btnGetDeviceTime.Text" xml:space="preserve">
+    <value>Get Device Time</value>
+  </data>
+  <data name="btnSYNCTime.Location" type="System.Drawing.Point, System.Drawing">
+    <value>11, 31</value>
+  </data>
+  <data name="btnSYNCTime.Size" type="System.Drawing.Size, System.Drawing">
+    <value>118, 28</value>
+  </data>
+  <data name="btnSYNCTime.Text" xml:space="preserve">
+    <value>Sync Time</value>
+  </data>
+  <data name="groupBox20.Text" xml:space="preserve">
+    <value>Time Sync</value>
+  </data>
+  <data name="tabPage6.Text" xml:space="preserve">
+    <value>Other Settings</value>
+  </data>
+  <data name="tabControl1.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="$this.RightToLeft" type="System.Windows.Forms.RightToLeft, System.Windows.Forms">
+    <value>No</value>
+  </data>
+  <data name="$this.RightToLeftLayout" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+</root>

@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="f18b2790c133464d814cf1968b351a76" Name="Diagram1" ZoomLevel="49">
+        <EntityTypeShape EntityType="OneClickModel.Addition" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OneClickModel.AssetCategory" Width="1.5" PointX="3" PointY="147.375" />
+        <EntityTypeShape EntityType="OneClickModel.AssetDepreciationEntry" Width="1.5" PointX="7.5" PointY="139.375" />
+        <EntityTypeShape EntityType="OneClickModel.AssetDisposal" Width="1.5" PointX="7.5" PointY="122.625" />
+        <EntityTypeShape EntityType="OneClickModel.Asset" Width="1.5" PointX="5.25" PointY="159.125" />
+        <EntityTypeShape EntityType="OneClickModel.BankCheck" Width="1.5" PointX="9.75" PointY="188.125" />
+        <EntityTypeShape EntityType="OneClickModel.BankTrx" Width="1.5" PointX="12.75" PointY="185" />
+        <EntityTypeShape EntityType="OneClickModel.Change" Width="1.5" PointX="10.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OneClickModel.ClientAddress" Width="1.5" PointX="7.5" PointY="265.375" />
+        <EntityTypeShape EntityType="OneClickModel.ClientPhone" Width="1.5" PointX="7.5" PointY="261.25" />
+        <EntityTypeShape EntityType="OneClickModel.ClientsDiscount" Width="1.5" PointX="12.75" PointY="192.5" />
+        <EntityTypeShape EntityType="OneClickModel.Deleted_Rows" Width="1.5" PointX="12.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OneClickModel.DeliveryAreaCost" Width="1.5" PointX="12.75" PointY="4.75" />
+        <EntityTypeShape EntityType="OneClickModel.DeliveryManSession" Width="1.5" PointX="10.5" PointY="211.75" />
+        <EntityTypeShape EntityType="OneClickModel.EmailList" Width="1.5" PointX="12.75" PointY="9.75" />
+        <EntityTypeShape EntityType="OneClickModel.Get" Width="1.5" PointX="12.75" PointY="13.75" />
+        <EntityTypeShape EntityType="OneClickModel.ItemsMenu" Width="1.5" PointX="14.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OneClickModel.Logo" Width="1.5" PointX="2.75" PointY="14.75" />
+        <EntityTypeShape EntityType="OneClickModel.MortalDetail" Width="1.5" PointX="13" PointY="199.5" />
+        <EntityTypeShape EntityType="OneClickModel.Mortal" Width="1.5" PointX="7.5" PointY="163.25" />
+        <EntityTypeShape EntityType="OneClickModel.Partner" Width="1.5" PointX="7.75" PointY="10" />
+        <EntityTypeShape EntityType="OneClickModel.PartnerTransaction" Width="1.5" PointX="10" PointY="10.125" />
+        <EntityTypeShape EntityType="OneClickModel.PermissionGroup" Width="1.5" PointX="5.25" PointY="270.125" />
+        <EntityTypeShape EntityType="OneClickModel.Permission" Width="1.5" PointX="7.5" PointY="270" />
+        <EntityTypeShape EntityType="OneClickModel.ProductAddition" Width="1.5" PointX="12" PointY="266.25" />
+        <EntityTypeShape EntityType="OneClickModel.ProductType" Width="1.5" PointX="14.75" PointY="4.75" />
+        <EntityTypeShape EntityType="OneClickModel.RoomDevice" Width="1.5" PointX="16.5" PointY="220.125" />
+        <EntityTypeShape EntityType="OneClickModel.Room" Width="1.5" PointX="14.25" PointY="220.375" />
+        <EntityTypeShape EntityType="OneClickModel.SendReport" Width="1.5" PointX="4.75" PointY="14.75" />
+        <EntityTypeShape EntityType="OneClickModel.ServerChanx" Width="1.5" PointX="14.75" PointY="8.75" />
+        <EntityTypeShape EntityType="OneClickModel.TablesCategory" Width="1.5" PointX="5.25" PointY="170.25" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_admin" Width="1.5" PointX="14.75" PointY="14.75" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_attendance" Width="1.5" PointX="7.5" PointY="184.5" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_box_inout" Width="1.5" PointX="9.75" PointY="221.75" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_branches" Width="1.5" PointX="3" PointY="152.625" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_casher_sessions" Width="1.5" PointX="7.5" PointY="145" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_cashier_machines" Width="1.5" PointX="7.5" PointY="201.75" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_categories" Width="1.5" PointX="5.25" PointY="224" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_CategoriesGroup" Width="1.5" PointX="5.25" PointY="219.125" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_CategoriesGroupItem" Width="1.5" PointX="7.5" PointY="225.125" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_CategoryPrinter" Width="1.5" PointX="7.5" PointY="239" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_client_payments" Width="1.5" PointX="18.75" PointY="191.25" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_clients" Width="1.5" PointX="5.25" PointY="247.5" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_Company" Width="1.5" PointX="0.75" PointY="157" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_component" Width="1.5" PointX="13.75" PointY="243.125" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_ComponentCategories" Width="1.5" PointX="11.5" PointY="241.5" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_constraint_types" Width="1.5" PointX="6.75" PointY="15.75" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_deliverymen" Width="1.5" PointX="5.25" PointY="263.5" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_employee_advences" Width="1.5" PointX="15.75" PointY="178.25" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_employees" Width="1.5" PointX="5.25" PointY="236.25" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_employees_consumption_details" Width="1.5" PointX="16" PointY="211.25" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_employees_consumptions" Width="1.5" PointX="12.75" PointY="178.375" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_employees_payments" Width="1.5" PointX="18" PointY="184.125" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_expences" Width="1.5" PointX="9.75" PointY="146.875" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_expences_sides" Width="1.5" PointX="7.5" PointY="118.125" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_given_salaries" Width="1.5" PointX="15.75" PointY="184.875" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_Inventory_adjustment" Width="1.5" PointX="7.5" PointY="169.5" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_inventory_details" Width="1.5" PointX="13" PointY="205.75" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_Log" Width="1.5" PointX="7.5" PointY="133.5" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_manufactoring" Width="1.5" PointX="10.5" PointY="181.375" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_manufactoring_produced_components" Width="1.5" PointX="15.75" PointY="172.5" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_manufactoring_used_components" Width="1.5" PointX="12.75" PointY="172.5" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_MoneySafeConstraints" Width="1.5" PointX="21.75" PointY="195.375" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_MoneySafes" Width="1.5" PointX="5.25" PointY="256.125" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_MoneySafeTrxs" Width="1.5" PointX="24" PointY="188.125" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_permissions" Width="1.5" PointX="5.25" PointY="122.125" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_prizes_punishments" Width="1.5" PointX="9.75" PointY="175.25" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_product" Width="1.5" PointX="9.75" PointY="229.625" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_product_components" Width="1.5" PointX="12" PointY="233.25" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_products_parents" Width="1.5" PointX="7.5" PointY="242.875" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_productsPriceSegment" Width="1.5" PointX="15" PointY="233.25" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_Purchase_Bill_Transactions" Width="1.5" PointX="23" PointY="205.75" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_purchase_bills" Width="1.5" PointX="20.75" PointY="177.125" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_PurchaseBill_Transactions_Versions" Width="1.5" PointX="8" PointY="2.125" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_PurchaseBills_Versions" Width="1.5" PointX="5.75" PointY="1.25" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_Reservations" Width="1.5" PointX="10.5" PointY="203.75" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_SalaCaptain" Width="1.5" PointX="5.25" PointY="147.875" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_salary" Width="1.5" PointX="15.75" PointY="191.5" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_sale_bill_transactions" Width="1.5" PointX="21" PointY="215.375" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_SaleBill_Transactions_Versions" Width="1.5" PointX="3" PointY="5" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_SaleBill_Versions" Width="1.5" PointX="0.75" PointY="1.625" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_SaleBills" Width="1.5" PointX="18.75" PointY="198.125" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_session_info" Width="1.5" PointX="9.75" PointY="217.125" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_sizes" Width="1.5" PointX="7.5" PointY="233.625" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_stock_open_balance" Width="1.5" PointX="12" PointY="220" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_stock_permissions" Width="1.5" PointX="7.5" PointY="176.375" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_stock_permissions_info" Width="1.5" PointX="16" PointY="205" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_stores" Width="1.5" PointX="5.25" PointY="199.875" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_Tables" Width="1.5" PointX="10.5" PointY="164.125" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_TablesReservations" Width="1.5" PointX="15.75" PointY="199.75" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_units" Width="1.5" PointX="11.5" PointY="245.875" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_user_permissions" Width="1.5" PointX="7.5" PointY="129" />
+        <EntityTypeShape EntityType="OneClickModel.tbl_users" Width="1.5" PointX="5.25" PointY="127" />
+        <EntityTypeShape EntityType="OneClickModel.tble_stock_transfers" Width="1.5" PointX="7.5" PointY="157.5" />
+        <EntityTypeShape EntityType="OneClickModel.TempSaleBill" Width="1.5" PointX="7.5" PointY="190.5" />
+        <EntityTypeShape EntityType="OneClickModel.TempTransaction" Width="1.5" PointX="13" PointY="212.375" />
+        <EntityTypeShape EntityType="OneClickModel.UsersPermission" Width="1.5" PointX="9.75" PointY="198.625" />
+        <EntityTypeShape EntityType="OneClickModel.UserSubscription" Width="1.5" PointX="3" PointY="122.25" />
+        <EntityTypeShape EntityType="OneClickModel.VendorsDiscount" Width="1.5" PointX="21" PointY="188.5" />
+        <EntityTypeShape EntityType="OneClickModel.ViewSoldItemsCache" Width="1.5" PointX="8.75" PointY="15.75" />
+        <EntityTypeShape EntityType="OneClickModel.transactionsView" Width="1.5" PointX="16.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OneClickModel.View_PurchasedComponets" Width="1.5" PointX="16.75" PointY="9.75" />
+        <EntityTypeShape EntityType="OneClickModel.View_PurchaseItems" Width="1.5" PointX="16.75" PointY="16.75" />
+        <EntityTypeShape EntityType="OneClickModel.View_SoldItems" Width="1.5" PointX="18.75" PointY="0.75" />
+        <EntityTypeShape EntityType="OneClickModel.ViewSalesTransactionsProfit" Width="1.5" PointX="0.75" PointY="18.75" />
+        <AssociationConnector Association="OneClickModel.FK_Assets_AssetCategories" />
+        <AssociationConnector Association="OneClickModel.FK_AssetDepreciationEntries_Assets" />
+        <AssociationConnector Association="OneClickModel.FK_AssetDisposals_Assets" />
+        <AssociationConnector Association="OneClickModel.FK_Assets_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_BankChecks_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_BankChecks_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_BankChecks_tbl_client_payments" />
+        <AssociationConnector Association="OneClickModel.FK_BankChecks_tbl_clients" />
+        <AssociationConnector Association="OneClickModel.FK_BankChecks_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_BankTrxs_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_BankTrxs_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_BankTrxs_tbl_client_payments" />
+        <AssociationConnector Association="OneClickModel.FK_BankTrxs_tbl_clients" />
+        <AssociationConnector Association="OneClickModel.FK_BankTrxs_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_ClientAddresses_tbl_clients" />
+        <AssociationConnector Association="OneClickModel.FK_ClientPhones_ClientPhones" />
+        <AssociationConnector Association="OneClickModel.FK_ClientsDiscounts_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_ClientsDiscounts_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_ClientsDiscounts_tbl_client_payments" />
+        <AssociationConnector Association="OneClickModel.FK_ClientsDiscounts_tbl_clients" />
+        <AssociationConnector Association="OneClickModel.FK_ClientsDiscounts_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_DeliveryManSessions_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_DeliveryManSessions_tbl_deliverymen" />
+        <AssociationConnector Association="OneClickModel.FK_MortalDetails_Mortals" />
+        <AssociationConnector Association="OneClickModel.FK_MortalDetails_tbl_component" />
+        <AssociationConnector Association="OneClickModel.FK_MortalDetails_tbl_product" />
+        <AssociationConnector Association="OneClickModel.FK_Mortals_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_Mortals_tbl_stores" />
+        <AssociationConnector Association="OneClickModel.FK_Mortals_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_PartnerTransactions_Partners" />
+        <AssociationConnector Association="OneClickModel.FK_PermissionGroups_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_Permissions_PermissionGroups" />
+        <AssociationConnector Association="OneClickModel.FK_UsersPermissions_Permissions" />
+        <AssociationConnector Association="OneClickModel.FK_ProductAdditions_Additions1" />
+        <AssociationConnector Association="OneClickModel.FK_ProductAdditions_tbl_product" />
+        <AssociationConnector Association="OneClickModel.FK_ProductAdditions_tbl_productAddition" />
+        <AssociationConnector Association="OneClickModel.FK_RoomDevices_Rooms" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_SaleBills_RoomDevices" />
+        <AssociationConnector Association="OneClickModel.FK_TablesCategories_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_Tables_TablesCategories" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_attendance_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_attendance_tbl_employees" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_attendance_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_box_inout_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafeTrxs_tbl_box_inout" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_branches_tbl_Company" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_casher_sessions_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_cashier_machines_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_categories_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_clients_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_deliverymen_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employee_advences_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_consumptions_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_payments_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_expences_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_given_salaries_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_manufactoring_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafes_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_prizes_punishments_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_purchase_bills_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_Reservations_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_SalaCaptain_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_salary_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_SaleBills_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_stock_permissions_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_stores_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_Tables_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_TablesReservations_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_users_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tble_stock_transfers_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_VendorsDiscounts_tbl_branches" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_casher_sessions_tbl_cashier_machines" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_casher_sessions_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_client_payments_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employee_advences_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_consumptions_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_payments_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_expences_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_given_salaries_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafeTrxs_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_prizes_punishments_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_purchase_bills_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_salary_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_SaleBills_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_session_info_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_VendorsDiscounts_tbl_casher_sessions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_cashier_machines_tbl_MoneySafes" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_cashier_machines_tbl_MoneySafes1" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_cashier_machines_tbl_MoneySafes2" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafeTrxs_tbl_cashier_machines" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_CategoriesGroupItem_tbl_categories" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_CategoryPrinter_tbl_categories" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_product_tbl_categories" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_products_parents_tbl_categories" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_CategoriesGroupItem_tbl_CategoriesGroup" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_client_payments_tbl_clients" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_client_payments_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafeTrxs_tbl_client_payments" />
+        <AssociationConnector Association="OneClickModel.FK_VendorsDiscounts_tbl_client_payments" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_purchase_bills_tbl_clients" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_Reservations_tbl_clients" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_SaleBills_tbl_clients" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_TablesReservations_tbl_clients" />
+        <AssociationConnector Association="OneClickModel.FK_TempSaleBills_tbl_clients" />
+        <AssociationConnector Association="OneClickModel.FK_VendorsDiscounts_tbl_clients" />
+        <AssociationConnector Association="OneClickModel.FK_UserSubscription_tbl_Company" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_component_tbl_ComponentCategories" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_component_tbl_units" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_consumption_details_tbl_component" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_inventory_details_tbl_component" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_manufactoring_produced_components_tbl_component" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_manufactoring_used_components_tbl_component" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_product_components_tbl_component" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_Purchase_Bill_Transactions_tbl_component" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_sale_bill_transactions_tbl_component1" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_stock_open_balance_tbl_component" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_stock_permissions_info_tbl_component" />
+        <AssociationConnector Association="OneClickModel.FK_TempTransactions_tbl_component" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_SaleBills_tbl_deliverymen" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employee_advences_tbl_employees" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employee_advences_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafeTrxs_tbl_employee_advences" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_consumptions_tbl_employees" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_payments_tbl_employees" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_given_salaries_tbl_employees" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_manufactoring_tbl_employees" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_prizes_punishments_tbl_employees" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_salary_tbl_expences" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_consumption_details_tbl_employees_consumptions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_consumption_details_tbl_product" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_consumption_details_tbl_units" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_consumptions_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_payments_tbl_given_salaries" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_employees_payments_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafeTrxs_tbl_employees_payments" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_expences_tbl_expences_sides" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_expences_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafeTrxs_tbl_expences" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_given_salaries_tbl_salary" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_given_salaries_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafeTrxs_tbl_given_salaries" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_Inventory_adjustment_tbl_stores" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_Inventory_adjustment_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_inventory_details_tbl_Inventory_adjustment" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_inventory_details_tbl_product" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_Log_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_manufactoring_produced_components_tbl_manufactoring" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_manufactoring_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_manufactoring_used_components_tbl_manufactoring" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_manufactoring_produced_components_tbl_units" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_manufactoring_used_components_tbl_units" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafeTrxs_tbl_MoneySafeConstraints" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafeTrxs_tbl_MoneySafes" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafeTrxs_tbl_purchase_bills" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafeTrxs_tbl_SaleBills" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_MoneySafeTrxs_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_user_permissions_tbl_permissions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_prizes_punishments_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_product_components_tbl_product" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_product_tbl_products_parents" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_product_tbl_sizes" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_product_tbl_units" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_productsPriceSegment_tbl_product" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_Purchase_Bill_Transactions_tbl_product" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_sale_bill_transactions_tbl_product" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_stock_open_balance_tbl_product" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_stock_permissions_info_tbl_product" />
+        <AssociationConnector Association="OneClickModel.FK_TempTransactions_tbl_product" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_product_components_tbl_units" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_productsPriceSegment_tbl_units" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_Purchase_Bill_Transactions_tbl_purchase_bills" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_Purchase_Bill_Transactions_tbl_units" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_purchase_bills_tbl_stores" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_purchase_bills_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_PurchaseBill_Transactions_Versions_tbl_PurchaseBills_Versions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_SaleBills_tbl_SalaCaptain" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_salary_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_sale_bill_transactions_tbl_component" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_sale_bill_transactions_tbl_SaleBills" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_SaleBill_Transactions_Versions_tbl_SaleBill_Versions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_SaleBills_tbl_Tables" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_SaleBills_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_stock_open_balance_tbl_stores" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_stock_open_balance_tbl_units" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_stock_permissions_info_tbl_stock_permissions" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_stock_permissions_tbl_stores" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_stock_permissions_info_tbl_units" />
+        <AssociationConnector Association="OneClickModel.FK_tble_stock_transfers_tbl_stores" />
+        <AssociationConnector Association="OneClickModel.FK_tble_stock_transfers_tbl_stores1" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_TablesReservations_tbl_Tables" />
+        <AssociationConnector Association="OneClickModel.FK_TempTransactions_tbl_units" />
+        <AssociationConnector Association="OneClickModel.FK_tbl_user_permissions_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_tble_stock_transfers_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_TempSaleBills_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_UsersPermissions_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_VendorsDiscounts_tbl_users" />
+        <AssociationConnector Association="OneClickModel.FK_TempTransactions_TempSaleBills" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

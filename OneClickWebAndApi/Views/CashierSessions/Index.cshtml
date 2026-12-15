@@ -1,0 +1,1542 @@
+@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.CasherSessionsVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.CashierSessions;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["search"] ?? Request["Search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+    var currentBranchId = Request["BranchId"] ?? "";
+    var currentCashierId = Request["CashierId"] ?? "";
+    var currentFromNum = Request["FromNum"] ?? "";
+    var currentToNum = Request["ToNum"] ?? "";
+    var currentFromDate = Request["FromDate"] ?? "";
+    var currentToDate = Request["ToDate"] ?? "";
+}
+
+<style>
+    .table tbody tr.user-row {
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .table tbody tr.selected-row td {
+        background-color: #bfd9ff !important;
+    }
+
+    .table td,
+    .table th, label {
+        white-space: nowrap;
+    }
+
+    .btn-cancel:hover {
+        background: #cbd5e1;
+        transform: translateY(-2px);
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-edit-actual-amount,
+    .btn-edit-opening-balance,
+    .btn-recalculate-final-balance {
+        font-size: 15px;
+        border: none;
+        color: #fff !important;
+        border-radius: 5px;
+        font-weight: bold;
+        padding: 4px 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    .btn-edit-actual-amount {
+        background-color: #3763b7;
+    }
+
+    .btn-edit-opening-balance {
+        background-color: #d9822b;
+    }
+
+    .btn-recalculate-final-balance {
+        background-color: #2e8b57;
+    }
+
+        .btn-edit-actual-amount:hover,
+        .btn-edit-opening-balance:hover,
+        .btn-recalculate-final-balance:hover {
+            color: #fff !important;
+            opacity: 0.9;
+        }
+
+    .session-all-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: nowrap;
+    }
+
+    .session-top-actions {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: nowrap;
+    }
+
+    .session-print-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: nowrap;
+    }
+
+    input[type=number] {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .FromToNum {
+        justify-content: right;
+        display: flex;
+    }
+
+    input {
+        width: 200px !important;
+    }
+
+    #editActualAmountModal .modal-body input {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #editActualAmountModal .modal-body label {
+        width: 25% !important;
+    }
+
+    label {
+        width: 90px !important;
+        justify-content: start !important;
+    }
+
+    .g-1, .gy-1 {
+        --bs-gutter-y: 0 !important;
+    }
+
+    .editOpeningSession {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        gap: 44px;
+        margin-bottom: 10px;
+    }
+
+    .editOpeningSession-form-label {
+        color: #000;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    @@media (max-width: 767px) {
+        .head {
+            gap: 4px !important;
+            margin-bottom: 0px !important;
+        }
+
+            .head.d-flex {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                flex-wrap: wrap !important;
+            }
+
+            .head > div.order-1 {
+                width: 100% !important;
+                text-align: center !important;
+                flex: 0 0 auto !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+            }
+
+            .head h4.title-print {
+                text-align: center !important;
+                font-size: 1.2rem !important;
+                margin-bottom: 0 !important;
+            }
+
+        .session-all-actions {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .session-top-actions {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            gap: 4px !important;
+            margin: 4px 0 !important;
+            padding: 0 !important;
+        }
+
+            .session-top-actions .btn {
+                flex: 1 1 0% !important;
+                font-size: 14px !important;
+                height: 36px !important;
+                justify-content: center !important;
+                border-radius: 5px !important;
+                gap: 3px !important;
+                white-space: normal !important;
+            }
+
+                .session-top-actions .btn i {
+                    font-size: 11px !important;
+                    flex-shrink: 0 !important;
+                }
+
+                .session-top-actions .btn .btn-action-text {
+                    overflow: hidden !important;
+                    text-overflow: ellipsis !important;
+                    font-size: 10.5px !important;
+                    line-height: 1 !important;
+                }
+        /* 4 print/filter/reload buttons side-by-side on 1 row on mobile */
+        .session-print-actions {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            gap: 4px !important;
+            margin-top: 2px !important;
+            margin-bottom: 2px !important;
+            padding: 0 !important;
+        }
+
+            .session-print-actions .btn-add,
+            .session-print-actions .btn-Stoggle {
+                flex: 0 0 34px !important;
+                width: 34px !important;
+                height: 34px !important;
+                min-width: 34px !important;
+                padding: 0 !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            .session-print-actions .btn-print {
+                flex: 1 1 0% !important;
+                min-width: 0 !important;
+                height: 34px !important;
+                padding: 4px 6px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 4px !important;
+                border-radius: 6px !important;
+                white-space: nowrap !important;
+            }
+
+                .session-print-actions .btn-print i {
+                    flex-shrink: 0 !important;
+                }
+
+            .session-print-actions .print-btn-text {
+                font-size: 10.5px !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                margin: 0 !important;
+            }
+
+        .filter-cont {
+            padding: 7px 11px !important;
+        }
+
+        #pnlSearch .filter-cont > div[class*="col-"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: 0 0 100% !important;
+            padding: 0 !important;
+            margin-bottom: 0 !important;
+        }
+
+        #pnlSearch .cashier-branch-filter {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            padding: 0 !important;
+            margin-bottom: 0 !important;
+        }
+
+            #pnlSearch .cashier-branch-filter > .d-flex {
+                margin-bottom: 5px !important;
+            }
+
+                #pnlSearch .cashier-branch-filter > .d-flex > label {
+                    flex: 0 0 65px !important;
+                    padding: 0 !important;
+                    margin: 0 !important;
+                    font-size: 11.5px !important;
+                    font-weight: 600 !important;
+                    white-space: nowrap !important;
+                    text-align: start !important;
+                    display: flex !important;
+                    justify-content: center !important;
+                    align-items: center !important;
+                }
+
+                #pnlSearch .cashier-branch-filter > .d-flex > div {
+                    flex: 1 1 auto !important;
+                    width: auto !important;
+                    max-width: none !important;
+                    padding: 0 !important;
+                    margin: 0 !important;
+                }
+
+            #pnlSearch .cashier-branch-filter select {
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 31px !important;
+                font-size: 11.5px !important;
+                padding: 3px 6px !important;
+                box-sizing: border-box !important;
+            }
+
+        #pnlSearch .cashier-dates-filter {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            padding: 0 !important;
+            margin-bottom: 0 !important;
+        }
+
+            #pnlSearch .cashier-dates-filter > .d-flex {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                width: 100% !important;
+                gap: 6px !important;
+                margin-bottom: 5px !important;
+                padding: 0 !important;
+            }
+
+                #pnlSearch .cashier-dates-filter > .d-flex > label {
+                    flex: 0 0 59px !important;
+                    padding: 0 !important;
+                    margin: 0 !important;
+                    font-size: 11.5px !important;
+                    font-weight: 600 !important;
+                    white-space: nowrap !important;
+                    text-align: start !important;
+                    justify-content: center !important;
+                    display: flex !important;
+                    align-items: center !important;
+                }
+
+                #pnlSearch .cashier-dates-filter > .d-flex > div {
+                    flex: 1 1 auto !important;
+                    width: auto !important;
+                    max-width: none !important;
+                    padding: 0 !important;
+                    margin: 0 !important;
+                }
+
+            #pnlSearch .cashier-dates-filter input[type="date"] {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                height: 31px !important;
+                font-size: 11.5px !important;
+                padding: 3px 6px !important;
+                box-sizing: border-box !important;
+            }
+        /* 3. Session number From/To - Side-by-side on 1 row */
+        #pnlSearch .journal-no-filter {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            gap: 6px !important;
+            width: 100% !important;
+            padding: 0 !important;
+            margin-bottom: 2px !important;
+        }
+
+            #pnlSearch .journal-no-filter > .d-flex:first-child {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 6px !important;
+                flex: 1 1 58% !important;
+                min-width: 0 !important;
+                margin-bottom: 0 !important;
+                padding: 0 !important;
+            }
+
+                #pnlSearch .journal-no-filter > .d-flex:first-child > label {
+                    flex: 0 0 57px !important;
+                    padding: 0 !important;
+                    margin: 0 !important;
+                    font-size: 11.5px !important;
+                    font-weight: 600 !important;
+                    white-space: nowrap !important;
+                    text-align: start !important;
+                    justify-content: center !important;
+                    display: flex !important;
+                    align-items: center !important;
+                }
+
+                #pnlSearch .journal-no-filter > .d-flex:first-child > .FromToNum {
+                    flex: 1 1 auto !important;
+                    width: auto !important;
+                    min-width: 0 !important;
+                    padding: 0 !important;
+                    margin: 0 !important;
+                }
+
+            #pnlSearch .journal-no-filter > .d-flex:last-child {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 4px !important;
+                flex: 1 1 42% !important;
+                min-width: 0 !important;
+                margin-bottom: 0 !important;
+                padding: 0 !important;
+            }
+
+                #pnlSearch .journal-no-filter > .d-flex:last-child > label {
+                    flex: 0 0 auto !important;
+                    width: auto !important;
+                    min-width: 22px !important;
+                    padding: 0 2px !important;
+                    margin: 0 !important;
+                    font-size: 11.5px !important;
+                    font-weight: 600 !important;
+                    white-space: nowrap !important;
+                    text-align: center !important;
+                    justify-content: center !important;
+                    display: flex !important;
+                    align-items: center !important;
+                }
+
+                #pnlSearch .journal-no-filter > .d-flex:last-child > .FromToNum {
+                    flex: 1 1 auto !important;
+                    width: auto !important;
+                    min-width: 0 !important;
+                    padding: 0 !important;
+                    margin: 0 !important;
+                }
+
+            #pnlSearch .journal-no-filter .custom-num-wrapper {
+                width: 100% !important;
+                min-width: 0 !important;
+                position: relative !important;
+                display: flex !important;
+                align-items: center !important;
+            }
+
+            #pnlSearch .journal-no-filter input[type="number"],
+            #pnlSearch .journal-no-filter .input-box {
+                width: 100% !important;
+                min-width: 0 !important;
+                height: 31px !important;
+                font-size: 11.5px !important;
+                padding: 2px 4px !important;
+                margin: 0 !important;
+                box-sizing: border-box !important;
+            }
+    }
+
+    @@media (min-width: 768px) and (max-width: 1280px) {
+        .head {
+            gap: 6px !important;
+        }
+
+            .head.d-flex {
+                flex-direction: row !important;
+                flex-wrap: wrap !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+            }
+
+            .session-title-box,
+            .head > div:nth-child(1) {
+                flex: 0 0 auto !important;
+                min-width: auto !important;
+                max-width: none !important;
+                text-align: start !important;
+                order: 1 !important;
+            }
+
+            .head h4.title-print {
+                text-align: start !important;
+                width: auto !important;
+                font-size: 1.25rem !important;
+                white-space: nowrap !important;
+            }
+
+        .session-all-actions {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 4px !important;
+            flex: 1 1 auto !important;
+            width: auto !important;
+            max-width: 100% !important;
+            order: 2 !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+            .session-all-actions::-webkit-scrollbar {
+                display: none;
+            }
+
+        .session-top-actions,
+        .session-print-actions {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            width: auto !important;
+            min-width: 0 !important;
+            gap: 4px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            flex: 0 0 auto !important;
+        }
+
+        .btn-edit-actual-amount,
+        .btn-edit-opening-balance,
+        .btn-recalculate-final-balance {
+            font-size: 11.5px !important;
+            padding: 4px 7px !important;
+            white-space: nowrap !important;
+            gap: 4px !important;
+            height: 32px !important;
+            line-height: 1.2 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-shrink: 0 !important;
+        }
+
+        .btn-edit-actual-amount i,
+        .btn-edit-opening-balance i,
+        .btn-recalculate-final-balance i {
+            font-size: 11.5px !important;
+        }
+
+        .session-print-actions .btn-add,
+        .session-print-actions .btn-Stoggle {
+            width: 32px !important;
+            height: 32px !important;
+            min-width: 32px !important;
+            padding: 0 !important;
+            font-size: 12px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-shrink: 0 !important;
+        }
+
+        .session-print-actions .btn-print {
+            height: 32px !important;
+            padding: 4px 7px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 4px !important;
+            white-space: nowrap !important;
+            flex-shrink: 0 !important;
+        }
+        .session-print-actions .print-btn-text {
+            font-size: 11px !important;
+            white-space: nowrap !important;
+            margin: 0 !important;
+        }
+
+        #pnlSearch .filter-cont .rowDiv {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 12px !important;
+            width: 100% !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+            #pnlSearch .filter-cont .rowDiv > .d-flex {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                flex: 1 1 300px !important;
+                max-width: 48% !important;
+                min-width: 240px !important;
+                gap: 6px !important;
+            }
+
+                #pnlSearch .filter-cont .rowDiv > .d-flex > label {
+                    flex: 0 0 auto !important;
+                    min-width: 75px !important;
+                    max-width: 95px !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    font-size: 13px !important;
+                    white-space: nowrap !important;
+                }
+
+                #pnlSearch .filter-cont .rowDiv > .d-flex > div {
+                    flex: 1 1 auto !important;
+                    min-width: 0 !important;
+                }
+
+        #pnlSearch .filter-cont input,
+        #pnlSearch .filter-cont select,
+        #pnlSearch .filter-cont .custom-num-wrapper {
+            display: block !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            height: 32px !important;
+            font-size: 13px !important;
+            box-sizing: border-box !important;
+        }
+    }
+</style>
+
+<!-- Update Opening Balance Form -->
+<div class="modal fade" id="editOpeningBalanceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 740px;">
+        <div class="modal-content Calibiri" style="border: none; border-radius: 5px; overflow: hidden; background: #fff; box-shadow: 0 18px 45px rgba(37, 100, 214, 0.18);">
+
+            <div class="modal-header" style="background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%); border-bottom: 1px solid rgba(55, 99, 183, 0.12); padding: 8px 12px; justify-content: center;">
+                <h5 class="modal-title" style="color: #000; font-weight: 700; font-size: 15px; margin: 0;">
+                    @Messages.EditOpeningBalance
+                </h5>
+            </div>
+
+            <div class="modal-body" style="padding: 15px;">
+                <input type="hidden" id="editOpeningSessionId" />
+
+                <div class="row g-3">
+                    <!-- Opening Date -->
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="editOpeningDateFrom" class="form-label mb-0 text-start" style="width: 145px; flex-shrink: 0; color: #000; font-weight: 600; font-size: 12px;">
+                                @Messages.DailyOpeningDate
+                            </label>
+                            <input type="datetime-local" class="form-control text-center" id="editOpeningDateFrom" style="border: 1px solid rgba(55, 99, 183, 0.22); flex: 1; border-radius: 5px; color: #000; background-color: #fff; font-size: 12px; " />
+                        </div>
+                    </div>
+
+                    <!-- Closing Date -->
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="editOpeningDateTo" class="form-label mb-0 text-start" style="width: 145px; flex-shrink: 0; color: #000; font-weight: 600; font-size: 12px;">
+                                @Messages.DailyClosingDate
+                            </label>
+                            <input type="datetime-local" class="form-control text-center" id="editOpeningDateTo" style="border: 1px solid rgba(55, 99, 183, 0.22); flex: 1; border-radius: 5px; color: #000; background-color: #fff; font-size: 12px; " />
+                        </div>
+                    </div>
+
+                    <!-- Current Opening Balance -->
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="currentOpeningBalance" class="form-label mb-0 text-start" style="width: 145px; flex-shrink: 0; color: #000; font-weight: 600; font-size: 12px;">
+                                @Messages.CurrentOpeningBalance
+                            </label>
+                            <input type="text" class="form-control text-center" id="currentOpeningBalance" readonly style="border: 1px solid rgba(55, 99, 183, 0.22); flex: 1; border-radius: 5px; color: #000; background: #faf8f5; font-weight: 700; font-size: 12px; cursor: not-allowed; " />
+                        </div>
+                    </div>
+
+                    <!-- New Opening Balance -->
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="newOpeningBalance" class="form-label mb-0 text-start" style="width: 145px; flex-shrink: 0; color: #000; font-weight: 600; font-size: 12px;">
+                                @Messages.NewOpeningBalance
+                            </label>
+                            <input type="number" step="0.01" class="form-control text-center" id="newOpeningBalance" placeholder="0.00" style="border: 1px solid rgba(55, 99, 183, 0.22); flex: 1; border-radius: 5px; color: #000; background-color: #fff; font-size: 12px; " />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer" style="border-top: 1px solid rgba(217, 130, 43, 0.15); padding: 8px 12px; gap: 8px;">
+                <button type="button" class="btn btn-cancel" data-bs-dismiss="modal" style="font-size: 12px; background: #f1f4f9; color: #000; padding: 5px 30px; border: 1px solid rgba(217, 130, 43, 0.20); border-radius: 5px; font-weight: 600; ">@Messages.Close</button>
+                <button type="button" class="btn btn-submit" onclick="saveOpeningBalance()" style="font-size: 12px;background: #2564d6; color: #fff; border: none; border-radius: 5px; padding: 5px 30px; font-weight: 700; box-shadow: 0 4px 12px rgba(37, 100, 214, 0.25);">@Messages.Save</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Update Actual Amount Form -->
+<div class="modal fade" id="editActualAmountModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 720px;">
+        <div class="modal-content Calibiri" style="border: none; border-radius: 5px; overflow: hidden; background: whitesmoke; box-shadow: 0 18px 45px rgba(55, 99, 183, 0.18); color: #000;">
+
+            <div class="modal-header" style="background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%); border-bottom: 1px solid rgba(55, 99, 183, 0.12); padding: 8px 12px; justify-content: center;">
+                <h5 class="modal-title" style="color: #000; font-weight: 700; font-size: 15px; margin: 0;">@Messages.EditActualAmount</h5>
+            </div>
+
+            <div class="modal-body" style="padding: 15px; color: #000;">
+                <input type="hidden" id="editSessionId" />
+
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="editDateFrom" class="form-label mb-0" style="color: #000; font-weight: 600; font-size: 12px; width: 130px;">@Messages.DailyOpeningDate</label>
+                            <input type="datetime-local" class="form-control text-center" id="editDateFrom" style="flex: 1; border: 1px solid rgba(55, 99, 183, 0.22); border-radius: 5px; font-size: 12px; color: #000; background-color: #fff; box-shadow: none;" />
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="editDateTo" class="form-label mb-0" style="color: #000; font-weight: 600; font-size: 12px; width: 130px;">@Messages.DailyClosingDate</label>
+                            <input type="datetime-local" class="form-control text-center" id="editDateTo" style="flex: 1; border: 1px solid rgba(55, 99, 183, 0.22); border-radius: 5px; font-size: 12px; color: #000; background-color: #fff; box-shadow: none;" />
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="currentActualAmount" class="form-label mb-0" style="color: #000; font-weight: 600; font-size: 12px; width: 130px;">@Messages.CurrentActualAmount</label>
+                            <input type="text" class="form-control text-center" id="currentActualAmount" readonly style="flex: 1; border: 1px solid rgba(55, 99, 183, 0.22); border-radius: 5px; font-size: 12px; color: #000; background: linear-gradient(135deg, #f3f6fb 0%, #e9effa 100%); font-weight: 700; box-shadow: none; cursor: not-allowed;" />
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="newActualAmount" class="form-label mb-0" style="color: #000; font-weight: 600; font-size: 12px; width: 130px;">@Messages.NewActualAmount</label>
+                            <input type="number" step="0.01" class="form-control text-center" id="newActualAmount" placeholder="0.00" style="flex: 1; border: 1px solid rgba(55, 99, 183, 0.22); border-radius: 5px; font-size: 12px; color: #000; background-color: #fff; box-shadow: none;" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer" style="padding: 8px 15px; gap: 8px;">
+                <button type="button" class="btn btn-cancel" data-bs-dismiss="modal" style="background: #f1f4f9; color: #000; font-size: 12px; border: 1px solid rgba(55, 99, 183, 0.12); border-radius: 5px; padding: 5px 30px; font-weight: 600;">@Messages.Close</button>
+                <button type="button" class="btn btn-submit" onclick="saveActualAmount()" style="background: #3763b7; color: #fff; border: none; font-size: 12px; border-radius: 5px; padding: 5px 30px; font-weight: 700; box-shadow: 0 8px 20px rgba(55, 99, 183, 0.22);">@Messages.Save</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "CashierSessions", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class="PaddingFprmate">
+                <div class="head d-flex flex-wrap align-items-center justify-content-between">
+                    <div class="session-title-box order-1 order-lg-1" style="flex: 0 0 auto; min-width: 120px;">
+                        <h4 class="Calibiri title-print mb-0">@Messages.CashierSessions</h4>
+                    </div>
+                    <div class="session-all-actions no-print order-2 order-lg-2">
+                        <div class="session-top-actions d-flex align-items-center" style="gap: 5px;">
+                            <a class="btn btn-edit-actual-amount Calibiri" onclick="editActualAmount()" title="@Messages.EditActualAmount">
+                                <i class="fa-solid fa-pen-to-square"></i> <span class="btn-action-text">@Messages.EditActualAmount</span>
+                            </a>
+                            <a class="btn btn-edit-opening-balance Calibiri" onclick="editOpeningBalance()" title="@Messages.EditOpeningBalance">
+                                <i class="fa-solid fa-cash-register"></i> <span class="btn-action-text">@Messages.EditOpeningBalance</span>
+                            </a>
+                            <a class="btn btn-recalculate-final-balance Calibiri" onclick="recalculateShiftFinalBalance()" title="@Messages.RecalculateFinalBalanceForAllShifts">
+                                <i class="fa-solid fa-arrows-rotate"></i> <span class="btn-action-text">@Messages.RecalculateFinalBalanceForAllShifts</span>
+                            </a>
+                        </div>
+                        <div class="session-print-actions d-flex align-items-center" style="gap: 4px;">
+                            <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </a>
+                            <a class="btn btn-Stoggle" onclick="searchToggle()" title="بحث">
+                                <i class="fa fa-filter"></i>
+                            </a>
+                            <a class="btn btn-print btn-print-report" href="/Reports/SessionsReport_View" target="_blank">
+                                <i class="fa-solid fa-file-invoice"></i>
+                                <span class="ms-1 print-btn-text">@Messages.PrintReport</span>
+                            </a>
+                            <a href="javascript:void(0);" id="printDailySalesBtn" class="btn btn-print btn-print-daily" title="@Messages.PrintDailySales">
+                                <i class="fa-solid fa-cash-register"></i>
+                                <span class="ms-1 print-btn-text">@Messages.PrintDailySales</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="Calibiri text-center">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                    <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                    <div class="container-fluid pt-0" style="display: none; background-color: rgb(233, 236, 239); color: #333; width: 100%; border-radius: 5px; max-width: 100%;" id="pnlSearch">
+                        <div class="row filter-cont Calibiri gx-2 flex-wrap">
+                            <div class="col-lg-3 col-md-3 col-sm-3 cashier-branch-filter">
+                                <div class="d-flex">
+                                    <label class="col-3 col-lg-4 fw-medium fs-14">@Messages.BranchName</label>
+                                    <div class="col-8 col-lg-8 mb-0 px-2 py-1">
+                                        @{
+                                            bool canUseAllBranches = ViewBag.UseAllBranches == true;
+                                            var selectedBranchId = currentBranchId != "" ? currentBranchId : ViewBag.BranchId?.ToString();
+                                        }
+                                        <select id="branchDropdown" name="BranchId" class="fil-input form-select form-select-sm text-center Calibiri filter-control" @(!canUseAllBranches ? "disabled" : "")>
+                                            <option value="" disabled hidden>@Messages.SelectBranch</option>
+                                            @foreach (var item in (ViewBag.Branches as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                            {
+                                                <option value="@item.Value" @(item.Value == selectedBranchId ? "selected" : "")>@item.Text</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="d-flex">
+                                    <label class="col-3 col-lg-4 mb-0 px-2 py-1 fw-medium fs-14">@Messages.CashierName</label>
+                                    <div class="col-8 col-lg-8 mb-0 px-2 py-1">
+                                        <select id="userDropdown" name="CashierId" class="fil-input form-select form-select-sm text-center Calibiri filter-control">
+                                            <option value="">@Messages.SelectCashier</option>
+                                            @foreach (var item in ViewBag.Users ?? new List<dynamic>())
+                                            {
+                                                <option value="@item.Id" @(item.Id.ToString() == (currentCashierId != "" ? currentCashierId : ViewBag.SelectedCashierId?.ToString()) ? "selected" : "")>@item.Name</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-3 col-sm-3 cashier-dates-filter">
+                                <div class="d-flex">
+                                    <label class="col-3 col-lg-4 mb-0 px-2 py-1 fw-medium fs-14">@Messages.FromDate</label>
+                                    <div class="col-8 col-lg-8 mb-0 px-2 py-1">
+                                        <input type="date" class="fil-in form-control form-control-sm text-center fil-input Calibiri filter-control" id="DateFromInput" name="FromDate" value="@(currentFromDate != "" ? currentFromDate : ViewBag.DateFrom)" />
+                                    </div>
+                                </div>
+                                <div class="d-flex">
+                                    <label class="col-3 col-lg-4 mb-0 px-2 py-1 fw-medium fs-14">@Messages.ToDate</label>
+                                    <div class="col-8 col-lg-8 mb-0 px-2 py-1">
+                                        <input type="date" class="fil-in form-control form-control-sm text-center fil-input Calibiri filter-control" id="DateToInput" name="ToDate" value="@(currentToDate != "" ? currentToDate : ViewBag.DateTo)" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="journal-no-filter col-lg-3 col-md-3 col-sm-3">
+                                <div class="d-flex">
+                                    <label class="journal-no-from-label col-3 col-lg-4 mb-0 px-2 py-1 fw-medium fs-14">@Messages.JournalNoFrom</label>
+                                    <div class="col-8 col-lg-8 mb-0 px-2 py-1 FromToNum">
+                                        <div class="custom-num-wrapper">
+                                            <input type="number" class="form-control ajax-search form-control-sm text-center input-box fil-input Calibiri filter-control" id="noFromInput" name="FromNum" value="@(currentFromNum != "" ? currentFromNum : ViewBag.JournalNoFrom)" />
+                                            <div class="custom-num-spins">
+                                                <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepUp(); $(input).trigger('input').trigger('change');">▲</button>
+                                                <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepDown(); $(input).trigger('input').trigger('change');">▼</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex">
+                                    <label class="journal-to-from-label col-3 col-lg-4 mb-0 px-2 py-1 fw-medium fs-14">@Messages.To</label>
+                                    <div class="col-8 col-lg-8 mb-0 px-2 py-1 FromToNum">
+                                        <div class="custom-num-wrapper">
+                                            <input type="number" class="form-control ajax-search form-control-sm text-center input-box fil-input Calibiri filter-control" id="noToInput" name="ToNum" value="@(currentToNum != "" ? currentToNum : ViewBag.JournalNoTo)" />
+                                            <div class="custom-num-spins">
+                                                <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepUp(); $(input).trigger('input').trigger('change');">▲</button>
+                                                <button type="button" tabindex="-1" onclick="var input = this.parentNode.previousElementSibling; input.stepDown(); $(input).trigger('input').trigger('change');">▼</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="sessions">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col" class="sortable-header" data-column="No" style="cursor: pointer; user-select: none; width: 100px;">
+                                        #
+                                        @if (string.Equals(currentSortCol, "No", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" data-column="DayInWeek" style="cursor: pointer; user-select: none;">
+                                        @Messages.Day
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="DateFrom" style="cursor: pointer; user-select: none;">
+                                        @Messages.StartDate
+                                        @if (string.Equals(currentSortCol, "DateFrom", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="DateTo" style="cursor: pointer; user-select: none;">
+                                        @Messages.EndDate
+                                        @if (string.Equals(currentSortCol, "DateTo", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" data-column="SessionStartTime" style="cursor: pointer; user-select: none;">
+                                        @Messages.StartTime
+                                    </th>
+                                    <th scope="col" data-column="SessionEndTime" style="cursor: pointer; user-select: none;">
+                                        @Messages.EndTime
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="UserName" style="cursor: pointer; user-select: none;">
+                                        @Messages.CashierName
+                                        @if (string.Equals(currentSortCol, "UserName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="PreBalance" style="cursor: pointer; user-select: none;">
+                                        @Messages.OpeningAmount
+                                        @if (string.Equals(currentSortCol, "PreBalance", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="FinalBalance" style="cursor: pointer; user-select: none;">
+                                        @Messages.ClosingAmount
+                                        @if (string.Equals(currentSortCol, "FinalBalance", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="CasherFinalValue" style="cursor: pointer; user-select: none;">
+                                        @Messages.ActualAmount
+                                        @if (string.Equals(currentSortCol, "CasherFinalValue", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col" class="sortable-header" data-column="Difference" style="cursor: pointer; user-select: none;">
+                                        @Messages.ShortageOrExcess
+                                        @if (string.Equals(currentSortCol, "Difference", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col">@Messages.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data.ToList())
+                                    {
+                                        <tr class="user-row"
+                                            data-id="@item.CasherSessionId"
+                                            data-session-id="@item.CasherSessionId"
+                                            data-casher-final-value="@item.CasherFinalValue"
+                                            data-start-datetime="@((!string.IsNullOrWhiteSpace(item.DateFrom) && DateTime.TryParse(item.SessionStartTime, out var startTimeValue)) ? Convert.ToDateTime(item.DateFrom).ToString("yyyy-MM-dd") + "T" + startTimeValue.ToString("HH:mm") : "")"
+                                            data-end-datetime="@((!string.IsNullOrWhiteSpace(item.DateTo) && DateTime.TryParse(item.SessionEndTime, out var endTimeValue)) ? Convert.ToDateTime(item.DateTo).ToString("yyyy-MM-dd") + "T" + endTimeValue.ToString("HH:mm") : "")"
+                                            data-pre-balance="@item.PreBalance">
+                                            <td>
+                                                <a onclick="location.href='@Url.Action("CashierSessionsDetails", "CashierSessions", new { SessionId = item.CasherSessionId })'"
+                                                   class="d-inline-flex align-items-center gap-2 text-decoration-none fw-bold"
+                                                   style="color:#3763b7; cursor:pointer;">
+                                                    <i class="fa-regular fa-eye"></i>
+                                                    <span>@item.No</span>
+                                                </a>
+                                            </td>
+                                            <td style="min-width:160px;">@item.DayInWeek</td>
+                                            <td style="min-width:160px;">
+                                                @(!string.IsNullOrWhiteSpace(item.DateFrom) ? Convert.ToDateTime(item.DateFrom).ToString("dd-MM-yyyy") : "")
+                                            </td>
+                                            <td style="min-width:160px;">
+                                                @(!string.IsNullOrWhiteSpace(item.DateTo) ? Convert.ToDateTime(item.DateTo).ToString("dd-MM-yyyy") : "")
+                                            </td>
+                                            <td style="min-width:160px;">
+                                                @(DateTime.TryParse(item.SessionStartTime, out var startTime) ? startTime.ToString("hh:mm tt") : "")
+                                            </td>
+                                            <td style="min-width:160px;">
+                                                @(DateTime.TryParse(item.SessionEndTime, out var endTime) ? endTime.ToString("hh:mm tt") : "")
+                                            </td>
+                                            <td style="min-width:160px;">@item.UserName</td>
+                                            <td style="min-width:160px;">@item.PreBalance</td>
+                                            <td style="min-width:160px;">@item.FinalBalance</td>
+                                            <td style="min-width:160px;">@item.CasherFinalValue</td>
+                                            <td style="min-width:160px;">@item.Difference</td>
+                                            @Html.Partial("_ActionsColumn", item)
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="12">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                @Html.Partial("_PaginationView")
+            </div>
+        </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var sessionMessages = {
+        ar: {
+            noData: 'لا توجد بيانات',
+            serverError: 'حدث خطأ في الاتصال بالخادم',
+            total: 'الإجمالي',
+            selectShiftFirst: 'من فضلك اختر وردية أولاً',
+            completeRequiredData: 'من فضلك أكمل البيانات المطلوبة',
+            addedSuccessfully: 'تم الحفظ بنجاح',
+            errorSaving: 'حدث خطأ أثناء الحفظ',
+            areYouSure: 'هل أنت متأكد؟',
+            recalculateFinalBalanceAndDifferences: 'سيتم إعادة حساب الرصيد النهائي والفروقات لكل الورديات.',
+            yesRecalculate: 'نعم، إعادة الحساب',
+            cancel: 'إلغاء',
+            recalculating: 'جاري إعادة الحساب...',
+            pleaseWait: 'برجاء الانتظار',
+            recalculationCompletedSuccessfully: 'تمت إعادة الحساب بنجاح',
+            recalculationError: 'حدث خطأ أثناء إعادة الحساب',
+            PreparingDailySalesReport: 'جاري تجهيز تقرير مبيعات اليومية...'
+        },
+        en: {
+            noData: 'No Data',
+            serverError: 'Server connection error',
+            total: 'Total',
+            selectShiftFirst: 'Please select a shift first',
+            completeRequiredData: 'Please complete the required information',
+            addedSuccessfully: 'Added Successfully',
+            errorSaving: 'An error occurred while saving',
+            areYouSure: 'Are you sure?',
+            recalculateFinalBalanceAndDifferences: 'The final balance and differences will be recalculated for all shifts.',
+            yesRecalculate: 'Yes, Recalculate',
+            cancel: 'Cancel',
+            recalculating: 'Recalculating...',
+            pleaseWait: 'Please Wait',
+            recalculationCompletedSuccessfully: 'Recalculation completed successfully',
+            recalculationError: 'An error occurred while recalculating',
+            PreparingDailySalesReport: 'Preparing the daily sales report...'
+        }
+    };
+
+    function getSessionMessage(key) {
+        return sessionMessages[currentLang][key] || sessionMessages['ar'][key];
+    }
+
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+        $('#userDropdown').val('');
+        $('#DateFromInput').val('');
+        $('#DateToInput').val('');
+        $('#noFromInput').val('');
+        $('#noToInput').val('');
+        $('#pageIndex').val('1');
+        $('.filter-control').val('');
+
+        window.location.href = '@Url.Action("Index", "CashierSessions")';
+    }
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x) {
+            x.style.display = (x.style.display === "none") ? "block" : "none";
+        }
+    }
+
+    var sessionPaginationTimer = null;
+    var activeSessionXHR = null;
+
+    function executeSessionPaginationSearch(page) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        const pageNum = page || $('#pageIndex').val() || 1;
+        $('#pageIndex').val(pageNum);
+
+        const branchIdVal = $('#branchDropdown').val() || '';
+        const cashierIdVal = $('#userDropdown').val() || '';
+        const fromNumVal = $('#noFromInput').val() || '';
+        const toNumVal = $('#noToInput').val() || '';
+        const fromDateVal = $('#DateFromInput').val() || '';
+        const toDateVal = $('#DateToInput').val() || '';
+        const sortColumnVal = $('#sortColumn').val() || '';
+        const sortDirVal = $('#sortDir').val() || 'true';
+
+        const requestParams = {
+            pageIndex: pageNum,
+            BranchId: branchIdVal,
+            CashierId: cashierIdVal,
+            FromNum: fromNumVal,
+            ToNum: toNumVal,
+            FromDate: fromDateVal,
+            ToDate: toDateVal,
+            isAjax: true
+        };
+
+        if (sortColumnVal && sortColumnVal.trim() !== '') {
+            requestParams["sortingDto.ColumnName"] = sortColumnVal;
+            requestParams["sortingDto.Dir"] = sortDirVal;
+        }
+
+        const queryParams = new URLSearchParams();
+        if (pageNum && parseInt(pageNum, 10) !== 1) queryParams.set("pageIndex", pageNum);
+        if (branchIdVal) queryParams.set("BranchId", branchIdVal);
+        if (cashierIdVal) queryParams.set("CashierId", cashierIdVal);
+        if (fromNumVal) queryParams.set("FromNum", fromNumVal);
+        if (toNumVal) queryParams.set("ToNum", toNumVal);
+        if (fromDateVal) queryParams.set("FromDate", fromDateVal);
+        if (toDateVal) queryParams.set("ToDate", toDateVal);
+
+        if (sortColumnVal && sortColumnVal.trim() !== '') {
+            queryParams.set("sortingDto.ColumnName", sortColumnVal);
+            queryParams.set("sortingDto.Dir", sortDirVal);
+        }
+
+        const queryString = queryParams.toString();
+        const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState({ path: newUrl }, '', newUrl);
+        }
+
+        if (activeSessionXHR && activeSessionXHR.readyState !== 4) activeSessionXHR.abort();
+        activeSessionXHR = $.ajax({
+            url: window.location.pathname,
+            type: 'GET',
+            data: requestParams,
+            beforeSend: function () {
+                $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+            },
+            success: function (response) {
+                const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+
+                if (Array.isArray(items)) {
+                    window.updateTable(items);
+                }
+
+                const totalPages = response.totalPages || response.TotalPages || 1;
+                const currentPage = response.page || response.Page || pageNum;
+
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(currentPage, totalPages);
+                }
+
+                const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                $('.count-rows-value b').text(totalCount);
+            },
+            error: function () {
+                Swal.fire({
+                    text: getSessionMessage('serverError'),
+                    icon: 'error',
+                    iconColor: '#2c5282',
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#2c5282'
+                });
+            },
+            complete: function () {
+                $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+            }
+        });
+    };
+
+    window.renderSessionsRows = function (data) {
+        let html = '';
+        if (data && data.length > 0) {
+            let detailsCashierSessionsUrl = '@Url.Action("CashierSessionsDetails", "CashierSessions")';
+            data.forEach(function (item) {
+                html += `<tr class="user-row"
+                            data-id="${item.CasherSessionId ?? ''}"
+                            data-session-id="${item.CasherSessionId ?? ''}"
+                            data-casher-final-value="${item.CasherFinalValue ?? 0}"
+                            data-start-datetime="${item.StartDateTime ?? ''}"
+                            data-end-datetime="${item.EndDateTime ?? ''}"
+                            data-pre-balance="${item.PreBalance ?? 0}">
+                            <td>
+                                <a onclick="location.href='${detailsCashierSessionsUrl}?SessionId=${item.CasherSessionId}'"
+                                   class="d-inline-flex align-items-center gap-2 text-decoration-none fw-bold"
+                                   style="color:#3763b7; cursor:pointer;">
+                                    <i class="fa-regular fa-eye"></i>
+                                    <span>${item.No ?? ''}</span>
+                                </a>
+                            </td>
+                            <td style="min-width:160px;">${item.DayInWeek ?? ''}</td>
+                            <td style="min-width:160px;">${item.DateFrom ? item.DateFrom.split(' ')[0] : ''}</td>
+                            <td style="min-width:160px;">${item.DateTo ? item.DateTo.split(' ')[0] : ''}</td>
+                            <td style="min-width:160px;">${item.SessionStartTime ?? ''}</td>
+                            <td style="min-width:160px;">${item.SessionEndTime ?? ''}</td>
+                            <td style="min-width:160px;">${item.UserName ?? ''}</td>
+                            <td style="min-width:160px;">${item.PreBalance ?? 0}</td>
+                            <td style="min-width:160px;">${item.FinalBalance ?? 0}</td>
+                            <td style="min-width:160px;">${item.CasherFinalValue ?? 0}</td>
+                            <td style="min-width:160px;">${item.Difference ?? 0}</td>
+                            <td>
+                                <a href="${detailsCashierSessionsUrl}?SessionId=${item.CasherSessionId}"
+                                   class="btn btn-info btn-sm me-1 text-white"
+                                   title="عرض التفاصيل">
+                                    <i class="fa-regular fa-eye"></i>
+                                </a>
+                            </td>
+                        </tr>`;
+            });
+        } else {
+            html = `<tr><td colspan="12">${getSessionMessage('noData')}</td></tr>`;
+        }
+        return html;
+    };
+
+    window.updateTable = function (data) {
+        const $table = $('table[data-table-type="sessions"]');
+        const tbody = $table.find('tbody');
+        tbody.html(window.renderSessionsRows(data));
+    };
+
+    $(document).ready(function () {
+        // 🌟 إغلاق إجباري وفوري للبحث عند التحميل الأول للصفحة
+        const pnlSearchElem = document.getElementById("pnlSearch");
+        if (pnlSearchElem) {
+            pnlSearchElem.style.display = "none";
+        }
+
+        var urlParams = new URLSearchParams(window.location.search);
+
+        if (urlParams.has('BranchId')) {
+            $('#branchDropdown').val(urlParams.get('BranchId'));
+        }
+        if (urlParams.has('CashierId')) {
+            $('#userDropdown').val(urlParams.get('CashierId'));
+        }
+        if (urlParams.has('FromNum')) {
+            $('#noFromInput').val(urlParams.get('FromNum'));
+        }
+        if (urlParams.has('ToNum')) {
+            $('#noToInput').val(urlParams.get('ToNum'));
+        }
+        if (urlParams.has('FromDate')) {
+            $('#DateFromInput').val(urlParams.get('FromDate'));
+        }
+        if (urlParams.has('ToDate')) {
+            $('#DateToInput').val(urlParams.get('ToDate'));
+        }
+
+        // فتح البانل فقط إذا كانت هناك فلاتر حقيقية في الرابط
+        var hasInnerPanelFilter = urlParams.has('CashierId') || urlParams.has('FromNum') ||
+                                  urlParams.has('ToNum') || urlParams.has('FromDate') ||
+                                  urlParams.has('ToDate');
+
+        if (hasInnerPanelFilter) {
+            $('#pnlSearch').show();
+        } else {
+            $('#pnlSearch').hide();
+        }
+
+        window.currentPage = window.initialPage || 1;
+        window.totalPages = window.initialTotalPages || 1;
+
+        if (typeof renderPaginationLikeRazor === 'function') {
+            renderPaginationLikeRazor(window.currentPage, window.totalPages);
+        }
+
+        $('.filter-control').on('change input', function () {
+            window.paginationSearch(1);
+        });
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+
+    function selectRow(row) {
+        $('.table tbody tr').removeClass('selected-row');
+        $(row).addClass('selected-row');
+    }
+
+    $(document).on('click', '.table tbody tr.user-row', function (e) {
+        if ($(e.target).is('button') || $(e.target).is('a') || $(e.target).closest('button, a').length) {
+            return;
+        }
+        selectRow(this);
+    });
+
+    function editActualAmount() {
+        var row = $('.table tbody tr.selected-row');
+        if (!row.length) {
+            Swal.fire({ text: getSessionMessage('selectShiftFirst'), icon: 'warning', iconColor: '#2c5282', timer: 1200, showConfirmButton: false });
+            return;
+        }
+        var sessionId = row.data('session-id');
+        var currentAmount = row.data('casher-final-value');
+        var startDateTime = row.attr('data-start-datetime') || '';
+        var savedEndDateTime = row.attr('data-end-datetime') || '';
+        var now = new Date();
+        var currentDateTime = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + 'T' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        var hasEndDateTime = savedEndDateTime && savedEndDateTime.trim() !== '';
+
+        $('#editSessionId').val(sessionId);
+        $('#currentActualAmount').val(currentAmount || 0);
+        $('#newActualAmount').val(0);
+        $('#editDateFrom').val(startDateTime);
+
+        if (hasEndDateTime) {
+            $('#editDateTo').val(savedEndDateTime).prop('readonly', false).css({ 'background-color': '#fff', 'cursor': 'text' });
+        } else {
+            $('#editDateTo').val(currentDateTime).prop('readonly', true).css({ 'border': '1px dashed rgba(55, 99, 183, 0.28)', 'background': 'linear-gradient(135deg, #f3f6fb 0%, #e9effa 100%)', 'cursor': 'not-allowed' });
+        }
+        $('#editActualAmountModal').modal('show');
+    }
+
+    function saveActualAmount() {
+        var sessionId = $('#editSessionId').val();
+        var dateFrom = $('#editDateFrom').val();
+        var dateTo = $('#editDateTo').val();
+        var casherFinalValue = $('#newActualAmount').val();
+
+        if (!sessionId || !dateFrom || !dateTo || !casherFinalValue) {
+            Swal.fire({ text: getSessionMessage('completeRequiredData'), icon: 'warning', iconColor: '#2c5282', timer: 1200, showConfirmButton: false });
+            return;
+        }
+
+        if (activeSessionXHR && activeSessionXHR.readyState !== 4) activeSessionXHR.abort();
+        activeSessionXHR = $.ajax({
+            url: '@Url.Action("UpdateActualAmount", "CashierSessions")',
+            type: 'POST',
+            data: { sessionId: sessionId, casherFinalValue: casherFinalValue, dateFrom: dateFrom, dateTo: dateTo },
+            success: function (res) {
+                if (res.success) {
+                    var row = $('.table tbody tr.selected-row');
+                    row.attr('data-start-datetime', res.startDateTime || dateFrom);
+                    row.attr('data-end-datetime', res.endDateTime || dateTo);
+                    row.attr('data-casher-final-value', casherFinalValue);
+                    $('#editActualAmountModal').modal('hide');
+                    showToast(res.message || getSessionMessage('addedSuccessfully'), "success");
+                    window.paginationSearch(window.currentPage || 1);
+                } else {
+                    Swal.fire({ text: res.message || getSessionMessage('errorSaving'), icon: 'warning', iconColor: '#2c5282', confirmButtonText: 'Ok', confirmButtonColor: '#2c5282' });
+                }
+            },
+            error: function () {
+                Swal.fire({ text: getSessionMessage('errorSaving'), icon: 'error', iconColor: '#2c5282', confirmButtonText: 'Ok', confirmButtonColor: '#2c5282' });
+            }
+        });
+    }
+
+    function editOpeningBalance() {
+        var row = $('.table tbody tr.selected-row');
+        if (!row.length) {
+            Swal.fire({ text: getSessionMessage('selectShiftFirst'), icon: 'warning', iconColor: '#2c5282', timer: 1000, showConfirmButton: false });
+            return;
+        }
+        var sessionId = row.data('session-id');
+        var currentOpeningBalance = row.attr('data-pre-balance');
+        var startDateTime = row.attr('data-start-datetime') || '';
+        var savedEndDateTime = row.attr('data-end-datetime') || '';
+        var now = new Date();
+        var currentDateTime = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + 'T' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        var hasEndDateTime = savedEndDateTime && savedEndDateTime.trim() !== '';
+
+        $('#editOpeningSessionId').val(sessionId);
+        $('#currentOpeningBalance').val(currentOpeningBalance || 0);
+        $('#newOpeningBalance').val(0);
+        $('#editOpeningDateFrom').val(startDateTime);
+
+        $('#editOpeningBalanceModal').modal('show');
+    }
+
+    function saveOpeningBalance() {
+        var sessionId = $('#editOpeningSessionId').val();
+        var dateFrom = $('#editOpeningDateFrom').val();
+        var dateTo = $('#editOpeningDateTo').val();
+        var newPreBalance = $('#newOpeningBalance').val();
+
+        if (activeSessionXHR && activeSessionXHR.readyState !== 4) activeSessionXHR.abort();
+        activeSessionXHR = $.ajax({
+            url: '@Url.Action("UpdateOpeningBalance", "CashierSessions")',
+            type: 'POST',
+            data: { sessionId: sessionId, newPreBalance: newPreBalance, dateFrom: dateFrom, dateTo: dateTo },
+            success: function (res) {
+                if (res.success) {
+                    var row = $('.table tbody tr.selected-row');
+                    row.attr('data-start-datetime', res.startDateTime || dateFrom);
+                    row.attr('data-end-datetime', res.endDateTime || dateTo);
+                    row.attr('data-pre-balance', newPreBalance);
+                    $('#editOpeningBalanceModal').modal('hide');
+                    showToast(res.message || getSessionMessage('addedSuccessfully'), "success");
+                    window.paginationSearch(window.currentPage || 1);
+                } else {
+                    Swal.fire({ text: res.message || getSessionMessage('errorSaving'), icon: 'warning', iconColor: '#2c5282', confirmButtonText: 'Ok', confirmButtonColor: '#2c5282' });
+                }
+            },
+            error: function () {
+                Swal.fire({ text: getSessionMessage('errorSaving'), icon: 'error', iconColor: '#2c5282', confirmButtonText: 'Ok', confirmButtonColor: '#2c5282' });
+            }
+        });
+    }
+
+    function recalculateShiftFinalBalance() {
+        Swal.fire({
+            title: getSessionMessage('areYouSure'),
+            text: getSessionMessage('recalculateFinalBalanceAndDifferences'),
+            icon: 'warning',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonText: getSessionMessage('yesRecalculate'),
+            cancelButtonText: getSessionMessage('cancel'),
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+        }).then(function (result) {
+            if (!result.isConfirmed) return;
+
+            Swal.fire({
+                title: getSessionMessage('recalculating'),
+                text: getSessionMessage('pleaseWait'),
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: () => { Swal.showLoading(); }
+            });
+
+            if (activeSessionXHR && activeSessionXHR.readyState !== 4) activeSessionXHR.abort();
+        activeSessionXHR = $.ajax({
+                url: '@Url.Action("RecalculateFinalBalanceForAllShift", "CashierSessions")',
+                type: 'POST',
+                success: function (res) {
+                    if (res.success) {
+                        Swal.close();
+                        showToast(res.message || getSessionMessage('recalculationCompletedSuccessfully'), "success");
+                        window.paginationSearch(window.currentPage || 1);
+                    } else {
+                        Swal.close();
+                        Swal.fire({ text: res.message || getSessionMessage('recalculationError'), icon: 'warning', iconColor: '#2c5282', confirmButtonText: 'Ok', confirmButtonColor: '#2c5282' });
+                    }
+                },
+                error: function () {
+                    Swal.close();
+                    Swal.fire({ text: getSessionMessage('recalculationError'), icon: 'error', iconColor: '#2c5282', confirmButtonText: 'Ok', confirmButtonColor: '#2c5282' });
+                }
+            });
+        });
+    }
+
+    $(document).on('click', '#printDailySalesBtn', function (e) {
+        e.preventDefault();
+        var selectedRow = $('.table[data-table-type="sessions"] tbody tr.selected-row');
+        if (!selectedRow.length) {
+            Swal.fire({ text: getSessionMessage('selectShiftFirst'), icon: 'warning', iconColor: '#2c5282', timer: 1200, showConfirmButton: false });
+            return;
+        }
+        var sessionId = selectedRow.attr('data-session-id');
+        if (!sessionId || String(sessionId).trim() === '') {
+            Swal.fire({ text: getSessionMessage('selectShiftFirst'), icon: 'warning', iconColor: '#2c5282', timer: 1200, showConfirmButton: false });
+            return;
+        }
+        var antiForgeryToken = $('input[name="__RequestVerificationToken"]').val();
+        const loadingSwal = Swal.fire({
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: function () { Swal.showLoading(); },
+            html: getSessionMessage('PreparingDailySalesReport')
+        });
+
+        if (activeSessionXHR && activeSessionXHR.readyState !== 4) activeSessionXHR.abort();
+        activeSessionXHR = $.ajax({
+            url: '@Url.Action("PrintDailySalesReport", "CashierSessions")',
+            type: 'POST',
+            data: { sessionId: sessionId, __RequestVerificationToken: antiForgeryToken },
+            success: function (response) {
+                loadingSwal.close();
+                if (response && response.success && response.pdfUrl) {
+                    window.open(response.pdfUrl, '_blank');
+                } else {
+                    Swal.fire({ text: response.message || '@Messages.ErrorOccurred', icon: 'error', confirmButtonText: 'OK', confirmButtonColor: '#2c5282' });
+                }
+            },
+            error: function () {
+                loadingSwal.close();
+                Swal.fire({ text: '@Messages.ErrorOccurred', icon: 'error', confirmButtonText: 'OK', confirmButtonColor: '#2c5282' });
+            }
+        });
+    });
+</script>

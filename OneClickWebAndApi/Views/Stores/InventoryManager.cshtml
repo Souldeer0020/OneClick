@@ -1,0 +1,319 @@
+﻿
+@*@model OneClickWeb.Models.ViewModels.PagesList<OneClickWeb.Models.ViewModels.tbl_Inventory_adjustmentVM>*@
+
+@{
+    ViewBag.Title = "اداره الجرد";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .count-rows-label {
+        color: #3763b7;
+        font-weight: 600;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        margin-right: 60px;
+    }
+
+    .count-rows-value {
+        background: #fff;
+        color: #3763b7;
+        font-weight: 545;
+        font-size: 1rem;
+        padding: 8px 18px;
+        border-radius: 50px;
+        min-width: 70px;
+        text-align: center;
+        margin-left: -34px;
+    }
+
+    .count-rows-container {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+        border-radius: 12px;
+        padding: 3px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-width: 220px;
+        position: relative;
+        overflow: hidden;
+    }
+    .margin-container {
+        width: 100%;
+        max-width: 320px;
+        margin: 40px auto;
+        padding: 15px 20px;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(13, 110, 253, 0.15);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .margin-label {
+        font-weight: 600;
+        font-size: 1rem;
+        color: #0d6efd;
+        white-space: nowrap;
+    }
+
+    .margin-value {
+        background-color: #0d6efd;
+        color: white;
+        font-weight: 600;
+        font-size: 1.2rem;
+        padding: 6px 14px;
+        border-radius: 24px;
+        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.35);
+        min-width: 70px;
+        text-align: center;
+        user-select: none;
+    }
+
+
+
+    .btn-search {
+        background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        box-shadow: 0 2px 8px 0 rgba(55,99,183,0.1);
+        transition: background 0.3s, transform 0.2s;
+    }
+
+        .btn-search:hover, .btn-search:focus {
+            background: linear-gradient(90deg, #295090 0%, #3763b7 100%);
+            color: #fff;
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .btn-search i {
+            color: #fff;
+            font-size: 1em;
+            vertical-align: middle;
+        }
+</style>
+
+<div class="container-fluid pt-4 px-4">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="h-6 p-3">
+                <div class="head d-flex justify-content-between">
+                    <h4 class="Calibiri title-print">اداره الجرد</h4>
+                    <p class="no-print">
+                        <a href="@Url.Action("InventoryManager")" class="btn btn-add Calibiri">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                        <a class="btn btn-print" onclick="print()"><i class="fa-solid fa-print"></i></a>
+                    </p>
+                </div>
+
+                <form class="Calibiri text-center">
+                    <input id="pageIndex" name="page" type="hidden" value="" />
+
+                    <div class="container-fluid pt-0" style="display:none;" id="pnlSearch">
+
+                        <div class="row filter-cont align-items-center mb-3 Calibiri">
+
+                            <label class="col-lg-1 col-md-2 col-sm-3 col-form-label"> من تاريخ </label>
+                            <div class="col-lg-3 col-md-4 col-sm-9 mt-2">
+                                <input type="date" class="fil-in form-control text-center" style="width:100%"
+                                       name="DateFrom" value="@Request["DateFrom"]" />
+                            </div>
+
+                            <label class="col-lg-1 col-md-2 col-sm-3 col-form-label"> إلى تاريخ </label>
+                            <div class="col-lg-3 col-md-4 col-sm-9 mt-2">
+                                <input type="date" class="fil-in form-control text-center" style="width:100%"
+                                       name="DateTo" value="@Request["DateTo"]" />
+
+                            </div>
+
+
+                            <label class="col-lg-1 col-md-2 col-sm-3 col-form-label"> إسم المخزن </label>
+                            <div class="col-lg-3 col-md-4 col-sm-9">
+                                @*  @Html.DropDownList("StoreId", ViewBag.GetAllStores as SelectList, "اختر المخزن", new { @class = "fil-input form-control Calibiri mb-3 mb-lg-0" })*@
+                                <select id="" name="StoreId" class="fil-input form-control Calibiri mb-3 mb-lg-0" style="width:100%;">
+                                    <option value="" disabled hidden selected>اختر المخزن</option>
+                                    @*@foreach (var item in (ViewBag.GetAllStores as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                            {
+                                <option value="@item.Value" @(item.Value == ViewBag.StoreId?.ToString() ? "selected" : "")>@item.Text</option>
+                            }*@
+                                </select>
+                            </div>
+
+
+
+                            <label class="col-lg-1 col-md-2 col-sm-3 col-form-label mt-3"> إسم الكاشير </label>
+                            <div class="col-lg-3 col-md-4 col-sm-9">
+                                @*@Html.DropDownList("CasherId", ViewBag.GetAllCasher as SelectList, "اختر الكاشير", new { @class = "fil-input form-control Calibiri mb-3 mb-lg-0" })*@
+                                <select id="" name="CasherId" class="fil-input form-control Calibiri mb-3 mb-lg-0 mt-3" style="width:100%;">
+                                    <option value="" disabled hidden selected>اختر الكاشير</option>
+                                    @*@foreach (var item in (ViewBag.GetAllCasher as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                            {
+                                <option value="@item.Value" @(item.Value == ViewBag.CasherId?.ToString() ? "selected" : "")>@item.Text</option>
+                            }*@
+                                </select>
+                            </div>
+
+
+
+                            <div class="row">
+                                <div class="col-12 mt-3 d-flex justify-content-center">
+                                    <button type="submit" class="btn btn-search Calibiri px-4 py-2" id="btnOpen">
+                                        بحث <i class="fa-solid fa-magnifying-glass ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="table-responsive mt-3">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout">
+                            <thead>
+                                <tr class="main-row">
+                                    <th>رقم</th>
+                                    <th>إسم المخزن</th>
+                                    <th>التاريخ</th>
+                                    <th>مدير المخزن</th>
+                                    <th>مدير الفرع</th>
+                                    <th>شاهد اول</th>
+                                    <th>شاهد ثاني</th>
+                                    <th>اسم المستخدم</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+
+
+                                @*@if (Model.DataList != null && Model.DataList.Any())
+                        {
+                            foreach (var item in Model.DataList)
+                            {
+                                <tr>
+                                    <td>@item.number</td>
+                                    <td>@item.StoreName</td>
+                                    <td>@item.date</td>
+                                    <td>@item.storeManager</td>
+                                    <td>@item.branchManager</td>
+                                    <td>@item.firstWittness</td>
+                                    <td>@item.secondWitness</td>
+                                    <td>@item.UserName</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8">لا توجد بيانات</td>
+                            </tr>
+                        }*@
+                            </tbody>
+
+
+                        </table>
+                    </div>
+
+
+                    <div class="container text-center">
+                        <div class="panel-info mt-2">
+                            @*صفحة @(Model.PagesCount < Model.PageIndex ? 0 : Model.PageIndex)
+                    من @Model.PagesCount*@
+                        </div>
+                    </div>
+
+                    <div class="Calibiri d-flex justify-content-between align-items-center flex-lg-row flex-column gap-2 " style=" margin-top: -5px;">
+                        <div class="panel-info">
+                            <div class="row">
+                                <div class="mt-mobile-10" style="display:flex;">
+                                    @*@{
+                                int start = Model.PageIndex - 5;
+                                if (start <= 0)
+                                { start = 1; }
+
+                                int end = Model.PageIndex + 5;
+                                if (end > Model.PagesCount)
+                                {
+                                    end = Model.PagesCount;
+                                }
+
+                                <input type="button" class="btn btn-panel" value="الاول" style="margin-left:5px;" onclick="search(1)" />
+
+                                for (int i = start; i <= end; i++)
+                                {
+                                    string cssclass = i == Model.PageIndex ? "btn btn-panel-active" : "btn btn-panel-nactive ";
+                                    <input type="button" class="@cssclass" value="@i" style="margin-left:5px;" onclick="search(@i)" />
+                                }
+                                <input type="button" class="btn btn-panel" value="الاخير" style="margin-left:5px;" onclick="search(@Model.PagesCount)" />
+                            }*@
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </form>
+                @Html.Partial("_PaginationView")
+            </div>
+        </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    let pageIndexElement = document.getElementById("pageIndex");
+    function search(pageindex) {
+        pageIndexElement.value = pageindex;
+        document.getElementById('btnOpen').click();
+    };
+
+    $("#cmbSearchGovernment").on("change", function () {
+        var selectedValue = $(this).val();
+        LoadSearchCities(selectedValue);
+    });
+
+    function LoadSearchCities(value) {
+        var url = '/Villages/GetCities/' + value;
+        $.ajax({
+            type: "GET",
+            url: url,
+            data: { Id: value },
+            success: function (data) {
+                PopulateValueForSearhCitiesDropdown(data);
+            }
+        });
+
+    }
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        x.style.display = (x.style.display === "none") ? "table-row" : "none";
+    }
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+    function PopulateValueForSearhCitiesDropdown(data) {
+        $('#cmbSearchCities').empty();
+        data.forEach(function (item) {
+            $('#cmbSearchCities').append('<option value="' + item.Value + '">' + item.Text + '</option>');
+        });
+    };
+</script>

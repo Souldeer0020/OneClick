@@ -1,0 +1,1416 @@
+@model OneClickBusiness.DTOS.StockTransferDto
+@using OneClickBusiness.Resources;
+@using System.Globalization
+
+@{
+    ViewBag.Title = (Model != null && !string.IsNullOrEmpty(Model.Id)) ? Messages.EditStockTransfer : Messages.AddStockTransfer;
+    bool isEdit = Model != null && !string.IsNullOrEmpty(Model.Id);
+    var today = DateTime.Now.ToString("yyyy-MM-dd");
+    var modelDate = (Model != null && Model.Date != default(DateTime))
+        ? Model.Date.ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture)
+        : DateTime.Now.ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture);
+    Layout = Request.IsAjaxRequest() ? null : "~/Views/Shared/_Layout.cshtml";
+    var unitsDict = Newtonsoft.Json.JsonConvert.DeserializeObject
+        <Dictionary<string, List<OneClickBusiness.VM.DropDownVM<string>>>>
+        (ViewBag.ItemUnitsMap as string ?? "{}");
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+}
+
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    @*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">*@
+    <link href="~/Design/lib/Font-Awesome/css/all.min.css" rel="stylesheet" />
+    @*<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>*@
+    @*<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>*@
+
+    <style>
+        .transfer-page {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 10px 6px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-family: 'Cairo', Calibri, sans-serif;
+            color: #1e293b;
+        }
+
+        .transfer-page .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #ffffff;
+            border: 1px solid #dce5f2;
+            border-radius: 10px;
+            padding: 12px 16px;
+            box-shadow: 0 3px 12px rgba(30, 58, 138, 0.05);
+        }
+
+        .transfer-page .title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .transfer-page .title-badge-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #3763b7 0%, #2564d6 100%);
+            color: #ffffff;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 0 3px 10px rgba(37, 100, 214, 0.25);
+            flex-shrink: 0;
+        }
+
+        .transfer-page .header-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: #1e293b;
+            line-height: 1.25;
+        }
+        .transfer-page .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .transfer-page .transfer-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 20px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            font-family: inherit;
+        }
+
+        .transfer-page .transfer-btn:active {
+            transform: scale(0.98);
+        }
+
+        .transfer-page #btnSave {
+            background: linear-gradient(135deg, #3763b7 0%, #2564d6 100%);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(37, 100, 214, 0.25);
+        }
+
+        .transfer-page #btnSave:hover {
+            background: linear-gradient(135deg, #2d549e 0%, #1d4ed8 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(37, 100, 214, 0.34);
+        }
+
+        .transfer-page #btnCancel {
+            background: #f1f5f9;
+            color: #475569;
+            border-color: #cbd5e1;
+        }
+
+        .transfer-page #btnCancel:hover {
+            background: #fee2e2;
+            color: #b91c1c;
+            border-color: #fca5a5;
+        }
+
+        .transfer-page .card {
+            background: #ffffff;
+            border: 1px solid #dce5f2;
+            border-radius: 10px;
+            padding: 16px 18px;
+            box-shadow: 0 3px 12px rgba(30, 58, 138, 0.045);
+        }
+
+        .transfer-page .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+            margin-bottom: 0;
+        }
+
+        .transfer-page label {
+            font-weight: 700;
+            font-size: 12.5px;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            margin: 0;
+        }
+
+        .transfer-page label i {
+            color: #3763b7;
+            font-size: 12.5px;
+        }
+
+        .transfer-page input,
+        .transfer-page select,
+        .transfer-page textarea {
+            width: 100%;
+            height: 36px;
+            padding: 5px 10px;
+            font-size: 13px;
+            border-radius: 7px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .transfer-page input:focus,
+        .transfer-page select:focus,
+        .transfer-page textarea:focus {
+            border-color: #3763b7;
+            box-shadow: 0 0 0 3px rgba(55, 99, 183, 0.14);
+        }
+
+        .transfer-page input:disabled,
+        .transfer-page select:disabled {
+            background: #eef2f7;
+            color: #64748b;
+            border-color: #dbe3ee;
+            cursor: not-allowed;
+        }
+
+        /* Top Details Meta */
+        .transfer-page .top-row {
+            margin-bottom: 14px;
+        }
+
+        .transfer-page .date-notes-wrapper {
+            display: flex;
+            align-items: stretch;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .transfer-page textarea#notes {
+            height: 36px;
+            resize: none;
+            padding: 6px 12px;
+            text-align: start;
+            line-height: 1.5;
+        }
+
+        /* Branches & Stores Gateway */
+        .transfer-page .transfer-grid {
+            display: grid;
+            grid-template-columns: 1fr 44px 1fr;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .transfer-page .transfer-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 12px 14px 14px;
+            border-radius: 9px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .transfer-page .transfer-box.source {
+            background: #f4f8ff;
+            border-color: #d5e3f8;
+            border-top: 3px solid #3763b7;
+        }
+
+        .transfer-page .transfer-box.destination {
+            background: #f2faf8;
+            border-color: #cceae3;
+            border-top: 3px solid #0d9488;
+        }
+
+        .transfer-page .transfer-box-badge {
+            grid-column: 1 / -1;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .transfer-page .transfer-box.source .transfer-box-badge {
+            color: #254b94;
+            border-bottom-color: #c7d9f6;
+        }
+
+        .transfer-page .transfer-box.source label i {
+            color: #3763b7;
+        }
+
+        .transfer-page .transfer-box.destination .transfer-box-badge {
+            color: #0f766e;
+            border-bottom-color: #b7e2d9;
+        }
+
+        .transfer-page .transfer-box.destination label i {
+            color: #0d9488;
+        }
+
+        .transfer-page .transfer-box.destination select:focus {
+            border-color: #0d9488;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+        }
+
+        .transfer-page .transfer-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: #ffffff;
+            border: 1.5px solid #bfdbfe;
+            color: #3763b7;
+            border-radius: 50%;
+            box-shadow: 0 3px 10px rgba(55, 99, 183, 0.14);
+            margin: 0 auto;
+            font-size: 14px;
+        }
+
+        .transfer-page .search-card {
+            padding: 12px 14px;
+        }
+
+        .transfer-page .search-row {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .transfer-page .search-row .form-group {
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .transfer-page .search-row .form-group label {
+            flex-shrink: 0;
+        }
+
+        .transfer-page .search-row button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            height: 36px;
+            padding: 0 22px;
+            white-space: nowrap;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(13, 148, 136, 0.24);
+            transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .transfer-page .search-row button:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.32);
+        }
+
+        /* Items Table */
+        .transfer-page .table-container {
+            border: 1px solid #dce5f2;
+            border-radius: 9px;
+            overflow-x: auto;
+            overflow-y: auto;
+            max-height: 400px;
+            background: #ffffff;
+        }
+
+        .transfer-page #transferTable {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .transfer-page #transferTable thead {
+            background: #3763b7;
+        }
+
+        .transfer-page #transferTable th {
+            background: linear-gradient(180deg, #3763b7 0%, #2d549e 100%);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 12.5px;
+            padding: 10px 10px;
+            border-bottom: 2px solid #234382;
+            border-inline-end: 1px solid rgba(255, 255, 255, 0.18);
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .transfer-page #transferTable td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            border-inline-end: 1px solid #edf2f7;
+            vertical-align: middle;
+            color: #1e293b;
+        }
+
+        .transfer-page #transferTable th:last-child,
+        .transfer-page #transferTable td:last-child {
+            border-inline-end: none;
+        }
+
+        .transfer-page #transferTable tbody tr:nth-child(even) td {
+            background-color: #f8fafd;
+        }
+
+        .transfer-page #transferTable tbody tr:hover td {
+            background-color: #edf4ff;
+        }
+
+        .transfer-page .barcode-cell {
+            font-weight: 700;
+            color: #475569;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .transfer-page .name-cell {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .transfer-page .qty-input,
+        .transfer-page .price-input {
+            width: 86px;
+            height: 30px !important;
+            text-align: center;
+            font-weight: 700;
+            padding: 2px 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin: 0 auto;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .transfer-page .price-input {
+            background-color: #f1f5f9;
+            color: #334155;
+            border-color: #dbe3ee;
+        }
+
+        .transfer-page .unit-select {
+            min-width: 110px;
+            height: 30px !important;
+            text-align: center;
+            padding: 2px 8px;
+            font-weight: 600;
+            border-radius: 6px;
+            margin: 0 auto;
+        }
+
+        .transfer-page .row-total {
+            font-weight: 800;
+            color: #254b94;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .transfer-page .type-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .transfer-page .type-badge.item {
+            background: #f0fdfa;
+            color: #0f766e;
+            border: 1px solid #99f6e4;
+        }
+
+        .transfer-page .type-badge.material {
+            background: #fff7ed;
+            color: #c2410c;
+            border: 1px solid #fed7aa;
+        }
+
+        .transfer-page .btn-danger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .transfer-page .btn-danger:hover {
+            background: #dc2626;
+            color: #ffffff;
+            border-color: #dc2626;
+        }
+
+        .transfer-page .empty-row td {
+            padding: 24px 16px;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 13.5px;
+        }
+
+        /* Summary Card */
+        .transfer-page .summary-card {
+            margin-top: 14px;
+            background: #ffffff;
+            border: 1px solid #dce5f2;
+            border-radius: 9px;
+            box-shadow: 0 2px 10px rgba(30, 58, 138, 0.045);
+            overflow: hidden;
+            width: 100%;
+            max-width: 620px;
+        }
+
+        .transfer-page .summary-header {
+            background: #eff4fc;
+            border-bottom: 1px solid #d5e3f8;
+            color: #1e3a8a;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .transfer-page .summary-header i {
+            color: #3763b7;
+        }
+
+        .transfer-page .summary-table-custom {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .transfer-page .summary-table-custom th {
+            background: #f8fafd;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 10px 6px;
+            border-bottom: 1px solid #e2e8f0;
+            border-inline-end: 1px solid #e2e8f0;
+        }
+
+        .transfer-page .summary-table-custom th:last-child,
+        .transfer-page .summary-table-custom td:last-child {
+            border-inline-end: none;
+        }
+
+        .transfer-page .summary-table-custom td {
+            border-inline-end: 1px solid #e2e8f0;
+        }
+
+        .transfer-page .summary-badge-val {
+            display: inline-block;
+            min-width: 60px;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 14px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .transfer-page .badge-no {
+            background: #f1f5f9;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+        }
+
+        .transfer-page .badge-items {
+            background: #f0fdfa;
+            color: #0f766e;
+            border: 1px solid #99f6e4;
+        }
+
+        .transfer-page .badge-mats {
+            background: #fff7ed;
+            color: #c2410c;
+            border: 1px solid #fed7aa;
+        }
+
+        .swal2-container {
+            z-index: 999999 !important;
+        }
+
+        /* Tablet Responsiveness */
+        @@media (max-width: 1024px) {
+            .transfer-page .transfer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .transfer-page .transfer-divider {
+                margin: -4px auto;
+                transform: none;
+            }
+
+            .transfer-page .transfer-divider i,
+            .transfer-page .transfer-divider svg {
+                display: inline-block;
+            }
+
+            .transfer-page .transfer-divider i.fa-arrow-right,
+            .transfer-page .transfer-divider svg.fa-arrow-right {
+                transform: rotate(90deg) !important;
+            }
+
+            .transfer-page .transfer-divider i.fa-arrow-left,
+            .transfer-page .transfer-divider svg.fa-arrow-left {
+                transform: rotate(-90deg) !important;
+            }
+
+            .transfer-page .summary-card {
+                max-width: 100%;
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @@media (max-width: 768px) {
+            .transfer-page {
+                padding: 8px 6px 20px !important;
+                overflow-x: hidden;
+            }
+
+            .transfer-page .header-bar {
+                padding: 10px 12px;
+            }
+
+            .transfer-page .card {
+                padding: 12px !important;
+            }
+
+            .transfer-page .top-row,
+            .transfer-page .date-notes-wrapper {
+                flex-direction: column !important;
+                gap: 10px !important;
+            }
+
+            .transfer-page .date-notes-wrapper .form-group {
+                flex: 1 1 100% !important;
+                width: 100% !important;
+            }
+
+            .transfer-page textarea#notes {
+                min-height: 46px;
+                height: auto;
+            }
+
+            .transfer-page .transfer-grid {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+            }
+
+            .transfer-page .transfer-box {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+                padding: 10px 12px;
+            }
+
+            .transfer-page .search-card {
+                padding: 10px 12px;
+            }
+
+            .transfer-page .search-row {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 10px !important;
+            }
+
+            .transfer-page .search-row .form-group {
+                flex: 1 1 100% !important;
+                width: 100% !important;
+            }
+
+            .transfer-page .search-row button {
+                width: 100% !important;
+                height: 38px !important;
+            }
+
+            .transfer-page .table-container {
+                width: 100% !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .transfer-page #transferTable {
+                min-width: 720px !important;
+            }
+
+            .transfer-page .summary-card {
+                max-width: 100% !important;
+            }
+
+            .transfer-page .summary-table-custom thead {
+                display: none !important;
+            }
+
+            .transfer-page .summary-table-custom,
+            .transfer-page .summary-table-custom tbody {
+                display: block !important;
+                width: 100% !important;
+            }
+
+            .transfer-page .summary-table-custom tbody tr {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+                padding: 10px !important;
+            }
+
+            .transfer-page .summary-table-custom tbody td {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 4px !important;
+                padding: 8px 6px !important;
+                border: 1px solid #e2e8f0 !important;
+                border-radius: 8px !important;
+                background: #f8fafc !important;
+            }
+
+            .transfer-page .summary-table-custom tbody td::before {
+                content: attr(data-label);
+                font-size: 11.5px;
+                font-weight: 700;
+                color: #475569;
+            }
+        }
+
+        @@media (max-width: 640px) {
+            .transfer-page {
+                padding-bottom: 78px !important;
+            }
+
+            .transfer-page .header-bar {
+                justify-content: center;
+            }
+
+            .transfer-page .action-buttons {
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                background: rgba(255, 255, 255, 0.96) !important;
+                backdrop-filter: blur(8px);
+                padding: 10px 14px !important;
+                box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.1) !important;
+                z-index: 1050 !important;
+                display: flex !important;
+                gap: 10px !important;
+                justify-content: center !important;
+                border-top: 1px solid #e2e8f0 !important;
+                width: 100% !important;
+            }
+
+            .transfer-page .action-buttons .transfer-btn {
+                flex: 1 !important;
+                height: 40px !important;
+                font-size: 13.5px !important;
+                max-width: 240px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hidden Fields -->
+    <input type="hidden" id="hdnId" value="@(Model?.Id ?? "")" />
+    <input type="hidden" id="hdnBranchId" value="@ViewBag.BranchId" />
+    <input type="hidden" id="hdnUserId" value="@ViewBag.UserId" />
+    <input type="hidden" id="hdnSessionId" value="@ViewBag.SessionId" />
+
+    <div class="page-wrapper transfer-page">
+        <!-- Command Header -->
+        <header class="header-bar">
+            <div class="title-group">
+                <div class="title-badge-icon">
+                    <i class="fa-solid fa-arrows-turn-to-dots"></i>
+                </div>
+                <div>
+                    <h1 class="header-title">@ViewBag.Title</h1>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button type="button" id="btnSave" class="transfer-btn">
+                    <i class="fa-regular fa-floppy-disk"></i> @Messages.Save
+                </button>
+                <button type="button" id="btnCancel" class="transfer-btn">
+                    <i class="fa-solid fa-arrow-rotate-left"></i> @Messages.Cancel
+                </button>
+            </div>
+        </header>
+
+        <!-- Master Configurations -->
+        <section class="card">
+            <div class="top-row">
+                <div class="date-notes-wrapper">
+                    <div class="form-group" style="flex: 0 0 260px;">
+                        <label for="transferDate"><i class="fa-regular fa-calendar-days"></i> @Messages.Date</label>
+                        <input type="datetime-local" id="transferDate" value="@modelDate">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="notes"><i class="fa-regular fa-note-sticky"></i> @Messages.Notes</label>
+                        <textarea id="notes" placeholder="@Messages.EnterNotes">@(Model?.Notes ?? "")</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transfer Gateways -->
+            <div class="transfer-grid">
+                <!-- Source Box -->
+                <div class="transfer-box source">
+                    <div class="transfer-box-badge">
+                        <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                        <span>@(currentLang.StartsWith("ar") ? "المصدر (التحويل من)" : "Source (From)")</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="fromBranch"><i class="fa-solid fa-building-circle-arrow-right"></i> @Messages.FromBranch</label>
+                        <select id="fromBranch">
+                            @if (ViewBag.AllBranches != null)
+                            {
+                                var branches = (ViewBag.AllBranches as IEnumerable<SelectListItem>).ToList();
+                                for (int i = 0; i < branches.Count; i++)
+                                {
+                                    var b = branches[i];
+                                    var isSelected = (string.IsNullOrEmpty(Model?.Id) && i == 0) ||
+                                                     (!string.IsNullOrEmpty(Model?.Id) && ViewBag.SelectedBranchFrom?.ToString() == b.Value);
+                                    <option value="@b.Value" @(isSelected ? "selected" : "")>@b.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fromWarehouse"><i class="fa-solid fa-warehouse"></i> @Messages.FromStore</label>
+                        <select id="fromWarehouse" data-saved-value="@Model?.StoreFromId" @(string.IsNullOrEmpty(Model?.StoreFromId) ? "disabled" : "")>
+                            @foreach (var item in (ViewBag.GetAllStores as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                            {
+                                <option value="@item.Value" @(item.Value == Model?.StoreFromId ? "selected" : "")>@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Directional Indicator -->
+                <div class="transfer-divider">
+                    <i class="fa-solid fa-arrow-@(dir == "rtl" ? "left" : "right")"></i>
+                </div>
+
+                <!-- Destination Box -->
+                <div class="transfer-box destination">
+                    <div class="transfer-box-badge">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        <span>@(currentLang.StartsWith("ar") ? "الوجهة (التحويل إلى)" : "Destination (To)")</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="toBranch"><i class="fa-solid fa-building-circle-check"></i> @Messages.ToBranch</label>
+                        <select id="toBranch">
+                            @if (ViewBag.AllBranches != null)
+                            {
+                                var branches = (ViewBag.AllBranches as IEnumerable<SelectListItem>).ToList();
+                                for (int i = 0; i < branches.Count; i++)
+                                {
+                                    var b = branches[i];
+                                    var isSelected = (string.IsNullOrEmpty(Model?.Id) && i == 0) ||
+                                                     (!string.IsNullOrEmpty(Model?.Id) && ViewBag.SelectedBranchTo?.ToString() == b.Value);
+                                    <option value="@b.Value" @(isSelected ? "selected" : "")>@b.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="toWarehouse"><i class="fa-solid fa-boxes-packing"></i> @Messages.ToStore</label>
+                        <select id="toWarehouse" data-saved-value="@Model?.StoreToId" @(string.IsNullOrEmpty(Model?.StoreToId) ? "disabled" : "")>
+                            @foreach (var item in (ViewBag.GetAllStores as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                            {
+                                <option value="@item.Value" @(item.Value == Model?.StoreToId ? "selected" : "")>@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Processing & Data Grid -->
+        <section class="card">
+            <!-- Search & Quick Selection -->
+            <div class="search-card">
+                <div class="search-row">
+                    <div class="form-group" style="flex: 3;">
+                        <label for="barcodeSearch"><i class="fa-solid fa-barcode"></i> @Messages.Barcode</label>
+                        <input type="text" id="barcodeSearch" list="barcodeSuggestions" class="form-control barcode" placeholder="@Messages.EnterBarcode" autocomplete="off" oninput="syncFromSearch('barcode')">
+                        <datalist id="barcodeSuggestions"></datalist>
+                    </div>
+
+                    <div class="form-group" style="flex: 5;">
+                        <label for="nameSearch"><i class="fa-solid fa-magnifying-glass"></i> @Messages.ItemOrComponentName</label>
+                        <input type="text" id="nameSearch" list="nameSuggestions" class="form-control" placeholder="@Messages.EnterName" autocomplete="off" oninput="syncFromSearch('name')">
+                        <datalist id="nameSuggestions"></datalist>
+                    </div>
+
+                    <button type="button" onclick="addSelectedToTable()">
+                        <i class="fa-solid fa-plus"></i> @Messages.Add
+                    </button>
+                </div>
+            </div>
+
+            <!-- Items Table -->
+            <div class="table-container">
+                <table id="transferTable">
+                    <thead>
+                        <tr>
+                            <th>@Messages.Barcode</th>
+                            <th>@Messages.ItemOrComponentName</th>
+                            <th>@Messages.Quantity</th>
+                            <th>@Messages.Unit</th>
+                            <th>@Messages.SellingPrice</th>
+                            <th>@Messages.Total</th>
+                            <th>@Messages.Type</th>
+                            <th>@Messages.Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model?.Items != null && Model.Items.Any())
+                        {
+                            foreach (var item in Model.Items)
+                            {
+                                var displayType = currentLang.StartsWith("ar") ? item.Type : (item.Type == "صنف" ? "Item" : "Material");
+                                var isItem = item.Type == "صنف";
+                                var dataType = isItem ? "صنف" : "خامة";
+                                var badgeClass = isItem ? "item" : "material";
+                                var itemId = item.ItemId ?? item.ComponentId ?? "";
+                                var relatedUnits = unitsDict.ContainsKey(itemId)
+                                    ? unitsDict[itemId]
+                                    : new List<OneClickBusiness.VM.DropDownVM<string>>();
+                                <tr data-type="@dataType"
+                                    data-itemid="@item.ItemId"
+                                    data-componentid="@item.ComponentId"
+                                    data-unitid="@item.UnitId">
+                                    <td class="barcode-cell">@item.Barcode</td>
+                                    <td class="name-cell">@item.ItemName</td>
+                                    <td><input type="number" class="qty-input" value="@item.Quantity" min="1"></td>
+                                    <td class="unit-name">
+                                        <select class="unit-select" onchange="updateTotalCost(this.closest('tr').querySelector('.qty-input'))">
+                                            @foreach (var u in relatedUnits)
+                                            {
+                                                <option value="@u.Id" @(u.Id == item.UnitId ? "selected" : "")>@u.Name</option>
+                                            }
+                                        </select>
+                                    </td>
+                                    <td><input type="number" class="price-input" value="0" min="0" step="0.5" readonly></td>
+                                    <td class="row-total">0.00</td>
+                                    <td><span class="type-badge @badgeClass">@displayType</span></td>
+                                    <td>
+                                        <button type="button" class="btn-danger" onclick="removeRow(this)">
+                                            <i class="fa-regular fa-trash-can"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr class="empty-row">
+                                <td colspan="8"><i class="fa-solid fa-box-open me-2" style="font-size: 20px; opacity: 0.5; vertical-align: middle;"></i> لا يوجد أصناف أو خامات مضافة</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Professional Summary Table Card -->
+            <div class="summary-card">
+                <div class="summary-header">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>@Messages.Summary</span>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="summary-table-custom">
+                        <thead>
+                            <tr>
+                                <th>@Messages.TransferNumber</th>
+                                <th>@Messages.ItemsCount</th>
+                                <th>@Messages.MaterialsCount</th>
+                                <th>@Messages.TotalAmount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="@Messages.TransferNumber">
+                                    <span class="summary-badge-val badge-no" id="lblTransferNo">
+                                        @(Model != null && Model.No > 0 ? Model.No.ToString() : ((int)ViewBag.TransferNo).ToString())
+                                    </span>
+                                </td>
+                                <td data-label="@Messages.ItemsCount">
+                                    <span class="summary-badge-val badge-items" id="lblItemsCount">0</span>
+                                </td>
+                                <td data-label="@Messages.MaterialsCount">
+                                    <span class="summary-badge-val badge-mats" id="lblMaterialsCount">0</span>
+                                </td>
+                                <td data-label="@Messages.TotalAmount">
+                                    <span class="summary-badge-val badge-total" id="lblTotalAmount">0.00</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="~/Design/jquery-3.4.1.min.js"></script>
+    <script src="~/Design/lib/sweetalert2/sweetalert2.all.min.js" defer></script>
+    <script>
+        var currentLang = document.documentElement.getAttribute('lang') || 'ar';
+
+        var stockTransferMessages = {
+            ar: {
+                selectStoresFirst: 'برجاء اختيار المخازن.', selectStore: 'إختر المخزن', sameStoreNotAllowed: 'لا يمكن التحويل من وإلى نفس المخزن!',
+                addAtLeastOneItem: 'يجب إضافة صنف أو خامة واحدة على الأقل قبل الحفظ.', saving: 'جاري الحفظ...', pleaseWait: 'برجاء الانتظار',
+                saveSuccess: 'تم الحفظ بنجاح', saveError: 'حدث خطأ أثناء الحفظ', serverError: 'حدث خطأ غير متوقع',
+                cancelConfirmTitle: 'هل أنت متأكد؟', cancelConfirmText: 'سيتم مسح كافة البيانات ولن يتم حفظها!',
+                confirmYes: 'نعم، مسح البيانات', confirmNo: 'تراجع', selectItemFirst: 'برجاء كتابة أو اختيار اسم أولاً',
+                itemNotFound: 'لم يتم العثور على الصنف', warning: 'تنبيه', error: 'خطأ', ok: 'موافق', delete: 'حذف'
+            },
+            en: {
+                selectStoresFirst: 'Please select stores.', selectStore: 'Select Store', sameStoreNotAllowed: 'Cannot transfer from and to the same store!',
+                addAtLeastOneItem: 'You must add at least one item or material before saving.', saving: 'Saving...', pleaseWait: 'Please wait',
+                saveSuccess: 'Saved successfully', saveError: 'An error occurred while saving', serverError: 'An unexpected error occurred',
+                cancelConfirmTitle: 'Are you sure?', cancelConfirmText: 'All data will be cleared and not saved!',
+                confirmYes: 'Yes, clear data', confirmNo: 'Cancel', selectItemFirst: 'Please type or select a name first',
+                itemNotFound: 'Item not found', warning: 'Warning', error: 'Error', ok: 'Ok', delete: 'Delete'
+            }
+        };
+
+        function getStockTransferMessage(key) {
+            return stockTransferMessages[currentLang][key] || stockTransferMessages['ar'][key];
+        }
+
+        function showError(message) {
+            Swal.fire({ text: message || getStockTransferMessage('serverError'), icon: 'error', iconColor: '#3763b7', confirmButtonText: 'OK', confirmButtonColor: '#3763b7' });
+        }
+
+        function showWarning(message) {
+            Swal.fire({ text: message || getStockTransferMessage("serverError"), icon: "warning", iconColor: "#3763b7", confirmButtonText: "OK", confirmButtonColor: "#3763b7" });
+        }
+
+        function showSuccess(message) {
+            Swal.fire({ text: message || getStockTransferMessage('saveSuccess'), icon: 'success', iconColor: '#3763b7', showConfirmButton: false, timer: 1500 });
+        }
+
+        function showConfirmDelete(message, onConfirm) {
+            Swal.fire({
+                text: message, icon: 'question', iconColor: '#3763b7', showCancelButton: true,
+                confirmButtonColor: '#3763b7', cancelButtonColor: '#64748b',
+                confirmButtonText: getStockTransferMessage('confirmYes'), cancelButtonText: getStockTransferMessage('confirmNo'),
+                reverseButtons: true
+            }).then((result) => { if (result.isConfirmed && onConfirm) { onConfirm(); } });
+        }
+
+        let itemsMap = {};
+        @foreach (var item in (ViewBag.AllProducts as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+        {
+            @: itemsMap["@item.Value"] = { name: "@Html.Raw(item.Text)", barcode: "", type: 'صنف' };
+        }
+        @foreach (var item in (ViewBag.AllBarcodeProducts as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+        {
+            @: if (itemsMap["@item.Value"]) itemsMap["@item.Value"].barcode = "@Html.Raw(item.Text)";
+        }
+
+        let matsMap = {};
+        @foreach (var item in (ViewBag.AllComponents as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+        {
+            @: matsMap["@item.Value"] = { name: "@Html.Raw(item.Text)", barcode: "", type: 'خامة' };
+        }
+        @foreach (var item in (ViewBag.AllBarcodeComponents as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+        {
+            @: if (matsMap["@item.Value"]) matsMap["@item.Value"].barcode = "@Html.Raw(item.Text)";
+        }
+
+        let isEditMode = '@(Model != null && !string.IsNullOrEmpty(Model.Id) ? "true" : "false")' === 'true';
+
+        $(document).ready(function () {
+            let nameDatalist = $('#nameSuggestions');
+            let barcodeDatalist = $('#barcodeSuggestions');
+
+            Object.values(itemsMap).forEach(item => {
+                if (item.name) nameDatalist.append(`<option value="${escapeHtml(item.name)}">`);
+                if (item.barcode) barcodeDatalist.append(`<option value="${escapeHtml(item.barcode)}">`);
+            });
+
+            Object.values(matsMap).forEach(mat => {
+                if (mat.name) nameDatalist.append(`<option value="${escapeHtml(mat.name)}">`);
+                if (mat.barcode) barcodeDatalist.append(`<option value="${escapeHtml(mat.barcode)}">`);
+            });
+
+            var savedFromStore = '@(Model?.StoreFromId ?? "")';
+            var savedToStore = '@(Model?.StoreToId ?? "")';
+
+            function setupCascadingDropdown(branchElementId, warehouseElementId, targetStoreId) {
+                var branchId = $('#' + branchElementId).val();
+                var ddlWarehouse = $('#' + warehouseElementId);
+
+                ddlWarehouse.prop('disabled', true);
+                ddlWarehouse.empty().append('<option value="" hidden selected disabled>' + getStockTransferMessage('selectStore') + '</option>');
+
+                if (!branchId) return;
+
+                $.get('@Url.Action("GetStoresByBranch", "StoreTransfers")', { branchId: branchId }, function (data) {
+                    if (data && data.length > 0) {
+                        $.each(data, function (i, store) { ddlWarehouse.append(`<option value="${store.Value}">${escapeHtml(store.Text)}</option>`); });
+                        if (targetStoreId) { ddlWarehouse.val(targetStoreId); }
+                    }
+                }).fail(function (xhr) {
+                    console.error("Error loading stores:", xhr.responseText);
+                }).always(function () {
+                    ddlWarehouse.prop('disabled', false);
+                });
+            }
+
+            $('#fromBranch').change(function () { setupCascadingDropdown('fromBranch', 'fromWarehouse', null); });
+            $('#toBranch').change(function () { setupCascadingDropdown('toBranch', 'toWarehouse', null); });
+
+            if (isEditMode) {
+                setupCascadingDropdown('fromBranch', 'fromWarehouse', savedFromStore);
+                setupCascadingDropdown('toBranch', 'toWarehouse', savedToStore);
+            } else {
+                if ($('#fromBranch').val()) setupCascadingDropdown('fromBranch', 'fromWarehouse', null);
+                if ($('#toBranch').val()) setupCascadingDropdown('toBranch', 'toWarehouse', null);
+            }
+
+            $('#transferTable tbody tr').each(function () {
+                let row = $(this);
+                let unitSelect = row.find('.unit-select');
+                let type = row.attr('data-type');
+                let itemId = row.attr('data-itemid');
+                let componentId = row.attr('data-componentid');
+                let selectedUnitId = row.attr('data-unitid');
+                let idForUnits = (type === 'صنف') ? itemId : componentId;
+                let url = (type === 'صنف')
+                    ? '@Url.Action("GetItemUnitsWithPrice", "StoreTransfers")'
+                    : '@Url.Action("GetComponentUnitsWithPrice", "StoreTransfers")';
+
+                if (idForUnits) {
+                    $.get(url, { id: idForUnits }, function (res) {
+                        if (res.success && res.data && res.data.length > 0) {
+                            unitSelect.empty();
+                            let targetPrice = 0;
+                            let foundSelected = false;
+
+                            $.each(res.data, function (i, u) {
+                                let uId = u.Id || u.id, uName = u.Name || u.name, uPrice = u.Price || u.price || 0;
+                                let isSelected = (uId == selectedUnitId) ? 'selected' : '';
+                                if (isSelected) { targetPrice = uPrice; foundSelected = true; }
+                                unitSelect.append(`<option value="${uId}" data-price="${uPrice}" ${isSelected}>${escapeHtml(uName)}</option>`);
+                            });
+
+                            if (!foundSelected && res.data.length > 0) {
+                                targetPrice = res.data[0].Price || res.data[0].price || 0;
+                                unitSelect.find('option:first').prop('selected', true);
+                            }
+
+                            let qty = parseFloat(row.find('.qty-input').val()) || 0;
+                            row.find('.price-input').val(parseFloat(targetPrice).toFixed(2));
+                            row.find('.row-total').text((qty * targetPrice).toFixed(2));
+                            calculateTotals();
+                        }
+                    });
+                }
+            });
+
+            if (!$('#transferDate').val()) { document.getElementById('transferDate').valueAsDate = new Date(); }
+
+            $('#barcodeSearch, #nameSearch').on('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addSelectedToTable();
+                }
+            });
+
+            calculateTotals();
+        });
+
+        function syncFromSearch(source) {
+            if (source === 'barcode') {
+                let bc = $('#barcodeSearch').val().trim();
+                if (!bc) return;
+                let item = Object.values(itemsMap).find(v => v.barcode && v.barcode.trim() === bc);
+                if (item) { $('#nameSearch').val(item.name); return; }
+                let mat = Object.values(matsMap).find(v => v.barcode && v.barcode.trim() === bc);
+                if (mat) { $('#nameSearch').val(mat.name); return; }
+            } else {
+                let nm = $('#nameSearch').val().trim();
+                if (!nm) return;
+                let item = Object.values(itemsMap).find(v => v.name && v.name.trim() === nm);
+                if (item) { $('#barcodeSearch').val(item.barcode || ''); return; }
+                let mat = Object.values(matsMap).find(v => v.name && v.name.trim() === nm);
+                if (mat) { $('#barcodeSearch').val(mat.barcode || ''); return; }
+            }
+        }
+
+        function addSelectedToTable() {
+            let nameVal = $('#nameSearch').val().trim();
+            if (!nameVal) { showWarning(getStockTransferMessage('selectItemFirst')); return; }
+
+            let itemId = Object.keys(itemsMap).find(id => itemsMap[id].name.trim() === nameVal);
+            if (itemId) { addItemToTable('صنف', itemId); clearSearch(); return; }
+
+            let matId = Object.keys(matsMap).find(id => matsMap[id].name.trim() === nameVal);
+            if (matId) { addItemToTable('خامة', matId); clearSearch(); return; }
+
+            showWarning(getStockTransferMessage('itemNotFound'));
+        }
+
+        function clearSearch() {
+            $('#barcodeSearch').val('');
+            $('#nameSearch').val('');
+        }
+
+        function addItemToTable(type, manualId) {
+            if (!manualId) return;
+            $('#transferTable tbody .empty-row').remove();
+
+            let typeForData = type;
+            let typeForDisplay = (currentLang.startsWith('ar')) ? type : (type === 'صنف' ? 'Item' : 'Material');
+            let barcode = (type === 'صنف') ? (itemsMap[manualId]?.barcode || manualId) : (matsMap[manualId]?.barcode || manualId);
+            let name = (type === 'صنف') ? (itemsMap[manualId]?.name || "") : (matsMap[manualId]?.name || "");
+            let itemId = (type === 'صنف') ? manualId : '';
+            let componentId = (type === 'صنف') ? '' : manualId;
+            let qty = 1;
+
+            let existingRow = $('#transferTable tbody tr').filter(function () {
+                let sameType = $(this).attr('data-type') === typeForData;
+                let sameItem = type === 'صنف' ? $(this).attr('data-itemid') === itemId : $(this).attr('data-componentid') === componentId;
+                return sameType && sameItem;
+            });
+
+            if (existingRow.length > 0) {
+                let qtyInput = existingRow.find('.qty-input');
+                let currentQty = parseFloat(qtyInput.val()) || 0;
+                qtyInput.val(currentQty + 1);
+                let p = parseFloat(existingRow.find('.price-input').val()) || 0;
+                existingRow.find('.row-total').text(((currentQty + 1) * p).toFixed(2));
+                calculateTotals();
+                return;
+            }
+
+            let url = (type === 'صنف')
+                ? '@Url.Action("GetItemUnitsWithPrice", "StoreTransfers")?id=' + manualId
+                : '@Url.Action("GetComponentUnitsWithPrice", "StoreTransfers")?id=' + manualId;
+
+            $.get(url, function (res) {
+                let unitsList = [];
+                let finalPrice = 0;
+                if (res.success && res.data && res.data.length > 0) {
+                    unitsList = res.data;
+                    finalPrice = res.data[0].Price || res.data[0].price || 0;
+                }
+
+                let badgeClass = type === 'صنف' ? 'item' : 'material';
+
+                let rowHtml = `
+                    <tr data-type="${typeForData}" data-itemid="${itemId}" data-componentid="${componentId}" data-unitid="${unitsList.length > 0 ? (unitsList[0].Id || unitsList[0].id) : ''}">
+                        <td class="barcode-cell">${escapeHtml(barcode)}</td>
+                        <td class="name-cell">${escapeHtml(name)}</td>
+                        <td><input type="number" class="qty-input" value="${qty}" min="1"></td>
+                        <td class="unit-cell">
+                            <select class="unit-select">
+                                ${unitsList.map((u, index) => {
+                                    let uId = u.Id || u.id, uName = u.Name || u.name, uPrice = u.Price || u.price || 0;
+                                    let selected = index === 0 ? 'selected' : '';
+                                    return `<option value="${uId}" data-price="${uPrice}" ${selected}>${escapeHtml(uName)}</option>`;
+                                }).join('')}
+                            </select>
+                        </td>
+                        <td><input type="number" class="price-input" value="${parseFloat(finalPrice).toFixed(2)}" min="0" step="0.5" readonly></td>
+                        <td class="row-total">${(qty * parseFloat(finalPrice)).toFixed(2)}</td>
+                        <td><span class="type-badge ${badgeClass}">${escapeHtml(typeForDisplay)}</span></td>
+                        <td><button type="button" class="btn-danger" onclick="removeRow(this)"><i class="fa-regular fa-trash-can"></i></button></td>
+                    </tr>`;
+
+                $('#transferTable tbody').append(rowHtml);
+                calculateTotals();
+            });
+        }
+
+        function removeRow(btn) {
+            $(btn).closest('tr').remove();
+            calculateTotals();
+        }
+
+        $(document).on('change', '.unit-select', function () {
+            let row = $(this).closest('tr');
+            let selectedOption = $(this).find('option:selected');
+            let newPrice = parseFloat(selectedOption.attr('data-price')) || 0;
+
+            row.find('.price-input').val(newPrice.toFixed(2));
+            let rowQty = parseFloat(row.find('.qty-input').val()) || 0;
+            row.find('.row-total').text((rowQty * newPrice).toFixed(2));
+            calculateTotals();
+        });
+
+        $(document).on('input', '.qty-input', function () {
+            let tr = $(this).closest('tr');
+            let q = parseFloat($(this).val()) || 0;
+            let p = parseFloat(tr.find('.price-input').val()) || 0;
+            tr.find('.row-total').text((q * p).toFixed(2));
+            calculateTotals();
+        });
+
+        function calculateTotals() {
+            let itemsCount = 0, matsCount = 0, totalAmount = 0;
+            let rows = $('#transferTable tbody tr').not('.empty-row');
+
+            rows.each(function () {
+                let rType = $(this).attr('data-type');
+                if (rType === 'صنف') itemsCount++;
+                else if (rType === 'خامة') matsCount++;
+                totalAmount += parseFloat($(this).find('.row-total').text()) || 0;
+            });
+
+            $('#lblItemsCount').text(itemsCount);
+            $('#lblMaterialsCount').text(matsCount);
+            $('#lblTotalAmount').text(totalAmount.toFixed(2));
+
+            if (rows.length === 0) {
+                let noDataMsg = (typeof currentLang !== 'undefined' && currentLang.startsWith('ar'))
+                    ? 'لا يوجد أصناف أو خامات مضافة'
+                    : 'No items or materials added';
+                $('#transferTable tbody').html(`<tr class="empty-row"><td colspan="8"><i class="fa-solid fa-box-open me-2" style="font-size: 20px; opacity: 0.5; vertical-align: middle;"></i> ${noDataMsg}</td></tr>`);
+            }
+        }
+
+        $('#btnSave').click(function () {
+            let fromWH = $('#fromWarehouse').val();
+            let toWH = $('#toWarehouse').val();
+
+            if (!fromWH || !toWH) { showWarning(getStockTransferMessage('selectStoresFirst')); return; }
+            if (fromWH === toWH) { showWarning(getStockTransferMessage('sameStoreNotAllowed')); return; }
+
+            let actualRows = $('#transferTable tbody tr').not('.empty-row');
+            if (actualRows.length === 0) { showWarning(getStockTransferMessage('addAtLeastOneItem')); return; }
+
+            let items = [];
+            actualRows.each(function () {
+                let row = $(this);
+                let barcodeText = row.find('td:eq(0)').text().trim();
+                let nameText = row.find('td:eq(1)').text().trim();
+
+                items.push({
+                    Barcode: barcodeText,
+                    ItemName: nameText,
+                    Type: row.attr('data-type'),
+                    ItemId: row.attr('data-type') === 'صنف' ? row.attr('data-itemid') : null,
+                    ComponentId: row.attr('data-type') === 'صنف' ? null : row.attr('data-componentid'),
+                    Quantity: parseFloat(row.find('.qty-input').val()) || 0,
+                    UnitId: row.find('.unit-select').val() || row.attr('data-unitid') || null
+                });
+            });
+
+            let dto = {
+                Id: $('#hdnId').val() || null,
+                No: parseInt($('#lblTransferNo').text().trim()) || 0,
+                Date: $('#transferDate').val(),
+                StoreFromId: $('#fromWarehouse').val(),
+                StoreToId: $('#toWarehouse').val(),
+                Notes: $('#notes').val(),
+                Items: items
+            };
+
+            const loadingSwal = Swal.fire({
+                title: getStockTransferMessage('saving'),
+                text: getStockTransferMessage('pleaseWait'),
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () { Swal.showLoading(); }
+            });
+
+            $.ajax({
+                url: '@Url.Action("Save", "StoreTransfers")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ id: $('#hdnId').val() || null, dto: dto })
+            })
+            .done(function (response) {
+                loadingSwal.close();
+                if (response.success) {
+                    if (typeof showToast === 'function') {
+                        showToast(response.message || getStockTransferMessage('saveSuccess'), "success");
+                    } else {
+                        showSuccess(response.message || getStockTransferMessage('saveSuccess'));
+                    }
+                    setTimeout(function () { window.location.href = response.redirectUrl; }, 1500);
+                } else {
+                    showWarning(response.message || getStockTransferMessage('saveError'));
+                }
+            })
+            .fail(function (xhr) {
+                loadingSwal.close();
+                showError(xhr.responseJSON?.message || getStockTransferMessage('serverError'));
+            });
+        });
+
+        $('#btnCancel').click(function () {
+            showConfirmDelete(getStockTransferMessage('cancelConfirmText'), function () {
+                window.location.href = '@Url.Action("Index", "StoreTransfers")';
+            });
+        });
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text).replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+    </script>
+</body>
+</html>

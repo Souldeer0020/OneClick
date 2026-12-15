@@ -1,0 +1,22 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model DeliveryAreaCostVM
+<style>
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+
+<form id="unitForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.DeliveryAreaName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Name" value="@(Model?.Name ?? "")" placeholder="@Messages.EnterDeliveryAreaName" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.DeliveryCost</label>
+        <input type="number" style="border-color: #86b7fe; text-align:center;" class="form-control" name="Cost" value="@(Model?.Cost)" placeholder="@Messages.EnterDeliveryCost" required/>
+    </div>
+</form>

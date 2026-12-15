@@ -1,0 +1,309 @@
+﻿@model OneClickBusiness.VM.PurchaseBillDetailsResponseVM
+@using OneClickBusiness.Resources;
+@{
+    ViewBag.Title = Messages.BillDetails;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{ var width = 800; }
+
+<style>
+    .border {
+        border: 1px solid #dee2e6 !important;
+    }
+
+    .margin-container {
+        padding: 16px 20px;
+        display: flex;
+    }
+
+    .margin-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        flex-grow: 1;
+        gap: 12px;
+    }
+
+    .margin-label {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #495057;
+        white-space: nowrap;
+    }
+
+    .margin-value {
+        color: #495057;
+        font-weight: 700;
+    }
+
+    .input-box {
+        border-color: rgb(73 114 193 / 50%);
+    }
+    .card-header {
+        font-size: 15px !important;
+        padding-top: 0px !important;
+        padding-bottom: 0px !important;
+    }
+        .card-body .col-6 {
+         margin-top:0px !important;
+        }
+    .cardd {
+        max-height: 310px !important;
+    }
+</style>
+
+<div class="container-fluid @(width < 700 ? "pt-1 px-1" : "pt-4 px-4")">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class=" h-6 p-3">
+                <div class="container-fluid Calibiri" style="font-weight:700;">
+                    <!-- تفاصيل الفاتورة الرئيسية -->
+                    <div class="row g-3">
+                        <!-- العمود الأول - تفاصيل الفاتورة -->
+                        <div class="col-lg-4 cardd">
+                            <div class="card border-0 shadow-lg h-100">
+                                <div class="card-header py-1" style="background-color: #3763b7;color: white; border: 0;">
+                                    <h6 class="mb-0 py-1 fw-bold">
+                                        <i class="fas fa-receipt me-2"></i>@Messages.InvoiceDetails
+                                    </h6>
+                                </div>
+                                <div class="card-body p-3">
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.InvoiceNumber</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@Model.Summary.BillNo" readonly />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.InvoiceTime</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@Model.Summary.BillTime" readonly />
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.InvoiceDate</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@Model.Summary.BillDate" readonly />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.DiscountPercent</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" value="@Model.Summary.DisPercent" readonly />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.DiscountValue</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" value="@Model.Summary.DisValue" readonly />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.TotalAfterDiscount</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@Model.Summary.TotalAfterDiscount" readonly />
+                                        </div>
+
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.ShippingFee</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@Model.Summary.DeliveryService" readonly />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- العمود الثالث - الدفع والضرائب -->
+                        <div class="col-lg-4 cardd">
+                            <div class="card border-0 shadow-lg h-100">
+                                <div class="card-header" style="background-color: #3763b7; color: white; border: 0;">
+                                    <h6 class="mb-0 py-1 fw-bold">
+                                        <i class="fas fa-credit-card me-2"></i> @Messages.InvoiceTracking
+                                    </h6>
+                                </div>
+                                <div class="card-body p-3">
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.TaxPercent</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" value="@Model.Summary.VatPercent" readonly />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.TaxValue</label>
+                                            <input type="number" class="form-control input-box form-control-sm text-end" value="@Model.Summary.VatValue" readonly />
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.TotalAfterTax</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@Model.Summary.TotalAfterVat" readonly />
+                                        </div>
+
+                                        <div class="col-12">
+                                            <hr class="my-2">
+                                            <div class="row g-2 text-center">
+                                                <div class="col-6">
+                                                    <div class="rounded-3 d-flex justify-content-around align-items-center shadow-sm border">
+                                                        <small class="text-muted d-block mt-1">@Messages.Paid</small>
+                                                        <strong class="fs-4 fw-bold text-success d-block" id="paidAmount">@Model.Summary.Paid</strong>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class=" rounded-3 shadow-sm d-flex justify-content-around align-items-center border bg-gradient" style="background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);">
+                                                        <small class="text-muted d-block mt-1">@Messages.Remaining</small>
+                                                        <strong class="fs-4 fw-bold text-danger d-block" id="remainingAmount">@Model.Summary.Rest</strong>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12">
+                                                    <hr class="my-2">
+                                                    <div class="d-flex justify-content-center gap-5 align-items-center fs-5 fw-bold" style="color: #3763b7;">
+                                                        <span>@Messages.TotalBill</span>
+                                                        <span id="subtotal">@Model.Summary.BillTotal</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- العمود الثاني - بيانات المورد -->
+                        <div class="col-lg-4 cardd">
+                            <div class="card border-0 shadow-lg h-100">
+                                <div class="card-header" style="background-color: #3763b7; color: white; border: 0;">
+                                    <h6 class="mb-0 py-1 fw-bold">
+                                        <i class="fas fa-user-circle me-2"></i>@Messages.SupplierData
+                                    </h6>
+                                </div>
+                                <div class="card-body p-3">
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.SupplierPhone</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@Model.Summary.VendorPhone" readonly />
+                                        </div>
+
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.SupplierNo</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@Model.Summary.VendorNo" readonly />
+                                        </div>
+
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.CashierName</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@Model.Summary.Casher" readonly />
+                                        </div>
+
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.SupplierName</label>
+                                            <input type="text" value="@Model.Summary.VendorName" class="form-control input-box form-control-sm" readonly />
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold small text-muted mb-1">@Messages.StoreName</label>
+                                            <input type="text" class="form-control input-box form-control-sm" value="@Model.Summary.StoreName" readonly />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="head d-flex justify-content-between" style="margin-top:15px;">
+                    <h4 class="Calibiri title-print">@Messages.ItemsOnInvoice</h4>
+                    <p class="no-print"></p>
+                </div>
+
+                <form class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="page" type="text" hidden value="" />
+                    <div class="container-fluid pt-0" style="display:none;" id="pnlSearch">
+                        <div class="row filter-cont align-items-center mb-3 Calibiri">
+                        </div>
+                        <div class="row">
+                            <div style="display:flex; justify-content:center;">
+                                <button type="submit" formaction="@Url.Action("GetDetailsBillPurchase", "FindPurchase")"
+                                        style="margin-left:10px; width:300px;"
+                                        class="btn btn-block btn-success Calibiri" id="btnOpen">
+                                    @Messages.Search
+                                </button>
+                            </div>
+                        </div>
+                        <br />
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col">@Messages.ItemNo</th>
+                                    <th scope="col">@Messages.ItemName</th>
+                                    <th scope="col">@Messages.Quantity</th>
+                                    <th scope="col">@Messages.UnitPrice</th>
+                                    <th scope="col">@Messages.TotalLabel</th>
+                                    <th scope="col">@Messages.TaxValue</th>
+                                    <th scope="col">@Messages.TotalAfterTax</th>
+                                    <th scope="col">@Messages.Type</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="user-row" id="pnlTotal" style="display:none;">
+                                    <td colspan="8"></td>
+                                </tr>
+                                @foreach (var item in Model.Data)
+                                {
+                                    <tr class="user-row">
+                                        <th scope="row" style="min-width:50px;">@item.No</th>
+                                        <td style="min-width:160px;">@item.ProductName</td>
+                                        <td style="min-width:160px;">@item.Quantity</td>
+                                        <td style="min-width:160px;">@item.UnitPrice</td>
+                                        <td style="min-width:160px;">@item.TotalPrice</td>
+                                        <td style="min-width:160px;">@item.VatValue</td>
+                                        <td style="min-width:160px;">@item.TotalAfterVat</td>
+                                        <td style="min-width:160px;">@item.Type</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="container-fluid">
+                        <div class="row justify-content-between g-3">
+                            <!-- Final Amount -->
+                            <div class="col-6 col-sm-auto">
+                                <div class="margin-container">
+                                    <div class="margin-content">
+                                        <div class="margin-label">@Messages.FinalAmount</div>
+                                        <div class="margin-value" aria-label="">@Model.Summary.Final</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Rows Count -->
+                            <div class="col-6 col-sm-auto">
+                                <div class="margin-container">
+                                    <div class="margin-content">
+                                        <div class="margin-label">@Messages.RowsCount</div>
+                                        <div class="margin-value" aria-label="">@Model.TotalCounts</div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    let pageIndexElement = document.getElementById("pageIndex");
+    function search(pageindex) {
+        pageIndexElement.value = pageindex;
+        document.getElementById('btnOpen').click();
+    };
+
+    window.totalToggle = function () {
+        const x = document.getElementById("pnlTotal");
+        x.style.display = (x.style.display === "none") ? "table-row" : "none";
+    }
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+</script>

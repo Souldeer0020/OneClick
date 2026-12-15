@@ -1,0 +1,325 @@
+﻿@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.DeActiveClientVM>
+@using OneClickBusiness.Resources;
+@{
+    ViewBag.Title = Messages.InactiveClients;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+}
+@{ var width = 800; }
+
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "DeActiveClients", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class="PaddingFprmate">
+                <div class="head d-flex justify-content-between" style="margin-bottom: -13px">
+                    <h4 class="Calibiri title-print">@Messages.InactiveClients</h4>
+                    <p class="no-print">
+                        <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a href="javascript:void(0);"
+                           onclick="openDeActiveClientsReport();"
+                           class="btn btn-add Calibiri"
+                           title="طباعة التقرير">
+                            <i class="fa fa-print"></i>
+                        </a>
+                    </p>
+                </div>
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                    <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="deActiveClients">
+                            <thead>
+                                <tr class="main-row">
+                                    <th style="width:100px;">@Messages.Serial</th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="ClientNo"
+                                        style="cursor: pointer; user-select: none; width:100px;">
+                                        @Messages.ClientNumber
+                                        @if (string.Equals(currentSortCol, "ClientNo", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="Name"
+                                        style="cursor: pointer; user-select: none; width:150px;">
+                                        @Messages.ClientName
+                                        @if (string.Equals(currentSortCol, "Name", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="Phone"
+                                        style="cursor: pointer; user-select: none; width:120px;">
+                                        @Messages.Phone
+                                        @if (string.Equals(currentSortCol, "Phone", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th style="width:300px;">@Messages.Address</th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="LastBillDate"
+                                        style="cursor: pointer; user-select: none; width:150px;">
+                                        @Messages.LastBillDate
+                                        @if (string.Equals(currentSortCol, "LastBillDate", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data)
+                                    {
+                                        <tr class="user-row">
+                                            <td>@item.No</td>
+                                            <td>@item.ClientNo</td>
+                                            <td>@item.Name</td>
+                                            <td>@item.Phone</td>
+                                            <td>@item.Address</td>
+                                            <td>@(item.LastBillDate?.ToString("dd/MM/yyyy hh:mm tt"))</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="6">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    @Html.Partial("_PaginationView")
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+        $('#pageIndex').val('1');
+
+        window.location.href = '@Url.Action("Index", "DeActiveClients")';
+    }
+
+    window.paginationSearch = function (page, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        const pageNum = page || $('#pageIndex').val() || 1;
+        const searchVal =
+            $('#txtSearch').val() ||
+            $('#searchInput').val() ||
+            $('.navbar-custom input[type="search"]').val() ||
+            window.currentSearch ||
+            '';
+        $('#pageIndex').val(pageNum);
+
+        const sortColumnVal = $('#sortColumn').val() || '';
+        const sortDirVal = $('#sortDir').val() || 'true';
+
+        const requestParams = {
+            pageIndex: pageNum,
+            search: searchVal,
+            "sortingDto.ColumnName": sortColumnVal,
+            "sortingDto.Dir": sortDirVal
+        };
+
+        $.ajax({
+            url: '@Url.Action("Index", "DeActiveClients")',
+            type: 'GET',
+            data: requestParams,
+            beforeSend: function () {
+                $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+            },
+            success: function (response) {
+                const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+
+                if (Array.isArray(items)) {
+                    window.updateTable(items);
+                }
+
+                const totalPages = response.totalPages || response.TotalPages || 1;
+                const currentPage = response.page || response.Page || pageNum;
+
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(currentPage, totalPages);
+                }
+
+                const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                $('.count-rows-value b').text(totalCount);
+
+                const queryParams = new URLSearchParams();
+                if (pageNum && pageNum !== 1) queryParams.set("pageIndex", pageNum);
+                if (searchVal) {
+                    queryParams.set("search", searchVal);
+                }
+                if (sortColumnVal) {
+                    queryParams.set("sortingDto.ColumnName", sortColumnVal);
+                    queryParams.set("sortingDto.Dir", sortDirVal);
+                }
+
+                const queryString = queryParams.toString();
+                const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+                window.history.pushState({ path: newUrl }, '', newUrl);
+            },
+            error: function () {
+                window.updateTable([]);
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(1, 1);
+                }
+                $('.count-rows-value b').text(0);
+            },
+            complete: function () {
+                $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+            }
+        });
+    };
+
+    window.renderDeActiveClientsRows = function (data) {
+        let html = '';
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                let formattedDate = '';
+                if (item.LastBillDate) {
+                    const d = new Date(item.LastBillDate);
+                    if (!isNaN(d.getTime())) {
+                        const day = String(d.getDate()).padStart(2, '0');
+                        const month = String(d.getMonth() + 1).padStart(2, '0');
+                        const year = d.getFullYear();
+                        let hours = d.getHours();
+                        const minutes = String(d.getMinutes()).padStart(2, '0');
+                        const ampm = hours >= 12 ? 'PM' : 'AM';
+                        hours = hours % 12;
+                        hours = hours ? hours : 12;
+                        formattedDate = `${day}/${month}/${year} ${String(hours).padStart(2, '0')}:${minutes} ${ampm}`;
+                    }
+                }
+
+                html += `<tr class="user-row">
+                            <td>${item.No ?? ''}</td>
+                            <td>${item.ClientNo ?? ''}</td>
+                            <td>${item.Name ?? ''}</td>
+                            <td>${item.Phone ?? ''}</td>
+                            <td>${item.Address ?? ''}</td>
+                            <td>${formattedDate}</td>
+                        </tr>`;
+            });
+        } else {
+            html = `<tr>
+                        <td colspan="6">@Messages.NoData</td>
+                    </tr>`;
+        }
+        return html;
+    };
+
+    window.updateTable = function (data) {
+        const $table = $('table[data-table-type="deActiveClients"]');
+        const tbody = $table.find('tbody');
+        tbody.html(window.renderDeActiveClientsRows(data));
+    };
+
+    $(document).ready(function () {
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+    function openDeActiveClientsReport() {
+
+    const searchVal =
+        $('#txtSearch').val() ||
+        $('#searchInput').val() ||
+        $('.navbar-custom input[type="search"]').val() ||
+        '';
+
+    const sortColumn = $('#sortColumn').val() || '';
+    const sortDir = $('#sortDir').val() || 'true';
+
+    const params = new URLSearchParams();
+
+    if (searchVal)
+        params.set('search', searchVal);
+
+    if (sortColumn) {
+        params.set('sortingDto.ColumnName', sortColumn);
+        params.set('sortingDto.Dir', sortDir);
+    }
+
+    const url = '@Url.Action("DeActiveClientsReport", "DeActiveClients")'
+        + '?' + params.toString();
+
+    window.open(url, '_blank');
+}
+</script>

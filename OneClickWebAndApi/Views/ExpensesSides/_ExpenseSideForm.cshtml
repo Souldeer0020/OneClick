@@ -1,0 +1,11 @@
+﻿@model OneClickBusiness.DTOS.ExpenceSideDTO
+@using OneClickBusiness.Resources;
+
+<form id="expenseSideForm">
+    <input type="hidden" name="Id" value="@(Model.Id ?? "")" />
+    <input type="hidden" name="UserId" value="@(Model.UserId ?? "")" />
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.ExpensePartyName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="SideName" value="@(Model.SideName ?? "")" placeholder="@Messages.EnterExpensePartyName" required />
+    </div>
+</form>

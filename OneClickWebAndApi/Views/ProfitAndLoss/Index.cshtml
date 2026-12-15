@@ -1,0 +1,793 @@
+﻿@model OneClickBusiness.VM.ProfitAndLossVM
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.ProfitAndLoss;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var width = 800;
+
+    string defaultDateFrom = DateTime.Today.ToString("yyyy-MM-ddTHH:mm");
+    string defaultDateTo = DateTime.Today.AddDays(1).AddSeconds(-1).ToString("yyyy-MM-ddTHH:mm");
+
+    string inputDateFrom = string.IsNullOrEmpty(Request["DateFrom"]) ? defaultDateFrom : Request["DateFrom"];
+    string inputDateTo = string.IsNullOrEmpty(Request["DateTo"]) ? defaultDateTo : Request["DateTo"];
+}
+
+<style>
+    html[lang="en"] .en-text-left {
+        text-align: left !important;
+    }
+
+    .btn-outline-primary {
+        color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+        .btn-outline-primary:hover {
+            color: #fff;
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+
+    .report-table tr.table-section:hover {
+        background-color: transparent !important;
+    }
+
+    .report-table tr.table-section td {
+        pointer-events: none;
+    }
+
+    .count-rows-label {
+        color: #3763b7;
+        font-weight: 600;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        margin-right: 60px;
+    }
+
+    .count-rows-value {
+        background: #fff;
+        color: #3763b7;
+        font-weight: 545;
+        font-size: 1rem;
+        padding: 8px 18px;
+        border-radius: 50px;
+        min-width: 70px;
+        text-align: center;
+        margin-left: -34px;
+    }
+
+    .count-rows-container {
+        border-radius: 12px;
+        padding: 3px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .report-filter-bar {
+        display: flex;
+        gap: 9px;
+        padding: 0px;
+        margin: 4px 9px;
+    }
+
+    .filter-group {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        flex: 1 1 600px;
+        min-width: 0;
+    }
+
+        .filter-group label {
+            font-weight: 600;
+            margin-left: 6px;
+            flex-shrink: 0;
+        }
+
+        .filter-group input[type="text"],
+        .filter-group input[type="datetime-local"] {
+            width: 200px;
+            max-width: 100%;
+            min-width: 0;
+            flex: 1 1 180px;
+            text-align: center;
+            padding: 2px 10px;
+        }
+
+
+    .custom-dropdown {
+        width: 150px;
+        padding: 6px 28px 6px 12px;
+        font-size: 15px;
+        border: 2px solid #477eab;
+        border-radius: 8px;
+        background-color: #f4fafd;
+        color: #282828;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        position: relative;
+        box-shadow: 0 2px 8px #aac7e5aa;
+        transition: border 0.2s, box-shadow 0.2s;
+    }
+
+        .custom-dropdown:focus {
+            outline: none;
+            border-color: #195d91;
+            box-shadow: 0 4px 10px #aac7e5cc;
+        }
+
+    .custom-dropdown-wrapper {
+        position: relative;
+        display: inline-block;
+    }
+
+        .custom-dropdown-wrapper::after {
+            content: '▼';
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #477eab;
+            font-size: 11px;
+            pointer-events: none;
+        }
+
+    .report-title-bar {
+        display: flex;
+        gap: 15px !important;
+        background: #477eab;
+        color: #fff;
+        font-weight: bold;
+        padding: 4px 5px;
+        border-radius: 2px;
+        margin-bottom: 4px;
+        font-size: 14px;
+        border: 1px solid #477eab;
+        position: relative;
+    }
+
+        .report-title-bar span {
+            display: inline-block;
+            vertical-align: middle;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+    .report-header-row {
+        display: flex;
+        background: #477eab;
+        justify-content: space-around;
+        color: #fff;
+        font-weight: bold;
+        border-radius: 0 0 2px 2px;
+        font-size: 17px;
+        padding: 6px 0;
+        border: 1.5px solid #477eab;
+        margin-bottom: 2px;
+    }
+
+    .column-title {
+        text-align: center;
+    }
+
+        .column-title:first-child {
+            text-align: right;
+            padding-right: 18px;
+        }
+
+        .column-title:last-child {
+            text-align: left;
+            padding-left: 18px;
+        }
+
+    .report-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-bottom: 20px;
+        font-size: 15px;
+        background: #fff;
+    }
+
+        .report-table tr td {
+            font-weight: bold;
+            font-size: 15px;
+            color: black;
+        }
+
+        .report-table th,
+        .report-table td {
+            border: 1px solid #d1e2f6;
+            padding: 4px 12px;
+            text-align: right;
+            vertical-align: middle;
+        }
+
+        .report-table th {
+            background: #477eab;
+            color: #fff;
+            font-weight: bold;
+            font-size: 17px;
+            border-radius: 2px;
+            border: 1.5px solid #477eab;
+            text-align: center;
+        }
+
+    td.cost-sells {
+        border-bottom: 2px solid black;
+        padding-bottom: 4px;
+    }
+
+    .table-section {
+        background: #5b7a93;
+        color: #2a2a2a;
+        font-weight: bold;
+        text-align: center;
+        font-size: 16px;
+        border: 1.5px solid #a6c3de;
+    }
+
+    .section-branch-name {
+        flex: 1 1 220px;
+        min-width: 0;
+    }
+
+        .section-branch-name select {
+            width: 100%;
+            min-width: 0;
+        }
+
+    #btnOpen {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        max-width: 100%;
+    }
+
+    .section-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .section-title {
+        flex: 1;
+        text-align: right;
+    }
+
+    .section-value {
+        flex: 0;
+        text-align: left;
+        padding-left: 700px;
+    }
+
+    .table-group {
+        background: #5b7a93;
+        color: #fff;
+        font-weight: bold;
+        text-align: center;
+        font-size: 16px;
+        border: 1.5px solid #5b7a93;
+    }
+
+    .highlight-value {
+        color: #ba1514;
+        font-weight: bold;
+    }
+
+    .profit-container {
+        width: 100%;
+        background: #477eab;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        border-radius: 3px;
+        margin-bottom: 18px;
+    }
+
+    .pl-1, .pl-2 {
+        background: #fff;
+        color: #181818;
+        font-weight: bold;
+        border-radius: 5px;
+        border: 1.5px solid #477eab;
+        letter-spacing: 1px;
+        width: 120px;
+        height: 38px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .pl-2 {
+        width: fit-content;
+    }
+
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+        margin-bottom: 20px;
+    }
+
+    @@media (max-width: 568px) {
+        .row.align-items-center {
+            display: grid !important;
+            grid-template-columns: auto minmax(0, 1fr) !important;
+            align-items: center !important;
+            gap: 6px 8px !important;
+            width: 100% !important;
+            margin: 0 !important;
+        }
+
+            .row.align-items-center > label.LabelFilterDown {
+                width: auto !important;
+                min-width: 75px !important;
+                font-size: 12px !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                white-space: nowrap !important;
+                justify-content: flex-start !important;
+            }
+
+            .row.align-items-center > div {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .row.align-items-center select.fil-input {
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 28px !important;
+                font-size: 11px !important;
+                padding: 2px 6px !important;
+                box-sizing: border-box !important;
+            }
+
+        form:has(.report-filter-bar) {
+            height: auto !important;
+        }
+
+        .report-filter-bar {
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-start !important;
+            height: auto !important;
+            min-height: 0 !important;
+            padding: 6px 8px !important;
+            margin: 4px 0 !important;
+            gap: 3px !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        .filter-group {
+            display: grid !important;
+            grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) !important;
+            align-content: start !important;
+            align-items: center !important;
+            height: auto !important;
+            flex: 0 0 auto !important;
+            gap: 6px 4px !important;
+            width: 100% !important;
+        }
+
+            .filter-group > label {
+                font-size: 11px !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                white-space: nowrap !important;
+                width: auto !important;
+                min-width: unset !important;
+            }
+
+            .filter-group input[type="datetime-local"] {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                height: 28px !important;
+                font-size: 12px !important;
+                padding: 2px 3px !important;
+                margin: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            .filter-group .section-branch-name {
+                grid-column: 1 / -1 !important;
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 6px !important;
+                width: 100% !important;
+                margin: 0 !important;
+            }
+
+                .filter-group .section-branch-name label {
+                    min-width: unset !important;
+                    width: auto !important;
+                    flex: 0 0 auto !important;
+                    font-size: 12px !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    white-space: nowrap !important;
+                    justify-content: flex-start !important;
+                }
+
+                .filter-group .section-branch-name select {
+                    width: 100% !important;
+                    flex: 1 1 auto !important;
+                    max-width: 100% !important;
+                    height: 28px !important;
+                    font-size: 11px !important;
+                    padding: 2px 6px !important;
+                    margin-bottom: 0 !important;
+                    box-sizing: border-box !important;
+                }
+
+        #btnOpen {
+            width: 50% !important;
+            height: 25px !important;
+            font-size: 13px !important;
+            padding: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin: 4px auto 0 auto !important;
+            flex: 0 0 auto !important;
+        }
+
+        .report-title-bar {
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            flex-wrap: wrap !important;
+            gap: 4px 6px !important;
+            padding: 6px 8px !important;
+            width: 100% !important;
+            font-size: 11.5px !important;
+            box-sizing: border-box !important;
+        }
+
+            .report-title-bar span {
+                margin: 0 !important;
+                font-size: 11.5px !important;
+                white-space: nowrap !important;
+                width:135px !important;
+            }
+
+            .report-title-bar label {
+                min-width: unset !important;
+                margin: 0 !important;
+                font-size: 11.5px !important;
+                white-space: nowrap !important;
+            }
+    }
+
+    @@media (max-width: 325px) {
+        .report-title-bar span {
+            margin: 0 !important;
+            font-size: 11.5px !important;
+            white-space: nowrap !important;
+            width: 130px !important;
+        }
+    }
+
+</style>
+
+<form class="Calibiri">
+    <div class="report-filter-bar"  >
+        <div class="filter-group">
+            <label style="color: var(--secondary);">@Messages.From</label>
+            <input type="datetime-local" style=" border: 0.5px solid rgb(73 114 193 / 50%);" name="DateFrom" value="@inputDateFrom" class="form-control" />
+
+            <label style="color: var(--secondary);">@Messages.To</label>
+            <input type="datetime-local" style=" border: 0.5px solid rgb(73 114 193 / 50%);" name="DateTo" value="@inputDateTo" class="form-control" />
+
+            <div class="section-branch-name d-flex flex-lg-row flex-column gap-2">
+                <label class="mb-0 d-flex justify-content-start justify-content-lg-center align-items-center"
+                       style="font-size: 0.95em; color: var(--secondary); font-weight: 700; min-width: 75px; display: flex !important; justify-content: left;">
+                    @Messages.BranchName
+                </label>
+                <select id="StoreId" name="BranchId" class="bg-white text-center fil-input form-control Calibiri mb-3 mb-lg-0" style="display: flex !important; justify-content: left; padding: 2px 10px">
+                    <option value="" disabled hidden selected>@Messages.SelectBranch</option>
+                    <option value="">@Messages.All</option>
+                    @foreach (var item in (ViewBag.AllBranch as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                    {
+                        <option value="@item.Value"
+                                selected="@(item.Value.ToString() == ViewBag.BranchId?.ToString())">
+                            @item.Text
+                        </option>
+                    }
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-outline-primary" style="font-weight: bold; padding: 2px 10px;" id="btnOpen">
+            @Messages.Search <i class="fa-solid fa-magnifying-glass ms-2"></i>
+        </button>
+    </div>
+</form>
+
+<div class="report-title-bar">
+    <div>
+        <span>@Messages.ProfitReportFrom : </span>
+        <label style=" min-width: 120px; color: white;">
+            @ViewBag.datefrom
+        </label>
+    </div>
+
+    <div>
+        <span style="">@Messages.To : </span>
+
+        <label style="min-width: 120px; color: white;">
+            @ViewBag.dateto
+        </label>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="report-table table">
+        <thead>
+            <tr>
+                <th>@Messages.Statement</th>
+                <th>@Messages.Partial</th>
+                <th>@Messages.Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="color:black;" class="en-text-left">@Messages.Sales</td>
+                <td class="text-center">@((Model?.TotalSales??0).ToString("0.00"))</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="color:black;" class="en-text-left">@Messages.SalesReturns</td>
+                <td class="highlight-value text-center" style="color: #ba1514;">@((Model?.TotalSalesRefund ?? 0).ToString("0.00"))</td>
+                <td class="highlight-value"></td>
+            </tr>
+            <tr class="table-section" style="background-color: #90b4d1">
+                <td colspan="3" style="color:white;">
+                    <div class="section-flex">
+                        <span class="section-title">@Messages.NetSales</span>
+                        <span class="section-value text-center">@((Model?.salesBalance ?? 0).ToString("0.00"))</span>
+                    </div>
+                </td>
+            </tr>
+            <tr style="color: black">
+                <td colspan="3" class="en-text-left">
+                    <label style="border-bottom: 2px solid black;">@Messages.CostOfGoodsSold</label>
+                </td>
+            </tr>
+            <tr>
+                <td style="color:black;" class="en-text-left">@Messages.OpeningInventory</td>
+                <td class="text-center">@((Model?.StockBeforCost ?? 0).ToString("0.00"))</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="color:black;" class="en-text-left">@Messages.AddedPurchases</td>
+                <td class="text-center">@((Model?.TotalPurchases ?? 0).ToString("0.00"))</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="en-text-left">@Messages.PurchaseReturns</td>
+                <td class="highlight-value text-center" style="color: #ba1514;">@((Model?.TotalPurchasesRefund ?? 0).ToString("0.00"))</td>
+                <td class="highlight-value"></td>
+            </tr>
+            <tr>
+                <td style="color:black;" class="en-text-left">@Messages.NetPurchases</td>
+                <td class="text-center">@((Model?.PurchasesBalance ?? 0).ToString("0.00"))</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="color:black;" class="en-text-left">@Messages.CostOfGoodsAvailableForSale</td>
+                <td class="text-center">@((Model?.AllStockCost ?? 0).ToString("0.00"))</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="en-text-left">@Messages.EndingInventory</td>
+                <td class="highlight-value text-center" style="color: #ba1514;">@((Model?.StockCostAfter ?? 0).ToString("0.00"))</td>
+                <td class="highlight-value"></td>
+            </tr>
+            <tr>
+                <td style="color:black;" class="en-text-left">@Messages.CostOfSales</td>
+                <td></td>
+                <td class="text-center" style="color: #ba1514;">@((Model?.SalesCost ?? 0).ToString("0.00"))</td>
+            </tr>
+            <tr class="table-section" style="background-color: dimgrey;">
+                <td colspan="3" style="color:white;">
+                    <div class="section-flex">
+                        <span class="section-title ">@Messages.GrossProfitFromInventory</span>
+                        <span class="section-value text-center ">@((Model?.Profet ?? 0).ToString("0.00"))</span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="en-text-left">@Messages.ExpensesSalariesAndAdvances</td>
+                <td class="highlight-value text-center" style="color: #ba1514;">@((Model?.TotalOutput ?? 0).ToString("0.00"))</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="en-text-left">@Messages.AdvancesAndDeposits</td>
+                <td class="highlight-value text-center" style="color: #ba1514;">@((Model?.TotalInput ?? 0).ToString("0.00"))</td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="profit-container">
+    <div class="pl-1">
+        @Messages.NetProfit
+    </div>
+    <div class="pl-2" style="width:auto;">
+        @((Model?.FinalBalanec ?? 0).ToString("0.00"))
+    </div>
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    // تحديد اللغة الحالية
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    // رسائل الترجمة للـ JavaScript
+    var profitLossMessages = {
+        ar: {
+            loadingReport: 'جاري تحميل التقرير...'
+        },
+        en: {
+            loadingReport: 'Loading report...'
+        }
+    };
+
+    function getProfitLossMessage(key) {
+        return profitLossMessages[currentLang][key] || profitLossMessages['ar'][key];
+    }
+
+    let pageIndexElement = document.getElementById("pageIndex");
+    function search(pageindex) {
+        pageIndexElement.value = pageindex;
+        document.getElementById('btnOpen').click();
+    }
+
+    $("#cmbSearchGovernment").on("change", function () {
+        var selectedValue = $(this).val();
+        LoadSearchCities(selectedValue);
+    });
+
+    function LoadSearchCities(value) {
+        var url = '/Villages/GetCities/' + value;
+        $.ajax({
+            type: "GET",
+            url: url,
+            data: { Id: value },
+            success: function (data) {
+                PopulateValueForSearhCitiesDropdown(data);
+            }
+        });
+    }
+
+    // ===== LOADER HTML =====
+    document.body.insertAdjacentHTML('afterbegin', `
+    <div id="pageLoader" style="
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(255,255,255,0.88);
+        z-index: 9999;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    ">
+        <div style="
+            width: 220px;
+            background: #e8f0fe;
+            border-radius: 50px;
+            overflow: hidden;
+            height: 18px;
+            border: 1px solid #477eab;
+            margin-bottom: 14px;
+        ">
+            <div id="loaderBar" style="
+                height: 100%;
+                width: 0%;
+                background: linear-gradient(90deg, #477eab, #3763b7);
+                border-radius: 50px;
+                transition: width 0.3s ease;
+            "></div>
+        </div>
+        <div id="loaderPercent" style="
+            color: #3763b7;
+            font-weight: bold;
+            font-size: 18px;
+            font-family: Arial, Helvetica, sans-serif;
+        ">0%</div>
+        <div style="
+            color: #477eab;
+            font-size: 14px;
+            margin-top: 8px;
+            font-family: Arial, Helvetica, sans-serif;
+        ">${getProfitLossMessage('loadingReport')}</div>
+    </div>
+`);
+
+    // ===== LOADER LOGIC =====
+    let loaderInterval = null;
+    let current = 0;
+
+    function startLoader() {
+        sessionStorage.setItem('loaderActive', 'true');
+
+        document.getElementById('pageLoader').style.display = 'flex';
+
+        current = 0;
+        const steps = [
+            { target: 30, speed: 200 },
+            { target: 60, speed: 300 },
+            { target: 85, speed: 500 },
+            { target: 95, speed: 800 }
+        ];
+
+        let stepIndex = 0;
+
+        function runStep() {
+            if (stepIndex >= steps.length) return;
+            const { target, speed } = steps[stepIndex];
+            const prevTarget = steps[stepIndex - 1]?.target ?? 0;
+
+            loaderInterval = setInterval(() => {
+                if (current >= target) {
+                    clearInterval(loaderInterval);
+                    stepIndex++;
+                    runStep();
+                } else {
+                    current++;
+                    document.getElementById('loaderBar').style.width = current + '%';
+                    document.getElementById('loaderPercent').textContent = current + '%';
+                }
+            }, speed / (target - prevTarget));
+        }
+
+        runStep();
+    }
+
+    function finishLoader() {
+        clearInterval(loaderInterval);
+        const bar = document.getElementById('loaderBar');
+        const percent = document.getElementById('loaderPercent');
+        const loader = document.getElementById('pageLoader');
+
+        bar.style.width = '100%';
+        percent.textContent = '100%';
+
+        setTimeout(() => {
+            loader.style.display = 'none';
+            sessionStorage.removeItem('loaderActive');
+        }, 500);
+    }
+
+    document.getElementById('btnOpen').addEventListener('click', function () {
+        startLoader();
+    });
+
+    window.addEventListener('load', function () {
+        if (sessionStorage.getItem('loaderActive') === 'true') {
+            document.getElementById('pageLoader').style.display = 'flex';
+            document.getElementById('loaderBar').style.width = (current || 60) + '%';
+            document.getElementById('loaderPercent').textContent = (current || 60) + '%';
+            finishLoader();
+        }
+    });
+</script>

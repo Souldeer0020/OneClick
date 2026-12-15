@@ -1,0 +1,1106 @@
+﻿@using OneClickBusiness.Resources;
+@using System.Web.Helpers
+@{
+    ViewBag.Title = Messages.CashierSessionsDetails;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var sessionIdJson = Json.Encode(Request.QueryString["sessionId"]);
+}
+<style>
+    .btn-print-summary {
+        background: linear-gradient(135deg, #3763b7 0%, #2c4f93 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 5px;
+        width: 100%;
+        padding: 12px 20px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(55, 99, 183, 0.2);
+        cursor: pointer;
+        margin: 0 auto;
+        margin-bottom: 9px;
+    }
+
+        .btn-print-summary:hover {
+            background: linear-gradient(135deg, #2c4f93 0%, #1e366a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(55, 99, 183, 0.35);
+            color: #ffffff;
+        }
+
+        .btn-print-summary i {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+
+    
+
+    .btn-print-custom {
+        background-color: transparent;
+        color: #3763b7;
+        border: 1.5px solid #3763b7;
+        font-weight: 600;
+        font-size: 0.85rem;
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+        cursor: pointer;
+        width: 100%;
+    }
+
+        .btn-print-custom:hover {
+            background-color: #3763b7;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(55, 99, 183, 0.25);
+        }
+
+        .btn-print-custom i {
+            font-size: 1rem;
+        }
+
+    .payment-row th,
+    .payment-row td {
+        padding-top: 0.25rem !important;
+        padding-bottom: 0.25rem !important;
+    }
+
+    .payment-row th {
+        color: #4a74c2 !important;
+        font-weight: 600 !important;
+        padding-inline-start: 1.5rem !important;
+        font-size: 0.85rem;
+        position: relative;
+    }
+
+        .payment-row th::before {
+            content: "";
+            position: absolute;
+            inset-inline-start: 0.6rem;
+            top: 55%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 5px;
+            background-color: #3763b7;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+    .payment-row td {
+        font-weight: 700 !important;
+        color: #1e2b3c !important;
+        font-size: 0.85rem;
+    }
+
+    .payment-divider th,
+    .payment-divider td {
+        border-top: 1px dashed rgba(55, 99, 183, 0.3) !important;
+        padding-top: 0.6rem !important;
+    }
+
+    .bg-success-subtle {
+        background-color: #e8f7ee;
+    }
+
+    .card {
+        background-color: #ffffff;
+    }
+
+    .summary-card {
+        background-color: #ffffff;
+        overflow: hidden;
+        border-radius: 0.75rem;
+    }
+
+    .summary-title {
+        color: black;
+        font-weight: 700;
+        font-size: 0.9rem;
+        padding: 0.35rem 0.75rem;
+        text-align: center;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .summary-card-yellow .card-body {
+        background-color: #fffbe8;
+    }
+
+    .summary-card-green .card-body {
+        background-color: #e6ffe8;
+    }
+
+    .summary-card-red .card-body {
+        background-color: #ffe6e6;
+    }
+
+    .summary-btn {
+        border-radius: 0.25rem;
+        font-size: 0.8rem;
+    }
+
+    .bg-success-subtle {
+        background-color: #e8f7ee;
+    }
+
+    .card.shadow-lg {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10) !important;
+    }
+
+    .table-sm th,
+    .table-sm td {
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+    }
+
+    /* ============ ستايل الملخص (نفس ستايل SaleBills) ============ */
+    .summary-card {
+        border-radius: 5px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.08);
+    }
+
+    .bg-light-blue {
+        background-color: #f0f4f9 !important;
+    }
+
+    .custom-summary-table th {
+        font-weight: bold;
+        color: #1e3a8a;
+        padding: 5px 3px;
+        font-size: 13px;
+        border-bottom-width: 2px;
+    }
+
+    .custom-summary-table td {
+        vertical-align: middle;
+    }
+
+    .summary-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 5px;
+        font-weight: 700;
+        font-size: 1rem;
+        min-width: 60px;
+    }
+
+    .bg-primary-soft {
+        background-color: #e0edff;
+        color: #0d6efd !important;
+    }
+
+    .bg-success-soft {
+        background-color: #e6f4ea;
+        color: #198754 !important;
+    }
+
+    .bg-danger-soft {
+        background-color: #fdeaea;
+        color: #dc3545 !important;
+    }
+
+    .bg-info-soft {
+        background-color: #e0f7fa;
+        color: #0dcaf0 !important;
+    }
+
+    .custom-summary-table tbody tr:hover {
+        background-color: #f8fafc;
+    }
+    .summaryTable {
+        width: 25%;
+    }
+    @@media(max-width: 1024px) {
+        .summaryTable {
+            width: 50%;
+        }
+    }
+    @@media (min-width: 768px) {
+        .btn-print-summary {
+            width: auto;
+            min-width: 180px;
+            padding: 12px 30px;
+        }
+    }
+
+    @@media screen and (max-width: 768px) {
+        .summaryTable {
+          width: 100%;
+        }
+    }
+
+    
+</style>
+
+@{ var width = 800; }
+<div class="container-fluid">
+    @Html.AntiForgeryToken()
+    <div class="col-sm-12 col-xl-12 table-customize ">
+        <div class="h-6 p-3">
+            <div class="head d-flex justify-content-between">
+                <h4 class="Calibiri title-print">@Messages.SessionData</h4>
+            </div>
+
+            <div class="row g-3 Calibiri">
+                <div class="col-12 col-lg-3">
+                    <div class="card border-0 shadow-lg rounded-3 h-100">
+                        <div class="card-body p-3">
+                            <div class="table-responsive">
+                                <table class="table table-sm mb-0 align-middle">
+                                    <tbody>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.SessionNumber</th>
+                                            <td class="fw-semibold">@ViewBag.SessionNo</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.CashierName</th>
+                                            <td>@ViewBag.CasherName</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.MachineName</th>
+                                            <td>@ViewBag.MachineName</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.SalesVISA</th>
+                                            <td class="fw-semibold">@ViewBag.PaidVis</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول 2 : المبالغ -->
+                <div class="col-12 col-lg-3">
+                    <div class="card border-0 shadow-lg rounded-3 h-100">
+                        <div class="card-body p-3">
+                            <div class="table-responsive">
+                                <table class="table table-sm mb-0 align-middle">
+                                    <tbody>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.BranchName</th>
+                                            <td>@ViewBag.BranchName</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.OpeningAmount</th>
+                                            <td class="fw-semibold text-success">@ViewBag.OpenBalance</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.NumberOfPersons</th>
+                                            <td>@ViewBag.PersonCount</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.SalesCASH</th>
+                                            <td class="fw-semibold">@ViewBag.PaidCAsh</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول 3 : المدفوعات -->
+                <div class="col-12 col-lg-3">
+                    <div class="card border-0 shadow-lg rounded-3 h-100">
+                        <div class="card-body p-3">
+                            <div class="table-responsive">
+                                <table class="table table-sm mb-0 align-middle">
+                                    <tbody>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.StartDate</th>
+                                            <td>@ViewBag.StartDate</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.EndDate</th>
+                                            <td>@(ViewBag.EndDate ?? Messages.NotClosedYet)</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.Status</th>
+                                            <td>
+                                                <span class="badge
+                                                    @(ViewBag.Status == Messages.SessionClosed
+                                                    ? "bg-danger-subtle text-danger border border-danger"
+                                                    : "bg-success-subtle text-success border border-success")">
+                                                    @ViewBag.Status
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.FinalAmount</th>
+                                            <td class="fw-semibold">@ViewBag.FinalTotal</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-3">
+                    <div class="card border-0 shadow-lg rounded-3 h-100">
+                        @if (@ViewBag.IsDone == true)
+                        {
+                            <div class="card-body p-3 d-flex flex-column justify-content-between">
+                                <div class="table-responsive mb-2">
+                                    <table class="table table-sm mb-0 align-middle">
+                                        <tbody>
+                                            <tr>
+                                                <th class="text-secondary small">المبلغ الفعلي</th>
+                                                <td class="fw-semibold text-danger">@ViewBag.CasherFinalValue</td>
+                                            </tr>
+                                            <tr>
+                                                <th class="text-secondary small">العجز/الزيادة</th>
+                                                <td class="fw-semibold text-success">@ViewBag.Diference</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <button type="button"
+                                        class="btn-print-summary btn-sm py-2 px-2 mt-auto"
+                                        onclick="printSummaryReport()"
+                                        style="font-size: 13px;">
+                                    <i class="fas fa-print"></i>
+                                    <span>@Messages.PrintSummary</span>
+                                </button>
+                            </div>
+                        }
+                        else
+                        {
+                            @Messages.PrintSummary
+                            <button type="button"
+                                    class="btn-print-summary btn-sm py-2 px-2 mt-auto"
+                                    onclick="printSummaryReport()">
+                                <i class="fas fa-print"></i>
+                                <span>@Messages.PrintSummary</span>
+                            </button>
+                        }
+
+                    </div>
+                </div>
+            </div>
+
+            <hr style=" margin: 8px;" />
+
+            <div class="row g-3 Calibiri">
+                <!-- كارت 1 : المشتريات -->
+                <div class="col-12 col-lg-3">
+                    <div class="card border-0 shadow-lg rounded-3 h-100 summary-card summary-card-yellow">
+                        <div class="summary-title" style="background: #3763b7bd; color:white;">
+                            @Messages.Purchases
+                        </div>
+                        <div class="card-body p-3 d-flex flex-column">
+                            <div class="table-responsive" style="padding-bottom: 5px;">
+
+                                <table class="table table-sm mb-3 align-middle">
+                                    <tbody>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.InvoicesCount</th>
+                                            <td>@ViewBag.PurchasesCount</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalInvoices</th>
+                                            <td>@ViewBag.PurchasesFinalTotals</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalTax</th>
+                                            <td>@ViewBag.PurchasesTaxTotals</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalPaid</th>
+                                            <td>@ViewBag.PurchasesPaidTotals</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalRemaining</th>
+                                            <td>@ViewBag.PurchasesRestTotals</td>
+                                        </tr>
+                                        <!-- تفاصيل الدفع -->
+                                        <tr class="payment-row payment-divider">
+                                            <th>@Messages.TotalVodafoneCash</th>
+                                            <td>@ViewBag.PurchasesVodafone</td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalInstaPay</th>
+                                            <td>@ViewBag.PurchasesInstaPay</td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalMainSafe</th>
+                                            <td>@ViewBag.PurchasesMainSafe</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-auto pt-2">
+                                <button type="button"
+                                        class="btn-print-custom"
+                                        onclick="printDetails('Purchases')">
+                                    <i class="fas fa-print"></i>
+                                    @Messages.PrintDetails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كارت 2 : المبيعات -->
+                <div class="col-12 col-lg-3">
+                    <div class="card border-0 shadow-lg rounded-3 h-100 summary-card summary-card-yellow">
+                        <div class="summary-title" style="background: #3763b7bd; color: white;">
+                            @Messages.Sales
+                        </div>
+                        <div class="card-body p-3 d-flex flex-column">
+                            <div class="table-responsive" style="padding-bottom: 5px;">
+                                <table class="table table-sm mb-3 align-middle">
+                                    <tbody>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.InvoicesCount</th>
+                                            <td>@ViewBag.SalesCount</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalInvoices</th>
+                                            <td>@ViewBag.SaleFinalTotals</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalTax</th>
+                                            <td>@ViewBag.SaleTaxTotals</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalPaid</th>
+                                            <td>@ViewBag.SalePaidTotals</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalRemaining</th>
+                                            <td>@ViewBag.SaleRestTotals</td>
+                                        </tr>
+                                        <!-- تفاصيل الدفع -->
+                                        <tr class="payment-row payment-divider">
+                                            <th>@Messages.TotalVodafoneCash</th>
+                                            <td>@ViewBag.SalesVodafone</td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalInstaPay</th>
+                                            <td>@ViewBag.SalesInstaPay</td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalMainSafe</th>
+                                            <td>@ViewBag.SalesMainSafe</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-auto pt-2">
+                                <button type="button"
+                                        class="btn-print-custom"
+                                        onclick="printDetails('Sales')">
+                                    <i class="fas fa-print"></i>
+                                    @Messages.PrintDetails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كارت 3 : مرتجع المشتريات -->
+                <div class="col-12 col-lg-3">
+                    <div class="card border-0 shadow-lg rounded-3 h-100 summary-card summary-card-yellow">
+                        <div class="summary-title" style="background: #3763b7bd; color: white;">
+                            @Messages.PurchaseReturns
+                        </div>
+                        <div class="card-body p-3 d-flex flex-column">
+                            <div class="table-responsive" style="padding-bottom: 5px;">
+                                <table class="table table-sm mb-3 align-middle">
+                                    <tbody>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.InvoicesCount</th>
+                                            <td>@ViewBag.PurchasesRefundCount</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalInvoices</th>
+                                            <td>@ViewBag.PurchasesRefundFinalTotals</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalTax</th>
+                                            <td>@ViewBag.PurchasesRefundTaxTotals</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalPaid</th>
+                                            <td>@ViewBag.PurchasesRefundPaidTotals</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalRemaining</th>
+                                            <td>@ViewBag.PurchasesRefundRestTotals</td>
+                                        </tr>
+                                        <!-- تفاصيل الدفع -->
+                                        <tr class="payment-row payment-divider">
+                                            <th>@Messages.TotalVodafoneCash</th>
+                                            <td>@ViewBag.PurRefundVodafone </td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalInstaPay</th>
+                                            <td>@ViewBag.PurRefundInstaPay </td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalMainSafe</th>
+                                            <td>@ViewBag.PurRefundMainSafe </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-auto pt-2">
+                                <button type="button"
+                                        class="btn-print-custom"
+                                        onclick="printDetails('PurchaseReturns')">
+                                    <i class="fas fa-print"></i>
+                                    @Messages.PrintDetails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كارت 4 : مرتجع المبيعات -->
+                <div class="col-12 col-lg-3">
+                    <div class="card border-0 shadow-lg rounded-3 h-100 summary-card summary-card-yellow">
+                        <div class="summary-title" style="background: #3763b7bd; color: white;">
+                            @Messages.SalesReturns
+                        </div>
+                        <div class="card-body p-3 d-flex flex-column">
+                            <div class="table-responsive" style="padding-bottom: 5px;">
+                                <table class="table table-sm mb-3 align-middle">
+                                    <tbody>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.InvoicesCount</th>
+                                            <td>@ViewBag.SalesRefundCount</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalInvoices</th>
+                                            <td>@ViewBag.SalesRefundFinalTotals</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalTax</th>
+                                            <td>@ViewBag.SalesRefundTaxTotals</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalPaid</th>
+                                            <td>@ViewBag.SalesRefundPaidTotals</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalRemaining</th>
+                                            <td>@ViewBag.SalesRefundRestTotals</td>
+                                        </tr>
+                                        <!-- تفاصيل الدفع -->
+                                        <tr class="payment-row payment-divider">
+                                            <th>@Messages.TotalVodafoneCash</th>
+                                            <td>@ViewBag.SalesRefundVodafone</td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalInstaPay</th>
+                                            <td>@ViewBag.SalesRefundInstaPay</td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalMainSafe</th>
+                                            <td>@ViewBag.SalesRefundMainSafe</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-auto pt-2">
+                                <button type="button"
+                                        class="btn-print-custom"
+                                        onclick="printDetails('SalesReturns')">
+                                    <i class="fas fa-print"></i>
+                                    @Messages.PrintDetails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 Calibiri" style="margin-top:0px;">
+                <!-- كارت 1 : المصروفات -->
+                <div class="col-12 col-lg-3">
+                    <div class="card border-0 shadow-lg rounded-3 h-100 summary-card summary-card-yellow">
+                        <div class="summary-title" style="background: #3763b7bd; color: white;">
+                            @Messages.Expenses
+                        </div>
+                        <div class="card-body p-3 d-flex flex-column">
+                            <div class="table-responsive" style="padding-bottom: 5px;">
+                                <table class="table table-sm mb-3 align-middle">
+                                    <tbody>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.ExpensesCount</th>
+                                            <td>@ViewBag.ExpencesCount</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalExpenses</th>
+                                            <td>@ViewBag.ExpencesTotal</td>
+                                        </tr>
+                                        <!-- تفاصيل الدفع -->
+                                        <tr class="payment-row payment-divider">
+                                            <th>@Messages.TotalVodafoneCash</th>
+                                            <td>@ViewBag.ExpencesVodafone</td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalInstaPay</th>
+                                            <td>@ViewBag.ExpencesInstaPay</td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalMainSafe</th>
+                                            <td>@ViewBag.ExpencesMainSafe</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-auto pt-2">
+                                <button type="button"
+                                        class="btn-print-custom"
+                                        onclick="printDetails('Expenses')">
+                                    <i class="fas fa-print"></i>
+                                    @Messages.PrintDetails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كارت 2 : رواتب وسلف الموظفين -->
+                <div class="col-12 col-lg-3">
+                    <div class="card border-0 shadow-lg rounded-3 h-100 summary-card summary-card-yellow">
+                        <div class="summary-title" style="background: #3763b7bd; color: white;">
+                            @Messages.EmployeeSalariesAndAdvances
+                        </div>
+                        <div class="card-body p-3 d-flex flex-column">
+                            <div class="table-responsive" style="padding-bottom: 5px;">
+                                <table class="table table-sm mb-3 align-middle">
+                                    <tbody>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalSalaries</th>
+                                            <td>@ViewBag.EmpSalaries</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalPrizes</th>
+                                            <td>@ViewBag.EmpPrizes</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalAdvances</th>
+                                            <td>@ViewBag.EmpAdvances</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.AdvancesPayments</th>
+                                            <td>@ViewBag.EmpPayments</td>
+                                        </tr>
+                                        <!-- تفاصيل الدفع -->
+                                        <tr class="payment-row payment-divider">
+                                            <th>@Messages.TotalVodafoneCash</th>
+                                            <td>@ViewBag.EmpVodafone</td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalInstaPay</th>
+                                            <td>@ViewBag.EmpInstaPay</td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalMainSafe</th>
+                                            <td>@ViewBag.EmpMainSafe</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-auto pt-2">
+                                <button type="button"
+                                        class="btn-print-custom"
+                                        onclick="printDetails('Employee')">
+                                    <i class="fas fa-print"></i>
+                                    @Messages.PrintDetails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كارت 3 : سداد الزبائن والموردين -->
+                <div class="col-12 col-lg-3">
+                    <div class="card border-0 shadow-lg rounded-3 h-100 summary-card summary-card-yellow">
+                        <div class="summary-title" style="background: #3763b7bd; color: white;">
+                            @Messages.ClientsAndVendorsPayments
+                        </div>
+                        <div class="card-body p-3 d-flex flex-column">
+                            <div class="table-responsive" style="padding-bottom: 5px;">
+                                <table class="table table-sm mb-3 align-middle">
+                                    <tbody>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.NumberOfTimes</th>
+                                            <td>@ViewBag.RecieveCount</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalCollected</th>
+                                            <td>@ViewBag.ClientRecieveTotal</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.NumberOfPayments</th>
+                                            <td>@ViewBag.PaidCount</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalPaidAmount</th>
+                                            <td>@ViewBag.ClientPaidTotal</td>
+                                        </tr>
+                                        <!-- تفاصيل الدفع -->
+                                        <tr class="payment-row payment-divider">
+                                            <th>@Messages.TotalVodafoneCash</th>
+                                            <td>@ViewBag.ClientsVodafone</td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalInstaPay</th>
+                                            <td>@ViewBag.ClientsInstaPay</td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalMainSafe</th>
+                                            <td>@ViewBag.ClientsMainSafe</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-auto pt-2">
+                                <button type="button"
+                                        class="btn-print-custom"
+                                        onclick="printDetails('ClientsVendors')">
+                                    <i class="fas fa-print"></i>
+                                    @Messages.PrintDetails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كارت 4 : سحب وإيداع الصندوق -->
+                <div class="col-12 col-lg-3">
+                    <div class="card border-0 shadow-lg rounded-3 h-100 summary-card summary-card-yellow">
+                        <div class="summary-title" style="background: #3763b7bd; color: white;">
+                            @Messages.CashWithdrawalsAndDeposits
+                        </div>
+                        <div class="card-body p-3 d-flex flex-column">
+                            <div class="table-responsive" style="padding-bottom: 5px;">
+                                <table class="table table-sm mb-3 align-middle">
+                                    <tbody>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.NumberOfTransactions</th>
+                                            <td>@ViewBag.BoxOutCount</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalWithdrawn</th>
+                                            <td>@ViewBag.BoxOutTotal</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.NumberOfTransactions</th>
+                                            <td>@ViewBag.BoxInCount</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-secondary small">@Messages.TotalDeposited</th>
+                                            <td>@ViewBag.BoxInTotal</td>
+                                        </tr>
+                                        <!-- تفاصيل الدفع -->
+                                        <tr class="payment-row payment-divider">
+                                            <th>@Messages.TotalVodafoneCash</th>
+                                            <td>@ViewBag.BoxVodafone </td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalInstaPay</th>
+                                            <td>@ViewBag.BoxInstaPay</td>
+                                        </tr>
+                                        <tr class="payment-row">
+                                            <th>@Messages.TotalMainSafe</th>
+                                            <td>@ViewBag.BoxMainSafe</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-auto pt-2">
+                                <button type="button"
+                                        class="btn-print-custom"
+                                        onclick="printDetails('CashBox')">
+                                    <i class="fas fa-print"></i>
+                                    @Messages.PrintDetails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3 Calibiri" style="justify-content: right; margin-top: 1px;">
+                <div class="col-12 summaryTable">
+                    <div class="card summary-card shadow-sm border-0">
+                        <div class="card-header text-white d-flex align-items-center justify-content-center" style="background-color: #3763b7e0; font-size: 16px; padding: 5px 0px;">
+                            <h7 class="mb-0 fw-bold d-flex align-items-center justify-content-center gap-2 text-center w-100">
+                                <i class="bi bi-bar-chart-line-fill"></i>
+                                @Messages.Summary
+                            </h7>
+                        </div>
+
+                        <div class="card-body p-0">
+                                <table class="table table-hover align-middle mb-0 text-center custom-summary-table">
+                                    <thead class="bg-light-blue text-dark border-bottom">
+                                        <tr>
+                                            <th>@Messages.TotalVodafoneCash</th>
+                                            <th>@Messages.TotalInstaPay</th>
+                                            <th>@Messages.TotalMainSafe</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <span class="summary-badge">
+                                                    @ViewBag.GrandTotalVodafone
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="summary-badge">
+                                                    @ViewBag.GrandTotalInstaPay
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="summary-badge ">
+                                                    @ViewBag.GrandTotalMainSafe
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const sessionId = @Html.Raw(sessionIdJson);
+
+        console.log('sessionId:', sessionId);
+    </script>
+
+    <script>
+        window.addEventListener('error', function (event) {
+            if (event.message && (
+                event.message.includes("classList") ||
+                event.message.includes("ready") ||
+                event.message.includes("owlCarousel")
+            )) {
+                event.preventDefault();
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            if (typeof window.$ !== 'undefined' && typeof window.$.fn.owlCarousel === 'undefined') {
+                window.$.fn.owlCarousel = function () { return this; };
+            }
+        });
+
+        function showPrintLoading() {
+            Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+        }
+
+        function printSummaryReport() {
+            if (!sessionId) {
+                Swal.fire({
+                    icon: 'warning',
+                    iconColor: "#2c5282",
+                    title: '@Messages.SessionNotFound',
+                    confirmButtonColor: "#2c5282"
+                });
+                return;
+            }
+
+            const token = $('input[name="__RequestVerificationToken"]').val();
+
+            if (!token) {
+                Swal.fire({
+                    icon: 'warning',
+                    iconColor: "#2c5282",
+                    title: 'رمز الحماية غير موجود',
+                    confirmButtonColor: "#2c5282"
+                });
+                return;
+            }
+
+            Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: '@Url.Action("PrintSessionSummary", "CashierSessions")',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    SessionId: sessionId,
+                    __RequestVerificationToken: token
+                },
+                beforeSend: function () {
+                    $('.btn-print-summary').prop('disabled', true);
+                },
+                success: function (response) {
+                    Swal.close();
+
+                    if (!response || response.success !== true) {
+                        Swal.fire({
+                            icon: 'error',
+                            iconColor: "#2c5282",
+                            title: response?.message || '@Messages.ErrorOccurred',
+                            confirmButtonColor: "#2c5282"
+                        });
+                        return;
+                    }
+                    if (response.pdfUrl) {
+                        window.open(response.pdfUrl, '_blank');
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            iconColor: "#2c5282",
+                            title: '@Messages.ErrorOccurred',
+                            confirmButtonColor: "#2c5282"
+                        });
+                    }
+                },
+                error: function (xhr) {
+                    Swal.close();
+
+                    Swal.fire({
+                        icon: 'error',
+                        iconColor: "#2c5282",
+                        title: '@Messages.ErrorOccurred',
+                        confirmButtonColor: "#2c5282"
+                    });
+                },
+                complete: function () {
+                    $('.btn-print-summary').prop('disabled', false);
+                }
+            });
+        }
+
+        function printDetails(reportType) {
+            if (!sessionId) {
+                Swal.fire({
+                    icon: 'warning',
+                    iconColor: "#2c5282",
+                    title: '@Messages.SessionNotFound',
+                    confirmButtonColor: "#2c5282"
+                });
+                return;
+            }
+
+            const token = $('input[name="__RequestVerificationToken"]').val();
+
+            if (!token) {
+                Swal.fire({
+                    icon: 'warning',
+                    iconColor: "#2c5282",
+                    title: 'رمز الحماية غير موجود',
+                    confirmButtonColor: "#2c5282"
+                });
+                return;
+            }
+
+            showPrintLoading();
+
+            $.ajax({
+                url: '@Url.Action("PrintSessionDetails", "CashierSessions")',
+                type: 'POST',
+                data: {
+                    SessionId: sessionId,
+                    reportType: reportType,
+                    __RequestVerificationToken: token
+                },
+                beforeSend: function () {
+                    $('.btn-print-custom').prop('disabled', true);
+                },
+                success: function (response) {
+                    Swal.close();
+
+                    console.log('Response:', response);
+
+                    if (!response || !response.success) {
+                        Swal.fire({
+                            icon: 'error',
+                            iconColor: "#2c5282",
+                            title: response?.message || '@Messages.ErrorOccurred',
+                            confirmButtonColor: "#2c5282"
+                        });
+                        return;
+                    }
+
+                    if (response.pdfUrl) {
+                        window.open(response.pdfUrl, '_blank');
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            iconColor: "#2c5282",
+                            title: '@Messages.ErrorOccurred',
+                            confirmButtonColor: "#2c5282"
+                        });
+                    }
+                },
+                error: function (xhr) {
+                    Swal.close();
+
+                    console.error('Error:', xhr.responseText);
+
+                    if (xhr.status === 400) {
+                        Swal.fire({
+                            icon: 'error',
+                            iconColor: "#2c5282",
+                            title: '@Messages.ErrorOccurred',
+                            confirmButtonColor: "#2c5282"
+                        });
+                        return;
+                    }
+
+                    if (xhr.status === 401 || xhr.status === 403) {
+                        Swal.fire({
+                            icon: 'error',
+                            iconColor: "#2c5282",
+                            title: '@Messages.AccessDenied',
+                            confirmButtonColor: "#2c5282"
+                        });
+                        return;
+                    }
+
+                    Swal.fire({
+                        icon: 'error',
+                        iconColor: "#2c5282",
+                        title: '@Messages.ErrorOccurred',
+                        confirmButtonColor: "#2c5282"
+                    });
+                },
+                complete: function () {
+                    $('.btn-print-custom').prop('disabled', false);
+                }
+            });
+        }
+    </script>
+}

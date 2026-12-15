@@ -1,0 +1,817 @@
+﻿@using OneClickBusiness.Resources;
+@{ Layout = null;
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+
+    bool isSaudi = ViewBag.local?.ToString() == "سعودي";
+}
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Messages.PurchaseSystemTitle</title>
+    <link rel="icon" type="image/png" href="@Url.Content("~/Images/logo.ico")" />
+
+    <link href="~/Design/lib/Font-Awesome/css/all.min.css" rel="stylesheet" />
+    <link href="~/Design/darkpan/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+         /* ================================================================
+        ============= MATERIAL MODAL (CLEAN & SIMPLE THEME) ============
+        ================================================================ */
+
+         /* 1. Modal Dialog & Card */
+         #materialModal .modal-dialog {
+             max-width: 680px;
+             margin: 1.75rem auto;
+         }
+
+         #materialModal .modal-content {
+             background-color: #ffffff !important;
+             border: 1px solid #e2e8f0;
+             border-radius: 10px;
+             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+             overflow: hidden;
+         }
+
+         /* 2. Header: Title Right, Close (X) Far Left */
+         #materialModal .modal-header {
+             background-color: #ffffff;
+             border-bottom: 1px solid #e2e8f0;
+             padding: 14px 20px;
+             display: flex;
+             align-items: center;
+             justify-content: space-between;
+             direction: rtl !important;
+         }
+
+         #materialModal .modal-title,
+         #materialModal #modalTitle {
+             color: #1e293b !important;
+             font-size: 15px;
+             font-weight: 700;
+             margin: 0;
+             text-align: right;
+         }
+
+         #materialModal .modal-header .btn-close {
+             margin: 0 !important;
+             margin-right: auto !important; /* Forces the X button to the far left in RTL */
+             margin-left: 0 !important;
+             padding: 6px;
+             font-size: 11px;
+             opacity: 0.5;
+             transition: opacity 0.2s ease;
+         }
+
+             #materialModal .modal-header .btn-close:hover {
+                 opacity: 1;
+             }
+
+         /* 3. Form Body & Spacing */
+         #materialModal #unitForm {
+             padding: 20px;
+             direction: rtl;
+             text-align: right;
+         }
+
+         /* 4. Labels */
+         #materialModal .form-label {
+             display: block;
+             font-size: 13px;
+             font-weight: 600;
+             color: #334155 !important;
+             margin-bottom: 5px;
+             text-align: right !important;
+         }
+
+         /* 5. Inputs & Selects */
+         #materialModal .form-control,
+         #materialModal select.form-control {
+             background-color: #ffffff !important;
+             border: 1px solid #cbd5e1 !important;
+             border-radius: 6px;
+             font-size: 13.5px;
+             color: #1e293b !important;
+             padding: 8px 12px;
+             height: 38px;
+             box-shadow: none !important;
+             transition: border-color 0.2s ease, box-shadow 0.2s ease;
+         }
+
+             #materialModal .form-control:focus,
+             #materialModal select.form-control:focus {
+                 border-color: #3763b7 !important;
+                 box-shadow: 0 0 0 3px rgba(55, 99, 183, 0.15) !important;
+                 outline: none;
+             }
+
+         /* 6. Barcode Input Group */
+         #materialModal .input-group {
+             direction: ltr; /* Keeps button on the left of input */
+         }
+
+             #materialModal .input-group .form-control {
+                 direction: rtl;
+                 border-top-right-radius: 6px !important;
+                 border-bottom-right-radius: 6px !important;
+                 border-top-left-radius: 0 !important;
+                 border-bottom-left-radius: 0 !important;
+             }
+
+             #materialModal .input-group .btn-outline-secondary {
+                 border: 1px solid #cbd5e1;
+                 border-right: none;
+                 background-color: #f8fafc;
+                 color: #475569;
+                 border-top-left-radius: 6px !important;
+                 border-bottom-left-radius: 6px !important;
+                 padding: 0 14px;
+                 transition: all 0.2s ease;
+             }
+
+                 #materialModal .input-group .btn-outline-secondary:hover {
+                     background-color: #3763b7;
+                     border-color: #3763b7;
+                     color: #ffffff;
+                 }
+
+         /* 7. Store Balance Add Button */
+         #materialModal .btn-add-store {
+             background-color: #3763b7 !important;
+             border: 1px solid #3763b7 !important;
+             border-radius: 6px;
+             height: 38px;
+             width: 100%;
+             color: #ffffff !important;
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             transition: background-color 0.2s ease;
+         }
+
+             #materialModal .btn-add-store:hover {
+                 background-color: #2b4f96 !important;
+                 border-color: #2b4f96 !important;
+             }
+
+         /* 8. Opening Balances Table */
+         #materialModal .table-scroll-wrapper {
+             max-height: 150px;
+             overflow-y: auto;
+             border: 1px solid #e2e8f0;
+             border-radius: 6px;
+             background-color: #ffffff;
+         }
+
+         #materialModal #storesTable {
+             margin: 0;
+             width: 100%;
+             border-collapse: collapse;
+         }
+
+             #materialModal #storesTable thead th {
+                 background-color: #f8fafc;
+                 color: #475569;
+                 font-size: 12px;
+                 font-weight: 700;
+                 padding: 9px 12px;
+                 border-bottom: 1px solid #e2e8f0;
+                 text-align: center;
+             }
+
+             #materialModal #storesTable tbody td {
+                 padding: 8px 12px;
+                 font-size: 13px;
+                 color: #1e293b;
+                 border-bottom: 1px solid #f1f5f9;
+                 vertical-align: middle;
+                 text-align: center;
+             }
+
+             #materialModal #storesTable tbody tr:last-child td {
+                 border-bottom: none;
+             }
+
+             #materialModal #storesTable .btn-danger,
+             #materialModal #storesTable .btn-outline-danger {
+                 padding: 3px 8px;
+                 font-size: 11px;
+                 border-radius: 4px;
+                 line-height: 1.2;
+             }
+
+         #materialModal #emptyMessage {
+             padding: 18px !important;
+             color: #94a3b8 !important;
+             font-size: 13px;
+         }
+
+             #materialModal #emptyMessage i {
+                 font-size: 24px;
+                 margin-bottom: 6px;
+                 display: block;
+             }
+
+         /* 9. Footer Buttons */
+         #materialModal .modal-footer {
+             background-color: #f8fafc;
+             border-top: 1px solid #e2e8f0;
+             padding: 12px 20px;
+             display: flex;
+             justify-content: center;
+             gap: 12px;
+             direction: rtl;
+         }
+
+             #materialModal .modal-footer .btn-secondary {
+                 background-color: #e2e8f0 !important;
+                 border: none !important;
+                 color: #334155 !important;
+                 font-size: 13.5px;
+                 font-weight: 600;
+                 padding: 8px 22px;
+                 border-radius: 6px;
+                 transition: background-color 0.2s ease;
+             }
+
+                 #materialModal .modal-footer .btn-secondary:hover {
+                     background-color: #cbd5e1 !important;
+                     color: #0f172a !important;
+                 }
+
+             #materialModal .modal-footer .btn-primary {
+                 background-color: #3763b7 !important;
+                 border: none !important;
+                 color: #ffffff !important;
+                 font-size: 13.5px;
+                 font-weight: 600;
+                 padding: 8px 28px;
+                 border-radius: 6px;
+                 box-shadow: 0 1px 3px rgba(55, 99, 183, 0.3);
+                 transition: background-color 0.2s ease;
+             }
+
+                 #materialModal .modal-footer .btn-primary:hover {
+                     background-color: #2b4f96 !important;
+                 }
+    </style>
+    <link rel="stylesheet" href="~/Design/PurchaseBill/PurchaseBillStyle.css">
+    <link rel="stylesheet" href="~/Design/PurchaseBill/PurchaseBillResponsiveStyle.css">
+</head>
+<body>
+
+    <div class="pos-container">
+        <header class="top-header d-flex align-items-center justify-content-between px-3 py-2 text-nowrap">
+            <div class="header-section-right d-inline-flex align-items-center gap-2">
+                <div class="order-number d-inline-flex align-items-center gap-1">
+                    <span>@Messages.OrderNumberLabel</span>
+                    <input type="text"
+                           class="num"
+                           id="currentOrderNumber"
+                           value="@(ViewBag.GetCurrentCount ?? 0)"
+                           autocomplete="off" disabled>
+                </div>
+
+                <div class="order-number d-inline-flex align-items-center gap-1">
+                    <span>@Messages.ExternalOrderNumber</span>
+                    <input type="text"
+                           class="num"
+                           id="outerOrderNumber"
+                           value="0"
+                           autocomplete="off">
+                </div>
+
+                <div class="date-group d-inline-flex align-items-center gap-1">
+                    <label class="mb-0">@Messages.Date</label>
+                    <input type="datetime-local" class="date-badge" id="date-badge-input">
+                </div>
+            </div>
+
+            <div class="header-section-center d-inline-flex align-items-center gap-2">
+                <div class="supplier-select d-inline-flex align-items-center gap-1">
+                    <label class="mb-0">@Messages.VendorName</label>
+                    <select class="custom-select" id="supplierDropdown" name="supplierDropdown">
+                        <option value="" selected disabled hidden>@Messages.SelectVendorLabel</option>
+                        @if (ViewBag.AllVendors != null)
+                        {
+                            foreach (var item in ViewBag.AllVendors)
+                            {
+                        <option value="@item.Id">@item.Name</option>
+                            }
+                        }
+                    </select>
+                    <button class="add-supplier-btn" id="addSupplierBtn" type="button" title="@Messages.AddVendorButton"
+                            data-bs-toggle="modal" data-bs-target="#addSupplierModal">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="branch-select d-inline-flex align-items-center gap-1">
+                    <label class="mb-0">@Messages.BranchName</label>
+                    <select class="custom-select" name="BranchId" id="BranchId">
+                        ب.custom-select
+                        <option value="" disabled selected>@Messages.SelectBranch</option>
+                        @if (ViewBag.Branches != null)
+                        {
+                            foreach (SelectListItem branch in ViewBag.Branches)
+                            {
+                        <option value="@branch.Value"
+                                @(ViewBag.BranchId?.ToString() == branch.Value ? "selected" : "")>
+                            @branch.Text
+                        </option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="store-select d-inline-flex align-items-center gap-1">
+                    <label class="mb-0">@Messages.StoreName</label>
+                    <select class="custom-select" name="StoreLisId" id="StoreLisId">
+                        @if (ViewBag.allStores != null)
+                        {
+                            var firstItem = true;
+                            foreach (var item in ViewBag.allStores)
+                            {
+                        <option value="@item.Id" selected="@(firstItem ? "selected" : null)">@item.Name</option>
+                                firstItem = false;
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="menu-select d-inline-flex align-items-center gap-1">
+                    <label class="mb-0">@Messages.MenuName</label>
+                    <select class="custom-select" name="MenusLisId" id="MenusLisId">
+                        @if (ViewBag.allMenue != null)
+                        {
+                            var firstItem = true;
+                            foreach (var item in ViewBag.allMenue)
+                            {
+                        <option value="@item.Id" selected="@(firstItem ? "selected" : null)">@item.Name</option>
+                                firstItem = false;
+                            }
+                        }
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="header-section-left d-inline-flex align-items-center ms-2">
+                <div class="search-box d-inline-flex align-items-center">
+                    <button class="search-btn" id="header-search-btn" type="button">@Messages.Search</button>
+                    <input type="text" placeholder="@Messages.SearchPlaceholder" id="header-search-input" autocomplete="off">
+                </div>
+            </div>
+
+        </header>
+
+        <!-- ========== Main Workspace ========== -->
+        <main class="main-workspace">
+            <!-- Top Half -->
+            <section class="top-half">
+                <div class="products-area" id="products-grid">
+                </div>
+            </section>
+
+            <!-- Bottom Half -->
+            <section class="bottom-half">
+
+                <div class="workspace-toggles" id="workspace-toggles">
+                    <button class="w-toggle-btn active" data-target="numpad-section" type="button">
+                        <i class="fa-solid fa-calculator"></i> @Messages.Calculator
+                    </button>
+                    <button class="w-toggle-btn" data-target="cart-section" type="button">
+                        <i class="fa-solid fa-receipt"></i> @Messages.CurrentInvoice
+                    </button>
+                </div>
+
+                <!-- Numpad -->
+                <aside class="numpad-section active-workspace" id="numpad-section">
+                    <div class="numpad-header">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="use-fractions-checkbox" checked> @Messages.UseFractions
+                        </label>
+                        <div class="numpad-modes">
+                            <label><input type="radio" name="numpad_mode" value="qty" id="numpad-mode-qty" checked> @Messages.Quantity</label>
+                            <label><input type="radio" name="numpad_mode" value="price" id="numpad-mode-price"> @Messages.Price</label>
+                        </div>
+                    </div>
+                    <div class="numpad-grid" id="numpad-grid">
+                        <button class="num-btn" type="button">7</button>
+                        <button class="num-btn" type="button">8</button>
+                        <button class="num-btn" type="button">9</button>
+                        <button class="num-btn frac-btn f-125" type="button">0.125</button>
+
+                        <button class="num-btn" type="button">4</button>
+                        <button class="num-btn" type="button">5</button>
+                        <button class="num-btn" type="button">6</button>
+                        <button class="num-btn frac-btn f-25" type="button">0.25</button>
+
+                        <button class="num-btn" type="button">1</button>
+                        <button class="num-btn" type="button">2</button>
+                        <button class="num-btn" type="button">3</button>
+                        <button class="num-btn frac-btn f-33" type="button">0.33</button>
+
+                        <button class="num-btn span-2" type="button">0</button>
+                        <button class="num-btn frac-btn f-50" type="button">0.5</button>
+                        <button class="num-btn frac-btn f-75" type="button">0.75</button>
+
+                        <div class="numpad-actions">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="multi-digit-checkbox"> @Messages.UseMultipleDigits
+                            </label>
+                            <div class="n-actions-btns">
+                                <button class="action-btn-n clear" id="numpad-clear-btn" type="button">C</button>
+                                <button class="action-btn-n delete" id="numpad-delete-btn" type="button">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Cart -->
+                <div class="cart-section" id="cart-section">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>@Messages.ItemColumn</th>
+                                    <th>@Messages.QuantityColumn</th>
+                                    <th>@Messages.UnitColumn</th>
+                                    <th>@Messages.PriceColumn</th>
+                                    <th>@Messages.TotalColumn</th>
+                                    <th>@Messages.DiscountPercentHeader</th>
+                                    <th>@Messages.DiscountAmountHeader</th>
+                                    <th>@Messages.TotalAfterDiscountColumn</th>
+                                    <th>@Messages.TaxPercent</th>
+                                    <th>@Messages.TaxAmount</th>
+                                    <th>@Messages.TotalAfterTaxColumn</th>
+                                    <th style="width: 36px; text-align: center;">@Messages.Delete</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cart-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- ========== POS Footer Section ========== -->
+        <footer class="pos-footer d-flex align-items-stretch justify-content-between gap-3 p-2">
+
+            <div class="footer-block payment-method-block d-flex flex-column justify-content-between">
+
+                <!-- Row 1: Settlement Method & Type Selection -->
+                <div class="payment-row d-flex align-items-center justify-content-between flex-fill gap-2">
+                    <div class="payment-method-title d-flex align-items-center gap-1 mb-0 text-nowrap">
+                        <i class="fas fa-handshake icon-gold"></i>
+                        <span class="label-gold">@Messages.SettlementMethodLabel:</span>
+                    </div>
+
+                    <div class="payment-method-options d-flex align-items-center justify-content-end gap-2 mb-0 flex-fill">
+                        <label class="payment-radio-option mb-0 d-inline-flex align-items-center gap-1">
+                            <input type="radio" name="paymentMethod" id="payment-cash" value="1" checked>
+                            <span>@Messages.CashMethod</span>
+                        </label>
+
+                        <label class="payment-radio-option mb-0 d-inline-flex align-items-center gap-1">
+                            <input type="radio" name="paymentMethod" id="payment-credit" value="2">
+                            <span>@Messages.CreditMethod</span>
+                        </label>
+                    </div>
+                </div>
+
+                @if (ViewBag.UseMoneySafeWhileSaleing == true)
+    {
+        if (ViewBag.MustUseSafes)
+        {
+            <!-- Row 2: Safe Header & Main Select Dropdown -->
+                <div class="payment-row d-flex align-items-center gap-2 flex-fill">
+                    <label class="safe-header-label mb-0 text-nowrap d-flex align-items-center gap-1">
+                        <i class="fa-solid fa-vault icon-gold"></i>
+                        <span class="label-gold">@Messages.SafeName:</span>
+                    </label>
+
+                    <select id="safeSelect" class="custom-select safe-main-select flex-fill @(ViewBag.MustUseSafes == true ? "disabled" : "")">
+                        <option value="" disabled selected>@Messages.SelectSafe</option>
+                        @if (ViewBag.Safes != null)
+                    {
+                        foreach (SelectListItem safe in ViewBag.Safes)
+                        {
+                        <option value="@safe.Value"
+                                @(ViewBag.SafeId?.ToString() == safe.Value ? "selected" : "")>
+                            @safe.Text
+                        </option>
+                        }
+                    }
+                    </select>
+                </div>
+
+ <!-- Row 3: Safe Type Quick Pills (Grid / Even Distribution) -->
+                <div class="payment-row safe-type-options d-flex align-items-center gap-1 flex-fill">
+                    <label class="safe-type-option mb-0 flex-fill text-center" for="safeCash">
+                        <input type="radio" class="safe-type-radio" name="SafeId" id="safeCash" value="@ViewBag.CashSafe"
+                               @(Model?.SafeId?.ToString() == (string)ViewBag.CashSafe || Model?.SafeId == null ? "checked" : "")>
+                        <span class="safe-type-pill w-100 d-block">@Messages.CashType</span>
+                    </label>
+
+                    <label class="safe-type-option mb-0 flex-fill text-center" for="safeInsta">
+                        <input type="radio" class="safe-type-radio" name="SafeId" id="safeInsta" value="@ViewBag.InstaSafe"
+                               @(Model?.SafeId?.ToString() == (string)ViewBag.InstaSafe ? "checked" : "")>
+                        <span class="safe-type-pill w-100 d-block">@Messages.InstaPay</span>
+                    </label>
+
+                    <label class="safe-type-option mb-0 flex-fill text-center" for="safeVodafone">
+                        <input type="radio" class="safe-type-radio" name="SafeId" id="safeVodafone" value="@ViewBag.VodafoneCashSafe"
+                               @(Model?.SafeId?.ToString() == (string)ViewBag.VodafoneCashSafe ? "checked" : "")>
+                        <span class="safe-type-pill w-100 d-block">@Messages.VodafoneCash</span>
+                    </label>
+
+                    <label class="safe-type-option mb-0 flex-fill text-center" for="safeOther">
+                        <input type="radio" class="safe-type-radio" name="SafeId" id="safeOther" value="other"
+                               @(Model?.SafeId != null && Model.SafeId.ToString() != (string)ViewBag.CashSafe && Model.SafeId.ToString() != (string)ViewBag.InstaSafe && Model.SafeId.ToString() != (string)ViewBag.VodafoneCashSafe ? "checked" : "")>
+                        <span class="safe-type-pill w-100 d-block">خزن أخرى</span>
+                    </label>
+                </div>
+        }
+        else
+        {
+ <!-- Optional Safe Toggle Row -->
+                <div class="payment-row pay-group safe-selection d-flex align-items-center gap-2 flex-fill">
+                    <label class="checkbox-label mb-0 text-nowrap d-flex align-items-center gap-1"
+                           for="safe-checkbox"
+                           style="cursor: pointer;">
+                        <input type="checkbox" id="safe-checkbox">
+                        <span>@Messages.SafeName</span>
+                    </label>
+
+                    <select class="custom-select-treasury custom-select flex-fill"
+                            id="safe-select"
+                            name="TreasuryId"
+                            disabled>
+                        <option value="" selected disabled>
+                            @Messages.SelectSafe
+                        </option>
+                        @if (ViewBag.Safes != null)
+                    {
+                        foreach (SelectListItem safe in ViewBag.Safes)
+                        {
+                        <option value="@safe.Value">
+                            @safe.Text
+                        </option>
+                        }
+                    }
+                    </select>
+                </div>
+        }
+    }
+
+            </div>
+
+            <!-- 2. Totals Grid Block (4 Columns Grid) -->
+            <div class="footer-block totals-block flex-grow-1">
+                <div class="totals-columns-grid">
+
+                    <!-- العمود الأول: الإجمالي يمتد بالطول كارت واحد مالي المساحة -->
+                    <div class="t-column">
+                        <div class="t-box highlight-total full-height-box">
+                            <span class="t-label">@Messages.TotalLabel</span>
+                            <span class="t-val total-big-val" id="t-total">0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- العمود الثاني: الخصم (% وقيمة) -->
+                    <div class="t-column">
+                        <div class="t-box input-box">
+                            <span class="t-label">@Messages.DiscountPercentHeader</span>
+                            <input type="number" step="any" class="t-val-input" id="t-disc-percent" value="0" autocomplete="off" onfocus="this.select()">
+                        </div>
+                        <div class="t-box input-box">
+                            <span class="t-label">@Messages.DiscountAmountHeader</span>
+                            <input type="number" step="any" class="t-val-input" id="t-disc-amount" value="0" autocomplete="off" onfocus="this.select()">
+                        </div>
+                    </div>
+
+                    <!-- العمود الثالث: الضريبة (% وقيمة) -->
+                    <div class="t-column">
+                        <div class="t-box input-box">
+                            <span class="t-label">@Messages.TaxPercent</span>
+                            <input type="number" step="any" class="t-val-input" id="t-tax-percent" value="0" autocomplete="off" onfocus="this.select()">
+                        </div>
+                        <div class="t-box input-box">
+                            <span class="t-label">@Messages.TaxAmount</span>
+                            <input type="number" step="any" class="t-val-input" id="t-tax-amount" value="0" autocomplete="off" onfocus="this.select()">
+                        </div>
+                    </div>
+
+                    <!-- العمود الرابع: الصافي والمدفوع -->
+                    <div class="t-column">
+                        <div class="t-box highlight highlight-net">
+                            <span class="t-label">@Messages.NetLabel</span>
+                            <span class="t-val" id="t-net">0.00</span>
+                        </div>
+                        <div class="t-box highlight highlight-paid">
+                            <span class="t-label">@Messages.PaidLabel</span>
+                            <input type="number" step="any" class="t-val-input" id="t-paid" value="0" autocomplete="off" onfocus="this.select()">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 3. Actions Block -->
+            <div class="footer-block extra-actions-block d-flex flex-column justify-content-between gap-2">
+                <div class="action-grid d-flex gap-2 flex-fill">
+                    <button class="f-btn btn-save flex-fill" id="btn-save-order" type="button">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>@Messages.Save</span>
+                    </button>
+
+                    <button class="f-btn btn-new flex-fill" id="btn-new-order" type="button">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>@Messages.NewOrder</span>
+                    </button>
+                </div>
+
+                <div class="action-grid d-flex gap-2 flex-fill">
+                    <button class="f-btn btn-secondary-action flex-fill" id="header-categories-btn" type="button">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>@Messages.CategoriesButton</span>
+                    </button>
+
+                    <button class="f-btn btn-secondary-action flex-fill" id="btn-materials" type="button">
+                        <i class="fa-solid fa-cubes"></i>
+                        <span>@Messages.MaterialsButton</span>
+                    </button>
+                </div>
+                <div class="action-grid d-flex gap-2 flex-fill">
+                    <button class="f-btn btn-secondary-action flex-fill" id="btn-invoice-notes" type="button" data-bs-toggle="modal" data-bs-target="#invoiceNotesModal">
+                        <i class="fa-solid fa-note-sticky"></i>
+                        <span>@Messages.NotesLabel</span>
+                    </button>
+                </div>
+                <div class="action-grid d-flex gap-2 flex-fill">
+                    <button class="f-btn btn-secondary-action flex-fill"
+                            id="btn-invoice-addNewProduct"
+                            type="button"
+                            data-url="@Url.Action("ProductForm", "Products")">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>@Messages.addProduct</span>
+                    </button>
+                </div>
+                <div class="action-grid d-flex gap-2 flex-fill">
+                    <button class="f-btn btn-secondary-action flex-fill"
+                            id="btn-invoice-addNewMaterial"
+                            type="button"
+                            data-url="@Url.Action("UnitForm", "Components")">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>@Messages.addMaterial</span>
+                    </button>
+                </div>
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!-- ===== موديل إضافة مورد جديد (نسخة محسنة) ===== -->
+    <div id="vendorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>@Messages.AddNewVendor</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+
+            <form id="vendorForm">
+                <input type="hidden" name="BranchId" value="1" />
+                <input type="hidden" name="Id" value="" />
+                <input type="hidden" name="VendorNo" value="0" />
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i> @Messages.VendorNameLabel <span class="required-star">*</span>
+                        </label>
+                        <input type="text" class="form-control modern-input" name="Name" placeholder="@Messages.EnterVendorName" required />
+                        <span class="input-focus-border"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-phone"></i> @Messages.PhoneNumberLabel <span class="required-star">*</span>
+                        </label>
+                        <input type="tel" class="form-control modern-input" name="Phone" placeholder="@Messages.EnterPhoneNumber" required />
+                        <span class="input-focus-border"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-chart-line"></i> @Messages.OpeningBalance
+                        </label>
+                        <input type="number" step="0.01" class="form-control modern-input" name="OpenBalance" value="0" placeholder="0.00" />
+                        <span class="input-focus-border"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user-friends"></i> @Messages.ContactPerson
+                        </label>
+                        <input type="text" class="form-control modern-input" name="Resident" placeholder="@Messages.EnterContactPerson" />
+                        <span class="input-focus-border"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-id-card"></i> @Messages.TaxNumber
+                        </label>
+                        <input type="text" class="form-control modern-input" name="TradeNo" placeholder="@Messages.EnterTaxNumber" />
+                        <span class="input-focus-border"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-map-marker-alt"></i> @Messages.AddressLabel
+                    </label>
+                    <textarea name="Address" class="form-control modern-textarea" rows="3" placeholder="@Messages.EnterAddress"></textarea>
+                    <span class="input-focus-border"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-pen"></i> @Messages.NotesLabel
+                    </label>
+                    <textarea name="Notes" class="form-control modern-textarea" rows="2" placeholder="@Messages.EnterNotes"></textarea>
+                    <span class="input-focus-border"></span>
+                </div>
+            </form>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-modal-cancel" id="closeModalBtn">
+                    <i class="fas fa-times"></i> @Messages.Cancel
+                </button>
+                <button type="button" class="btn-modal-save" id="saveVendorBtn">
+                    <i class="fas fa-save"></i> @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- ===== موديل ملاحظات الفاتورة ===== -->
+    <div class="modal fade" id="invoiceNotesModal" tabindex="-1" aria-labelledby="invoiceNotesModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background-color: #212529; color: #fff; border: 1px solid #373b3e;">
+                <div class="modal-header" style="background-color: #1e2a4a ">
+                    <h5 class="modal-title" style="color:white" id="invoiceNotesModalLabel"> @Messages.NotesLabel </h5>
+                    <button type="button" class="btn-close btn-close-white me-0" data-bs-dismiss="modal" aria-label="Close" style="margin: -.5rem -.5rem -.5rem 0;"></button>
+                </div>
+                <div class="modal-body" style="padding: 0px 0px; background-color: white;">
+                    <div class="form-group">
+                        <textarea class="form-control modern-textarea text-dark" id="invoiceNotesInput" rows="3" placeholder="@Messages.EnterNotes"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn fs-14 btn-success" data-bs-dismiss="modal">@Messages.Cancel</button>
+                    <button type="button" class="btn fs-14 text-white" id="saveInvoiceNotesBtn" data-bs-dismiss="modal" style="background-color: #1e2a4a">@Messages.Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Place productModal outside any relative containers, right before scripts -->
+    <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true" style="z-index: 1060;">
+        <div class="modal-dialog modal-xl modal-dialog-centered" style="z-index: 1065;">
+            <div class="modal-content" id="productModalBody"></div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="materialModal" tabindex="-1" aria-hidden="true" style="z-index: 1060;">
+        <div class="modal-dialog modal-xl modal-dialog-centered" style="z-index: 1065;">
+            <div class="modal-content" id="materialModalBody"></div>
+        </div>
+    </div>
+
+    <script src="~/Design/jquery-3.4.1.min.js"></script>
+    <script src="~/Design/lib/sweetalert2/sweetalert2.all.min.js" defer></script>
+    <script src="~/Design/npm/bootstrap%405.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        window.unitOptions = @Html.Raw(Json.Encode(ViewBag.AllUnits));
+        window.componentsOptions = @Html.Raw(Json.Encode(ViewBag.AllComponent));
+        window.IsRefund = @Html.Raw(Json.Encode(ViewBag.IsRefund));
+    </script>
+    @Html.Partial("_AppMessages")
+    <script src="~/Design/PurchaseBill/PurchaseBillJS.js"></script>
+</body>
+</html>

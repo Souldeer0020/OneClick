@@ -1,0 +1,773 @@
+@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.CollectionSaleComponentsVM, OneClickBusiness.VM.CollectionSaleComponentsSummary>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.CollectByComponents;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+    var currentBranchId = ViewBag.SelectedBranchId ?? "";
+    var currentStoreId = ViewBag.SelectedStoreId ?? "";
+    var currentSessionId = ViewBag.SessionId ?? "";
+}
+@{ var width = 800; }
+
+<style>
+    #pnlSearch .filter-cont .d-flex {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 6px !important;
+        width: 100% !important;
+    }
+
+    #pnlSearch .filter-cont .d-flex > label {
+            flex: 0 0 61px !important;
+        padding: 0 4px !important;
+        margin: 0 !important;
+        white-space: nowrap !important;
+        text-align: start !important;
+        font-size: 13px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+    }
+
+    #pnlSearch .filter-cont .d-flex > div {
+        flex: 1 1 auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: auto !important;
+    }
+
+    #pnlSearch .filter-cont .d-flex > div > input,
+    #pnlSearch .filter-cont .d-flex > div > select {
+        width: 100% !important;
+        max-width: 180px !important;
+        margin: 0 !important;
+    }
+
+    @@media (max-width: 768px) {
+        #pnlSearch .filter-cont {
+            padding: 0px 5px 5px 5px !important;
+        }
+
+        #pnlSearch .filter-cont .rowDiv {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            margin: 0 !important;
+        }
+
+        #pnlSearch .filter-cont .rowDiv > .d-flex {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 1px !important;
+            width: 100% !important;
+        }
+
+        #pnlSearch .filter-cont .rowDiv > .d-flex > label {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            min-width: 55px !important;
+            max-width: none !important;
+            font-size: 12px !important;
+            font-weight: 600 !important;
+            white-space: nowrap !important;
+            text-align: start !important;
+            padding: 0 2px !important;
+            margin: 0 !important;
+            justify-content: flex-start !important;
+        }
+
+        #pnlSearch .filter-cont .rowDiv > .d-flex > div {
+            flex: 1 1 auto !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        #pnlSearch .filter-cont .rowDiv > .d-flex > div > input,
+        #pnlSearch .filter-cont .rowDiv > .d-flex > div > select {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: 32px !important;
+            font-size: 12px !important;
+            padding: 2px 6px !important;
+            margin: 0 !important;
+            border-radius: 4px !important;
+        }
+    }
+</style>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "CollectionSalesComponents", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="PaddingFprmate">
+                <div class="head d-flex justify-content-between" style="margin-bottom: -7px">
+                    <h4 class="Calibiri title-print">@Messages.CollectByComponents</h4>
+                    <p class="no-print">
+                        <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="totalToggle()">
+                            <span>&#8721;</span>
+                        </a>
+                        <a href="javascript:void(0);" onclick="goToCollectionComponentsPrint();" class="btn btn-Stoggle" title="@Messages.Print">
+                            <i class="fa fa-print"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                    <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                    <div class="container-fluid pt-0" style="display: none; background-color: rgb(233, 236, 239); color: #333; width: 100%; border-radius: 5px; max-width: 100%; margin-bottom: 2px;" id="pnlSearch">
+                        <div class="row filter-cont Calibiri gy-2 gx-2 flex-wrap">
+
+                            <div class="col-lg-3 col-md-6 col-sm-12">
+                                <div class="row rowDiv align-items-center g-1 h-100">
+                                    <div class="d-flex">
+                                        <label class="col-lg-4 col-md-4 col-sm-4 mb-0 px-2 py-1 fw-medium fs-14" style="display: flex;">@Messages.FromDate</label>
+                                        <div class="col-lg-8 col-md-8 col-sm-8 mb-0 px-2 py-1">
+                                            <input type="date" class="form-control form-control-sm text-center input-box fil-in Calibiri w-100" style="max-width:180px;" id="DateFromInput" name="FromDate" />
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex">
+                                        <label class="col-lg-4 col-md-4 col-sm-4 mb-0 px-2 py-1 fw-medium fs-14" style="display: flex; ">@Messages.ToDate</label>
+                                        <div class="col-lg-8 col-md-8 col-sm-8 mb-0 px-2 py-1">
+                                            <input type="date" class="form-control form-control-sm text-center input-box fil-in Calibiri w-100" style="max-width:180px;" id="DateToInput" name="ToDate" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6 col-sm-12">
+                                <div class="row rowDiv align-items-center g-1 h-100">
+                                    <div class="d-flex">
+                                        <label class="col-lg-4 col-md-4 col-sm-4 mb-0 px-2 py-1 fw-medium fs-14" style="display: flex; ">@Messages.BranchName</label>
+                                        <div class="col-lg-8 col-md-8 col-sm-8 mb-0 px-2 py-1">
+                                            @{
+                                                bool canUseAllBranches = ViewBag.UseAllBranches == true;
+                                                var selectedBranchId = currentBranchId?.ToString();
+                                            }
+                                            <select id="branchDropdown"
+                                                    name="@(canUseAllBranches ? "BranchId" : "")"
+                                                    class="text-center fil-input form-select form-select-sm Calibiri w-100"
+                                                    style="max-width:180px; @(!canUseAllBranches ? "background-color: #f8f9fa !important; color: #495057 !important; border: 1px solid #ced4da; pointer-events: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none !important; padding: 0.25rem 0.5rem;" : "")"
+                                                    tabindex="@(canUseAllBranches ? "0" : "-1")">
+                                                <option value="" disabled hidden @(selectedBranchId == null ? "selected" : "")>@Messages.SelectBranch</option>
+                                                @foreach (dynamic item in ViewBag.Branches ?? new List<dynamic>())
+                                                {
+                                                    <option value="@item.Id" @(item.Id.ToString() == selectedBranchId ? "selected" : "")>@item.Name</option>
+                                                }
+                                            </select>
+                                            @if (!canUseAllBranches)
+                                            {
+                                                <input type="hidden" name="BranchId" value="@selectedBranchId" />
+                                            }
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex">
+                                        <label class="col-lg-4 col-md-4 col-sm-4 mb-0 px-2 py-1 fw-medium fs-14" style="display: flex;  white-space: nowrap;">@Messages.StoreName</label>
+                                        <div class="col-lg-8 col-md-8 col-sm-8 mb-0 px-2 py-1">
+                                            <select id="storesDropdown" name="StoreId" class="text-center fil-input form-select form-select-sm Calibiri w-100" style="max-width:180px;">
+                                                <option value="">@Messages.SelectStore</option>
+                                                @foreach (var item in (ViewBag.Stores as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                                {
+                                                    <option value="@item.Value" @(item.Value == currentStoreId?.ToString() ? "selected" : "")>@item.Text</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6 col-sm-12">
+                                <div class="row rowDiv align-items-start g-1 h-100">
+                                    <div class="d-flex">
+                                        <label class="col-lg-4 col-md-4 col-sm-4 mb-0 px-2 py-1 fw-medium fs-14" style="display: flex; ">@Messages.Session</label>
+                                        <div class="col-lg-8 col-md-8 col-sm-8 mb-0 px-2 py-1">
+                                            <select id="sessionsDropdown" name="SessionId" class="text-center fil-input form-select form-select-sm Calibiri w-100" style="max-width:180px;">
+                                                <option value="">@Messages.SelectSession</option>
+                                                @foreach (var item in (ViewBag.AllSessions as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                                {
+                                                    <option value="@item.Value" @(item.Value == currentSessionId?.ToString() ? "selected" : "")>@item.Text</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="collectionComponents">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="No"
+                                        style="cursor: pointer; user-select: none; width: 90px;">
+                                        @Messages.Number
+                                        @if (string.Equals(currentSortCol, "No", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="ComponentName"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.ComponentName
+                                        @if (string.Equals(currentSortCol, "ComponentName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="CategoryName"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.CategoryName
+                                        @if (string.Equals(currentSortCol, "CategoryName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col">@Messages.Unit</th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="BalanceQuantity"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.Balance
+                                        @if (string.Equals(currentSortCol, "BalanceQuantity", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="InQuantity"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.InQuantity
+                                        @if (string.Equals(currentSortCol, "InQuantity", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="InTotal"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.InTotalPrice
+                                        @if (string.Equals(currentSortCol, "InTotal", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="OutQuantity"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.OutQuantity
+                                        @if (string.Equals(currentSortCol, "OutQuantity", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="OutTotal"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.OutTotalPrice
+                                        @if (string.Equals(currentSortCol, "OutTotal", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="user-row" id="pnlTotal" style="display:none;">
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td id="summaryInTotal">@Messages.Total : @(Model.Summary != null ? Model.Summary.InTotal : "0")</td>
+                                    <td></td>
+                                    <td id="summaryOutTotal">@Messages.Total : @(Model.Summary != null ? Model.Summary.OutTotal : "0")</td>
+                                </tr>
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data)
+                                    {
+                                        <tr class="user-row">
+                                            <td>@item.No</td>
+                                            <td>@item.ComponentName</td>
+                                            <td>@item.CategoryName</td>
+                                            <td>@item.UnitName</td>
+                                            <td>@(item.BalanceQuantity ?? 0)</td>
+                                            <td>@(item.InQuantity ?? 0)</td>
+                                            <td>@(item.InTotal ?? 0)</td>
+                                            <td>@(item.OutQuantity ?? 0)</td>
+                                            <td>@(item.OutTotal ?? 0)</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="9">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                @Html.Partial("_PaginationView")
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+    window.isTotalVisible = false;
+    window.isInitialPageLoaded = false;
+    window.paginationSearchTimer = null;
+    window.activePaginationXHR = null;
+
+    var collectionComponentsMessages = {
+        ar: {
+            noData: 'لا توجد بيانات للطباعة',
+            printError: 'حدث خطأ في جلب البيانات',
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            total: 'الإجمالي',
+            serverError: 'حدث خطأ في الاتصال'
+        },
+        en: {
+            noData: 'No data to print',
+            printError: 'Error fetching data',
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            total: 'Total',
+            serverError: 'Server connection error'
+        }
+    };
+
+    function getCollectionComponentsMessage(key) {
+        return collectionComponentsMessages[currentLang][key] || collectionComponentsMessages['ar'][key];
+    }
+
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+        $('#branchDropdown').val('');
+        $('#storesDropdown').val('');
+        $('#sessionsDropdown').val('');
+        $('#DateFromInput').val('');
+        $('#DateToInput').val('');
+        $('#pageIndex').val('1');
+
+        window.location.href = window.location.pathname;
+    }
+
+    window.totalToggle = function () {
+        window.isTotalVisible = !window.isTotalVisible;
+        const x = document.getElementById("pnlTotal");
+        if (x) {
+            x.style.display = window.isTotalVisible ? "table-row" : "none";
+        }
+    }
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x) {
+            x.style.display = (x.style.display === "none" || x.style.display === "") ? "block" : "none";
+        }
+    }
+
+    window.paginationSearchTimer = null;
+    window.activePaginationXHR = null;
+
+    window.paginationSearch = function (page, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        if (!window.isInitialPageLoaded) {
+            window.isInitialPageLoaded = true;
+            return;
+        }
+        clearTimeout(window.paginationSearchTimer);
+        window.paginationSearchTimer = setTimeout(function () {
+            _executePaginationSearch(page);
+        }, 60);
+    };
+
+    function _executePaginationSearch(page) {
+        if (window.activePaginationXHR && window.activePaginationXHR.readyState !== 4) {
+            window.activePaginationXHR.abort();
+        }
+
+        const pageNum = page || $('#pageIndex').val() || 1;
+        $('#pageIndex').val(pageNum);
+
+        const dateFromVal = $('#DateFromInput').val() || '';
+        const dateToVal = $('#DateToInput').val() || '';
+        const branchIdVal = $('#branchDropdown').val() || '';
+        const storeIdVal = $('#storesDropdown').val() || '';
+        const sessionIdVal = $('#sessionsDropdown').val() || '';
+        const sortColumnVal = $('#sortColumn').val() || '';
+        const sortDirVal = $('#sortDir').val() || 'true';
+
+        const requestParams = {
+            pageIndex: pageNum,
+            FromDate: dateFromVal,
+            ToDate: dateToVal,
+            BranchId: branchIdVal,
+            StoreId: storeIdVal,
+            SessionId: sessionIdVal,
+            isAjax: true
+        };
+
+        if (sortColumnVal && sortColumnVal.trim() !== '') {
+            requestParams["sortingDto.ColumnName"] = sortColumnVal;
+            requestParams["sortingDto.Dir"] = sortDirVal;
+        }
+
+        const queryParams = new URLSearchParams();
+        if (pageNum && pageNum !== 1) queryParams.set("pageIndex", pageNum);
+        if (dateFromVal) queryParams.set("FromDate", dateFromVal);
+        if (dateToVal) queryParams.set("ToDate", dateToVal);
+        if (branchIdVal) queryParams.set("BranchId", branchIdVal);
+        if (storeIdVal) queryParams.set("StoreId", storeIdVal);
+        if (sessionIdVal) queryParams.set("SessionId", sessionIdVal);
+        if (sortColumnVal) {
+            queryParams.set("sortingDto.ColumnName", sortColumnVal);
+            queryParams.set("sortingDto.Dir", sortDirVal);
+        }
+
+        const queryString = queryParams.toString();
+        const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState({ path: newUrl }, '', newUrl);
+        }
+
+        window.activePaginationXHR = $.ajax({
+            url: window.location.pathname,
+            type: 'GET',
+            data: requestParams,
+            beforeSend: function () {
+                $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+            },
+            success: function (response) {
+                const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+                const summary = response.summary !== undefined ? response.summary : (response.Summary !== undefined ? response.Summary : null);
+
+                if (Array.isArray(items)) {
+                    window.updateTable(items, summary);
+                }
+
+                const totalPages = response.totalPages || response.TotalPages || 1;
+                const currentPage = response.page || response.Page || pageNum;
+
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(currentPage, totalPages);
+                }
+
+                const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                $('.count-rows-value b').text(totalCount);
+            },
+            error: function (xhr, status) {
+                if (status === 'abort') return;
+                Swal.fire({
+                    text: getCollectionComponentsMessage('serverError'),
+                    icon: 'error',
+                    iconColor: '#2c5282',
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#2c5282'
+                });
+            },
+            complete: function () {
+                window.activePaginationXHR = null;
+                $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+            }
+        });
+    }
+
+    window.renderCollectionComponentsRows = function (data, summary) {
+        let html = '';
+        if (summary) {
+            html += window.renderCollectionComponentsSummary(summary);
+        }
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                html += `<tr class="user-row">
+                            <td>${item.No ?? ''}</td>
+                            <td>${item.ComponentName ?? ''}</td>
+                            <td>${item.CategoryName ?? ''}</td>
+                            <td>${item.UnitName ?? ''}</td>
+                            <td>${item.BalanceQuantity != null ? Number(item.BalanceQuantity).toFixed(2) : '0.00'}</td>
+                            <td>${item.InQuantity != null ? Number(item.InQuantity).toFixed(2) : '0.00'}</td>
+                            <td>${item.InTotal != null ? Number(item.InTotal).toFixed(2) : '0.00'}</td>
+                            <td>${item.OutQuantity != null ? Number(item.OutQuantity).toFixed(2) : '0.00'}</td>
+                            <td>${item.OutTotal != null ? Number(item.OutTotal).toFixed(2) : '0.00'}</td>
+                        </tr>`;
+            });
+        } else {
+            html = `<tr><td colspan="9">${getCollectionComponentsMessage('noData')}</td></tr>`;
+        }
+        return html;
+    };
+
+    window.renderCollectionComponentsSummary = function (summary) {
+        if (!summary) return '';
+        return `<tr class="user-row" id="pnlTotal" style="${window.isTotalVisible ? 'display:table-row;' : 'display:none;'}">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td id="summaryInTotal">${getCollectionComponentsMessage('total')} : ${summary.InTotal ?? 0}</td>
+                    <td></td>
+                    <td id="summaryOutTotal">${getCollectionComponentsMessage('total')} : ${summary.OutTotal ?? 0}</td>
+                </tr>`;
+    };
+
+    window.updateTable = function (data, summary) {
+        const $table = $('table[data-table-type="collectionComponents"]');
+        const tbody = $table.find('tbody');
+        tbody.html(window.renderCollectionComponentsRows(data, summary));
+    };
+
+    var initialStoreId = '@(ViewBag.SelectedStoreId?.ToString() ?? "")';
+
+    $('#branchDropdown').on('change', function () {
+        var branchId = $(this).val();
+        var storesDropdown = $('#storesDropdown');
+
+        storesDropdown.empty().append(
+            $('<option>', {
+                value: '',
+                text: '@Messages.SelectStore',
+                disabled: true,
+                hidden: true,
+                selected: true
+            })
+        );
+
+        if (!branchId) return;
+
+        $.ajax({
+            url: '@Url.Action("GetStoresByBranch", "ReceiptPermissions")',
+            type: 'GET',
+            data: { branchId: branchId },
+            success: function (data) {
+                storesDropdown.empty().append(
+                    $('<option>', {
+                        value: '',
+                        text: '@Messages.SelectStore',
+                        disabled: true,
+                        hidden: true,
+                        selected: true
+                    })
+                );
+
+                if (data && data.length > 0) {
+                    $.each(data, function (_, item) {
+                        var option = $('<option>', {
+                            value: item.Value,
+                            text: item.Text
+                        });
+
+                        if (initialStoreId && initialStoreId === item.Value.toString()) {
+                            option.prop('selected', true);
+                        }
+
+                        storesDropdown.append(option);
+                    });
+                }
+
+                initialStoreId = '';
+            }
+        });
+    });
+
+    $(document).ready(function () {
+        // إغلاق إجباري وفوري للبحث والإجمالي عند التحميل الأول للصفحة
+        const pnlSearchElem = document.getElementById("pnlSearch");
+        if (pnlSearchElem) {
+            pnlSearchElem.style.display = "none";
+        }
+
+        window.isTotalVisible = false;
+        const pnlTotalElem = document.getElementById("pnlTotal");
+        if (pnlTotalElem) {
+            pnlTotalElem.style.display = "none";
+        }
+
+        var urlParams = new URLSearchParams(window.location.search);
+        var hasBranchInUrl = (urlParams.has('BranchId') && urlParams.get('BranchId') !== '');
+        if (hasBranchInUrl) {
+            $('#branchDropdown').val(urlParams.get('BranchId'));
+        } else {
+            if ($('#branchDropdown').length && $('#branchDropdown option').length > 0) {
+                var $firstValidBranch = $('#branchDropdown option:not([disabled]):not([value=""]):first');
+                if ($firstValidBranch.length > 0) {
+                    $firstValidBranch.prop('selected', true);
+                    var autoBranchId = $firstValidBranch.val();
+
+                    var initParams = new URLSearchParams(window.location.search);
+                    initParams.set('BranchId', autoBranchId);
+
+                    var newUrl = window.location.pathname + '?' + initParams.toString();
+                    if (window.history && window.history.replaceState) {
+                        window.history.replaceState({ path: newUrl }, '', newUrl);
+                    }
+                }
+            }
+        }
+
+        if (urlParams.has('FromDate')) $('#DateFromInput').val(urlParams.get('FromDate'));
+        if (urlParams.has('ToDate')) $('#DateToInput').val(urlParams.get('ToDate'));
+        if (urlParams.has('StoreId')) $('#storesDropdown').val(urlParams.get('StoreId'));
+        if (urlParams.has('SessionDate')) $('#SessionDateInput').val(urlParams.get('SessionDate'));
+        if (urlParams.has('SessionId')) $('#sessionsDropdown').val(urlParams.get('SessionId'));
+
+        window.currentPage = window.initialPage || 1;
+        window.totalPages = window.initialTotalPages || 1;
+
+        if (typeof renderPaginationLikeRazor === 'function') {
+            renderPaginationLikeRazor(window.currentPage, window.totalPages);
+        }
+
+        if (typeof filterSelectors !== 'undefined') {
+            $(filterSelectors).off('input change');
+        }
+
+        $(document).on('click', '#paginationContainer button, .pagination-btn', function () {
+            window.isInitialPageLoaded = true;
+        });
+
+        $('#DateFromInput, #DateToInput, #branchDropdown, #storesDropdown, #SessionDateInput, #sessionsDropdown')
+            .off('change')
+            .on('change', function () {
+                window.isInitialPageLoaded = true;
+                window.paginationSearch(1);
+            });
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.isInitialPageLoaded = true;
+            window.paginationSearch(1);
+        });
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+    function goToCollectionComponentsPrint() {
+    const params = new URLSearchParams();
+    const branchId = $('#branchDropdown').val();
+    const storeId = $('#storesDropdown').val();
+    const sessionId = $('#sessionsDropdown').val();
+    const fromDate = $('#DateFromInput').val();
+    const toDate = $('#DateToInput').val();
+    const searchVal = $('#txtSearch').val() || window.currentSearch || '';
+    const sortCol = $('#sortColumn').val();
+    const sortDir = $('#sortDir').val();
+
+    if (branchId) params.set('BranchId', branchId);
+    if (storeId) params.set('StoreId', storeId);
+    if (sessionId) params.set('SessionId', sessionId);
+    if (fromDate) params.set('FromDate', fromDate);
+    if (toDate) params.set('ToDate', toDate);
+    if (searchVal) params.set('search', searchVal);
+    if (sortCol) {
+        params.set('sortingDto.ColumnName', sortCol);
+        params.set('sortingDto.Dir', sortDir || 'true');
+    }
+
+    const baseUrl = '@Url.Action("CollectionSaleComponentsReport", "CollectionSalesComponents")';
+    window.location.href = baseUrl + (params.toString() ? '?' + params.toString() : '');
+}
+</script>

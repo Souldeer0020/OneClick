@@ -1,0 +1,228 @@
+Uri: https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css
+File Name: C:\Downloaded Web Sites\technext.github.io\npm\bootstrap-icons@1.4.1\font\bootstrap-icons.css
+Content Type: text/css
+
+Uri: https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/fonts/bootstrap-icons.woff2?231ce25e89ab5804f9a6c427b8d325c9
+File Name: C:\Downloaded Web Sites\technext.github.io\npm\bootstrap-icons@1.4.1\font\fonts\bootstrap-icons.woff2
+Content Type: font/woff2
+
+Uri: https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/fonts/bootstrap-icons.woff?231ce25e89ab5804f9a6c427b8d325c9
+File Name: C:\Downloaded Web Sites\technext.github.io\npm\bootstrap-icons@1.4.1\font\fonts\bootstrap-icons.woff
+Content Type: font/woff
+
+Uri: https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js
+File Name: C:\Downloaded Web Sites\technext.github.io\npm\bootstrap@5.0.0\dist\js\bootstrap.bundle.min.js
+Content Type: application/javascript
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\css\all.min.css
+Content Type: text/css
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-brands-400.eot
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-brands-400.eot
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-brands-400.eot?
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-brands-400-1.eot
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-brands-400.svg
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-brands-400.svg
+Content Type: image/svg+xml
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-brands-400.ttf
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-brands-400.ttf
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-brands-400.woff
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-brands-400.woff
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-brands-400.woff2
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-brands-400.woff2
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-regular-400.eot
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-regular-400.eot
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-regular-400.eot?
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-regular-400-1.eot
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-regular-400.svg
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-regular-400.svg
+Content Type: image/svg+xml
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-regular-400.ttf
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-regular-400.ttf
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-regular-400.woff
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-regular-400.woff
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-regular-400.woff2
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-regular-400.woff2
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-solid-900.eot
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-solid-900.eot
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-solid-900.eot?
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-solid-900-1.eot
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-solid-900.svg
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-solid-900.svg
+Content Type: image/svg+xml
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-solid-900.ttf
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-solid-900.ttf
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-solid-900.woff
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-solid-900.woff
+Content Type: application/octet-stream
+
+Uri: https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/webfonts/fa-solid-900.woff2
+File Name: C:\Downloaded Web Sites\technext.github.io\ajax\libs\font-awesome\5.10.0\webfonts\fa-solid-900.woff2
+Content Type: application/octet-stream
+
+Uri: https://code.jquery.com/jquery-3.4.1.min.js
+File Name: C:\Downloaded Web Sites\technext.github.io\jquery-3.4.1.min.js
+Content Type: application/javascript
+
+Uri: https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap
+File Name: C:\Downloaded Web Sites\technext.github.io\css2
+Content Type: text/css
+
+Uri: https://fonts.gstatic.com/s/opensans/v29/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1y4n.ttf
+File Name: C:\Downloaded Web Sites\technext.github.io\s\opensans\v29\memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsgH1y4n.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/opensans/v29/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0C4n.ttf
+File Name: C:\Downloaded Web Sites\technext.github.io\s\opensans\v29\memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0C4n.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/roboto/v30/KFOlCnqEu92Fr1MmEU9vAw.ttf
+File Name: C:\Downloaded Web Sites\technext.github.io\s\roboto\v30\KFOlCnqEu92Fr1MmEU9vAw.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/roboto/v30/KFOlCnqEu92Fr1MmWUlvAw.ttf
+File Name: C:\Downloaded Web Sites\technext.github.io\s\roboto\v30\KFOlCnqEu92Fr1MmWUlvAw.ttf
+Content Type: font/ttf
+
+Uri: https://technext.github.io/darkpan/404.html
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\404.html
+Content Type: text/html
+
+Uri: https://technext.github.io/darkpan/blank.html
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\blank.html
+Content Type: text/html
+
+Uri: https://technext.github.io/darkpan/button.html
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\button.html
+Content Type: text/html
+
+Uri: https://technext.github.io/darkpan/chart.html
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\chart.html
+Content Type: text/html
+
+Uri: https://technext.github.io/darkpan/css/bootstrap.min.css
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\css\bootstrap.min.css
+Content Type: text/css
+
+Uri: https://technext.github.io/darkpan/css/style.css
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\css\style.css
+Content Type: text/css
+
+Uri: https://technext.github.io/darkpan/element.html
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\element.html
+Content Type: text/html
+
+Uri: https://technext.github.io/darkpan/form.html
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\form.html
+Content Type: text/html
+
+Uri: https://technext.github.io/darkpan/img/testimonial-1.jpg
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\img\testimonial-1.jpg
+Content Type: image/jpeg
+
+Uri: https://technext.github.io/darkpan/img/testimonial-2.jpg
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\img\testimonial-2.jpg
+Content Type: image/jpeg
+
+Uri: https://technext.github.io/darkpan/img/user.jpg
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\img\user.jpg
+Content Type: image/jpeg
+
+Uri: https://technext.github.io/darkpan/index.html
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\index.html
+Content Type: text/html
+
+Uri: https://technext.github.io/darkpan/js/main.js
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\js\main.js
+Content Type: application/javascript
+
+Uri: https://technext.github.io/darkpan/lib/chart/chart.min.js
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\lib\chart\chart.min.js
+Content Type: application/javascript
+
+Uri: https://technext.github.io/darkpan/lib/easing/easing.min.js
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\lib\easing\easing.min.js
+Content Type: application/javascript
+
+Uri: https://technext.github.io/darkpan/lib/owlcarousel/assets/owl.carousel.min.css
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\lib\owlcarousel\assets\owl.carousel.min.css
+Content Type: text/css
+
+Uri: https://technext.github.io/darkpan/lib/owlcarousel/assets/owl.video.play.png
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\lib\owlcarousel\assets\owl.video.play.png
+Content Type: image/png
+
+Uri: https://technext.github.io/darkpan/lib/owlcarousel/owl.carousel.min.js
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\lib\owlcarousel\owl.carousel.min.js
+Content Type: application/javascript
+
+Uri: https://technext.github.io/darkpan/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\lib\tempusdominus\css\tempusdominus-bootstrap-4.min.css
+Content Type: text/css
+
+Uri: https://technext.github.io/darkpan/lib/tempusdominus/js/moment-timezone.min.js
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\lib\tempusdominus\js\moment-timezone.min.js
+Content Type: application/javascript
+
+Uri: https://technext.github.io/darkpan/lib/tempusdominus/js/moment.min.js
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\lib\tempusdominus\js\moment.min.js
+Content Type: application/javascript
+
+Uri: https://technext.github.io/darkpan/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\lib\tempusdominus\js\tempusdominus-bootstrap-4.min.js
+Content Type: application/javascript
+
+Uri: https://technext.github.io/darkpan/lib/waypoints/waypoints.min.js
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\lib\waypoints\waypoints.min.js
+Content Type: application/javascript
+
+Uri: https://technext.github.io/darkpan/signin.html
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\signin.html
+Content Type: text/html
+
+Uri: https://technext.github.io/darkpan/signup.html
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\signup.html
+Content Type: text/html
+
+Uri: https://technext.github.io/darkpan/table.html
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\table.html
+Content Type: text/html
+
+Uri: https://technext.github.io/darkpan/typography.html
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\typography.html
+Content Type: text/html
+
+Uri: https://technext.github.io/darkpan/widget.html
+File Name: C:\Downloaded Web Sites\technext.github.io\darkpan\widget.html
+Content Type: text/html
+

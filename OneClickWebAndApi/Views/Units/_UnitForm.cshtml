@@ -1,0 +1,91 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model UnitVM
+
+<form id="unitForm">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.UnitName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Name" value="@(Model?.Name ?? "")" placeholder="@Messages.EnterUnitName" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.UnitType</label>
+        <div class="d-flex gap-4">
+            <div class="form-check">
+                <input type="radio" class="form-check-input" id="mainUnit" name="IsMainUnit" value="true" @(Model != null && (Model.IsMainUnit ?? false) ? "checked" : "") checked />
+                <label class="form-check-label" for="mainUnit" style="color:black;">@Messages.MainUnit</label>
+            </div>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" id="subUnit" name="IsMainUnit" value="false" @(Model != null && !(Model.IsMainUnit ?? false) ? "checked" : "") />
+                <label class="form-check-label" for="subUnit" style="color:black;">@Messages.SubUnit</label>
+            </div>
+        </div>
+    </div>
+
+    <div id="parentFields" style="display: @(Model != null && Model.IsMainUnit == true ? "none" : "block");">
+        <div class="row align-items-end">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" style="color:black;">@Messages.ParentUnitName</label>
+                <select class="text-center form-select" name="ParentUnitId" style="background: white; border-color: #86b7fe;">
+                    @if (ViewBag.ParentUnits != null)
+                    {
+                        foreach (DropDownVM<string> unit in (List<DropDownVM<string>>)ViewBag.ParentUnits)
+                        {
+                            <option value="@unit.Id" selected="@(Model?.ParentUnitId == unit.Id)">@unit.Name</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label" style="color:black;">@Messages.QuantityFromParent</label>
+                <input type="number" class="form-control" name="QuantityFromParent"
+                       value="@(Model?.QuantityFromParent?.ToString() ?? "1")" step="0.01" min="0.01" style="text-align: center; border-color: #86b7fe;" />
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var unitFormMessages = {
+        ar: {
+            mainUnitSelected: 'تم اختيار وحدة أساسية',
+            subUnitSelected: 'تم اختيار وحدة فرعية'
+        },
+        en: {
+            mainUnitSelected: 'Main unit selected',
+            subUnitSelected: 'Sub unit selected'
+        }
+    };
+
+    function getUnitFormMessage(key) {
+        return unitFormMessages[currentLang][key] || unitFormMessages['ar'][key];
+    }
+
+    function toggleParentFields() {
+        const isMainUnit = document.querySelector('input[name="IsMainUnit"]:checked')?.value === 'true';
+        const parentFields = document.getElementById('parentFields');
+        if (parentFields) {
+            parentFields.style.display = isMainUnit ? 'none' : 'block';
+        }
+    }
+
+    toggleParentFields();
+
+    document.querySelectorAll('input[name="IsMainUnit"]').forEach(function (radio) {
+        radio.removeEventListener('change', toggleParentFields);
+        radio.addEventListener('change', toggleParentFields);
+    });
+
+    setTimeout(function () {
+        toggleParentFields();
+        document.querySelectorAll('input[name="IsMainUnit"]').forEach(function (radio) {
+            radio.removeEventListener('change', toggleParentFields);
+            radio.addEventListener('change', toggleParentFields);
+        });
+    }, 100);
+</script>

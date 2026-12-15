@@ -1,0 +1,1050 @@
+﻿@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.UserVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.Users;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+}
+@{ var width = 800; }
+
+<style>
+    .btn-secondary {
+        color: #fff;
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+
+        .btn-secondary:hover {
+            color: #fff;
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+
+    .table th,
+    .table td {
+        text-align: center !important;
+        vertical-align: middle !important;
+    }
+
+    .btn-emergency {
+        background-color: #3763b7;
+        color: white;
+    }
+
+    .emergency-password-modal .modal-content {
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .emergency-password-modal .modal-header {
+        background: #3763b7;
+        color: #fff;
+    }
+
+        .emergency-password-modal .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+    .emergency-password-modal .modal-title {
+        font-weight: 600;
+    }
+
+    .password-strength {
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+        .password-strength.weak {
+            color: #dc3545;
+        }
+
+        .password-strength.medium {
+            color: #ffc107;
+        }
+
+        .password-strength.strong {
+            color: #28a745;
+        }
+</style>
+
+<div class="modal fade Calibiri" id="userModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle" style="color:black;"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Messages.Close</button>
+                <button type="submit" form="userForm"
+                        class="btn btn-primary"
+                        style="background-color: #3763b7; border-color: #3763b7; color: white;"
+                        onmouseover="this.style.backgroundColor='#4a7bd9'; this.style.borderColor='#4a7bd9';"
+                        onmouseout="this.style.backgroundColor='#3763b7'; this.style.borderColor='#3763b7';">
+                    @Messages.Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade emergency-password-modal Calibiri" id="emergencyPasswordModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fa fa-key"></i> @Messages.SetEmergencyPassword
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info mb-3" id="selectedUserInfo" style="background-color: #e3f2fd; border: none;">
+                    <i class="fa fa-user"></i> <strong>@Messages.User:</strong> <span id="selectedUserName">---</span>
+                </div>
+
+                <form id="emergencyPasswordForm">
+                    <input type="hidden" id="emergencyUserId" name="userId" />
+
+                    <div class="mb-3">
+                        <label for="OriginalPassword" class="form-label fw-bold" style="color: #3763b7">
+                            <i class="fa fa-lock"></i> @Messages.CurrentPassword
+                        </label>
+                        <div class="input-group">
+                            <input type="password" class="text-center form-control form-control-lg" id="OriginalPassword" name="OriginalPassword"
+                                   focus autocomplete="new-password" style="border-color: #adb5bd">
+                            <button class="btn btn-outline-secondary" type="button" onclick="toggleEmergencyPass('OriginalPassword')" style="border-color: #adb5bd;">
+                                <i class="fa fa-eye text-secondary"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="emergencyPassword" class="form-label fw-bold" style="color: #3763b7;">
+                            <i class="fa fa-lock"></i> @Messages.EmergencyPassword
+                        </label>
+                        <div class="input-group">
+                            <input type="password" class="text-center form-control form-control-lg" id="emergencyPassword" name="password"
+                                   required autocomplete="new-password" style="border-color: #adb5bd">
+                            <button class="btn btn-outline-secondary" type="button" onclick="toggleEmergencyPass('emergencyPassword')" style="border-color: #adb5bd;">
+                                <i class="fa fa-eye text-secondary"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength" id="passwordStrength"></div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="confirmEmergencyPassword" class=" form-label fw-bold" style="color: #3763b7;">
+                            <i class="fa fa-check-circle"></i> @Messages.ConfirmEmergencyPassword
+                        </label>
+                        <div class="input-group">
+                            <input type="password" class="text-center form-control form-control-lg" id="confirmEmergencyPassword"
+                                   required autocomplete="new-password" style="border-color: #adb5bd">
+                            <button class="btn btn-outline-secondary" type="button" onclick="toggleEmergencyPass('confirmEmergencyPassword')" style="border-color: #adb5bd;">
+                                <i class="fa fa-eye text-secondary"></i>
+                            </button>
+                        </div>
+                        <div class="invalid-feedback" id="confirmFeedback"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer" style="justify-content: center">
+                <button type="button" class="btn btn-secondary" id="btnclose">
+                    <i class="fa fa-times"></i> @Messages.Close
+                </button>
+                <button type="button" style="background: #3763b7; border: none; color: white;" class="btn" id="saveEmergencyPasswordBtn" onclick="submitEmergencyPassword()">
+                    <i class="fa fa-save"></i> @Messages.SavePassword
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "Users", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class="h-6 p-3">
+                <div class="head d-flex justify-content-between" style="margin-bottom:-12px">
+                    <h4 class="Calibiri title-print">@Messages.Users</h4>
+                    <p class="no-print">
+                        <a class="btn btn-add-new" onclick="addNew()"><i class="fa fa-plus"></i></a>
+                    </p>
+                </div>
+
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                   
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="users">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="No"
+                                        style="cursor: pointer; user-select: none; width: 80px;">
+                                        #
+                                        @if (string.Equals(currentSortCol, "No", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="Name"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.FullName
+                                        @if (string.Equals(currentSortCol, "Name", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="UserName"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.UserName
+                                        @if (string.Equals(currentSortCol, "UserName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header" style="cursor: pointer; user-select: none;">
+                                        @Messages.Email
+                                    </th>
+                                    <th scope="col"
+                                        class="sortable-header"
+                                        data-column="BranchName"
+                                        style="cursor: pointer; user-select: none;">
+                                        @Messages.AssignedBranch
+                                    </th>
+                                    <th scope="col">@Messages.IsAdmin</th>
+                                    <th scope="col">@Messages.IsAuthorized</th>
+                                    <th scope="col">@Messages.Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data.ToList())
+                                    {
+                                        <tr class="user-row" data-user-id="@item.Id" data-user-name="@item.Name">
+                                            <th scope="row" style="min-width:50px;">@item.No</th>
+                                            <td style="min-width:160px;">@item.Name</td>
+                                            <td style="min-width:160px;">@item.UserName</td>
+                                            <td style="min-width:160px;">@item.Email</td>
+                                            <td style="min-width:160px;">@item.BranchName</td>
+                                            <td style="min-width:160px; text-align:center;">
+                                                <input type="checkbox"
+                                                       class="permission-checkbox"
+                                                       data-type="admin"
+                                                       data-id="@item.Id"
+                                                       @(item.IsAdmin == true ? "checked" : "") />
+                                            </td>
+                                            <td style="min-width:160px; text-align:center;">
+                                                <input type="checkbox"
+                                                       class="permission-checkbox"
+                                                       data-type="access"
+                                                       data-id="@item.Id"
+                                                       @(item.Authourized == true ? "checked" : "") />
+                                            </td>
+                                            <td>
+                                                <a class="Calibiri btn btn-sm btn-emergency emergency-btn-@item.Id"
+                                                   onclick="setEmergencyPassword('@item.Id', '@item.Name')"
+                                                   title="تعيين كلمة سر الأوامر العاجلة"
+                                                   style="display: @(item.IsAdmin == true ? "inline-block" : "none")">
+                                                    <i class="fa fa-key"></i> @Messages.Password
+                                                </a>
+                                                <a href="javascript:void(0);" onclick="editUser('@item.Id');"
+                                                   class="btn btn-secondary btn-sm me-1" title="تعديل">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
+                                                <a href="javascript:void(0);"
+                                                   onclick="deleteUser('@item.Id')"
+                                                   class="btn btn-danger btn-sm" title="حذف">
+                                                    <i class="fa fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="8">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                @Html.Partial("_PaginationView")
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    var userMessages = {
+        ar: {
+            addTitle: 'إضافة بيانات مستخدم',
+            editTitle: 'تعديل بيانات مستخدم',
+            deleteConfirm: 'هل أنت متأكد من حذف هذا المستخدم؟',
+            deleteSuccess: 'تم حذف المستخدم بنجاح',
+            deleteError: 'حدث خطأ أثناء الحذف',
+            saveSuccess: 'تم حفظ المستخدم بنجاح',
+            saveError: 'حدث خطأ أثناء الحفظ',
+            serverError: 'حدث خطأ في الاتصال بالسيرفر',
+            loadError: 'خطأ في التحميل',
+            confirmDelete: 'نعم، احذف',
+            cancel: 'إلغاء',
+            ok: 'Ok',
+            grantAdminSuccess: 'تم تعيين المستخدم كمسئول',
+            revokeAdminSuccess: 'تم إلغاء تعيين كمسئول',
+            grantAdminError: 'فشل في تعيين المستخدم كمسئول',
+            revokeAdminError: 'فشل في إلغاء تعيين المستخدم كمسئول',
+            grantAccessSuccess: 'تم منح صلاحية الدخول للمستخدم',
+            revokeAccessSuccess: 'تم إلغاء صلاحية الدخول',
+            grantAccessError: 'فشل في منح صلاحية الدخول',
+            revokeAccessError: 'فشل في إلغاء صلاحية الدخول',
+            noData: 'لا توجد بيانات',
+            printError: 'حدث خطأ في جلب البيانات',
+            fullName: 'الأسم',
+            userName: 'إسم المستخدم',
+            email: 'البريد الإلكتروني',
+            branch: 'الفرع التابع له',
+            isAdmin: 'مسؤول',
+            isAuthorized: 'مسموح له بالدخول',
+            actions: 'العمليات',
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            totalUsers: 'إجمالي المستخدمين',
+            user: 'مستخدم',
+            emergencyPasswordSuccess: 'تم تعيين كلمة سر الأوامر العاجلة بنجاح',
+            emergencyPasswordError: 'حدث خطأ أثناء تعيين كلمة السر',
+            passwordMismatch: 'كلمة السر وتأكيدها غير متطابقين',
+            passwordTooShort: 'يجب أن تكون كلمة السر 6 أحرف على الأقل',
+            passwordRequired: 'الرجاء إدخال كلمة السر وتأكيدها',
+            UnknownUser: 'مستخدم غير معروف',
+            weak: '⚠️ ضعيفة',
+            medium: '⚡ متوسطة',
+            strong: '✓ قوية',
+            PasswordMismatch: 'كلمة السر غير متطابقة',
+            ConfirmNewPassword: 'الرجاء إدخال كلمة السر الجديدة وتأكيدها',
+            ConfirmationMismatch: 'كلمة السر وتأكيدها غير متطابقين',
+            Saving: 'جاري الحفظ...',
+            ChangedSuccessfully: 'تم تغيير كلمة السر بنجاح',
+            password: 'كلمة السر'
+        },
+        en: {
+            addTitle: 'Add User',
+            editTitle: 'Edit User',
+            deleteConfirm: 'Are you sure you want to delete this user?',
+            deleteSuccess: 'User deleted successfully',
+            deleteError: 'An error occurred while deleting',
+            saveSuccess: 'User saved successfully',
+            saveError: 'An error occurred while saving',
+            serverError: 'Server connection error',
+            loadError: 'Loading error',
+            confirmDelete: 'Yes, delete it!',
+            cancel: 'Cancel',
+            ok: 'Ok',
+            grantAdminSuccess: 'User granted admin role',
+            revokeAdminSuccess: 'Admin role revoked',
+            grantAdminError: 'Failed to grant admin role',
+            revokeAdminError: 'Failed to revoke admin role',
+            grantAccessSuccess: 'Access granted to user',
+            revokeAccessSuccess: 'Access revoked',
+            grantAccessError: 'Failed to grant access',
+            revokeAccessError: 'Failed to revoke access',
+            noData: 'No data to print',
+            printError: 'Error fetching data',
+            fullName: 'Full Name',
+            userName: 'Username',
+            email: 'Email',
+            branch: 'Branch',
+            isAdmin: 'Admin',
+            isAuthorized: 'Authorized',
+            actions: 'Actions',
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            totalUsers: 'Total Users',
+            user: 'User',
+            emergencyPasswordSuccess: 'Emergency password has been set successfully',
+            emergencyPasswordError: 'An error occurred while setting the password',
+            passwordMismatch: 'Password and confirmation do not match',
+            passwordTooShort: 'Password must be at least 6 characters',
+            passwordRequired: 'Please enter password and confirmation',
+            UnknownUser: 'Unknown user',
+            weak: ' Weak ⚠️',
+            medium: 'Medium ⚡',
+            strong: 'Strong ✓',
+            PasswordMismatch: 'Password does not match',
+            ConfirmNewPassword: 'Please enter the new password and confirm it',
+            ConfirmationMismatch: 'Password and confirmation do not match',
+            Saving: 'Saving...',
+            ChangedSuccessfully: 'Password changed successfully',
+            password: 'Password'
+        }
+    };
+
+    function getUserMessage(key) {
+        return userMessages[currentLang][key] || userMessages['ar'][key];
+    }
+
+    function showError(message) {
+        Swal.fire({
+            text: message || getUserMessage('serverError'),
+            icon: 'error',
+            iconColor: '#2c5282',
+            confirmButtonText: 'OK',
+            confirmButtonColor: '#2c5282'
+        });
+    }
+
+    function showSuccess(message) {
+        Swal.fire({
+            text: message || getUserMessage('saveSuccess'),
+            icon: 'success',
+            iconColor: '#2c5282',
+            showConfirmButton: false,
+            timer: 1500
+        });
+    }
+
+    function showWarning(message) {
+        Swal.fire({
+            text: message || getUserMessage("serverError"),
+            icon: "warning",
+            iconColor: "#2c5282",
+            confirmButtonText: "OK",
+            confirmButtonColor: "#2c5282",
+        });
+    }
+
+    function showConfirmDelete(message, onConfirm) {
+        Swal.fire({
+            text: message,
+            icon: 'question',
+            iconColor: '#2c5282',
+            showCancelButton: true,
+            confirmButtonColor: '#2c5282',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: getUserMessage('confirmDelete'),
+            cancelButtonText: getUserMessage('cancel'),
+        }).then((result) => {
+            if (result.isConfirmed && onConfirm) {
+                onConfirm();
+            }
+        });
+    }
+
+    function showLoadingSwal() {
+        return Swal.fire({
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: function () {
+                Swal.showLoading();
+            }
+        });
+    }
+
+    function search(pageIndex) {
+        $('#pageIndex').val(pageIndex || 1);
+        window.paginationSearch(pageIndex || 1);
+    }
+
+    function emptyData(formSelector) {
+        const $form = $(formSelector);
+        $form[0].reset();
+        $form.find('input[type="hidden"]').val('');
+
+        if ($form.find('select').data('select2')) {
+            $form.find('select').val('').trigger('change');
+        }
+    }
+
+    function attachFormHandler() {
+        $('#userForm').off('submit').on('submit', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const $form = $(this);
+            const passInput = $form.find('input[name="Pass"]');
+            const isNewPassword = passInput.val() !== passInput.attr('data-original-pass');
+
+            const formData = {
+                Id: $form.find('input[name="Id"]').val(),
+                Name: $form.find('input[name="Name"]').val(),
+                Email: $form.find('input[name="Email"]').val(),
+                UserName: $form.find('input[name="UserName"]').val(),
+                Pass: passInput.val(),
+                BranchId: $form.find('select[name="BranchId"]').val(),
+                IsNewPassword: isNewPassword
+            };
+
+            const isEdit = formData.Id && formData.Id !== '0' && formData.Id !== '00000000-0000-0000-0000-000000000000';
+
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            $.post('@Url.Action("SaveUser", "Users")', formData)
+                .done(function (response) {
+                    loadingSwal.close();
+
+                    if (response.success) {
+                        showToast(response.message || getUserMessage('saveSuccess'), "success");
+                        window.paginationSearch(1);
+
+                        if (isEdit) {
+                            $('#userModal').modal('hide');
+                        } else {
+                            emptyData('#userForm');
+                        }
+                    } else {
+                        showWarning(response.message || getUserMessage('saveError'));
+                    }
+                })
+                .fail(function (xhr) {
+                    loadingSwal.close();
+                    showError(xhr.responseJSON?.message || getUserMessage('serverError'));
+                });
+        });
+    }
+
+    function addNew() {
+        $('#modalTitle').text(getUserMessage('addTitle'));
+        const loadingSwal = showLoadingSwal();
+        $.get('@Url.Action("UserForm", "Users")')
+            .done(function (data) {
+                loadingSwal.close();
+                $('#modalBody').html(data);
+                $('#userModal').modal('show');
+                attachFormHandler();
+            })
+            .fail(function () {
+                loadingSwal.close();
+                showError(getUserMessage('loadError'));
+            });
+    }
+
+    function editUser(id) {
+        $('#modalTitle').text(getUserMessage('editTitle'));
+        const loadingSwal = showLoadingSwal();
+        $.get('@Url.Action("UserForm", "Users")?id=' + id)
+            .done(function (data) {
+                loadingSwal.close();
+                $('#modalBody').html(data);
+                $('#userModal').modal('show');
+                attachFormHandler();
+            })
+            .fail(function () {
+                loadingSwal.close();
+                showError(getUserMessage('loadError'));
+            });
+    }
+
+    function deleteUser(id) {
+        showConfirmDelete(getUserMessage('deleteConfirm'), function () {
+            const loadingSwal = Swal.fire({
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: function () {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: '@Url.Action("Delete", "Users")',
+                type: 'POST',
+                data: { id: id },
+                dataType: 'json'
+            })
+            .done(function (response) {
+                loadingSwal.close();
+
+                if (response.success) {
+                    showToast(response.message || getUserMessage('deleteSuccess'), "success");
+                    window.paginationSearch(1);
+                } else {
+                    showWarning(response.message || getUserMessage('deleteError'));
+                }
+            })
+            .fail(function (xhr) {
+                loadingSwal.close();
+                showError(xhr.responseJSON?.message || getUserMessage('serverError'));
+            });
+        });
+    }
+
+    // 🌟 دالة البحث والترقيم والفرز والبحث العلوي (Generic بالكامل)
+    window.paginationSearch = function (page, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        const pageNum = page || $('#pageIndex').val() || 1;
+        $('#pageIndex').val(pageNum);
+
+        const searchVal = $('#txtSearch').val() || window.currentSearch || '';
+        const sortColumnVal = $('#sortColumn').val() || '';
+        const sortDirVal = $('#sortDir').val() || 'true';
+
+        const requestParams = {
+            pageIndex: pageNum,
+            search: searchVal,
+            "sortingDto.ColumnName": sortColumnVal,
+            "sortingDto.Dir": sortDirVal
+        };
+
+        $.ajax({
+            url: window.location.pathname,
+            type: 'GET',
+            data: requestParams,
+            beforeSend: function () {
+                $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+            },
+            success: function (response) {
+                const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+
+                if (Array.isArray(items)) {
+                    window.updateTable(items);
+                }
+
+                const totalPages = response.totalPages || response.TotalPages || 1;
+                const currentPage = response.page || response.Page || pageNum;
+
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(currentPage, totalPages);
+                }
+
+                const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                $('.count-rows-value b').text(totalCount);
+
+                const queryParams = new URLSearchParams();
+                if (pageNum && pageNum !== 1) queryParams.set("pageIndex", pageNum);
+                if (searchVal) queryParams.set("search", searchVal);
+                if (sortColumnVal) {
+                    queryParams.set("sortingDto.ColumnName", sortColumnVal);
+                    queryParams.set("sortingDto.Dir", sortDirVal);
+                }
+
+                const queryString = queryParams.toString();
+                const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+                window.history.pushState({ path: newUrl }, '', newUrl);
+            },
+            error: function () {
+                showError(getUserMessage('serverError'));
+            },
+            complete: function () {
+                $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+            }
+        });
+    };
+
+    window.renderUsersRows = function (data) {
+        let html = '';
+
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                html += `
+                    <tr class="user-row" data-user-id="${item.Id ?? ''}" data-user-name="${item.Name ?? ''}">
+                        <th scope="row" style="min-width:50px;">${item.No ?? ''}</th>
+                        <td style="min-width:160px;">${item.Name ?? ''}</td>
+                        <td style="min-width:160px;">${item.UserName ?? ''}</td>
+                        <td style="min-width:160px;">${item.Email ?? ''}</td>
+                        <td style="min-width:160px;">${item.BranchName ?? ''}</td>
+                        <td style="min-width:160px; text-align:center;">
+                            <input type="checkbox"
+                                   class="permission-checkbox"
+                                   data-type="admin"
+                                   data-id="${item.Id ?? ''}"
+                                   ${item.IsAdmin == true ? "checked" : ""}/>
+                        </td>
+                        <td style="min-width:160px; text-align:center;">
+                            <input type="checkbox"
+                                   class="permission-checkbox"
+                                   data-type="access"
+                                   data-id="${item.Id ?? ''}"
+                                   ${item.Authourized == true ? "checked" : ""}/>
+                        </td>
+                        <td>
+                            <a class="Calibiri btn btn-sm btn-emergency emergency-btn-${item.Id ?? ''}"
+                               onclick="setEmergencyPassword('${item.Id ?? ''}', '${item.Name ?? ''}')"
+                               title="تعيين كلمة سر الأوامر العاجلة"
+                               style="display: ${(item.IsAdmin == true ? "inline-block" : "none")}">
+                                <i class="fa fa-key"></i> ${getUserMessage('password')}
+                            </a>
+                            <a href="javascript:void(0);" onclick="editUser('${item.Id ?? ''}');"
+                               class="btn btn-secondary btn-sm me-1" title="تعديل">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a href="javascript:void(0);"
+                               onclick="deleteUser('${item.Id ?? ''}')"
+                               class="btn btn-danger btn-sm" title="حذف">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>`;
+            });
+        } else {
+            html = `
+                <tr>
+                    <td colspan="8">${getUserMessage('noData')}</td>
+                </tr>`;
+        }
+
+        return html;
+    };
+
+    window.updateTable = function (data) {
+        const $table = $('table[data-table-type="users"]');
+        const tbody = $table.find('tbody');
+        let html = '';
+
+        if (typeof window.renderUsersRows === 'function') {
+            html = window.renderUsersRows(data);
+        } else {
+            html = `
+                <tr>
+                    <td colspan="8">${getUserMessage('noData')}</td>
+                </tr>`;
+        }
+
+        tbody.html(html);
+    };
+
+    // ربط البحث العلوي txtSearch بالصفحة بدون تعديل الـ Layout
+    window.searchWithKeyword = function (keyword) {
+        window.currentSearch = keyword ? keyword.trim() : '';
+        window.paginationSearch(1);
+    };
+
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('search')) {
+            var sVal = urlParams.get('search');
+            $('#txtSearch').val(sVal);
+            window.currentSearch = sVal;
+        }
+
+        window.currentPage = window.initialPage || 1;
+        window.totalPages = window.initialTotalPages || 1;
+
+        if (typeof renderPaginationLikeRazor === 'function') {
+            renderPaginationLikeRazor(window.currentPage, window.totalPages);
+        }
+
+        $(document).on('shown.bs.modal', '#userModal', function () {
+            setTimeout(attachFormHandler, 100);
+        });
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+    });
+
+    window.onpopstate = function () {
+        location.reload();
+    };
+</script>
+
+<script>
+    $(document).on('change', '.permission-checkbox', function () {
+        const checkbox = $(this);
+        const userId = checkbox.data('id');
+        const type = checkbox.data('type');
+        const isChecked = checkbox.is(':checked');
+
+        checkbox.prop('disabled', true);
+
+        let url = '';
+        let successMessage = '';
+        let errorMessage = '';
+
+        if (type === 'admin') {
+            url = isChecked ? '@Url.Action("GrantAdmin", "Users")' : '@Url.Action("RevokeAdmin", "Users")';
+            successMessage = isChecked ? getUserMessage('grantAdminSuccess') : getUserMessage('revokeAdminSuccess');
+            errorMessage = isChecked ? getUserMessage('grantAdminError') : getUserMessage('revokeAdminError');
+        }
+        else if (type === 'access') {
+            url = isChecked ? '@Url.Action("GrantAccess", "Users")' : '@Url.Action("RevokeAccess", "Users")';
+            successMessage = isChecked ? getUserMessage('grantAccessSuccess') : getUserMessage('revokeAccessSuccess');
+            errorMessage = isChecked ? getUserMessage('grantAccessError') : getUserMessage('revokeAccessError');
+        }
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: { id: userId },
+            success: function (response) {
+                checkbox.prop('disabled', false);
+                if (response.success) {
+                    if (type === 'admin') {
+                        if (isChecked) {
+                            $(`.emergency-btn-${userId}`).show();
+                        } else {
+                            $(`.emergency-btn-${userId}`).hide();
+                        }
+                    }
+                } else {
+                    checkbox.prop('checked', !isChecked);
+                    Swal.fire({
+                        text: errorMessage,
+                        icon: 'error',
+                        confirmButtonText: getUserMessage('ok'),
+                        confirmButtonColor: '#2c5282'
+                    });
+                }
+            },
+            error: function () {
+                checkbox.prop('disabled', false);
+                checkbox.prop('checked', !isChecked);
+                Swal.fire({
+                    text: errorMessage,
+                    icon: 'error',
+                    confirmButtonText: getUserMessage('ok'),
+                    confirmButtonColor: '#2c5282'
+                });
+            }
+        });
+    });
+
+    function setEmergencyPassword(userId, userName) {
+        $('#emergencyUserId').val(userId);
+        $('#selectedUserName').text(userName || getUserMessage('UnknownUser'));
+        $('#emergencyPassword').val('');
+        $('#confirmEmergencyPassword').val('');
+        $('#passwordStrength').html('');
+        $('#confirmFeedback').hide();
+        $('#emergencyPassword').removeClass('is-invalid');
+        $('#confirmEmergencyPassword').removeClass('is-invalid');
+        $('#emergencyPasswordModal').modal('show');
+
+        setTimeout(function () {
+            $('#OriginalPassword').focus();
+        }, 500);
+    }
+
+    function checkPasswordStrength(password) {
+        let strength = 0;
+        if (password.length >= 6) strength++;
+        if (password.length >= 8) strength++;
+        if (/[A-Z]/.test(password)) strength++;
+        if (/[0-9]/.test(password)) strength++;
+        if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+        let strengthText = '';
+        let strengthClass = '';
+
+        if (password.length === 0) {
+            strengthText = '';
+            strengthClass = '';
+        } else if (strength <= 2) {
+            strengthText = getUserMessage('weak');
+            strengthClass = 'weak';
+        } else if (strength <= 4) {
+            strengthText = getUserMessage('medium');
+            strengthClass = 'medium';
+        } else {
+            strengthText = getUserMessage('strong');
+            strengthClass = 'strong';
+        }
+
+        return { text: strengthText, class: strengthClass };
+    }
+
+    function validatePasswordMatch() {
+        const password = $('#emergencyPassword').val();
+        const confirmPassword = $('#confirmEmergencyPassword').val();
+
+        if (confirmPassword.length > 0 && password !== confirmPassword) {
+            $('#confirmEmergencyPassword').addClass('is-invalid');
+            $('#confirmFeedback').text(getUserMessage('PasswordMismatch')).show();
+            return false;
+        } else {
+            $('#confirmEmergencyPassword').removeClass('is-invalid');
+            $('#confirmFeedback').hide();
+            return true;
+        }
+    }
+
+    $(document).ready(function () {
+        $('#emergencyPassword').on('input', function () {
+            const password = $(this).val();
+            const strength = checkPasswordStrength(password);
+            $('#passwordStrength').html(strength.text).attr('class', 'password-strength ' + strength.class);
+            validatePasswordMatch();
+        });
+
+        $('#confirmEmergencyPassword').on('input', function () {
+            validatePasswordMatch();
+        });
+
+        $(document).on('keypress', '#emergencyPassword, #confirmEmergencyPassword', function (e) {
+            if (e.which === 13) {
+                e.preventDefault();
+                submitEmergencyPassword();
+            }
+        });
+    });
+
+    function submitEmergencyPassword() {
+        var userId = $('#emergencyUserId').val();
+        var oldPassword = $('#OriginalPassword').val();
+        var newPassword = $('#emergencyPassword').val();
+        var confirmPassword = $('#confirmEmergencyPassword').val();
+
+        if (!newPassword || !confirmPassword) {
+            Swal.fire({
+                text: getUserMessage('ConfirmNewPassword'),
+                icon: 'warning',
+                iconColor: '#2c5282',
+                confirmButtonText: 'Ok',
+                confirmButtonColor: '#2c5282'
+            });
+            $('#emergencyPassword').focus();
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            Swal.fire({
+                text: getUserMessage('ConfirmationMismatch'),
+                icon: 'error',
+                iconColor: '#2c5282',
+                confirmButtonText: 'Ok',
+                confirmButtonColor: '#2c5282'
+            });
+            $('#confirmEmergencyPassword').focus();
+            return;
+        }
+
+        Swal.fire({
+            title: getUserMessage('Saving'),
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        $.ajax({
+            url: '@Url.Action("SaveCommandPass", "Users")',
+            type: 'POST',
+            data: {
+                UserId: userId,
+                OldCommandPass: oldPassword,
+                NewCommandPass: newPassword
+            },
+            success: function (response) {
+                if (response.success) {
+                    $('#emergencyPasswordModal').modal('hide');
+                    showToast(response.message || getUserMessage('ChangedSuccessfully'), "success");
+                    window.location.href = '@Url.Action("Index", "Users")';
+                } else {
+                    Swal.fire({
+                        text: response.message || 'حدث خطأ أثناء حفظ كلمة السر',
+                        icon: 'error',
+                        confirmButtonText: 'Ok',
+                        confirmButtonColor: '#2c5282'
+                    });
+                }
+            },
+            error: function (xhr) {
+                Swal.fire({
+                    text: xhr.responseJSON?.message || 'حدث خطأ في الاتصال بالخادم',
+                    icon: 'error',
+                    confirmButtonText: 'Ok',
+                    confirmButtonColor: '#2c5282'
+                });
+            }
+        });
+    }
+
+    $('#btnclose').click(function () {
+        $('#emergencyPasswordModal').modal('hide');
+        $('#OriginalPassword').val('');
+        $('#emergencyPassword').val('');
+        $('#confirmEmergencyPassword').val('');
+        $('#passwordStrength').html('');
+        $('#confirmFeedback').hide();
+    });
+
+    function toggleEmergencyPass(inputId) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+
+        if (input.type === 'password') {
+            input.type = 'text';
+        } else {
+            input.type = 'password';
+        }
+    }
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+</script>

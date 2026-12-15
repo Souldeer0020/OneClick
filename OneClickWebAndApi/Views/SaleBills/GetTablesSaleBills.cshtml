@@ -1,0 +1,1802 @@
+﻿@using OneClickBusiness.Resources;
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{ var width = 800; }
+
+<style>
+    .swal2-popup-custom {
+        z-index: 1000000 !important;
+    }
+
+    .swal2-container {
+        z-index: 1000000 !important;
+    }
+    /* Primary Card */
+
+    html[lang="en"] .modal-header-table-action {
+        direction: ltr;
+    }
+
+    html[lang="en"] .modal-body-table-Actions {
+        direction: ltr;
+    }
+
+    .tables-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px 0;
+        justify-content: center;
+        direction: rtl;
+    }
+
+    .table-card {
+        width: 260px;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        background: #fff;
+        overflow: hidden;
+        transition: transform 0.2s ease-in-out;
+    }
+
+
+    .table-card-header {
+        background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%);
+        color: #fff;
+        padding: 12px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 1.2rem;
+        font-family: Calibri, sans-serif;
+    }
+
+    .table-card-body {
+        padding: 30px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f8f9fa;
+    }
+
+    .dining-table-shape {
+        width: 130px;
+        height: 85px;
+        background-color: #ffffff;
+        border: 3px solid #ccc;
+        border-radius: 20px;
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.02), 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .table-card-footer {
+        padding: 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        background: #fff;
+        border-top: 1px solid #f1f1f1;
+    }
+
+    .btn-order {
+        flex: 1;
+        background-color: #28a745;
+        color: white;
+        font-weight: bold;
+        border: none;
+        border-radius: 6px;
+        padding: 8px;
+    }
+
+        .btn-order:hover {
+            background-color: #218838;
+            color: white;
+        }
+
+    .btn-refresh {
+        background-color: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 15px;
+    }
+
+        .btn-refresh:hover {
+            background-color: #5a6268;
+            color: white;
+        }
+
+
+    .table-card.occupied {
+        border: 1px solid #ff9800;
+        box-shadow: 0 4px 12px rgba(255, 152, 0, 0.2);
+    }
+
+        .table-card.occupied .table-card-header {
+            background: linear-gradient(90deg, #e65100 0%, #ff9800 100%);
+            color: #fff;
+        }
+
+        .table-card.occupied .btn-order {
+            background-color: #ff9800;
+        }
+
+            .table-card.occupied .btn-order:hover {
+                background-color: #f57c00;
+            }
+
+    .simple-stats-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin: 15px auto 30px auto;
+        font-family: Calibri, sans-serif;
+        font-size: 1.15rem;
+        color: #444;
+        direction: rtl;
+    }
+
+    .stat-text-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .stat-text-item.available i,
+        .stat-text-item.available .stat-num {
+            color: #28a745;
+            font-weight: 700;
+        }
+
+        .stat-text-item.occupied i,
+        .stat-text-item.occupied .stat-num {
+            color: #ff9800;
+            font-weight: 700;
+        }
+
+        .stat-text-item i {
+            font-size: 0.7rem;
+        }
+
+    .stat-divider {
+        color: #ccc;
+        font-size: 1.2rem;
+        font-weight: 300;
+    }
+
+    .table-card.reserved {
+        border: 1px solid #e53935;
+        box-shadow: 0 4px 12px rgba(229, 57, 53, 0.2);
+    }
+
+        .table-card.reserved .table-card-header {
+            background: linear-gradient(90deg, #c62828 0%, #e53935 100%);
+            color: #fff;
+        }
+
+        .table-card.reserved .btn-order {
+            background-color: #e53935;
+        }
+
+            .table-card.reserved .btn-order:hover {
+                background-color: #c62828;
+            }
+    /* Available Card - أزرق */
+    .table-card.available {
+        border: 1px solid #2196f3;
+        box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+    }
+
+        .table-card.available .table-card-header {
+            background: linear-gradient(90deg, #1976d2 0%, #2196f3 100%);
+        }
+
+        .table-card.available .btn-order {
+            background-color: #2196f3;
+        }
+
+            .table-card.available .btn-order:hover {
+                background-color: #1976d2;
+            }
+
+    /* Occupied Card - برتقالي */
+    .table-card.occupied {
+        border: 1px solid #ff9800;
+        box-shadow: 0 4px 12px rgba(255, 152, 0, 0.2);
+    }
+
+        .table-card.occupied .table-card-header {
+            background: linear-gradient(90deg, #e65100 0%, #ff9800 100%);
+        }
+
+        .table-card.occupied .btn-order {
+            background-color: #ff9800;
+        }
+
+            .table-card.occupied .btn-order:hover {
+                background-color: #f57c00;
+            }
+
+    .table-card.reserved {
+        border: 1px solid #e53935;
+        box-shadow: 0 4px 12px rgba(229, 57, 53, 0.2);
+    }
+
+        .table-card.reserved .table-card-header {
+            background: linear-gradient(90deg, #c62828 0%, #e53935 100%);
+        }
+
+        .table-card.reserved .btn-order {
+            background-color: #e53935;
+        }
+
+            .table-card.reserved .btn-order:hover {
+                background-color: #c62828;
+            }
+
+    .btn-order {
+        color: white;
+        font-weight: bold;
+        border: none;
+        border-radius: 6px;
+        padding: 8px;
+        transition: all 0.2s ease;
+    }
+
+    .btn-refresh {
+        background-color: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 15px;
+    }
+
+        .btn-refresh:hover {
+            background-color: #5a6268;
+            color: white;
+        }
+
+    .btn-modal-action:hover {
+        opacity: 0.85;
+        transform: translateY(-2px);
+    }
+
+    .btn-modal-action:active {
+        transform: translateY(0);
+    }
+
+    .modal-content {
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    /* ===== Compact layout: 10 tables per row ===== */
+    .tables-container {
+        display: grid;
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 6px;
+        padding: 6px 0;
+        direction: rtl;
+    }
+
+    .table-card {
+        width: 95%;
+        border-radius: 8px;
+    }
+
+    .table-card-header {
+        padding: 3px;
+        font-size: 1.4rem;
+    }
+
+    .table-card-body {
+        padding: 4px;
+        height: 80px;
+    }
+
+        .table-card-body .table-img {
+            width: auto;
+            height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+    .table-card-footer {
+        padding: 4px;
+        gap: 3px;
+    }
+
+    .btn-order {
+        padding: 3px 2px;
+        font-size: 1rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .btn-refresh {
+        padding: 3px 6px;
+        font-size: 0.7rem;
+    }
+
+    @@media (max-width: 1700px) {
+        .tables-container {
+            grid-template-columns: repeat(8, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 1400px) {
+        .tables-container {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 1100px) {
+        .tables-container {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .tables-container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+</style>
+
+<div id="cashVisaModal" style="display: none; position: fixed; z-index: 100000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); overflow: auto;">
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 10% auto; padding: 0; border-radius: 20px; width: 90%; max-width: 450px; direction: rtl; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+
+        <!-- Header -->
+        <div style="background: linear-gradient(135deg, #2c5282 0%, #1a365d 100%); padding: 15px 20px; border-radius: 20px 20px 0 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <i class="fas fa-hand-holding-usd" style="color: #ffd700; font-size: 24px; margin-left: 10px;"></i>
+                    <span style="color: white; font-size: 20px; font-weight: bold;">@Messages.DistributeCashVisa</span>
+                </div>
+                <button id="cashVisaModalClose" style="background: rgba(255,255,255,0.2); border: none; color: white; font-size: 24px; cursor: pointer; width: 32px; height: 32px; border-radius: 50%;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div style="background: white; padding: 25px;">
+            <!-- الصافي الكلي -->
+            <div style="background: #edf2f7; padding: 12px; border-radius: 10px; margin-bottom: 20px; text-align: center;">
+                <span style="color: #2d3748; font-size: 14px;">@Messages.TotalNetInvoice:</span>
+                <span id="modalFinalNet" style="color: #2c5282; font-size: 24px; font-weight: bold; display: block;">0.00</span>
+            </div>
+
+            <!-- المدفوع كاش -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px;">
+                    <i class="fas fa-money-bill-wave" style="margin-left: 8px; color: #38a169;"></i>
+                    @Messages.CashPaidAmount:
+                </label>
+                <input type="number" id="cashPaidAmount" step="0.01" min="0" value="0"
+                       style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 16px; text-align: center; font-weight: bold;">
+            </div>
+
+            <!-- المدفوع فيزا -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px;">
+                    <i class="fas fa-credit-card" style="margin-left: 8px; color: #4299e1;"></i>
+                    @Messages.VisaPaidAmount:
+                </label>
+                <input type="number" id="visaPaidAmount" step="0.01" min="0" value="0"
+                       style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 16px; text-align: center; font-weight: bold;">
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="background: #f8f9fa; padding: 15px 20px; border-radius: 0 0 20px 20px; display: flex; gap: 10px; justify-content: center; border-top: 1px solid #e0d6c9;">
+            <button id="confirmCashVisaBtn" style="background: linear-gradient(135deg, #2c5282 0%, #1a365d 100%); color: white; border: none; padding: 10px 25px; border-radius: 8px; cursor: pointer;">
+                <i class="fas fa-check"></i> @Messages.ConfirmAndSave
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="splitBillModal" class="modal fade" tabindex="-1" role="dialog" style="display: none; direction: rtl;">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 1200px;">
+        <div class="modal-content">
+            <div class="modal-header" style="justify-content: space-between; padding: 8px; background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%); color: white; flex-direction: row-reverse;">
+                <h5 class="modal-title" style="flex: 1; text-align: center; color: white;">@Messages.SplitBill</h5>
+                <button type="button" class="close" id="closeSplitBillModal" style="color: white; background: none; border: none; font-size: 28px; order: -1;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 0px; background: whitesmoke;">
+
+                <!-- الفاتورة الأصلية -->
+                <div style="margin-bottom: 20px;">
+                    <div style="max-height: 300px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; background: white;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead style="color: black; background: #e2e8f0; position: sticky; top: 0;">
+                                <tr>
+                                    <th style="padding: 10px; text-align: center; color: black;">@Messages.ItemColumn</th>
+                                    <th style="padding: 10px; text-align: center; color: black;">@Messages.QuantityColumn</th>
+                                    <th style="padding: 10px; text-align: center; color: black;">@Messages.UnitColumn</th>
+                                    <th style="padding: 10px; text-align: center; color: black;">@Messages.UnitPrice</th>
+                                    <th style="padding: 10px; text-align: center; color: black;">@Messages.TotalColumn</th>
+                                    <th style="padding: 10px; text-align: center; color: black;">@Messages.TransferColumn</th>
+                                </tr>
+                            </thead>
+                            <tbody id="originalBillDetails" style="color: black;">
+                                <tr><td colspan="6" style="text-align: center; padding: 20px; color: black;">@Messages.Loading</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 10px; border-top: 1px solid #dee2e6; color: black;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.TotalLabel</strong> <input type="number" id="OldTotal" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.DiscountPercentHeader</strong> <input type="number" id="OldDiscountPercent" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.DiscountAmountHeader</strong> <input type="number" id="OldDiscountAmount" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.ServicePercent</strong> <input type="number" id="OldServicePercent" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.ServiceAmount</strong> <input type="number" id="OldServiceAmount" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.TaxPercent</strong> <input type="number" id="OldVatPercent" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.TaxAmount</strong> <input type="number" id="OldVatAmount" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.BillNet</strong> <input type="number" id="OldNetTotal" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.PaidLabel</strong> <input type="number" id="OldPaidAmount" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <hr>
+
+                <!-- الفاتورة الجديدة -->
+                <div>
+                    <div style="background: #2f855a; color: white; padding: 10px; margin-bottom: 10px; display: flex; justify-content: center; align-items: center;">
+                        <h4 style="margin: 0; color: white;">@Messages.NewInvoice</h4>
+                    </div>
+                    <div style="max-height: 300px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; background: white;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead style="color: black; background: #e2e8f0; position: sticky; top: 0;">
+                                <tr>
+                                    <th style="padding: 10px; text-align: center; color: black;">@Messages.ItemColumn</th>
+                                    <th style="padding: 10px; text-align: center; color: black;">@Messages.QuantityColumn</th>
+                                    <th style="padding: 10px; text-align: center; color: black;">@Messages.UnitColumn</th>
+                                    <th style="padding: 10px; text-align: center; color: black;">@Messages.UnitPrice</th>
+                                    <th style="padding: 10px; text-align: center; color: black;">@Messages.TotalColumn</th>
+                                    <th style="padding: 10px; text-align: center; color: black;">@Messages.TransferColumn</th>
+                                </tr>
+                            </thead>
+                            <tbody id="newBillDetails" style="color: black;">
+                                <tr><td colspan="6" style="text-align: center; padding: 20px; color: black;">@Messages.ClickItemToTransfer</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="background: #f8f9fa; padding: 10px; border-top: 1px solid #dee2e6; color: black;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.TotalLabel</strong> <input type="number" id="NewTotal" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.DiscountPercentHeader</strong> <input type="number" id="newBillDiscountPercent" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.DiscountAmountHeader</strong> <input type="number" id="newBillDiscountAmount" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.ServicePercent</strong> <input type="number" id="newBillServicePercent" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.ServiceAmount</strong> <input type="number" id="newBillServiceAmount" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.TaxPercent</strong> <input type="number" id="newBillVatPercent" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.TaxAmount</strong> <input type="number" id="newBillVatAmount" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.BillNet</strong> <input type="number" id="newBillNetTotal" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                    <td style="padding: 5px; text-align: center; color: black;">
+                                        <strong style="color: black;">@Messages.PaidLabel</strong> <input type="number" id="newBillPaidAmount" value="0" step="0.01" style="width: 80px; text-align: center; color: black;" disabled>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div style="background: white; margin-top: 15px; padding: 15px; border-radius: 8px; border: 1px solid #dee2e6;">
+
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+                        <div style="display: flex; align-items: center; gap: 20px;">
+                            <h5 style="margin: 0; color: #2c5282; white-space: nowrap;">@Messages.PaymentMethod:</h5>
+                            <div style="display: flex; gap: 15px; align-items: center;">
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; color: black;">
+                                    <input type="radio" name="paymentMethod" id="paymentCash" value="cash" checked> @Messages.Cash
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; color: black;">
+                                    <input type="radio" name="paymentMethod" id="paymentVisa" value="visa"> @Messages.Visa
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; color: black;">
+                                    <input type="radio" name="paymentMethod" id="paymentCashVisa" value="cash_visa"> @Messages.VisaCash
+                                </label>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                            <h5 style="margin: 0; color: #2c5282; white-space: nowrap;">@Messages.TransferItemToOtherTable</h5>
+                            <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; color: black;">
+                                <input type="checkbox" id="transferToAnotherTableCheckbox">
+                            </label>
+
+                            <select id="transferHallSelect" style="padding: 8px; border-radius: 6px; border: 1px solid #ccc; min-width: 130px; color: black;" disabled>
+                                <option value="" disabled selected hidden>-- @Messages.SelectHall --</option>
+                                @if (ViewBag.Halls != null)
+                                {
+                                    foreach (var hall in ViewBag.Halls)
+                                    {
+                                        <option value="@hall.Id" style="color: black;">@hall.Name</option>
+                                    }
+                                }
+                            </select>
+
+                            <select id="transferTableSelect" style="padding: 8px; border-radius: 6px; border: 1px solid #ccc; min-width: 130px; color: black;" disabled>
+                                <option value="" disabled selected hidden>-- @Messages.SelectTable --</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+                <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
+                    <button id="confirmSplitBillBtn" class="btn-modal-action"
+                            style="background: #3763b7; color: white; border: none; padding: 10px 25px; margin-bottom: 9px; border-radius: 8px; cursor: pointer;">
+                        <i class="fas fa-check"></i> @Messages.SaveSplit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="transferBillModal" class="modal fade" tabindex="-1" role="dialog" style="display: none; ">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 1000px;">
+        <div class="modal-content">
+            <div class="modal-header" style="background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%); color: white;">
+                <h5 class="modal-title">@Messages.TransferTableBill</h5>
+                <button type="button" class="close" id="closeTransferBillModal" style="color: white; background: none; border: none; font-size: 28px;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 20px; background: #f8f9fa;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+
+                    <div>
+                        <div style="background: #2c5282; color: white; padding: 10px; margin-bottom: 5px; text-align: center; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                            <h4 style="margin: 0; white-space: nowrap;">@Messages.FromTable</h4>
+                            <select id="fromTableSelect" disabled style="flex: 1; padding: 8px; text-align: center; background: #e2e8f0; cursor: not-allowed;">
+                                <option value="">-- @Messages.SelectTable --</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 10px; padding: 10px; background: #edf2f7; border-radius: 8px; color: black;">
+                            <div><strong>@Messages.BillNumber:</strong> <span id="fromBillNo">---</span></div>
+                            <div><strong>@Messages.BillTotal:</strong> <span id="fromTotal" style="color: #2c5282; font-weight: bold;">0.00</span></div>
+                            <div><strong>@Messages.Date:</strong> <span id="fromBillDate">---</span></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="background: #2f855a; color: white; padding: 10px; margin-bottom: 5px; text-align: center; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                            <h4 style="margin: 0; white-space: nowrap;">@Messages.ToTable</h4>
+                            <select id="toTableSelect" style="flex: 1; padding: 8px; text-align: center;">
+                                <option value="" disabled selected hidden>-- @Messages.SelectTable --</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 10px; padding: 10px; background: #edf2f7; border-radius: 8px; color: black;">
+                            <div><strong>@Messages.BillNumber:</strong> <span id="toBillNo">---</span></div>
+                            <div><strong>@Messages.BillTotal:</strong> <span id="toTotal" style="color: #2f855a; font-weight: bold;">0.00</span></div>
+                            <div><strong>@Messages.Date:</strong> <span id="toBillDate">---</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="border-top: 1px solid #e0e0e0; padding: 15px; display: flex; gap: 10px; justify-content: center;">
+                <button id="confirmTransferBillBtn" class="btn-modal-action" style="background: #3763b7; color: white; border: none; padding: 10px 25px; cursor: pointer;">
+                    <i class="fas fa-exchange-alt"></i> @Messages.TransferBill
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="tableActionsModal" class="modal fade" tabindex="-1" role="dialog" style="display: none; direction: rtl;">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 450px;">
+        <div class="modal-content">
+            <div class="modal-header-table-action modal-header" style="background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%); color: white; padding: 6px;">
+                <h5 class="modal-title" id="modalTableName">@Messages.TableNumber 1</h5>
+                <button type="button" class="close" data-dismiss="modal" id="closrtableActionsModal" style="color: white; background: none; border: none; font-size: 28px;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 20px; background: whitesmoke;">
+                <div class="modal-body-table-Actions" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                    <button id="btnChangeTable" class="btn-modal-action" style="background: #3763b7; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; ">
+                        <i class="fa fa-exchange-alt" style="font-size: 24px;"></i>
+                        <span>@Messages.ChangeTable</span>
+                    </button>
+                    <button id="btnPrintWithoutClose" class="btn-modal-action" style="background: #3763b7; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; ">
+                        <i class="fa fa-print" style="font-size: 24px;"></i>
+                        <span>@Messages.PrintReceiptWithoutClose</span>
+                    </button>
+                    <button id="btnTransferBill" class="btn-modal-action" style="background: #3763b7; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                        <i class="fa fa-share-alt" style="font-size: 24px;"></i>
+                        <span>@Messages.TransferBillToOtherTable</span>
+                    </button>
+                    <button id="btnSplitBill" class="btn-modal-action" style="background: #3763b7; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; ">
+                        <i class="fa fa-cut" style="font-size: 24px;"></i>
+                        <span>@Messages.SplitBillToMultiple</span>
+                    </button>
+                    <button id="btnPrintAndClose" class="btn-modal-action" style="background: #3763b7; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; ">
+                        <i class="fa-regular fa-receipt" style="font-size: 24px;"></i>
+                        <span>@Messages.PrintAndCloseBill</span>
+                    </button>
+                    <button id="btnRegisterPersons"
+                            class="btn-modal-action"
+                            style="background: #3763b7; color: white; border: none; border-radius: 8px; padding: 12px; font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%;">
+                        <i class="fa-solid fa-users" style="font-size: 24px;"></i>
+                        <span>@Messages.RegisterPersonsOnTable</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="changeTableModal" class="modal fade" tabindex="-1" role="dialog" style="display: none; ">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 400px;">
+        <div class="modal-content" style="border-radius: 15px;">
+            <div class="modal-header" style="background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%); color: white; border-radius: 15px 15px 0 0;">
+                <h5 class="modal-title">@Messages.ChangeTable</h5>
+                <button type="button" class="close" data-dismiss="modal" id="closeChangeTableModal" style="color: white; background: none; border: none; font-size: 28px;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 20px;">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold; color: black;">@Messages.CurrentTable:</label>
+                    <input type="text" id="currentTableName" class="form-control" readonly style="background: #f0f0f0; padding: 10px; width: 100%;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold; color: black;">@Messages.NewTable:</label>
+                    <select id="newTableSelect" class="form-control" style="padding: 10px; width: 100%; background: burlywood;">
+                        <option value="" disabled selected hidden>-- @Messages.SelectNewTable --</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer" style="border-top: 1px solid #e0e0e0; padding: 15px; display: flex; gap: 10px; justify-content: center;">
+                <button id="saveChangeTableBtn" class="btn-modal-action" style="background: #28a745; color: white; border: none; border-radius: 8px; padding: 10px 25px; cursor: pointer;">
+                    <i class="fas fa-save"></i> @Messages.Save
+                </button>
+                <button id="cancelChangeTableBtn" class="btn-modal-action" style="background: #6c757d; color: white; border: none; border-radius: 8px; padding: 10px 25px; cursor: pointer;">
+                    <i class="fas fa-times"></i> @Messages.Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid @(width < 700 ? "pt-1 px-1" : "pt-4 px-4")">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize ">
+            <div class="h-6 p-3">
+                <div class="head d-flex flex-wrap align-items-center justify-content-between flex-column flex-md-row text-center">
+
+                    <div class="text-md-right text-md-start" style="flex: 1; min-width: 150px;">
+                        <h4 class="Calibiri title-print mb-2 mb-md-0">@Messages.ViewTables</h4>
+                    </div>
+
+                    <div class="no-print d-flex justify-content-center align-items-center my-2 my-md-0" style="gap: 15px; flex: 1; min-width: 250px; font-family: Calibri, sans-serif; font-size: 1.1rem;">
+                        <div class="d-flex align-items-center" style="gap: 6px;">
+                            <i class="fa fa-circle" style="color: #28a745; font-size: 0.7rem;"></i>
+                            <span style="color: #444;">@Messages.AvailableTables :</span>
+                            <span id="availableCount" style="color: #28a745; font-weight: bold;">0</span>
+                        </div>
+                        <span style="color: #ccc; font-weight: 300;">|</span>
+                        <div class="d-flex align-items-center" style="gap: 6px;">
+                            <i class="fa fa-circle" style="color: #ff9800; font-size: 0.7rem;"></i>
+                            <span style="color: #444;">@Messages.OccupiedTables :</span>
+                            <span id="occupiedCount" style="color: #ff9800; font-weight: bold;">0</span>
+                        </div>
+                    </div>
+
+                    <div class="no-print d-flex justify-content-center justify-content-md-end" style="gap: 4px; flex: 1; min-width: 150px;">
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="Calibiri text-center Calibiri">
+                    <input id="pageIndex" name="page" type="text" hidden value="" />
+                    <div class="container-fluid pt-0" style="display: none; background-color: rgb(233, 236, 239); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); color: #333; width: 100%; border-radius: 12px; max-width: 100%; margin-bottom: 15px !important;" id="pnlSearch">
+                        <div class="row filter-cont align-items-center mb-3 Calibiri" style="padding:10px">
+                            <div class="col-lg-6 col-md-8 col-sm-12 px-1 d-flex flex-lg-row flex-column align-items-center gap-2">
+                                <label class="mb-lg-0 mb-2 me-lg-2" style="min-width: 75px; text-align:center; color: var(--secondary); font-weight: 700;">@Messages.Hall</label>
+                                <select id="hallDropdown" name="TableCategoryId" class="bg-white fil-input text-center form-control form-control-sm Calibiri">
+                                    <option value="" disabled hidden selected>@Messages.SelectHall</option>
+                                    @foreach (dynamic item in ViewBag.Halls ?? new List<dynamic>())
+                                    {
+                                        <option value="@item.Id" @(item.Id == ViewBag.SelectedHallId ? "selected" : "")>@item.Name</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tablesContainer" class="tables-container">
+                        <div class="text-center p-5">@Messages.PleaseSelectHallToViewTables</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    // تحديد اللغة الحالية
+    var currentLang = $('html').attr('lang') || 'ar';
+    var tableMessages = {
+        ar: {
+            noTablesInHall: 'لا توجد طاولات في هذه القاعة',
+            loadingTables: 'جاري تحميل الطاولات...',
+            selectHallFirst: 'لا توجد قاعات متاحة حالياً',
+            errorLoadingData: 'حدث خطأ أثناء تحميل البيانات',
+            errorLoadingTables: 'حدث خطأ في تحميل الطاولات',
+            noOccupiedTables: 'لا توجد طاولات أخرى مشغولة لنقل الحساب إليها',
+            selectNewTable: 'الرجاء اختيار الطاولة الجديدة',
+            confirmTransfer: 'هل أنت متأكد من نقل حساب الطاولة؟',
+            yesTransfer: 'نعم، نقل',
+            cancel: 'إلغاء',
+            errorConnection: 'حدث خطأ في الاتصال',
+            invoiceClosing: 'إنهاء الفاتورة',
+            printAndCloseConfirm: 'هل تريد طباعة الشيك وإنهاء الفاتورة؟',
+            yesFinishPrint: 'نعم، إنهاء وطباعة',
+            noItemsTransferred: 'لم تقم بنقل أي أصناف للفاتورة الجديدة',
+            selectHallAndTable: 'الرجاء اختيار الصالة والطاولة المراد النقل إليها',
+            splitSuccess: 'تم تقسيم الشيك بنجاح',
+            error: 'خطأ',
+            transferSuccess: 'تم نقل الحساب بنجاح',
+            tableNumber: 'طاولة',
+            availableStatus: '(متاحة)',
+            occupiedStatus: '(مشغولة)',
+            orderAvailable: 'Order(متاحه)',
+            orderOccupied: 'Order(مشغول)',
+            orderPrinted: 'Order(تمت الطباعه)',
+            registerCount: 'تسجيل عدد الأفراد',
+            register: 'تسجيل',
+            registerSuccess: 'تم تسجيل عدد الأفراد بنجاح',
+            registerError: 'حدث خطأ أثناء تسجيل عدد الأفراد'
+        },
+        en: {
+            noTablesInHall: 'No tables in this hall',
+            loadingTables: 'Loading tables...',
+            selectHallFirst: 'No halls available currently',
+            errorLoadingData: 'Error loading data',
+            errorLoadingTables: 'Error loading tables',
+            noOccupiedTables: 'No other occupied tables to transfer the account to',
+            selectNewTable: 'Please select the new table',
+            confirmTransfer: 'Are you sure you want to transfer the table account?',
+            yesTransfer: 'Yes, transfer',
+            cancel: 'Cancel',
+            errorConnection: 'Connection error',
+            invoiceClosing: 'Close Invoice',
+            printAndCloseConfirm: 'Do you want to print the receipt and close the invoice?',
+            yesFinishPrint: 'Yes, close and print',
+            noItemsTransferred: 'You have not transferred any items to the new bill',
+            selectHallAndTable: 'Please select the hall and table to transfer to',
+            splitSuccess: 'Bill split successfully',
+            error: 'Error',
+            transferSuccess: 'Account transferred successfully',
+            tableNumber: 'Table',
+            availableStatus: '(Available)',
+            occupiedStatus: '(Occupied)',
+            orderAvailable: 'Order (Available)',
+            orderOccupied: 'Order (Occupied)',
+            orderPrinted: 'Order (Printed)',
+            registerCount: 'Register Persons Count',
+            register: 'Register',
+            registerSuccess: 'Persons count registered successfully',
+            registerError: 'Error registering persons count'
+        }
+    };
+    function getTableMessage(key) {
+        return tableMessages[currentLang] ? tableMessages[currentLang][key] : tableMessages['ar'][key];
+    }
+
+    var currentOldTableId = null;
+    var currentOldTableName = null;
+    var currentHallIdForChange = null;
+    var currentFromTableId = null;
+    var currentFromTableName = null;
+    var originalItems = [];
+    var newItems = [];
+    var currentTableForSplit = null;
+    var splitBillData = null;
+    let cashPaidValue = 0;
+    let visaPaidValue = 0;
+
+
+    $(document).ready(function () {
+       var selectedHallId = $('#hallDropdown').val();
+
+       if (selectedHallId && selectedHallId !== '') {
+           loadTablesByHallId(selectedHallId);
+       } else {
+           var firstOption = $('#hallDropdown option:not([disabled]):first').val();
+           if (firstOption && firstOption !== '') {
+               $('#hallDropdown').val(firstOption);
+               loadTablesByHallId(firstOption);
+           } else {
+               $('#tablesContainer').html('<div class="text-center p-5">' + getTableMessage('selectHallFirst') + '</div>');
+           }
+       }
+
+       $('#hallDropdown').change(function () {
+           var hallId = $(this).val();
+           if (hallId && hallId !== '') {
+               loadTablesByHallId(hallId);
+           }
+       });
+
+       $('#btnAddItem').click(function () {
+           $('#tableActionsModal').modal('hide');
+
+           localStorage.setItem('selectedBillId', currentTableId);
+           localStorage.setItem('selectedTableName', currentTableName);
+       });
+       $('#btnPrintWithoutClose').click(function () {
+           $('#tableActionsModal').modal('hide');
+
+           var url = '@Url.Action("PrintBill", "SaleBills")?TableId=' + currentTableId;
+           window.open(url, '_blank');
+           location.reload();
+       });
+       $('#btnPrintAndClose').click(function () {
+           $('#tableActionsModal').modal('hide');
+
+           Swal.fire({
+               title: getTableMessage('invoiceClosing'),
+               text: getTableMessage('printAndCloseConfirm'),
+               icon: 'warning',
+               showCancelButton: true,
+               confirmButtonText: getTableMessage('yesFinishPrint'),
+               cancelButtonText: getTableMessage('cancel')
+           }).then((result) => {
+               if (result.isConfirmed) {
+                   window.open('@Url.Action("PrintBill", "SaleBills")?TableId=' + currentTableId, '_blank');
+
+                   $.ajax({
+                       url: '@Url.Action("SetBillWithDone", "SaleBills")',
+                       type: 'POST',
+                       data: { TableId: currentTableId },
+                       success: function (response) {
+                           if (response.success) {
+                               location.reload();
+                           } else {
+                               Swal.fire(getTableMessage('error'), response.message || getTableMessage('error'), 'error');
+                           }
+                       },
+                       error: function (xhr, status, error) {
+                           Swal.fire(getTableMessage('error'), getTableMessage('errorConnection'), 'error');
+                       }
+                   });
+               }
+           });
+       });
+
+        $('#btnRegisterPersons').click(function () {
+    $('#tableActionsModal').modal('hide');
+              Swal.fire({
+                  title: getTableMessage('registerCount'),
+                  input: 'number',
+                  showCancelButton: true,
+                  confirmButtonText: getTableMessage('register'),
+                  cancelButtonText: getTableMessage('cancel'),
+                  customClass: {
+                      popup: 'swal-text-center',
+                      input: 'swal-input-center'
+                  },
+                  didOpen: () => {
+                      const input = Swal.getInput();
+                      if (input) {
+                          input.style.textAlign = 'center';
+                          input.style.margin = '15px auto';
+                      }
+                  }
+              }).then((result) => {
+        if (result.isConfirmed && result.value) {
+            $.ajax({
+                url: '@Url.Action("SetPersonCount", "SaleBills")',
+                type: 'POST',
+                data: {
+                    TableId: currentTableId,
+                    Count: result.value
+                },
+                success: function (response) {
+                    if (response.success) {
+                        Swal.fire(getTableMessage('register'), getTableMessage('registerSuccess'), 'success');
+                    } else {
+                        Swal.fire(getTableMessage('error'), getTableMessage('registerError'), 'error');
+                    }
+                },
+                error: function () {
+                    Swal.fire(getTableMessage('error'), getTableMessage('errorConnection'), 'error');
+                }
+            });
+        }
+    });
+});
+    });
+
+    $('#closeSplitBillModal, #cancelSplitBillBtn').click(function () {
+        $('#splitBillModal').modal('hide');
+    });
+
+    $('#btnTransferBill').click(function () {
+        $('#tableActionsModal').modal('hide');
+
+        currentFromTableId = currentTableId;
+        currentFromTableName = currentTableName;
+
+        $.ajax({
+            url: '@Url.Action("GetTableNumberByHallId", "SaleBills")',
+            type: 'GET',
+            data: { HallId: $('#hallDropdown').val() },
+            success: function (response) {
+                var occupiedTables = [];
+
+                if (response && Array.isArray(response) && response.length > 0) {
+                    occupiedTables = response.filter(function (table) {
+                        return table.Id !== currentFromTableId && (table.IsNotAvailable === true || table.IsPrinted === true);
+                    });
+                }
+                if (occupiedTables.length === 0) {
+                    Swal.fire({
+                        text: getTableMessage('noOccupiedTables'),
+                        icon: 'warning',
+                        iconColor: '#2c5282',
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                    return;
+                }
+
+                var $fromTableSelect = $('#fromTableSelect');
+                $fromTableSelect.empty();
+                $fromTableSelect.append(`<option value="${currentFromTableId}" selected>${currentFromTableName}</option>`);
+
+                var $toTableSelect = $('#toTableSelect');
+                $toTableSelect.empty();
+                $toTableSelect.append('<option value="" disabled selected hidden>-- ' + getTableMessage('selectNewTable') + ' --</option>');
+
+                occupiedTables.forEach(function (table) {
+                    $toTableSelect.append(`<option value="${table.Id}">${table.Name}</option>`);
+                });
+
+                var firstOccupiedTableId = occupiedTables[0].Id;
+                $toTableSelect.val(firstOccupiedTableId);
+
+                loadTransferBillDetails(currentFromTableId, firstOccupiedTableId);
+
+                $('#transferBillModal').modal('show');
+            },
+            error: function () {
+                Swal.fire(getTableMessage('error'), getTableMessage('errorLoadingTables'), 'error');
+            }
+        });
+    });
+
+    $('#toTableSelect').change(function () {
+        var toTableId = $(this).val();
+        if (toTableId && toTableId !== '') {
+            loadTransferBillDetails(currentFromTableId, toTableId);
+        }
+    });
+
+    function loadTransferBillDetails(fromTableId, toTableId) {
+    $.ajax({
+        url: '@Url.Action("GetTranslateOrderFromTableToOtherTableDetails", "SaleBills")',
+        type: 'POST',
+        data: {
+            fromBillId: fromTableId,
+            toBillId: toTableId
+        },
+        success: function(response) {
+            if (response.success && response.data) {
+                var data = response.data;
+
+                $('#fromBillNo').text(data.FromNo || '---');
+                $('#fromBillDate').text(data.DateFrom ? new Date(data.DateFrom).toLocaleString() : '---');
+                $('#fromTotal').text(parseFloat(data.TotalFrom).toFixed(2));
+
+                $('#toBillNo').text(data.ToNo || '---');
+                $('#toBillDate').text(data.DateTo ? new Date(data.DateTo).toLocaleString() : '---');
+                $('#toTotal').text(parseFloat(data.TotalTo).toFixed(2));
+            } else {
+                $('#fromBillDetails').html('<tr><td colspan="4" style="text-align: center; padding: 20px;">' + getTableMessage('noTablesInHall') + '</td></tr>');
+            }
+        },
+        error: function() {
+            $('#fromBillDetails').html('<tr><td colspan="4" style="text-align: center; padding: 20px;">' + getTableMessage('errorLoadingData') + '</td></tr>');
+        }
+    });
+}
+
+    $('#confirmSplitBillBtn').click(function () {
+    if (newItems.length === 0) {
+        Swal.fire(getTableMessage('error'), getTableMessage('noItemsTransferred'), 'warning');
+        return;
+    }
+
+    let _IsCash = false;
+    var paymentType = 1;
+    if ($('#paymentVisa').is(':checked')) {
+        paymentType = 2;
+    } else if ($('#paymentCashVisa').is(':checked')) {
+        paymentType = 3;
+    } else {
+        paymentType = 1;
+        _IsCash = true;
+    }
+
+    var transferToAnotherTable = $('#transferToAnotherTableCheckbox').is(':checked');
+    var transferTableId = null;
+    var transferSalaId = null;
+
+    if (transferToAnotherTable) {
+        transferTableId = $('#transferTableSelect').val();
+        transferSalaId = $('#transferHallSelect').val();
+        if (!transferTableId || !transferSalaId) {
+            Swal.fire(getTableMessage('error'), getTableMessage('selectHallAndTable'), 'warning');
+            return;
+        }
+    }
+
+    var oldItemsList = originalItems.map(function (item) {
+        return {
+            Id: item.Id ? item.Id.toString() : '',
+            Name: item.Name || '',
+            Unit: item.Unit || '',
+            Quantity: (item.Quantity || 0).toString(),
+            UnitPrice: (item.UnitPrice || 0).toString(),
+            TotalBeforeDiscound: (item.TotalBeforeDiscound || 0).toString(),
+            Final: (item.Final || 0).toString()
+        };
+    });
+
+    var newItemsList = newItems.map(function (item) {
+        return {
+            Id: item.Id ? item.Id.toString() : '',
+            Name: item.Name || '',
+            Unit: item.Unit || '',
+            Quantity: (item.Quantity || 0).toString(),
+            UnitPrice: (item.UnitPrice || 0).toString(),
+            TotalBeforeDiscound: (item.TotalBeforeDiscound || 0).toString(),
+            Final: (item.Final || 0).toString()
+        };
+    });
+
+    var divideBillData = {
+        Total: $('#OldTotal').val() || '0',
+        OldDiscountPercentage: $('#OldDiscountPercent').val() || '0',
+        OldVatPercent: $('#OldVatPercent').val() || '0',
+        OldsalaServicePercent: $('#OldServicePercent').val() || '0',
+        OldDiscountAmount: $('#OldDiscountAmount').val() || '0',
+        OldVatAmount: $('#OldVatAmount').val() || '0',
+        OldsalaServiceAmount: $('#OldServiceAmount').val() || '0',
+        NewTotal: $('#NewTotal').val() || '0',
+        NewDiscountPercentage: $('#newBillDiscountPercent').val() || '0',
+        NewVatPercent: $('#newBillVatPercent').val() || '0',
+        NewsalaServicePercent: $('#newBillServicePercent').val() || '0',
+        NewDiscountAmount: $('#newBillDiscountAmount').val() || '0',
+        NewVatAmount: $('#newBillVatAmount').val() || '0',
+        NewsalaServiceAmount: $('#newBillServiceAmount').val() || '0',
+        NewFinal: $('#newBillNetTotal').val() || '0'
+    };
+
+    let finalAmount = parseFloat(divideBillData.NewFinal);
+
+    function sendRequest(cash, visa) {
+        var requestData = {
+            OriginalTableId: currentTableForSplit,
+            PaymentType: paymentType,
+            SalaId: transferSalaId,
+            TableId: transferTableId,
+            IsCash: _IsCash,
+            divideBill: divideBillData,
+            OldModel: oldItemsList,
+            NewModel: newItemsList,
+            _CashPaid: cash,
+            _VisaPaid: visa
+        };
+
+        $.ajax({
+            url: '@Url.Action("SaveDivideBill", "SaleBills")',
+            type: 'POST',
+            data: JSON.stringify(requestData),
+            contentType: 'application/json',
+            success: function (response) {
+                if (response.success) {
+                    Swal.fire(getTableMessage('splitSuccess'), getTableMessage('splitSuccess'), 'success');
+                    $('#splitBillModal').modal('hide');
+                    loadTablesByHallId($('#hallDropdown').val());
+                } else {
+                    Swal.fire(getTableMessage('error'), response.message || getTableMessage('error'), 'error');
+                }
+            },
+            error: function (xhr, status, error) {
+                Swal.fire(getTableMessage('error'), getTableMessage('errorConnection') + ': ' + error, 'error');
+            }
+        });
+    }
+
+    if (paymentType === 1) {
+        sendRequest(finalAmount, 0);
+    }
+    else if (paymentType === 2) {
+        sendRequest(0, finalAmount);
+    }
+    else if (paymentType === 3) {
+        $('#splitBillModal').modal('hide');
+        $('.modal-backdrop').remove();
+        $('#modalFinalNet').text(finalAmount.toFixed(2));
+
+        const $cashInput = $('#cashPaidAmount');
+        const $visaInput = $('#visaPaidAmount');
+
+        $cashInput.val(0).prop('disabled', false).prop('readonly', false);
+        $visaInput.val(0).prop('disabled', false).prop('readonly', false);
+
+        function updateOtherField(changedField) {
+            let cash = parseFloat($cashInput.val()) || 0;
+            let visa = parseFloat($visaInput.val()) || 0;
+
+            if (changedField === 'cash') {
+                if (cash > finalAmount) {
+                    $cashInput.val(finalAmount.toFixed(2));
+                    cash = finalAmount;
+                }
+                visa = finalAmount - cash;
+                $visaInput.val(visa.toFixed(2));
+            } else if (changedField === 'visa') {
+                if (visa > finalAmount) {
+                    $visaInput.val(finalAmount.toFixed(2));
+                    visa = finalAmount;
+                }
+                cash = finalAmount - visa;
+                $cashInput.val(cash.toFixed(2));
+            }
+
+            if (typeof cashPaidValue !== 'undefined') cashPaidValue = cash;
+            if (typeof visaPaidValue !== 'undefined') visaPaidValue = visa;
+        }
+
+        $cashInput.off('input').on('input', function () {
+            updateOtherField('cash');
+        });
+        $visaInput.off('input').on('input', function () {
+            updateOtherField('visa');
+        });
+
+        $('#cashVisaModal').fadeIn(200);
+        setTimeout(() => $cashInput.focus(), 300);
+
+        $('#confirmCashVisaBtn').off('click').on('click', function () {
+            let cash = parseFloat($cashInput.val()) || 0;
+            let visa = parseFloat($visaInput.val()) || 0;
+
+            if (Math.abs((cash + visa) - finalAmount) > 0.01) {
+                Swal.fire(getTableMessage('error'), `@Messages.PaidTotalMustEqualNet (${(cash + visa).toFixed(2)}) = (${finalAmount.toFixed(2)})`, 'warning');
+                return;
+            }
+            $('#cashVisaModal').fadeOut(200);
+            sendRequest(cash, visa);
+        });
+
+        $('#cashVisaModalClose').off('click').on('click', function () {
+            $('#cashVisaModal').fadeOut(200);
+        });
+    }
+});
+
+    $('#closeTransferBillModal, #cancelTransferBillBtn').click(function () {
+        $('#transferBillModal').modal('hide');
+    });
+
+    function loadTablesByHallId(hallId) {
+        $('#tablesContainer').html('<div class="text-center p-5"><i class="fa fa-spinner fa-spin fa-2x"></i> ' + getTableMessage('loadingTables') + '</div>');
+
+        $.ajax({
+            url: '@Url.Action("GetTableNumberByHallId", "SaleBills")',
+            type: 'GET',
+            data: { HallId: hallId },
+            success: function (response) {
+                if (response && Array.isArray(response) && response.length > 0) {
+                    displayTables(response);
+                } else {
+                    Swal.fire({
+                        text: getTableMessage('noTablesInHall'),
+                        icon: 'warning',
+                        iconColor: '#2c5282',
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                    $('#availableCount').text('0');
+                    $('#occupiedCount').text('0');
+                }
+            },
+            error: function (xhr, status, error) {
+                Swal.fire({
+                    text: getTableMessage('errorLoadingData'),
+                    icon: 'warning',
+                    iconColor: '#2c5282',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+                $('#tablesContainer').html('<div class="text-center p-5 text-danger">' + getTableMessage('errorLoadingData') + '</div>');
+            }
+        });
+    }
+
+    function displayTables(tables) {
+        if (!tables || tables.length === 0) {
+            $('#tablesContainer').html('<div class="text-center p-5">' + getTableMessage('noTablesInHall') + '</div>');
+            return;
+        }
+
+        var html = '';
+        var availableCount = 0;
+        var occupiedCount = 0;
+
+        for (var i = 0; i < tables.length; i++) {
+            var table = tables[i];
+            var tableName = table.Name || getTableMessage('tableNumber');
+            var tableId = table.Id;
+            var isNotAvailable = table.IsNotAvailable;
+            var isPrinted = table.IsPrinted;
+
+            var status = '';
+            var imgSrc = '';
+            var btnIcon = '';
+            var btnText = '';
+            var cardClass = '';
+            var isDisabled = false;
+
+            if (isPrinted) {
+                status = 'printed';
+                imgSrc = '/Images/busy_table.png';
+                cardClass = 'reserved';
+                btnIcon = '<i class="fa fa-print"></i>';
+                btnText = getTableMessage('orderPrinted');
+                occupiedCount++;
+                isDisabled = false;
+            }
+            else if (isNotAvailable) {
+                status = 'occupied';
+                imgSrc = '/Images/busy_table.png';
+                cardClass = 'occupied';
+                btnText = getTableMessage('orderOccupied');
+                occupiedCount++;
+                isDisabled = false;
+            }
+            else {
+                status = 'available';
+                imgSrc = '/Images/empty_table.png';
+                cardClass = 'available';
+                btnText = getTableMessage('orderAvailable');
+                availableCount++;
+                isDisabled = true;
+            }
+
+            var disabledAttr = isDisabled ? 'disabled style="opacity: 0.6; cursor: not-allowed;"' : '';
+
+            html += `
+    <div class="table-card ${cardClass}">
+        <div class="table-card-header">
+            ${escapeHtml(tableName)}
+        </div>
+        <div class="table-card-body">
+            <img src="${imgSrc}" class="table-img" alt="${getTableMessage('tableNumber')}"  />
+        </div>
+        <div class="table-card-footer">
+            <button class="btn-order" type="button" ${disabledAttr}>
+                ${btnIcon} ${btnText}
+            </button>
+            <button type="button" class="btn-refresh" title="${getTableMessage('loadingTables')}" data-table-id="${tableId}" data-table-name="${escapeHtml(tableName)}" ${disabledAttr}>
+                <i class="fa fa-sync-alt"></i>
+            </button>
+        </div>
+    </div>
+`;
+        }
+
+        $('#tablesContainer').html(html);
+        $('#availableCount').text(availableCount);
+        $('#occupiedCount').text(occupiedCount);
+    }
+
+    function updateStatistics(tables) {
+        var available = tables.filter(t => !t.IsNotAvailable && !t.IsPrinted).length;
+        var occupied = tables.filter(t => t.IsNotAvailable && !t.IsPrinted).length;
+
+        $('#availableCount').text(available);
+        $('#occupiedCount').text(occupied);
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return text.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
+    $('#closrtableActionsModal').click(function () {
+        $('#tableActionsModal').modal('hide');
+    });
+
+    $(document).on('click', '.btn-refresh', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        var tableId = $(this).data('table-id');
+        var tableName = $(this).data('table-name');
+
+        if (tableId && tableName) {
+            currentTableId = tableId;
+            currentTableName = tableName;
+            $('#modalTableName').text(tableName);
+            $('#tableActionsModal').modal('show');
+        }
+
+        return false;
+    });
+
+    $('#btnChangeTable').click(function () {
+        $('#tableActionsModal').modal('hide');
+
+        currentOldTableId = currentTableId;
+        currentOldTableName = currentTableName;
+        currentHallIdForChange = $('#hallDropdown').val();
+
+        $('#currentTableName').val(currentOldTableName);
+
+        $.ajax({
+            url: '@Url.Action("GetTableNumberByHallId", "SaleBills")',
+            type: 'GET',
+            data: { HallId: currentHallIdForChange },
+            success: function (response) {
+                var $newTableSelect = $('#newTableSelect');
+                $newTableSelect.empty();
+                $newTableSelect.append('<option value="" disabled selected hidden>-- ' + getTableMessage('selectNewTable') + ' --</option>');
+
+                if (response && Array.isArray(response) && response.length > 0) {
+                    response.forEach(function (table) {
+                        if (table.Id !== currentOldTableId) {
+                            var isAvailable = !table.IsNotAvailable && !table.IsPrinted;
+                            var statusText = isAvailable ? ' ' + getTableMessage('availableStatus') : ' ' + getTableMessage('occupiedStatus');
+                            $newTableSelect.append(`<option value="${table.Id}" ${!isAvailable ? 'disabled style="opacity:0.5"' : ''}>${table.Name}${statusText}</option>`);
+                        }
+                    });
+                } else {
+                    $newTableSelect.append('<option disabled>' + getTableMessage('noTablesInHall') + '</option>');
+                }
+
+                $('#changeTableModal').modal('show');
+            },
+            error: function () {
+                Swal.fire(getTableMessage('error'), getTableMessage('errorLoadingTables'), 'error');
+            }
+        });
+    });
+
+    $('#saveChangeTableBtn').click(function () {
+        var newTableId = $('#newTableSelect').val();
+        var newTableName = $('#newTableSelect option:selected').text();
+
+        if (!newTableId || newTableId === '') {
+            Swal.fire({
+                text: getTableMessage('selectNewTable'),
+                icon: 'warning',
+                iconColor: '#2c5282',
+                showConfirmButton: false,
+                timer: 1500,
+                customClass: {
+                    popup: 'swal2-popup-custom'
+                }
+            });
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("TranslateOrderBetweenTwoTables", "SaleBills")',
+            type: 'POST',
+            data: {
+                OldTable: currentOldTableId,
+                NewTable: newTableId
+            },
+            success: function (response) {
+                if (response.success) {
+                    Swal.fire(getTableMessage('splitSuccess'), response.message || getTableMessage('splitSuccess'), 'success');
+                    $('#changeTableModal').modal('hide');
+                    loadTablesByHallId(currentHallIdForChange);
+                } else {
+                    Swal.fire(getTableMessage('error'), response.message || getTableMessage('error'), 'error');
+                }
+            },
+            error: function () {
+                Swal.fire(getTableMessage('error'), getTableMessage('errorConnection'), 'error');
+            }
+        });
+    });
+
+    $('#closeChangeTableModal, #cancelChangeTableBtn').click(function () {
+        $('#changeTableModal').modal('hide');
+    });
+
+    $('#btnSplitBill').click(function () {
+    $('#tableActionsModal').modal('hide');
+
+    currentTableForSplit = currentTableId;
+
+    $.ajax({
+        url: '@Url.Action("GetDivideBillDetails", "SaleBills")',
+        type: 'POST',
+        data: { TableId: currentTableForSplit },
+        success: function (response) {
+            if (response.success && response.Data) {
+                splitBillData = response.Data;
+
+                originalItems = splitBillData.tbl_Sale_Bill_Transactions || [];
+                newItems = [];
+
+                displayOriginalItems(originalItems);
+                displayNewItems(newItems);
+                updateOriginalBillTotals();
+                updateNewBillTotals();
+
+                $('#splitBillModal').modal('show');
+            } else {
+                Swal.fire(response.message);
+            }
+        }
+    });
+});
+
+    function updateOriginalBillTotals() {
+
+        var itemsTotal = originalItems.reduce((sum, item) => sum + (parseFloat(item.TotalBeforeDiscound) || 0), 0);
+
+        var discountPercent = parseFloat(splitBillData?.OldDiscountPercentage) || 0;
+        var servicePercent = parseFloat(splitBillData?.OldsalaServicePercent) || 0;
+        var vatPercent = parseFloat(splitBillData?.OldVatPercent) || 0;
+        var delivery = parseFloat(splitBillData?.OldDeliveryService) || 0;
+        var paidAmount = parseFloat(splitBillData?.Paid) || 0;
+
+        var discountAmount = itemsTotal * (discountPercent / 100);
+        var afterDiscount = itemsTotal - discountAmount;
+
+        var serviceAmount = afterDiscount * (servicePercent / 100);
+        var afterService = afterDiscount + serviceAmount;
+
+        var afterDelivery = afterService + delivery;
+
+        var vatAmount = afterDelivery * (vatPercent / 100);
+        var netTotal = afterDelivery + vatAmount;
+
+        $('#OldTotal').val(itemsTotal.toFixed(2));
+
+        $('#OldDiscountPercent').val(discountPercent.toFixed(2));
+        $('#OldDiscountAmount').val(discountAmount.toFixed(2));
+
+        $('#OldServicePercent').val(servicePercent.toFixed(2));
+        $('#OldServiceAmount').val(serviceAmount.toFixed(2));
+
+        $('#OldVatPercent').val(vatPercent.toFixed(2));
+        $('#OldVatAmount').val(vatAmount.toFixed(2));
+
+        $('#OldNetTotal').val(netTotal.toFixed(2));
+        $('#OldPaidAmount').val(splitBillData.Paid);
+    }
+
+    function displayOriginalItems(items) {
+    var html = '';
+
+    if (items.length === 0) {
+        html = '<tr><td colspan="6" style="text-align: center; padding: 20px;">' + getTableMessage('noTablesInHall') + '</td></tr>';
+    } else {
+        items.forEach(function(item, index) {
+            html += `
+                <tr data-item-id="${item.Id}" data-item-index="${index}" style="border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 10px; text-align: center;">${item.Name}</td>
+                    <td style="padding: 10px; text-align: center;">${item.Quantity || 0}</td>
+                    <td style="padding: 10px; text-align: center;">${item.Unit}</td>
+                    <td style="padding: 10px; text-align: center;">${parseFloat(item.UnitPrice || 0).toFixed(2)}</td>
+                    <td style="padding: 10px; text-align: center; font-weight: bold;">${parseFloat(item.Final || 0).toFixed(2)}</td>
+                    <td style="padding: 10px; text-align: center;">
+                        <button class="move-to-new-btn" data-id="${item.Id}" style="background: #4299e1; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">
+                            <i class="fas fa-arrow-down"></i> @Messages.TransferColumn
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    $('#originalBillDetails').html(html);
+
+    $('.move-to-new-btn').off('click').on('click', function() {
+        var itemId = $(this).data('id');
+        moveItemToNewBill(itemId);
+    });
+}
+
+    function displayNewItems(items) {
+    var html = '';
+
+    if (items.length === 0) {
+        html = '<tr><td colspan="6" style="text-align: center; padding: 20px;">' + getTableMessage('noItemsTransferred') + '</td></tr>';
+    } else {
+        items.forEach(function(item, index) {
+            html += `
+                <tr data-item-id="${item.Id}" data-new-item-index="${index}" style="border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 10px; text-align: center;">${item.Name}</td>
+                    <td style="padding: 10px; text-align: center;">${item.Quantity || 0}</td>
+                    <td style="padding: 10px; text-align: center;">${item.Unit}</td>
+                    <td style="padding: 10px; text-align: center;">${parseFloat(item.UnitPrice || 0).toFixed(2)}</td>
+                    <td style="padding: 10px; text-align: center; font-weight: bold;">${parseFloat(item.Final || 0).toFixed(2)}</td>
+                    <td style="padding: 10px; text-align: center;">
+                        <button class="remove-from-new-btn" data-id="${item.Id}" style="background: #e53e3e; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">
+                            <i class="fas fa-arrow-up"></i> @Messages.Return
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    $('#newBillDetails').html(html);
+
+    $('.remove-from-new-btn').off('click').on('click', function() {
+        var itemId = $(this).data('id');
+        moveItemBackToOriginal(itemId);
+    });
+}
+
+    function moveItemToNewBill(itemId) {
+    var itemIndex = originalItems.findIndex(function(item) {
+        return item.Id == itemId;
+    });
+
+    if (itemIndex !== -1) {
+        var movedItem = originalItems[itemIndex];
+        newItems.push(movedItem);
+        originalItems.splice(itemIndex, 1);
+
+        displayOriginalItems(originalItems);
+        displayNewItems(newItems);
+        updateNewBillTotals();
+        updateOriginalBillTotals();
+    }
+}
+
+    function moveItemBackToOriginal(itemId) {
+    var itemIndex = newItems.findIndex(function(item) {
+        return item.Id == itemId;
+    });
+
+    if (itemIndex !== -1) {
+        var movedItem = newItems[itemIndex];
+        originalItems.push(movedItem);
+        newItems.splice(itemIndex, 1);
+
+        displayOriginalItems(originalItems);
+        displayNewItems(newItems);
+        updateNewBillTotals();
+        updateOriginalBillTotals();
+    }
+}
+
+    function updateNewBillTotals() {
+        var totalOriginal = 0;
+        newItems.forEach(function (item) {
+            totalOriginal += parseFloat(item.TotalBeforeDiscound || 0);
+        });
+
+        var discountPercent = parseFloat(splitBillData?.NewDiscountPercentage) || 0;
+        var servicePercent = parseFloat(splitBillData?.NewsalaServicePercent) || 0;
+        var vatPercent = parseFloat(splitBillData?.NewVatPercent) || 0;
+        var delivery = parseFloat(splitBillData?.NewDeliveryService) || 0;
+
+        var discountAmount = totalOriginal * (discountPercent / 100);
+        var afterDiscount = totalOriginal - discountAmount;
+        var serviceAmount = afterDiscount * (servicePercent / 100);
+        var afterService = afterDiscount + serviceAmount;
+        var afterDelivery = afterService + delivery;
+        var vatAmount = afterDelivery * (vatPercent / 100);
+        var netTotal = afterDelivery + vatAmount;
+
+        $('#newBillDiscountPercent').val(discountPercent.toFixed(2));
+        $('#newBillDiscountAmount').val(discountAmount.toFixed(2));
+        $('#newBillServicePercent').val(servicePercent.toFixed(2));
+        $('#newBillServiceAmount').val(serviceAmount.toFixed(2));
+        $('#newBillVatPercent').val(vatPercent.toFixed(2));
+        $('#newBillVatAmount').val(vatAmount.toFixed(2));
+        $('#newBillNetTotal').val(netTotal.toFixed(2));
+        $('#newBillPaidAmount').val(netTotal.toFixed(2));
+        $('#NewTotal').val(totalOriginal.toFixed(2));
+    }
+
+    $('#closeSplitBillModal').click(function() {
+        $('#splitBillModal').modal('hide');
+    });
+    $('#closeSplitBillModal, #cancelSplitBillBtn').click(function () {
+        $('#splitBillModal').modal('hide');
+        $('#paymentCash, #paymentVisa, #paymentCashVisa').prop('checked', false);
+        $('#transferToAnotherTableCheckbox').prop('checked', false);
+        $('#transferHallSelect').prop('disabled', true).val('');
+        $('#transferTableSelect').prop('disabled', true).empty();
+        $('#transferTableSelect').append('<option value="" disabled selected hidden>-- ' + getTableMessage('selectNewTable') + ' --</option>');
+    });
+    $('.payment-checkbox').on('change', function () {
+        if ($(this).is(':checked')) {
+            $('.payment-checkbox').not(this).prop('checked', false);
+        }
+    });
+    $('#transferToAnotherTableCheckbox').on('change', function () {
+        var isChecked = $(this).is(':checked');
+        $('#transferHallSelect').prop('disabled', !isChecked);
+        $('#transferTableSelect').prop('disabled', !isChecked);
+
+        if (!isChecked) {
+            $('#transferHallSelect').val('');
+            $('#transferTableSelect').val('').empty();
+            $('#transferTableSelect').append('<option value="" disabled selected hidden>-- ' + getTableMessage('selectNewTable') + ' --</option>');
+        }
+    });
+    $('#transferHallSelect').on('change', function () {
+        var hallId = $(this).val();
+        if (hallId) {
+            $.ajax({
+                url: '@Url.Action("GetTableNumberByHallId", "SaleBills")',
+                type: 'GET',
+                data: { HallId: hallId },
+                success: function (response) {
+                    var $tableSelect = $('#transferTableSelect');
+                    $tableSelect.empty();
+                    $tableSelect.append('<option value="" disabled selected hidden>-- ' + getTableMessage('selectNewTable') + ' --</option>');
+
+                    if (response && Array.isArray(response) && response.length > 0) {
+                        response.forEach(function (table) {
+                            var isAvailable = !table.IsNotAvailable && !table.IsPrinted;
+                            if (isAvailable) {
+                                $tableSelect.append(`<option value="${table.Id}">${table.Name}</option>`);
+                            }
+                        });
+                    } else {
+                        $tableSelect.append('<option disabled>' + getTableMessage('noTablesInHall') + '</option>');
+                    }
+                },
+                error: function () {
+                    Swal.fire(getTableMessage('error'), getTableMessage('errorLoadingTables'), 'error');
+                }
+            });
+        }
+    });
+    $('#confirmTransferBillBtn').click(function () {
+    var toTableId = $('#toTableSelect').val();
+
+    if (!toTableId || toTableId === '') {
+        Swal.fire({
+            text: getTableMessage('selectNewTable'),
+            icon: 'warning',
+            iconColor: '#2c5282',
+            showConfirmButton: false,
+            timer: 1500
+        });
+        return;
+    }
+
+    Swal.fire({
+        title: getTableMessage('confirmTransfer'),
+        text: getTableMessage('confirmTransfer'),
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: getTableMessage('yesTransfer'),
+        cancelButtonText: getTableMessage('cancel')
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: '@Url.Action("TranslateOrderFromTableToOtherTable", "SaleBills")',
+                type: 'POST',
+                data: {
+                    fromBillId: currentFromTableId,
+                    toBillId: toTableId
+                },
+                success: function (response) {
+                    if (response.success) {
+                        Swal.fire({
+                            text: response.message || getTableMessage('transferSuccess'),
+                            icon: 'success',
+                            iconColor: '#2c5282',
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
+                        $('#transferBillModal').modal('hide');
+                        loadTablesByHallId($('#hallDropdown').val());
+                    } else {
+                        Swal.fire({
+                            text: response.message || getTableMessage('error'),
+                            icon: 'error',
+                            iconColor: '#2c5282',
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    Swal.fire({
+                        text: getTableMessage('errorConnection'),
+                        icon: 'error',
+                        iconColor: '#2c5282',
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                }
+            });
+        }
+    });
+});
+</script>

@@ -1,0 +1,596 @@
+﻿@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.StoreBalanceVM, OneClickBusiness.VM.StoreBalanceSummaryVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.StoreBalance;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSortCol = Request["sortingDto.ColumnName"] ?? "";
+    var currentSortDir = Request["sortingDto.Dir"] ?? "true";
+    var currentSearch = Request["search"] ?? "";
+    var currentPageIndex = Request["pageIndex"] ?? "1";
+    var currentBranchId = ViewBag.BranchId ?? "";
+    var currentStoreId = ViewBag.StoreId ?? "";
+    var currentType = Request["Type"] ?? "";
+    var currentMinQty = Request["sm.ShowMinQuantityOnly"] ?? Request["ShowMinQuantityOnly"] ?? "";
+    var currentZeroBal = Request["sm.ShowZeroBalance"] ?? Request["ShowZeroBalance"] ?? "";
+}
+
+<style>
+    .form-check-input {
+        background-color: white;
+    }
+
+        .form-check-input:checked {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+
+    .filter-checkboxes {
+        gap: 31px;
+    }
+
+    @@media (min-width: 992px) {
+        .custom-mr-lg {
+            margin-right: 55px;
+        }
+    }
+
+    @@media (max-width: 1024px) {
+        .filter-checkboxes {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            justify-content: flex-start !important;
+            gap: 0px !important;
+            margin-inline-start: auto;
+            width: fit-content;
+        }
+
+        .filter-checkboxes-col {
+            width: 100% !important;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .fil-input {
+            width: 190px;
+        }
+
+    }
+
+    @@media(max-width:568px) {
+        .filter-cont label:not([for="chkMinQuantity"]) {
+            width: 54px;
+        }
+
+        .filter-checkboxes {
+            gap: 6px !important;
+            align-items: unset;
+            flex-direction: row !important;
+            width: auto;
+            margin-right: 60px;
+        }
+
+        .Calibiri {
+            gap: 5px;
+        }
+    }
+</style>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "StockManager", FormMethod.Get, new { id = "mainFilterForm" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="PaddingFprmate">
+                <div class="head d-flex justify-content-between" style="margin-bottom: -9px;">
+                    <h4 class="Calibiri title-print">@Messages.StoreBalance</h4>
+                    <p class="no-print">
+                        <a href="javascript:void(0);" onclick="resetFiltersAndReload();" class="btn btn-add Calibiri" title="تحديث">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="totalToggle()">
+                            <span>&#8721;</span>
+                        </a>
+                        <a href="javascript:void(0);" onclick="goToPrintReport();" class="btn btn-Stoggle" title="@Messages.Print">
+                            <i class="fa fa-print"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <div class="Calibiri text-center">
+                    <input id="pageIndex" name="pageIndex" type="text" hidden value="@currentPageIndex" />
+                    <input type="hidden" id="sortColumn" name="sortingDto.ColumnName" value="@currentSortCol" />
+                    <input type="hidden" id="sortDir" name="sortingDto.Dir" value="@currentSortDir" />
+
+                    <div class="container-fluid pt-0" style="display: none; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); color: #333; width: 100%; max-width: 100%; border-radius: 5px;" id="pnlSearch">
+                        <div class="row filter-cont Calibiri gx-3 align-items-center p-1">
+                            @{
+                                bool canUseAllBranches = ViewBag.UseAllBranches == true;
+                                var selectedBranchId = currentBranchId?.ToString();
+                            }
+
+                            <div class="col-12 col-sm-6 col-md-auto">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="mb-0 text-nowrap fw-medium fs-14">@Messages.BranchLabel</label>
+                                    <div style="@(!canUseAllBranches ? "cursor: not-allowed;" : "")">
+                                        <select id="branchDropdown"
+                                                name="@(canUseAllBranches ? "BranchId" : "")"
+                                                class="fil-input form-select form-select-sm text-center Calibiri @(canUseAllBranches ? "bg-white" : "")"
+                                                style="@(!canUseAllBranches ? "background-color: #f8f9fa !important; color: #495057 !important; border: 1px solid #ced4da; pointer-events: none; -webkit-appearance: none; appearance: none; padding: 0.25rem 0.5rem;" : "")"
+                                                tabindex="@(canUseAllBranches ? "0" : "-1")"
+                                                onchange="window.paginationSearch(1)">
+                                            <option value="" disabled hidden>@Messages.SelectBranch</option>
+                                            @foreach (var item in (ViewBag.Branches as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                            {
+                                                <option value="@item.Value" @(item.Value == selectedBranchId ? "selected" : "")>@item.Text</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    @if (!canUseAllBranches)
+                                    {
+                                        <input type="hidden" name="BranchId" value="@selectedBranchId" />
+                                    }
+                                </div>
+                            </div>
+
+                            <!-- 2. حقل المخزن -->
+                            <div class="col-12 col-sm-6 col-md-auto">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="mb-0 text-nowrap fw-medium fs-14">@Messages.Store</label>
+                                    <select id="storesDropdown" name="StoreId" class="fil-input form-select form-select-sm text-center Calibiri" onchange="window.paginationSearch(1)">
+                                        <option value="" disabled hidden @(string.IsNullOrEmpty(currentStoreId) ? "selected" : "")>@Messages.SelectStore</option>
+                                        <option value="">@Messages.AllStores</option>
+                                        @foreach (var item in (ViewBag.GetAllStores as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                        {
+                                            <option value="@item.Value" @(item.Value == currentStoreId?.ToString() ? "selected" : "")>@item.Text</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- 3. حقل النوع -->
+                            <div class="col-12 col-sm-6 col-md-auto">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="mb-0 text-nowrap fw-medium fs-14">@Messages.Type</label>
+                                    <select id="stockManagerType" name="Type" class="fil-input form-select form-select-sm text-center Calibiri" onchange="window.paginationSearch(1)">
+                                        <option value="" disabled hidden @(string.IsNullOrEmpty(currentType) ? "selected" : "")>@Messages.SelectType</option>
+                                        <option value="0" @(currentType == "0" ? "selected" : "")>@Messages.AllStock</option>
+                                        <option value="1" @(currentType == "1" ? "selected" : "")>@Messages.ItemsStock</option>
+                                        <option value="2" @(currentType == "2" ? "selected" : "")>@Messages.ComponentsStock</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- 4. مربعات الاختيار (Checkboxes) -->
+                            <div class="col-12 col-sm-6 col-md-auto">
+                                <div class="filter-checkboxes d-flex align-items-center flex-wrap">
+                                    <div class="d-flex align-items-center">
+                                        <input type="checkbox"
+                                               class="form-check-input ajax-search fil-input m-0"
+                                               id="chkMinQuantity"
+                                               name="ShowMinQuantityOnly"
+                                               value="true"
+                                               @(currentMinQty == "true" ? "checked" : "")
+                                               onchange="window.paginationSearch(1)"
+                                               style="width: 17px; height: 17px; cursor: pointer;" />
+                                        <label class="form-check-label mb-0 ms-2 text-nowrap fs-14" for="chkMinQuantity" style="cursor: pointer;">@Messages.Shortages</label>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <input type="checkbox"
+                                               class="form-check-input ajax-search fil-input m-0"
+                                               id="chkZeroBalance"
+                                               name="ShowZeroBalance"
+                                               value="true"
+                                               @(currentZeroBal == "true" ? "checked" : "")
+                                               onchange="window.paginationSearch(1)"
+                                               style="width: 17px; height: 17px; cursor: pointer;" />
+                                        <label class="form-check-label mb-0 ms-2 text-nowrap fs-14" for="chkZeroBalance" style="cursor: pointer;">@Messages.ZeroBalanceItems</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered Calibiri text-center align-middle table-layout" data-table-type="stockManager">
+                            <thead>
+                                <tr class="main-row">
+                                    <th scope="col" class="sortable-header" data-column="No" style="cursor: pointer; user-select: none;">
+                                        #
+                                        @if (string.Equals(currentSortCol, "No", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th>@Messages.Barcode</th>
+                                    <th scope="col" class="sortable-header" data-column="ProductName" style="cursor: pointer; user-select: none;">
+                                        @Messages.ItemName
+                                        @if (string.Equals(currentSortCol, "ProductName", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th>@Messages.ComponentName</th>
+                                    <th>@Messages.Unit</th>
+                                    <th>@Messages.OpeningBalance</th>
+                                    <th>@Messages.StockIn</th>
+                                    <th>@Messages.StockOut</th>
+                                    <th scope="col" class="sortable-header" data-column="Balance" style="cursor: pointer; user-select: none;">
+                                        @Messages.CurrentBalance
+                                        @if (string.Equals(currentSortCol, "Balance", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <i class="fa-solid @(currentSortDir.ToLower() == "false" ? "fa-sort-down" : "fa-sort-up") ms-1 sort-icon"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-sort ms-1 sort-icon"></i>
+                                        }
+                                    </th>
+                                    <th>@Messages.StoreName</th>
+                                    <th>@Messages.BranchName</th>
+                                    <th>@Messages.DetailedBalance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="user-row" id="pnlTotal" style="display:none;">
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td id="summaryTotalBalance">@Messages.Total : @Model.Summary.CurrentBalance</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+
+                                @if (Model.Data != null && Model.Data.Any())
+                                {
+                                    foreach (var item in Model.Data)
+                                    {
+                                        <tr class="user-row">
+                                            <td>@item.No</td>
+                                            <td>@item.Barcode</td>
+                                            <td>@item.ProductName</td>
+                                            <td>@item.ComponentName</td>
+                                            <td>@item.UnitName</td>
+                                            <td>@item.OpenBalance</td>
+                                            <td>@item.StockIn</td>
+                                            <td>@item.StockOut</td>
+                                            <td>@item.Balance</td>
+                                            <td>@item.StoreName</td>
+                                            <td>@item.BranchName</td>
+                                            <td>@item.FormattedBalance</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="12">@Messages.NoData</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                @Html.Partial("_PaginationView")
+            </div>
+        </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+    var isTotalVisible = false;
+
+    var storeBalanceMessages = {
+        ar: {
+            noData: 'لا توجد بيانات للطباعة',
+            printError: 'حدث خطأ في جلب البيانات',
+            total: 'الإجمالي',
+            serverError: 'حدث خطأ في الاتصال بالسيرفر'
+        },
+        en: {
+            noData: 'No data to print',
+            printError: 'Error fetching data',
+            total: 'Total',
+            serverError: 'Server connection error'
+        }
+    };
+
+    function getStoreBalanceMessage(key) {
+        return storeBalanceMessages[currentLang][key] || storeBalanceMessages['ar'][key];
+    }
+
+    function resetFiltersAndReload() {
+        $('#sortColumn').val('');
+        $('#sortDir').val('true');
+        $('#branchDropdown').val('');
+        $('#storesDropdown').val('');
+        $('#stockManagerType').val('');
+        $('#chkMinQuantity').prop('checked', false);
+        $('#chkZeroBalance').prop('checked', false);
+        $('#pageIndex').val('1');
+        window.location.href = '@Url.Action("Index", "StockManager")';
+    }
+
+    // 🌟 دالة البحث والترقيم والفرز والبحث العلوي وحفظ الحالة في الـ URL
+    window.paginationSearch = function (page, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        const pageNum = page || $('#pageIndex').val() || 1;
+        $('#pageIndex').val(pageNum);
+
+        const searchVal = $('#txtSearch').val() || window.currentSearch || '';
+        const typeVal = $('#stockManagerType').val() || '';
+        const branchIdVal = $('#branchDropdown').val() || '';
+        const storeIdVal = $('#storesDropdown').val() || '';
+        const minQtyVal = $('#chkMinQuantity').is(':checked') ? 'true' : '';
+        const zeroBalVal = $('#chkZeroBalance').is(':checked') ? 'true' : '';
+        const sortColumnVal = $('#sortColumn').val() || '';
+        const sortDirVal = $('#sortDir').val() || 'true';
+
+        const requestParams = {
+            pageIndex: pageNum,
+            search: searchVal,
+            Type: typeVal,
+            BranchId: branchIdVal,
+            StoreId: storeIdVal,
+            ShowMinQuantityOnly: minQtyVal,
+            ShowZeroBalance: zeroBalVal,
+            "sortingDto.ColumnName": sortColumnVal,
+            "sortingDto.Dir": sortDirVal
+        };
+
+        $.ajax({
+            url: window.location.pathname,
+            type: 'GET',
+            data: requestParams,
+            beforeSend: function () {
+                $('#paginationContainer button').prop('disabled', true).css('opacity', '0.6');
+            },
+            success: function (response) {
+                const items = response.data !== undefined ? response.data : (response.Data !== undefined ? response.Data : response);
+                const summary = response.summary !== undefined ? response.summary : (response.Summary !== undefined ? response.Summary : null);
+
+                if (Array.isArray(items)) {
+                    window.updateTable(items, summary);
+                }
+
+                const totalPages = response.totalPages || response.TotalPages || 1;
+                const currentPage = response.page || response.Page || pageNum;
+
+                if (typeof renderPaginationLikeRazor === 'function') {
+                    renderPaginationLikeRazor(currentPage, totalPages);
+                }
+
+                const totalCount = response.totalCount !== undefined ? response.totalCount : (response.TotalCount !== undefined ? response.TotalCount : 0);
+                $('.count-rows-value b').text(totalCount);
+
+                const queryParams = new URLSearchParams();
+                if (pageNum && pageNum !== 1) queryParams.set("pageIndex", pageNum);
+                if (searchVal) queryParams.set("search", searchVal);
+                if (typeVal) queryParams.set("Type", typeVal);
+                if (branchIdVal) queryParams.set("BranchId", branchIdVal);
+                if (storeIdVal) queryParams.set("StoreId", storeIdVal);
+                if (minQtyVal) queryParams.set("ShowMinQuantityOnly", minQtyVal);
+                if (zeroBalVal) queryParams.set("ShowZeroBalance", zeroBalVal);
+                if (sortColumnVal) {
+                    queryParams.set("sortingDto.ColumnName", sortColumnVal);
+                    queryParams.set("sortingDto.Dir", sortDirVal);
+                }
+
+                const queryString = queryParams.toString();
+                const newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+                window.history.pushState({ path: newUrl }, '', newUrl);
+            },
+            error: function () {
+                window.updateTable([], null);
+                $('.count-rows-value b').text(0);
+            },
+            complete: function () {
+                $('#paginationContainer button').prop('disabled', false).css('opacity', '1');
+            }
+        });
+    };
+
+    window.searchWithKeyword = function (keyword) {
+        window.currentSearch = keyword ? keyword.trim() : '';
+        window.paginationSearch(1);
+    };
+
+    window.renderStockManagerRows = function (data, summary) {
+        let html = '';
+
+        if (summary) {
+            html += window.renderStockManagerSummary(summary);
+        }
+
+        if (data && data.length > 0) {
+            data.forEach(function (item) {
+                html += `<tr class="user-row">
+                            <td>${item.No ?? ''}</td>
+                            <td>${item.Barcode ?? ''}</td>
+                            <td>${item.ProductName ?? ''}</td>
+                            <td>${item.ComponentName ?? ''}</td>
+                            <td>${item.UnitName ?? ''}</td>
+                            <td>${item.OpenBalance ?? ''}</td>
+                            <td>${item.StockIn ?? ''}</td>
+                            <td>${item.StockOut ?? ''}</td>
+                            <td>${item.Balance ?? ''}</td>
+                            <td>${item.StoreName ?? ''}</td>
+                            <td>${item.BranchName ?? ''}</td>
+                            <td>${item.FormattedBalance ?? ''}</td>
+                        </tr>`;
+            });
+        } else {
+            html = `<tr><td colspan="12">@Messages.NoData</td></tr>`;
+        }
+
+        return html;
+    };
+
+    window.renderStockManagerSummary = function (summary) {
+        if (!summary) return '';
+        return `<tr class="user-row" id="pnlTotal" style="${isTotalVisible ? 'display:table-row;' : 'display:none;'}">
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                <td id="summaryTotalBalance">${getStoreBalanceMessage('total')} : ${summary.CurrentBalance ?? ''}</td>
+                <td></td><td></td><td></td>
+            </tr>`;
+    };
+
+    window.updateTable = function (data, summary) {
+        const $table = $('table[data-table-type="stockManager"]');
+        const tbody = $table.find('tbody');
+        tbody.html(window.renderStockManagerRows(data, summary));
+    };
+
+    window.totalToggle = function () {
+        isTotalVisible = !isTotalVisible;
+        const x = document.getElementById("pnlTotal");
+        if (x) {
+            x.style.display = isTotalVisible ? "table-row" : "none";
+        }
+    };
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
+    var initialStoreId = '@(ViewBag.StoreId?.ToString() ?? "")';
+    $('#branchDropdown').on('change', function () {
+        var selectedBranchId = $(this).val();
+        var storeDropdown = $('#storesDropdown');
+
+        if (selectedBranchId) {
+            storeDropdown.empty();
+            storeDropdown.append('<option value="" disabled hidden selected>جاري التحميل...</option>');
+
+            $.ajax({
+                url: '@Url.Action("GetStoresByBranch", "ReceiptPermissions")',
+                type: 'GET',
+                data: { branchId: selectedBranchId },
+                success: function (data) {
+                    storeDropdown.empty();
+                    storeDropdown.append('<option value="" selected>@Messages.AllStores</option>');
+
+                    if (data && data.length > 0) {
+                        $.each(data, function (index, item) {
+                            var isSelected = (initialStoreId === item.Value.toString()) ? 'selected' : '';
+                            storeDropdown.append('<option value="' + item.Value + '" ' + isSelected + '>' + item.Text + '</option>');
+                        });
+                    }
+                    initialStoreId = '';
+                    window.paginationSearch(1);
+                },
+                error: function () {
+                    storeDropdown.empty();
+                    storeDropdown.append('<option value="" selected>@Messages.AllStores</option>');
+                }
+            });
+        } else {
+            storeDropdown.empty();
+            storeDropdown.append('<option value="" selected>@Messages.AllStores</option>');
+            window.paginationSearch(1);
+        }
+    });
+
+    $(document).ready(function () {
+        $('#pnlSearch').hide();
+
+        var urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('search')) {
+            var sVal = urlParams.get('search');
+            $('#txtSearch').val(sVal);
+            window.currentSearch = sVal;
+        }
+
+        window.currentPage = window.initialPage || 1;
+        window.totalPages = window.initialTotalPages || 1;
+
+        if (typeof renderPaginationLikeRazor === 'function') {
+            renderPaginationLikeRazor(window.currentPage, window.totalPages);
+        }
+
+        $(document).on('click', '.sortable-header', function () {
+            const $th = $(this);
+            const columnName = $th.data('column');
+            const $icon = $th.find('.sort-icon');
+
+            const $sortColumnInput = $('#sortColumn');
+            const $sortDirInput = $('#sortDir');
+
+            let isAsc = true;
+            if ($sortColumnInput.val() === columnName) {
+                isAsc = $sortDirInput.val() !== 'true';
+            }
+
+            $sortColumnInput.val(columnName);
+            $sortDirInput.val(isAsc.toString());
+
+            $('.sortable-header .sort-icon')
+                .removeClass('fa-sort-up fa-sort-down')
+                .addClass('fa-sort');
+
+            if (isAsc) {
+                $icon.removeClass('fa-sort fa-sort-down').addClass('fa-sort-up');
+            } else {
+                $icon.removeClass('fa-sort fa-sort-up').addClass('fa-sort-down');
+            }
+
+            window.paginationSearch(1);
+        });
+    });
+    function goToPrintReport() {
+    const params = new URLSearchParams();
+    const branchId = $('#branchDropdown').val();
+    const storeId = $('#storesDropdown').val();
+    const typeVal = $('#stockManagerType').val();
+    const searchVal = $('#txtSearch').val() || window.currentSearch || '';
+    const sortCol = $('#sortColumn').val();
+    const sortDir = $('#sortDir').val();
+
+    if (branchId) params.set('BranchId', branchId);
+    if (storeId) params.set('StoreId', storeId);
+    if (typeVal) params.set('Type', typeVal);
+    if ($('#chkMinQuantity').is(':checked')) params.set('ShowMinQuantityOnly', 'true');
+    if ($('#chkZeroBalance').is(':checked')) params.set('ShowZeroBalance', 'true');
+    if (searchVal) params.set('search', searchVal);
+    if (sortCol) {
+        params.set('sortingDto.ColumnName', sortCol);
+        params.set('sortingDto.Dir', sortDir || 'true');
+    }
+
+    const baseUrl = '@Url.Action("StoreBalanceReportView", "StockManager")';
+    window.location.href = baseUrl + (params.toString() ? '?' + params.toString() : '');
+}
+    window.onpopstate = function () {
+        location.reload();
+    };
+</script>

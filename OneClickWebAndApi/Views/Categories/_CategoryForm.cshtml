@@ -1,0 +1,120 @@
+﻿@using OneClickBusiness.VM
+@using OneClickBusiness.Resources;
+@model CategoryVM
+
+<style>
+    .swal2-container {
+        z-index: 999999 !important;
+    }
+</style>
+
+<form id="unitForm" enctype="multipart/form-data">
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.CategoryName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="CategoryName" value="@(Model?.CategoryName ?? "")" placeholder="@Messages.EnterCategoryName" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.VisibilityType</label>
+        <div class="d-flex">
+            <div class="form-check me-3">
+                @Html.RadioButtonFor(m => m.IsVisable, true, new { @class = "form-check-input", id = "Visible", @checked = "checked" })
+                <label class="form-check-label" for="Visible" style="color:black;">@Messages.Visible</label>
+            </div>
+            <div class="form-check">
+                @Html.RadioButtonFor(m => m.IsVisable, false, new { @class = "form-check-input", id = "NonVisible" })
+                <label class="form-check-label" for="NonVisible" style="color:black;">@Messages.NotVisible</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.DiscountPercent</label>
+        <input type="number" style="border-color: #86b7fe; width: 100% !important;" class="form-control text-center" name="DiscountPercent" value="@(Model?.DiscountPercent ?? 0)" placeholder="@Messages.EnterDiscountPercent" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Description</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="CategoryDescription" value="@(Model?.CategoryDescription ?? "")" placeholder="@Messages.EnterDescription" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Menu</label>
+        @Html.DropDownListFor(
+            m => m.MenuId,
+            new SelectList(
+                (List<DropDownVM<int>>)ViewBag.ParentCategory,
+                "Id",
+                "Name",
+                Model?.MenuId
+            ),
+            new { @class = "text-center form-control", style = "background: white; border-color: #86b7fe;" }
+        )
+    </div>
+</form>
+
+<script>
+    // تحديد اللغة الحالية للرسائل
+    var currentLang = $('html').attr('lang') || 'ar';
+
+    // رسائل الترجمة للـ JavaScript
+    var categoryFormMessages = {
+        ar: {
+            remove: 'إزالة',
+            selectImage: 'اختر صورة'
+        },
+        en: {
+            remove: 'Remove',
+            selectImage: 'Select Image'
+        }
+    };
+
+    function getCategoryFormMessage(key) {
+        return categoryFormMessages[currentLang][key] || categoryFormMessages['ar'][key];
+    }
+
+    // دالة إضافة زر الإزالة
+    function addRemoveButton() {
+        const container = document.querySelector('.d-flex.justify-content-center');
+        if (container && !container.querySelector('#removeBtn')) {
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'btn btn-outline-danger btn-sm ms-2';
+            removeBtn.id = 'removeBtn';
+            removeBtn.innerHTML = '<i class="fas fa-trash me-1"></i> ' + getCategoryFormMessage('remove');
+            removeBtn.onclick = removeImage;
+            container.appendChild(removeBtn);
+        }
+    }
+
+    document.addEventListener('click', function (e) {
+        if (e.target.id === 'imagePreview' && e.target.tagName === 'IMG') {
+            document.getElementById('imageInput').click();
+        }
+    });
+
+    function toggleParentFields() {
+        const isMainUnit = document.querySelector('input[name="IsVisable"]:checked')?.value === 'true';
+        const parentFields = document.getElementById('parentFields');
+        if (parentFields) {
+            parentFields.style.display = isMainUnit ? 'none' : 'block';
+        }
+    }
+
+    toggleParentFields();
+
+    document.querySelectorAll('input[name="IsMainUnit"]').forEach(function (radio) {
+        radio.removeEventListener('change', toggleParentFields);
+        radio.addEventListener('change', toggleParentFields);
+    });
+
+    setTimeout(function () {
+        toggleParentFields();
+        document.querySelectorAll('input[name="IsMainUnit"]').forEach(function (radio) {
+            radio.removeEventListener('change', toggleParentFields);
+            radio.addEventListener('change', toggleParentFields);
+        });
+    }, 100);
+</script>

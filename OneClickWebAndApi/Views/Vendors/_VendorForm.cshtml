@@ -1,0 +1,52 @@
+﻿@model OneClickBusiness.DTOS.VendorDTO
+@using OneClickBusiness.Resources;
+
+<style>
+    input[type=number] {
+        width: 100% !important;
+    }
+</style>
+
+<form id="vendorForm">
+    <input type="hidden" name="BranchId" value="@(Model.BranchId)" />
+    <input type="hidden" name="Id" value="@(Model?.Id ?? "")" />
+    <input type="hidden" name="VendorNo" value="@(Model.VendorNo)" />
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black; ">@Messages.VendorName</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Name" value="@(Model?.Name ?? "")" placeholder="@Messages.EnterName" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black; ">@Messages.PhoneNumber</label>
+        <input type="number" style="border-color: #86b7fe; text-align:right" class="text-center form-control" name="Phone" value="@(Model?.Phone ?? "")" placeholder="@Messages.EnterPhoneNumber" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black; ">@Messages.OpeningBalance</label>
+        <input type="number" style="border-color: #86b7fe; text-align:center;" class="form-control" name="OpenBalance" data-non-negative-only value="@(Model.OpenBalance)" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black; ">@Messages.ContactPerson</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="Resident" value="@(Model?.Resident ?? "")" placeholder="@Messages.EnterName" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black; ">@Messages.TaxRegistrationNo</label>
+        <input type="text" style="border-color: #86b7fe;" class="text-center form-control" name="TradeNo" value="@(Model?.TradeNo ?? "")" placeholder="@Messages.EnterTaxRegistrationNo" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Address</label>
+        <textarea name="Address" class="form-control" style="border-color: #86b7fe; background: white; resize: vertical;"
+                  rows="3" placeholder="@Messages.EnterAddress">@(Model?.Address ?? "")</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" style="color:black;">@Messages.Notes</label>
+        <textarea name="Notes" class="form-control" style="border-color: #86b7fe; background: white; resize: vertical;"
+                  rows="3" placeholder="@Messages.EnterNotes">@(Model?.Notes ?? "")</textarea>
+    </div>
+
+</form>

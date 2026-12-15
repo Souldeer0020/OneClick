@@ -1,0 +1,19 @@
+﻿@model OneClickBusiness.VM.ClientVM
+
+
+<td>
+    <a href="javascript:void(0);" onclick="editUnit('@Model.Id');"
+       class="btn btn-secondary btn-sm" title="تعديل">
+        <i class="fa fa-edit"></i>
+    </a>
+    <a href="javascript:void(0);"
+       onclick="deleteUnit('@Model.Id')"
+       class="btn btn-danger btn-sm" title="حذف">
+        <i class="fa fa-trash"></i>
+    </a>
+    <a href="javascript:void(0);"
+       onclick="showClientBills('@Model.Id')" style=" background: #2564d6; border: none;"
+       class="btn btn-danger btn-sm" title="فواتير سابقه">
+        <i class="fas fa-history text-white"></i>
+    </a>
+</td>

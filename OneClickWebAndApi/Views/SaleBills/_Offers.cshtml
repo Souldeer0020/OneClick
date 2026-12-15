@@ -1,0 +1,937 @@
+﻿@model List<OneClickData.Models.tbl_product>
+<style>
+    .offers-main-container {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 6px;
+        background: #f1f5f9;
+        border-radius: 16px;
+    }
+
+    .offers-top-section {
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 5px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .offers-title {
+        font-size: 22px;
+        font-weight: bold;
+        color: #1e3a8a;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 3px solid #3b82f6;
+        display: inline-block;
+    }
+
+    .offers-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: flex-start;
+        align-items: stretch;
+    }
+
+    .offer-card {
+        background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+        border: 1px solid #cbd5e0;
+        padding: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        border-radius: 12px;
+        width: 180px;
+        flex-shrink: 0;
+    }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            border-color: #3b82f6;
+            background: #ffffff;
+        }
+
+        .offer-card.active {
+            border: 2px solid #3b82f6;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+        }
+
+        .offer-card i.fa-tag {
+            font-size: 32px;
+            color: #3b82f6;
+            margin-bottom: 8px;
+        }
+
+    .offer-name {
+        font-weight: 700;
+        font-size: 14px;
+        color: #2d3748;
+        margin-bottom: 5px;
+    }
+
+    .offer-price {
+        color: #2c5282;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+        .offer-price span {
+            font-size: 11px;
+        }
+
+    .offers-bottom-section {
+        display: flex;
+        gap: 25px;
+        min-height: 400px;
+    }
+
+    .categories-container {
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        width: 25%;
+    }
+
+    .categories-header {
+        font-size: 20px;
+        font-weight: bold;
+        color: #1e3a8a;
+        padding-bottom: 12px;
+        border-bottom: 3px solid #3b82f6;
+        margin-bottom: 20px;
+    }
+
+        .categories-header i {
+            color: #3b82f6;
+            margin-left: 10px;
+        }
+
+    .categories-content {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .items-container {
+        flex: 1;
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        max-height: 400px;
+    }
+
+    .items-header {
+        font-size: 20px;
+        font-weight: bold;
+        color: #1e3a8a;
+        padding-bottom: 12px;
+        border-bottom: 3px solid #3b82f6;
+    }
+
+        .items-header i {
+            color: #3b82f6;
+            margin-left: 10px;
+        }
+
+    .items-content {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        color: #94a3b8;
+    }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #cbd5e0;
+        }
+
+    .loading-spinner {
+        text-align: center;
+        padding: 50px;
+        color: #3b82f6;
+    }
+
+        .loading-spinner i {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+    .offers-empty {
+        text-align: center;
+        padding: 40px;
+        background: white;
+        border-radius: 12px;
+    }
+
+    @@media (max-width: 768px) {
+        .offers-bottom-section {
+            flex-direction: column;
+        }
+
+        .offer-card {
+            width: calc(50% - 15px);
+        }
+
+        .offers-grid {
+            justify-content: center;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .offer-card {
+            width: 100%;
+        }
+    }
+
+    .items-content {
+        flex: 1;
+        overflow-y: auto;
+        max-height: 500px;
+        padding: 5px;
+    }
+
+        .items-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .items-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .items-content::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+            .items-content::-webkit-scrollbar-thumb:hover {
+                background: #94a3b8;
+            }
+
+    .delete-offer-btn {
+        background: #dc3545 !important;
+        color: white !important;
+        border: none !important;
+        padding: 5px 10px !important;
+        border-radius: 5px !important;
+        cursor: pointer !important;
+        transition: all 0.2s ease !important;
+    }
+
+        .delete-offer-btn:hover {
+            background: #c82333 !important;
+            transform: scale(1.02);
+        }
+
+    tr[data-item-type="offer"] input,
+    tr[data-item-type="offer-item"] input,
+    tr[data-item-type="offer"] select,
+    tr[data-item-type="offer-item"] select {
+        opacity: 0.8;
+        cursor: not-allowed !important;
+        pointer-events: none;
+    }
+
+    tr[data-item-type="offer"] .delete-offer-btn,
+    tr[data-item-type="offer-item"] .delete-offer-item-btn {
+        pointer-events: auto;
+        cursor: pointer;
+    }
+
+    tr[data-item-type="offer-item"] .view-additions-btn {
+        pointer-events: auto;
+        cursor: pointer;
+    }
+
+    tr[data-item-type="offer"] input[disabled],
+    tr[data-item-type="offer-item"] input[disabled] {
+        cursor: not-allowed;
+        border-color: #cbd5e0;
+    }
+
+    .delete-offer-btn:hover,
+    .delete-offer-item-btn:hover {
+        transform: scale(1.02);
+        filter: brightness(1.05);
+    }
+    
+</style>
+
+<div class="offers-main-container">
+    <div class="offers-top-section">
+        <div class="offers-title">
+            <i class="fas fa-tags"></i> العروض المتاحة
+        </div>
+        @if (Model != null && Model.Any())
+        {
+            <div class="offers-grid">
+                @foreach (var offer in Model)
+                {
+                    <div class="offer-card"
+                         data-offer-id="@offer.Id"
+                         data-offer-name="@offer.Name"
+                         data-offer-price="@offer.PriceList"
+                         onclick="getOfferCategory('@offer.Id', this)">
+                        <i class="fas fa-tag"></i>
+                        <div class="offer-name">@offer.Name</div>
+                        <div class="offer-price">@offer.PriceList.ToString("F2") </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="offers-empty">
+                <i class="fas fa-tags fa-3x"></i>
+                <p style="margin-top: 10px;">لا توجد عروض حالياً</p>
+            </div>
+        }
+    </div>
+
+    <div class="offers-bottom-section" id="offersBottomSection" style="display: none;">
+        <div class="categories-container">
+            <div class="categories-header">
+                <i class="fas fa-folder-open"></i>
+                الأقسام
+            </div>
+            <div class="categories-content" id="categoriesContent">
+                <div class="empty-state"></div>
+            </div>
+        </div>
+
+        <div class="items-container">
+            <div class="items-header">
+                <i class="fas fa-boxes"></i>
+                الأصناف
+            </div>
+            <div class="items-content" id="itemsContent">
+                <div class="empty-state"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    let currentOfferId = null;
+    var currentOfferItemId = null;
+    var currentOfferItemName = null;
+    var currentOfferItemPrice = 0;
+    var isOfferMode = false;
+
+    window.updateAllTotals = updateAllTotals;
+    window.calculateTotalsSummary = calculateTotalsSummary;
+    window.bindDetailButtons = bindDetailButtons;
+    window.addItemToOrder = addItemToOrder;
+
+    function getOfferCategory(offerId, element) {
+        var offerName = element.querySelector('.offer-name').innerText;
+        var offerPrice = parseFloat(element.querySelector('.offer-price').innerText);
+
+        if (typeof updateAllTotals === 'function') {
+            updateAllTotals();
+        }
+        if (typeof addOfferToBill === 'function') {
+            addOfferToBill(offerId, offerName, offerPrice);
+        }
+
+        document.querySelectorAll('.offer-card').forEach(card => {
+            card.classList.remove('active');
+        });
+        element.classList.add('active');
+        currentOfferId = offerId;
+
+        const bottomSection = document.getElementById('offersBottomSection');
+        bottomSection.style.display = 'flex';
+
+        document.getElementById('categoriesContent').innerHTML = `
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-pulse"></i>
+                <p>جاري تحميل الأقسام...</p>
+            </div>
+        `;
+
+        $.ajax({
+            url: '@Url.Action("GetCategorOfOfferOffers", "SaleBills")',
+            type: 'GET',
+            data: { OfferId: offerId },
+            success: function(response) {
+                if (response && response.length > 0) {
+                    displayCategories(response);
+                } else {
+                    displayCategoriesError('لا توجد أقسام متاحة لهذا العرض');
+                }
+            },
+            error: function() {
+                displayCategoriesError('حدث خطأ في تحميل الأقسام');
+            }
+        });
+    }
+
+    function displayCategories(categories) {
+        const container = document.getElementById('categoriesContent');
+        let html = '<div style="display: flex; flex-direction: column; gap: 10px;">';
+
+        categories.forEach(category => {
+            html += `
+                <button class="category-btn"
+                        data-cat-id="${category.Id}"
+                        data-cat-name="${category.Name}"
+                        onclick="getItemsByCategory('${category.Id}', '${category.Name.replace(/'/g, "\\'")}', this)"
+                        style="
+                            font-size: 18px;
+                            background: #f0f9ff;
+                            border: 1px solid #bae6fd;
+                            border-radius: 12px;
+                            padding: 12px 16px;
+                            text-align: right;
+                            cursor: pointer;
+                            transition: all 0.2s ease;
+                            font-weight: bold;
+                            color: #1e3a8a;
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                            width: 100%;
+                        "
+                        onmouseover="this.style.background='#e0f2fe'; this.style.borderColor='#38bdf8';"
+                        onmouseout="if (!this.classList.contains('active-category')) { this.style.background='#f0f9ff'; this.style.borderColor='#bae6fd'; this.style.color='#2c5282'; }">
+                    <i class="fas fa-folder"></i>
+                    <span>${category.Name}</span>
+                </button>
+            `;
+        });
+
+        html += '</div>';
+        container.innerHTML = html;
+    }
+
+    function displayCategoriesError(message) {
+        const container = document.getElementById('categoriesContent');
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>${message}</p>
+            </div>
+        `;
+    }
+
+    function getItemsByCategory(categoryId, categoryName, btnElement) {
+        if (!isOfferMode || !currentOfferItemId) {
+            Swal.fire({
+                icon: 'warning',
+                text: '⚠️ الرجاء اختيار عرض أولاً',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000
+            });
+            return;
+        }
+
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.classList.remove('active-category');
+            btn.style.background = '#f0f9ff';
+            btn.style.borderColor = '#bae6fd';
+            btn.style.color = '#2c5282';
+        });
+
+        btnElement.classList.add('active-category');
+        btnElement.style.background = '#3b82f6';
+        btnElement.style.borderColor = '#3b82f6';
+        btnElement.style.color = 'white';
+
+        document.getElementById('itemsContent').innerHTML = `
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-pulse"></i>
+                <p>جاري تحميل أصناف قسم ${categoryName}...</p>
+            </div>
+        `;
+
+        $.ajax({
+            url: '@Url.Action("GetProductByCategoryId", "SaleBills")',
+            type: 'GET',
+            data: { CategoryId: categoryId, searchText: null },
+            success: function(response) {
+                if (response && response.length > 0) {
+                    displayItems(response);
+                } else {
+                    displayItemsError(`لا توجد أصناف في قسم ${categoryName}`);
+                }
+            },
+            error: function() {
+                displayItemsError('حدث خطأ في تحميل الأصناف');
+            }
+        });
+    }
+
+    function displayItems(items) {
+        const container = document.getElementById('itemsContent');
+
+        if (!items || items.length === 0) {
+            container.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-box-open"></i>
+                <p>لا توجد أصناف في هذا القسم</p>
+            </div>
+        `;
+            return;
+        }
+
+        let itemsHtml = '<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch;">';
+
+        items.forEach(item => {
+            var isRefundScreen = window.location.pathname.includes('Refund') ||
+                document.title.includes('مرتجع') ||
+                (typeof window.isRefundMode !== 'undefined' && window.isRefundMode === true);
+
+            if (item.IsParent) {
+                // صنف متعدد الأحجام
+                itemsHtml += `
+                <div class="parent-item"
+                     data-real-id="${item.RealId}"
+                     data-unit-id="${item.UnitId}"
+                     onclick="showSizeOptions('${item.Id}', '${item.Name.replace(/'/g, "\\'")}', '${item.RealId}', '${item.UnitId}')"
+                     style="
+                         width: calc(33% - 12px);
+                         min-width: 140px;
+                         background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+                         border: 2px solid #f59e0b;
+                         border-radius: 12px;
+                         padding: 12px 8px;
+                         cursor: pointer;
+                         transition: all 0.2s ease;
+                         text-align: center;
+                     "
+                     onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 4px 12px rgba(245,158,11,0.3)';"
+                     onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                    <i class="fas fa-layer-group" style="font-size: 28px; color: #f59e0b; margin-bottom: 8px;"></i>
+                    <div style="font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #92400e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        ${item.Name}
+                    </div>
+                    <div style="font-size: 11px; color: #b45309; margin-top: 5px; background: #fef3c7; padding: 3px 6px; border-radius: 20px; display: inline-block;">
+                        <i class="fas fa-arrows-alt"></i> متعدد الأحجام
+                    </div>
+                </div>
+            `;
+            } else {
+                var onclickHandler = `selectItem('${item.Id}', '${item.Name.replace(/'/g, "\\'")}', ${item.Price}, '${item.UnitId}')`;
+                //var onclickHandler = isRefundScreen ?
+                //    `selectItem('${item.Id}', '${item.Name.replace(/'/g, "\\'")}', ${item.Price}, '${item.UnitId}')` :
+                //    `selectItemWithAdditions('${item.Id}', '${item.Name.replace(/'/g, "\\'")}', ${item.Price}, '${item.UnitId}')`;
+
+                itemsHtml += `
+                <div class="normal-item"
+                     data-item-id="${item.Id}"
+                     data-item-price="${item.Price}"
+                     data-unit-id="${item.UnitId}"
+                     onclick="${onclickHandler}"
+                     style="
+                         width: calc(33% - 12px);
+                         min-width: 140px;
+                         background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+                         border: 1px solid #bfdbfe;
+                         border-radius: 12px;
+                         padding: 12px 8px;
+                         cursor: pointer;
+                         transition: all 0.2s ease;
+                         text-align: center;
+                     "
+                     onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 4px 12px rgba(59,130,246,0.2)'; this.style.borderColor='#3b82f6';"
+                     onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'; this.style.borderColor='#bfdbfe';">
+                    <i class="fas fa-box" style="font-size: 28px; color: #3b82f6; margin-bottom: 8px;"></i>
+                    <div style="font-size: 13px; font-weight: 600; color: #1e3a8a; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        ${item.Name}
+                    </div>
+                    <div style="color: #059669; font-weight: bold; font-size: 14px; background: #ecfdf5; padding: 4px 8px; border-radius: 20px; display: inline-block;">
+                        ${item.Price ? item.Price.toFixed(2) : '0.00'}
+                    </div>
+                </div>
+            `;
+            }
+        });
+
+        itemsHtml += '</div>';
+        container.innerHTML = itemsHtml;
+    }
+
+    function displayItemsError(message) {
+        const container = document.getElementById('itemsContent');
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-info-circle"></i>
+                <p>${message}</p>
+            </div>
+        `;
+    }
+
+    function selectItem(itemId, itemName, itemPrice, unitId) {
+        if (isOfferMode && currentOfferItemId) {
+            if (typeof addOfferItemToBill === 'function') {
+                addOfferItemToBill(itemId, itemName, unitId);
+            } else {
+                addItemToOrder(itemId, itemName, 0, 'product', unitId);
+            }
+        } else {
+            Swal.fire({
+                icon: 'warning',
+                title: 'تنبيه',
+                text: '⚠️ الرجاء اختيار عرض أولاً قبل إضافة الأصناف',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000
+            });
+        }
+    }
+
+    function showSizeOptions(parentId, parentName, realId, unitId) {
+        $('#sizesContainer').empty();
+        $('#sizeModal').css('display', 'flex');
+        $('#modalItemName').text("اختر حجم " + parentName);
+
+        $.ajax({
+            url: '@Url.Action("GetSizesByParentId", "SaleBills")',
+            type: 'GET',
+            data: { ParentId: parentId },
+            dataType: 'json',
+            timeout: 15000,
+            success: function(sizes) {
+                let html = '<div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">';
+                if (!sizes || sizes.length === 0) {
+                    html = '<div style="grid-column:1/-1; text-align:center; padding:20px; color:#999;">لا توجد أحجام لهذا المنتج</div>';
+                } else {
+                    sizes.forEach(function(size) {
+                        let fullNameWithSize = `${parentName} (${size.SizeName})`;
+                        html += `
+                            <button class="size-option-btn"
+                                    data-size-id="${size.Id}"
+                                    data-price="${size.Price}"
+                                    data-name="${fullNameWithSize.replace(/'/g, "\\'")}"
+                                    data-unit-id="${unitId}"
+                                    style="
+                                        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+                                        border: 2px solid #bae6fd;
+                                        border-radius: 12px;
+                                        padding: 12px;
+                                        text-align: center;
+                                        cursor: pointer;
+                                        transition: all 0.2s ease;
+                                    "
+                                    onmouseover="this.style.transform='translateY(-2px)'; this.style.borderColor='#3b82f6';"
+                                    onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='#bae6fd';">
+                                <div style="font-weight: bold; font-size: 16px; margin-bottom: 8px; color: #1e3a8a;">${size.SizeName}</div>
+                                <div style="color: #059669; font-weight: bold; font-size: 18px;">
+                                    ${parseFloat(size.Price).toFixed(2)} <span style="font-size: 11px;">جنية</span>
+                                </div>
+                            </button>
+                        `;
+                    });
+                }
+                html += '</div>';
+                $('#sizesContainer').html(html);
+
+                $('.size-option-btn').off('click').on('click', function() {
+                    let sizeId = $(this).data('size-id');
+                    let sizeName = $(this).data('name');
+                    let defaultUnitId = $(this).data('unit-id');
+
+                    $('#sizeModal').fadeOut(300);
+
+                    if (isOfferMode && currentOfferItemId) {
+                        if (typeof addOfferItemToBill === 'function') {
+                            addOfferItemToBill(sizeId, sizeName, defaultUnitId);
+                        } else {
+                            addItemToOrder(sizeId, sizeName, 0, 'product', defaultUnitId);
+                        }
+                    } else {
+                        Swal.fire({
+                            icon: 'warning',
+                            text: '⚠️ الرجاء اختيار عرض أولاً',
+                            toast: true,
+                            position: 'top-end',
+                            showConfirmButton: false,
+                            timer: 3000
+                        });
+                    }
+                });
+            },
+            error: function() {
+                $('#sizesContainer').html(`
+                    <div style="grid-column:1/-1; text-align:center; padding:20px; color:#dc2626;">
+                        <i class="fas fa-exclamation-triangle"></i> حدث خطأ في تحميل الأحجام
+                        <br><button onclick="showSizeOptions('${parentId}', '${parentName}', '${realId}', '${unitId}')" style="margin-top:10px; background:#3b82f6; color:white; border:none; padding:5px 15px; border-radius:5px; cursor:pointer;">إعادة المحاولة</button>
+                    </div>
+                `);
+            }
+        });
+    }
+
+    function addOfferToBill(offerId, offerName, offerPrice) {
+        currentOfferItemId = offerId;
+        currentOfferItemName = offerName;
+        currentOfferItemPrice = offerPrice;
+        isOfferMode = true;
+
+        window.currentOfferItems = window.currentOfferItems || {};
+        window.currentOfferItems[offerId] = [];
+
+        var price = parseFloat(offerPrice) || 0;
+        var rowNo = window.nextRowNo ? window.nextRowNo++ : 1;
+
+
+        var vatPercent = parseFloat($('#footerVatPercent').val()) || 0;
+        var priceAfterTax = price * (1 + vatPercent / 100);
+        var totalAfterTax = price * (1 + vatPercent / 100);
+
+        var newRow = `<tr data-item-id="${offerId}"
+                         data-item-type="offer"
+                         data-row-no="${rowNo}"
+                         data-is-offer="true"
+                         data-offer-id="${offerId}"
+                         style="background: #fef3c7 !important; border-right: 4px solid #f59e0b;">
+            <td class="product-name">
+                <i class="fas fa-tag" style="color: #f59e0b; margin-left: 5px;"></i>
+                ${offerName}
+                <span style="background: #f59e0b; color: white; padding: 2px 6px; border-radius: 20px; font-size: 13px; margin-right: 8px;">عرض</span>
+             </td>
+             <td>
+                <input type="number" class="item-qty-input" value="1.00" step="0.01" min="0"
+                       disabled style="width: 70px; text-align: center; background: #fef3c7; cursor: not-allowed;">
+             </td>
+             <td></td>
+            <td class="price-cell editable-total" style="background: #fef3c7;">${price.toFixed(2)}</td>
+            <td>
+                <input type="number" class="item-total-input" value="${price.toFixed(2)}" step="0.01" min="0"
+                       disabled style="width: 80px; text-align: center; background: #fef3c7; cursor: not-allowed;">
+             </td>
+             <td>
+                <input type="number" class="item-discount-percent" value="0"
+                       disabled style="width: 65px; background: #fef3c7; cursor: not-allowed;">
+             </td>
+             <td>
+                <input type="number" class="item-discount-amount" value="0"
+                       disabled style="width: 70px; background: #fef3c7; cursor: not-allowed;">
+             </td>
+            <td class="item-total-after-discount" style="background: #fef3c7;">${price.toFixed(2)}</td>
+            <td class="price-after-tax" style="background: #fef3c7;">${priceAfterTax.toFixed(2)}</td>
+            <td class="total-after-tax" style="background: #fef3c7;">${totalAfterTax.toFixed(2)}</td>
+             <td>
+                <input type="text" class="notes-input" placeholder="..."
+                       disabled style="width: 100px; background: #fef3c7; cursor: not-allowed;">
+             </td>
+             <td>
+                <button class="action-btn delete-offer-btn" data-offer-id="${offerId}" style="background: #dc3545; color: white;">
+                    <i class="fas fa-trash"></i> حذف العرض
+                </button>
+             </td>
+         </tr>`;
+
+        $('#orderDetailsBody').append(newRow);
+
+        setTimeout(function () {
+            var total = 0;
+            $('#orderDetailsBody tr').each(function () {
+                var val = parseFloat($(this).find('.item-total-after-discount').text()) || 0;
+                total += val;
+            });
+            $('#totalItemsValue').val(total.toFixed(2));
+
+            if (typeof window.updateAllTotals === 'function') {
+                window.updateAllTotals();
+            } else {
+                $('#footerTotal1').val(total.toFixed(2));
+                $('#footerNet').val(total.toFixed(2));
+            }
+
+            console.log('✅ تم تحديث مجموع الأصناف إلى:', total);
+        }, 50);
+
+        if (typeof window.bindDetailButtons === 'function') {
+            window.bindDetailButtons();
+        }
+
+        $('.delete-offer-btn').off('click').on('click', function () {
+            var offerId = $(this).data('offer-id');
+            var row = $(this).closest('tr');
+
+            $('#orderDetailsBody tr[data-parent-offer-id="' + offerId + '"]').remove();
+            row.remove();
+
+            isOfferMode = false;
+            currentOfferItemId = null;
+            currentOfferItemName = null;
+            currentOfferItemPrice = 0;
+
+            if (window.currentOfferItems && window.currentOfferItems[offerId]) {
+                delete window.currentOfferItems[offerId];
+            }
+
+            var total = 0;
+            $('#orderDetailsBody tr').each(function () {
+                total += parseFloat($(this).find('.item-total-after-discount').text()) || 0;
+            });
+            $('#totalItemsValue').val(total.toFixed(2));
+
+            if (typeof window.updateAllTotals === 'function') {
+                window.updateAllTotals();
+            }
+        });
+    }
+    var additionsButton = '';
+    if (typeof window.isRefundScreen !== 'undefined' && !window.isRefundScreen) {
+        additionsButton = `<button class="action-btn view-additions-btn" style="background: #4299e1; color: white; margin-left: 3px;">
+                          <i class="fas fa-eye"></i> الإضافات
+                       </button>`;
+    }
+    function addOfferItemToBill(itemId, itemName, unitId) {
+        if (!isOfferMode) {
+            Swal.fire({
+                icon: 'warning',
+                text: '⚠️ الرجاء اختيار عرض أولاً قبل إضافة الأصناف',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000
+            });
+            return;
+        }
+
+        var offerRow = $('#orderDetailsBody tr[data-offer-id="' + currentOfferItemId + '"]');
+        if (offerRow.length === 0) {
+            Swal.fire({
+                icon: 'error',
+                text: '❌ العرض غير موجود في الفاتورة',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000
+            });
+            isOfferMode = false;
+            currentOfferItemId = null;
+            return;
+        }
+
+        var existingRow = null;
+        $('#orderDetailsBody tr[data-parent-offer-id="' + currentOfferItemId + '"]').each(function () {
+            if ($(this).find('.product-name').text().trim() === itemName) {
+                existingRow = $(this);
+                return false;
+            }
+        });
+
+        if (existingRow) {
+            Swal.fire({
+                icon: 'warning',
+                text: `⚠️ الصنف "${itemName}" مضاف بالفعل لهذا العرض`,
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 2500
+            });
+            return;
+        }
+
+        var rowNo = window.nextRowNo ? window.nextRowNo++ : 1;
+        var price = 0;
+        var isRefundScreen = window.location.pathname.includes('Refund') ||
+            document.title.includes('مرتجع') ||
+            (typeof window.isRefundMode !== 'undefined' && window.isRefundMode === true);
+
+        var additionsButton = '';
+        if (!isRefundScreen) {
+            additionsButton = `<button class="action-btn view-additions-btn" style="background: #4299e1; color: white; margin-left: 3px;">
+                              <i class="fas fa-eye"></i> الإضافات
+                           </button>`;
+        }
+
+        var discountPercent = parseFloat($('#footerDiscountPercent').val()) || 0;
+        var discountAmount = price * (discountPercent / 100);
+        var discountedTotal = price - discountAmount;
+
+        var vatPercent = parseFloat($('#footerVatPercent').val()) || 0;
+        var priceAfterTax = price * (1 + vatPercent / 100);
+        var totalAfterTax = discountedTotal * (1 + vatPercent / 100);
+
+        var newRow = `<tr data-item-id="${itemId}"
+                     data-item-type="offer-item"
+                     data-row-no="${rowNo}"
+                     data-parent-offer-id="${currentOfferItemId}"
+                     data-offer-name="${currentOfferItemName}"
+                     style="background: #f0fdf4 !important; border-right: 4px solid #22c55e;">
+        <td class="product-name">
+            <i class="fas fa-gift" style="color: #22c55e; margin-left: 5px;"></i>
+            ${itemName}
+            <span style="background: #48bb78; color: white; padding: 2px 6px; border-radius: 20px; font-size: 13px; margin-right: 5px;">
+                <i class="fas fa-tag"></i> ${currentOfferItemName}
+            </span>
+          </td>
+        <td class="editable-cell editable-qty">1.00</td>
+        <td class="unit-cell">-</td>
+        <td class="price-cell">${price.toFixed(2)}</td>
+        <td class="editable-cell item-total">${price.toFixed(2)}</td>
+        <td class="discount-percent-cell">${discountPercent.toFixed(2)}%</td>
+        <td>
+            <input type="number" class="item-discount-amount" value="${discountAmount.toFixed(2)}" step="0.01" min="0" style="width: 70px; text-align: center;" ${isRefundScreen ? 'disabled' : ''}>
+        </td>
+        <td class="item-total-after-discount">${discountedTotal.toFixed(2)}</td>
+        <td class="price-after-tax">${priceAfterTax.toFixed(2)}</td>
+        <td class="total-after-tax">${totalAfterTax.toFixed(2)}</td>
+        <td><input type="text" class="notes-input" placeholder="..." style="width: 100px;" ${isRefundScreen ? 'disabled' : ''}></td>
+        <td>
+            ${additionsButton}
+            <button class="action-btn btn-delete delete-offer-item-btn" data-offer-id="${currentOfferItemId}" data-item-id="${itemId}">
+                <i class="fas fa-trash"></i> حذف
+            </button>
+         </td>
+    </table>`;
+
+        $('#orderDetailsBody').append(newRow);
+
+        var total = 0;
+        $('#orderDetailsBody tr').each(function () {
+            total += parseFloat($(this).find('.item-total-after-discount').text()) || 0;
+        });
+        $('#totalItemsValue').val(total.toFixed(2));
+
+        if (typeof window.updateAllTotals === 'function') {
+            window.updateAllTotals();
+        }
+
+        if (typeof window.bindDetailButtons === 'function') {
+            window.bindDetailButtons();
+        }
+
+        $('.delete-offer-item-btn').off('click').on('click', function () {
+            var offerId = $(this).data('offer-id');
+            var itemId = $(this).data('item-id');
+            var row = $(this).closest('tr');
+            row.remove();
+
+            var newTotal = 0;
+            $('#orderDetailsBody tr').each(function () {
+                newTotal += parseFloat($(this).find('.item-total-after-discount').text()) || 0;
+            });
+            $('#totalItemsValue').val(newTotal.toFixed(2));
+
+            if (typeof window.updateAllTotals === 'function') {
+                window.updateAllTotals();
+            }
+        });
+    }
+</script>

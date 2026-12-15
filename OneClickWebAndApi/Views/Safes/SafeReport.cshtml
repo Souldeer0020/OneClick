@@ -1,0 +1,1144 @@
+@model OneClickBusiness.Business.MoneySafesBusiness.SafeStatementResponseVM
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.SafeReport;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@{ var width = 800; }
+
+<style>
+    html[lang="en"] .en-text-end {
+        text-align: end;
+    }
+
+    html[lang="en"] .back-arrow-icon {
+        transform: rotate(180deg);
+        display: inline-block;
+    }
+
+    .safe-report-table-scroll {
+        max-height: 700px;
+        overflow-y: auto;
+        overflow-x: auto;
+        position: relative;
+    }
+
+    .safe-report-table {
+        margin-bottom: 0;
+    }
+
+        .safe-report-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #3763b7 !important;
+            color: #fff !important;
+        }
+
+        .safe-report-table th,
+        .safe-report-table td {
+            white-space: nowrap;
+        }
+
+    .total-safes-modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(16, 24, 40, 0.45);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .total-safes-modal-box {
+        width: 100%;
+        max-width: 950px;
+        max-height: 90vh;
+        overflow: hidden;
+        background: #ffffff;
+        border-radius: 5px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .total-safes-modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 7px 15px 5px;
+        background: linear-gradient(135deg, #eef4ff 0%, #dfeafe 100%);
+    }
+
+    .total-safes-modal-title {
+        color: #1f3f7a;
+        font-size: 20px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+        .total-safes-modal-title i {
+            color: #3763b7;
+        }
+
+    .total-safes-modal-subtitle {
+        margin: 8px 0 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+    .input.form-control.fixed-form {
+    display:none;
+    }
+    .total-safes-close-btn {
+        width: 30px;
+        height: 30px;
+        border: none;
+        border-radius: 11px;
+        background: #ffffff;
+        color: #3763b7;
+        box-shadow: 0 2px 10px rgba(55, 99, 183, 0.15);
+        cursor: pointer;
+    }
+
+    .total-safes-modal-body {
+        padding: 22px 24px;
+        overflow-y: auto;
+        background: #f8fbff;
+    }
+
+    .total-safes-filter-card {
+        background: #ffffff;
+        border: 1px solid #e3ebf8;
+        border-radius: 5px;
+        padding: 10px;
+        box-shadow: 0 4px 16px rgba(55, 99, 183, 0.08);
+        margin-bottom: 10px;
+    }
+
+    .total-safes-label {
+        font-weight: bold;
+        color: #2d4f94;
+        font-size: 15px;
+    }
+
+    .total-safes-input {
+        border: 1px solid #cfdcf3;
+        border-radius: 5px;
+    }
+
+        .total-safes-input:focus {
+            border-color: #3763b7;
+            box-shadow: 0 0 0 0.2rem rgba(55, 99, 183, 0.12);
+        }
+
+    .total-safes-check {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #f6f9ff;
+        border: 1px solid #dbe6f8;
+        border-radius: 10px;
+        padding: 10px 14px;
+    }
+
+    .btn-total-safes-run {
+        font-size: 18px;
+        background: #3763b7;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+
+        .btn-total-safes-run:hover,
+        .btn-total-safes-run:focus {
+            background: #2e56a3;
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(55, 99, 183, 0.22);
+        }
+
+    .total-safes-table-wrap {
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    .total-safes-table-scroll {
+        max-height: 260px;
+        overflow-y: auto;
+    }
+
+        .total-safes-table-scroll table {
+            margin-bottom: 0;
+        }
+
+        .total-safes-table-scroll thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #edf3ff;
+        }
+
+    .total-safes-table-wrap thead th {
+        background: #edf3ff;
+        color: #1f3f7a;
+        font-weight: bold;
+        border-color: #d7e3fa !important;
+        padding: 8px 0px;
+    }
+
+    .total-safes-table-wrap tbody td {
+        padding: 8px 0px;
+        border-color: #e3ebf8 !important;
+        font-weight: bold;
+    }
+
+    .total-safes-table-wrap tbody tr:hover {
+        background: #f8fbff;
+    }
+
+    .total-safes-modal-footer {
+        padding: 16px 24px 22px;
+        background: #ffffff;
+        border-top: 1px solid #e5edf9;
+    }
+
+    .total-safes-total-box {
+        background: linear-gradient(90deg, #edf4ff 0%, #f8fbff 100%);
+        border: 1px solid #d9e6fb;
+        border-radius: 5px;
+        padding: 3px 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #1f3f7a;
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+        .total-safes-total-box strong {
+            color: #3763b7;
+            font-size: 20px;
+            font-weight: bold;
+            direction: ltr;
+        }
+
+    @@media (max-width: 768px) {
+        .total-safes-modal-box {
+            max-width: 100%;
+            max-height: 95vh;
+            border-radius: 14px;
+        }
+
+        .total-safes-modal-header,
+        .total-safes-modal-body,
+        .total-safes-modal-footer {
+            padding-left: 14px;
+            padding-right: 14px;
+        }
+
+        .total-safes-modal-title {
+            font-size: 22px;
+        }
+
+        .total-safes-total-box {
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+
+            .total-safes-total-box strong {
+                font-size: 24px;
+            }
+    }
+
+    .btn-total-safes {
+        background: #2564d6;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+
+        .btn-total-safes:hover,
+        .btn-total-safes:focus {
+            background: #2e56a3;
+            color: #fff;
+            box-shadow: 0 4px 12px 0 rgba(55, 99, 183, 0.24);
+            outline: none;
+        }
+
+        .btn-total-safes i {
+            color: #fff;
+            margin-left: 4px;
+        }
+
+    .btn-back-safes {
+        background: #f0f4fc;
+        color: #1f3f7a;
+        border: 1px solid #cfdcf3;
+        border-radius: 5px;
+        font-weight: bold;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+        .btn-back-safes:hover,
+        .btn-back-safes:focus {
+            background: #3763b7;
+            color: #fff;
+            border-color: #3763b7;
+            box-shadow: 0 4px 12px 0 rgba(55, 99, 183, 0.24);
+            text-decoration: none;
+            outline: none;
+        }
+
+        .btn-back-safes i {
+            color: #3763b7;
+            transition: color 0.2s ease;
+        }
+
+        .btn-back-safes:hover i,
+        .btn-back-safes:focus i {
+            color: #fff;
+        }
+
+    .btn-search {
+        background: linear-gradient(90deg, #3763b7 0%, #5993f3 100%);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        box-shadow: 0 2px 8px 0 rgba(55,99,183,0.1);
+        transition: background 0.3s, transform 0.2s;
+    }
+
+        .btn-search:hover, .btn-search:focus {
+            background: linear-gradient(90deg, #295090 0%, #3763b7 100%);
+            color: #fff;
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .btn-search i {
+            color: #fff;
+            font-size: 1em;
+            vertical-align: middle;
+        }
+
+    .count-rows-label {
+        color: #3763b7;
+        font-weight: 600;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        margin-right: 60px;
+    }
+
+    .count-rows-value {
+        background: #fff;
+        color: #3763b7;
+        font-weight: 545;
+        font-size: 1rem;
+        padding: 8px 18px;
+        border-radius: 50px;
+        min-width: 70px;
+        text-align: center;
+        margin-left: -34px;
+    }
+
+    .count-rows-container {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+        border-radius: 12px;
+        padding: 3px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-width: 220px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .margin-container {
+        width: 100%;
+        max-width: 320px;
+        margin: 40px auto;
+        padding: 15px 20px;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(13, 110, 253, 0.15);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .margin-label {
+        font-weight: 600;
+        font-size: 1rem;
+        color: #0d6efd;
+        white-space: nowrap;
+    }
+
+    .margin-value {
+        background-color: #0d6efd;
+        color: white;
+        font-weight: 600;
+        font-size: 1.2rem;
+        padding: 6px 14px;
+        border-radius: 24px;
+        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.35);
+        min-width: 70px;
+        text-align: center;
+        user-select: none;
+    }
+
+    .stacked-container {
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(55, 99, 183, 0.1);
+        border: 1px solid #dbe6f8;
+        background: #fff;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stacked-top {
+        background: linear-gradient(135deg, #3763b7 0%, #4a7bd9 100%);
+        color: #fff;
+        border-radius: 7px 7px 0 0;
+        padding: 6px 8px;
+        text-align: center;
+    }
+
+    .stacked-top-label {
+        font-size: 12px;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    .stacked-bottom {
+        background: #FFFFFF;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .stacked-bottom-value {
+        font-size: 19px;
+        font-weight: bold;
+        color: #1f3f7a;
+        direction: ltr;
+    }
+
+    .date-filter-group {
+        width: 100% !important;
+        display: flex !important;
+        align-items: stretch !important;
+    }
+
+    .date-filter-group .date-filter-icon {
+        background-color: #f0f4fc !important;
+        border: 1px solid #ced4da !important;
+        color: #3763b7 !important;
+        padding: 0 10px !important;
+        font-size: 13.5px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+        flex-shrink: 0 !important;
+        transition: background-color 0.2s ease;
+    }
+
+    .date-filter-group .date-filter-icon:hover {
+        background-color: #e2ecfc !important;
+    }
+
+    .date-filter-group input[type="datetime-local"] {
+        border-color: #ced4da !important;
+    }
+
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+        display: inline-block !important;
+        cursor: pointer !important;
+        opacity: 0.85 !important;
+    }
+
+    @@media (max-width: 568px) {
+        .container-fluid {
+            padding-left: 8px !important;
+            padding-right: 8px !important;
+        }
+
+        .container-fluid .row {
+            margin-top: 0px;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+
+        .stacked-container {
+            margin-top: 0 !important;
+            margin-bottom: 6px !important;
+            border-radius: 8px !important;
+        }
+
+        .stacked-top {
+            padding: 4px 6px !important;
+        }
+
+        .stacked-bottom {
+            min-height: 28px !important;
+            padding: 3px 4px !important;
+        }
+
+        .stacked-top-label {
+            font-size: 11.5px !important;
+            white-space: nowrap !important;
+        }
+
+        .stacked-bottom-value {
+            font-size: 15px !important;
+        }
+
+        .md-margin-top-40 {
+            margin-top: 6px !important;
+        }
+
+        .head {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 6px !important;
+            text-align: center !important;
+        }
+
+        .head > div {
+            width: 100% !important;
+            min-width: 0 !important;
+            text-align: center !important;
+        }
+
+        .head .title-print {
+            font-size: 1.15rem !important;
+        }
+
+        .head .no-print {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 4px !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+            .head .no-print::-webkit-scrollbar {
+                display: none;
+            }
+
+        .btn-total-safes,
+        .btn-back-safes {
+            font-size: 11.5px !important;
+            padding: 4px 7px !important;
+            white-space: nowrap !important;
+            flex-shrink: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 4px !important;
+        }
+
+        .head .no-print .btn-add,
+        .head .no-print .btn-Stoggle,
+        .head .no-print .btn-print {
+            font-size: 12px !important;
+            padding: 4px 7px !important;
+            flex-shrink: 0 !important;
+            min-width: 28px !important;
+            text-align: center !important;
+        }
+
+        #pnlSearch {
+            padding: 3px 6px !important;
+        }
+
+        #pnlSearch .filter-cont {
+            display: flex !important;
+            flex-direction: column !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        #pnlSearch .filter-cont > div {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        #pnlSearch .filter-cont .row.align-items-center {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            width: 100% !important;
+            margin: 0 !important;
+        }
+
+        #pnlSearch .filter-cont label {
+            flex: 0 0 auto !important;
+            margin: 0 !important;
+            padding: 0 4px !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            color: #3763b7 !important;
+            text-align: start !important;
+            white-space: nowrap !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 4px !important;
+        }
+
+        #pnlSearch .filter-cont .col-8 {
+            flex: 1 1 auto !important;
+            width: auto !important;
+            max-width: none !important;
+            padding: 0 !important;
+        }
+
+        #pnlSearch input[type="datetime-local"] {
+            width: 100% !important;
+            height: 33px !important;
+            font-size: 12px !important;
+            border-radius: 6px !important;
+        }
+    }
+</style>
+
+<div id="totalSafesModal" class="total-safes-modal-overlay" style="display:none;">
+    <div class="total-safes-modal-box Calibiri">
+        <div class="total-safes-modal-header">
+            <div>
+                <h3 class="total-safes-modal-title">
+                    <i class="fa-solid fa-vault"></i>
+                    @Messages.TotalTreasuryReport
+                </h3>
+            </div>
+
+            <button type="button" class="total-safes-close-btn" onclick="closeTotalSafesModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="total-safes-modal-body">
+            <div class="total-safes-filter-card">
+                <div class="row g-3 align-items-end">
+                    <div class="col-lg-5 col-md-6 col-sm-12">
+                        <label class="form-label total-safes-label">@Messages.Date</label>
+                        <input type="datetime-local" id="totalSafesDate" class="form-control total-safes-input text-center" />
+                    </div>
+
+                    <div class="col-lg-4 col-md-12 col-sm-12">
+                        <button type="button" class="btn btn-total-safes-run w-100" onclick="loadTotalSafesReport()">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                            @Messages.AddAllSafes
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="total-safes-table-wrap">
+                <div class="total-safes-table-scroll">
+                    <table class="table table-bordered text-center align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th style="width: 90px;">@Messages.Serial</th>
+                                <th>@Messages.SafeName</th>
+                                <th style="width: 180px;">@Messages.CurrentBalance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="totalSafesTableBody">
+                            <tr>
+                                <td colspan="3" class="text-center">@Messages.NoData</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="total-safes-modal-footer">
+            <div class="total-safes-total-box">
+                <span>@Messages.CurrentTotalBalance</span>
+                <strong id="totalSafesFinalBalance">0.00</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid Calibiri">
+    <div class="row g-2" style="margin-right: 2px; margin-left:2px">
+        <div class="container-fluid px-0">
+            <div class="row g-2">
+
+                <!-- رصيد الافتتاحي -->
+                <div class="col-xl-3 col-md-6 col-6">
+                    <div class="stacked-container">
+                        <div class="stacked-top">
+                            <div class="stacked-top-label">
+                                <span>@Messages.OpeningBalance</span>
+                            </div>
+                        </div>
+                        <div class="stacked-bottom">
+                            <div class="stacked-bottom-value" id="openingBalanceValue">@Model.Summary.OpeningBalance</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إجمالي الوارد -->
+                <div class="col-xl-3 col-md-6 col-6">
+                    <div class="stacked-container">
+                        <div class="stacked-top">
+                            <div class="stacked-top-label">
+                                <span>@Messages.TotalIncoming</span>
+                            </div>
+                        </div>
+                        <div class="stacked-bottom">
+                            <div class="stacked-bottom-value" id="totalInValue">@Model.Summary.TotalIn</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إجمالي الصادر -->
+                <div class="col-xl-3 col-md-6 col-6">
+                    <div class="stacked-container">
+                        <div class="stacked-top">
+                            <div class="stacked-top-label">
+                                <span>@Messages.TotalOutgoing</span>
+                            </div>
+                        </div>
+                        <div class="stacked-bottom">
+                            <div class="stacked-bottom-value" id="totalOutValue">@Model.Summary.TotalOut</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الرصيد الصافي -->
+                <div class="col-xl-3 col-md-6 col-6">
+                    <div class="stacked-container">
+                        <div class="stacked-top">
+                            <div class="stacked-top-label">
+                                <span>@Messages.NetBalance</span>
+                            </div>
+                        </div>
+                        <div class="stacked-bottom">
+                            <div class="stacked-bottom-value" id="finalBalanceValue">@Model.Summary.FinalBalance</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid" style="padding: 5px 13px">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="col-sm-12 col-xl-12 table-customize md-margin-top-40">
+            <div class="PaddingFprmate">
+
+                <div class="head d-flex flex-wrap align-items-center justify-content-between">
+                    <div style="flex: 1; min-width: 150px;">
+                        <h4 class="Calibiri title-print mb-0" id="safeReportTitle">
+                            @Messages.SafeReport (@ViewBag.SafeName)
+                        </h4>
+                    </div>
+
+                    <div class="no-print d-flex flex-wrap justify-content-end" style="gap: 5px; flex: 1; min-width: 250px;">
+                        <a href="@Url.Action("Index", "Safes")"
+                           class="btn btn-back-safes Calibiri"
+                           style="font-size: 13px;"
+                           title="@Messages.Safes">
+                            <span>@Messages.Safes</span>
+                        </a>
+
+                        <a class="btn btn-total-safes Calibiri"
+                           style="font-size: 13px;"
+                           href="#"
+                           onclick="openTotalSafesModal()"
+                           title="@Messages.TotalTreasuries">
+                            <i class="fa-solid fa-vault"></i> @Messages.TotalTreasuries
+                        </a>
+
+                        <a href="@Url.Action("SafeReport", "Safes", new { id = ViewBag.SafeId })"
+                           class="btn btn-add Calibiri">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>                        
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                        <a class="btn btn-print"
+                           href="javascript:void(0);"
+                           onclick="window.open('@Url.Action("SafeStatementReport_View", "Reports")?safeId=' + (window.safeId || '@(ViewBag.SafeId ?? "")'));">
+                            <i class="fa-solid fa-print"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <form class="Calibiri text-center Calibiri">
+                    <div class="container-fluid pt-0" style="display: none; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+                                color: #333; width: 100%; max-width: 100%; border-radius: 5px;" id="pnlSearch">
+                        <div class="row filter-cont Calibiri gy-2 gx-2 flex-wrap pb-1" style="margin-bottom: 0px;">
+
+                            <div class="col-lg-3 col-md-6 col-sm-12">
+                                <div class="row align-items-center g-1 h-100">
+                                    <label class="col-4 col-form-label mb-0 px-2 py-1 fw-medium fs-14 width-85 en-text-end" style="width: auto;">
+                                      @Messages.FromDate
+                                    </label>
+                                    <div class="col-8">
+                                        <div class="input-group input-group-sm date-filter-group">
+   
+                                            <input type="datetime-local" class="fil-in form-control form-control-sm text-center"
+                                                   id="DateFromInput"
+                                                   name="fromDate" oninput="window.loadSafeReport()"
+                                                   value="@(ViewBag.DateFrom != null ? ((DateTime)ViewBag.DateFrom).ToString("yyyy-MM-ddTHH:mm") : "")" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3 col-md-6 col-sm-12">
+                                <div class="row align-items-center g-1 h-100">
+                                    <label class="col-4 col-form-label mb-0 px-2 py-1 fw-medium fs-14 width-85 en-text-end" style="width: auto;">
+                                      @Messages.ToDate
+                                    </label>
+                                    <div class="col-8">
+                                        <div class="input-group input-group-sm date-filter-group">
+                                            <input type="datetime-local" class="fil-in form-control form-control-sm text-center"
+                                                   id="DateToInput"
+                                                   name="toDate" oninput="window.loadSafeReport()"
+                                                   value="@(ViewBag.DateTo != null ? ((DateTime)ViewBag.DateTo).ToString("yyyy-MM-ddTHH:mm") : "")" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="safe-report-table-scroll table-responsive">
+                        <div class="safe-report-table-scroll">
+                            <table class="table table-bordered Calibiri text-center align-middle table-layout safe-report-table" data-table-type="safeReport">
+                                <thead>
+                                    <tr class="main-row">
+                                        <th scope="col" style="background: #3763b7;">#</th>
+                                        <th scope="col" style="background: #3763b7;">@Messages.Date</th>
+                                        <th scope="col" style="background: #3763b7;">@Messages.OperationNumber</th>
+                                        <th scope="col" style="background: #3763b7;">@Messages.Notes</th>
+                                        <th scope="col" style="background: #3763b7;">@Messages.DepositToSafe</th>
+                                        <th scope="col" style="background: #3763b7;">@Messages.WithdrawFromSafe</th>
+                                        <th scope="col" style="background: #3763b7;">@Messages.Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.Data != null && Model.Data.Any())
+                                    {
+                                        var index = 1;
+                                        foreach (var item in Model.Data)
+                                        {
+                                            <tr class="user-row" data-id="@item.Id">
+                                                <th scope="row" style="min-width:50px;">@index</th>
+                                                <td style="min-width:180px;">@item.Date.ToString("dd/MM/yyyy hh:mm tt")</td>
+                                                <td style="min-width:140px;">@item.OperationNo</td>
+                                                <td style="min-width:250px;">@item.Statement</td>
+                                                <td style="min-width:140px;">@item.depitor</td>
+                                                <td style="min-width:140px;">@item.creditor</td>
+                                                <td style="min-width:140px;">@item.balance</td>
+                                            </tr>
+                                            index++;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="7">@Messages.NoData</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    window.customSearchUrl = '@Url.Action("SearchSafeReports", "Safes")';
+    window.safeId = '@(ViewBag.SafeId ?? "")';
+
+    window.updateTitle = function () {
+        var safeName = '@(ViewBag.SafeName ?? "")';
+        $('#safeReportTitle').text('@Messages.SafeReport' + (safeName ? ' (' + safeName + ')' : ''));
+    };
+
+    var searchTimeout;
+    window.loadSafeReport = function () {
+        var selectedSafeId = (window.safeId || '').trim();
+        var fromDate = ($('#DateFromInput').val() || '').trim();
+        var toDate = ($('#DateToInput').val() || '').trim();
+        var searchTxt = (window.currentSearch || $('#txtSearch, #searchInput').val() || '').trim();
+
+        var dataToSend = {
+            id: selectedSafeId,
+            fromDate: fromDate,
+            toDate: toDate,
+            search: searchTxt
+        };
+
+        if (!dataToSend.id) {
+            window.updateTable([]);
+            window.updateSummary({});
+            return;
+        }
+
+        $.ajax({
+            url: window.customSearchUrl,
+            type: 'GET',
+            data: dataToSend,
+            cache: false,
+            beforeSend: function () {
+                $('#btnOpen').prop('disabled', true);
+            },
+            success: function (response) {
+                if (response && response.success) {
+                    window.updateTable(response.data || []);
+                    window.updateSummary(response.summary || {});
+                } else {
+                    window.updateTable([]);
+                    window.updateSummary({});
+                }
+            },
+            error: function (xhr) {
+                console.log(xhr.responseText);
+                window.updateTable([]);
+                window.updateSummary({});
+            },
+            complete: function () {
+                $('#btnOpen').prop('disabled', false);
+            }
+        });
+    };
+
+    window.searchFilters = function () {
+        window.loadSafeReport();
+    };
+
+    window.updateTable = function (data) {
+        var $tbody = $('table[data-table-type="safeReport"]').find('tbody');
+        var html = '';
+
+        if (data && data.length > 0) {
+            data.forEach(function (item, index) {
+                html += `
+                    <tr class="user-row" data-id="${item.Id || ''}">
+                        <th scope="row" style="min-width:50px;">${index + 1}</th>
+                        <td style="min-width:180px;">${item.Date || ''}</td>
+                        <td style="min-width:140px;">${item.OperationNo || ''}</td>
+                        <td style="min-width:250px;">${item.Statement || ''}</td>
+                        <td style="min-width:140px;">${item.depitor ?? 0}</td>
+                        <td style="min-width:140px;">${item.creditor ?? 0}</td>
+                        <td style="min-width:140px;">${item.balance ?? 0}</td>
+                    </tr>`;
+            });
+        } else {
+            html = `<tr><td colspan="7">@Messages.NoData</td></tr>`;
+        }
+
+        $tbody.html(html);
+    };
+
+    window.updateSummary = function (summary) {
+        $('#openingBalanceValue').text(summary && summary.OpeningBalance != null ? summary.OpeningBalance : 0);
+        $('#totalInValue').text(summary && summary.TotalIn != null ? summary.TotalIn : 0);
+        $('#totalOutValue').text(summary && summary.TotalOut != null ? summary.TotalOut : 0);
+        $('#finalBalanceValue').text(summary && summary.FinalBalance != null ? summary.FinalBalance : 0);
+    };
+
+    window.searchToggle = function () {
+        var x = document.getElementById('pnlSearch');
+        x.style.display = (x.style.display === 'none' || x.style.display === '') ? 'block' : 'none';
+    };
+
+    function openTotalSafesModal() {
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        $('#totalSafesDate').val(now.toISOString().slice(0, 16));
+
+        $('#totalSafesTableBody').html(`
+            <tr>
+                <td colspan="3" class="text-center">@Messages.NoData</td>
+            </tr>
+        `);
+        $('#totalSafesFinalBalance').text('0.00');
+
+        $('#totalSafesModal').fadeIn(200);
+        $('body').css('overflow', 'hidden');
+    }
+
+    function closeTotalSafesModal() {
+        $('#totalSafesModal').fadeOut(200);
+        $('body').css('overflow', 'auto');
+    }
+
+    async function loadTotalSafesReport() {
+        let html = '';
+        let total = 0;
+        let rowIndex = 1;
+
+        const selectedDate = ($('#totalSafesDate').val() || '').trim();
+
+        if (!selectedDate) {
+            $('#totalSafesTableBody').html(`
+                <tr>
+                    <td colspan="3" class="text-center">@Messages.SelectDateFirst</td>
+                </tr>
+            `);
+            $('#totalSafesFinalBalance').text('0.00');
+            return;
+        }
+
+        $('#totalSafesTableBody').html(`
+            <tr>
+                <td colspan="3" class="text-center">@Messages.LoadingSessions</td>
+            </tr>
+        `);
+        $('#totalSafesFinalBalance').text('0.00');
+
+        try {
+            // استدعاء الأكشن لجلب جميع الخزائن مباشرة من السيرفر
+            const safesResponse = await $.ajax({
+                url: '@Url.Action("GetAllSafes", "Safes")',
+                type: 'GET',
+                cache: false
+            });
+
+            const safesList = safesResponse && safesResponse.data ? safesResponse.data : [];
+
+            if (safesList.length === 0) {
+                $('#totalSafesTableBody').html(`
+                    <tr>
+                        <td colspan="3" class="text-center">@Messages.NoData</td>
+                    </tr>
+                `);
+                $('#totalSafesFinalBalance').text('0.00');
+                return;
+            }
+
+            for (const safe of safesList) {
+                const safeId = safe.Id || safe.Value || safe.id || safe.value;
+                const safeName = safe.Name || safe.Text || safe.name || safe.text || '';
+
+                if (!safeId) continue;
+
+                try {
+                    const response = await $.ajax({
+                        url: '@Url.Action("SearchSafeReports", "Safes")',
+                        type: 'GET',
+                        data: {
+                            id: safeId,
+                            fromDate: null,
+                            toDate: selectedDate,
+                            search: ''
+                        },
+                        cache: false
+                    });
+
+                    const balance = parseFloat(response?.summary?.FinalBalance ?? 0) || 0;
+
+                    html += `
+                        <tr>
+                            <td>${rowIndex}</td>
+                            <td>${safeName}</td>
+                            <td>${balance.toFixed(2)}</td>
+                        </tr>
+                    `;
+
+                    total += balance;
+                    rowIndex++;
+                } catch (e) {
+                    html += `
+                        <tr>
+                            <td>${rowIndex}</td>
+                            <td>${safeName}</td>
+                            <td>0.00</td>
+                        </tr>
+                    `;
+                    rowIndex++;
+                }
+            }
+
+            if (!html) {
+                html = `
+                    <tr>
+                        <td colspan="3" class="text-center">@Messages.NoData</td>
+                    </tr>
+                `;
+            }
+
+            $('#totalSafesTableBody').html(html);
+            $('#totalSafesFinalBalance').text(total.toFixed(2));
+
+        } catch (err) {
+            console.error(err);
+            $('#totalSafesTableBody').html(`
+                <tr>
+                    <td colspan="3" class="text-center text-danger">@Messages.ServerConnectionError</td>
+                </tr>
+            `);
+            $('#totalSafesFinalBalance').text('0.00');
+        }
+    }
+
+    $(document).ready(function () {
+        $(document).off('input change blur focusout', '#DateFromInput, #DateToInput');
+        $(document).off('click', '#btnOpen');
+
+        $(document).on('input change blur focusout', '#DateFromInput, #DateToInput', function () {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(function () {
+                window.loadSafeReport();
+            }, 300);
+        });
+
+        $(document).on('click', '#btnOpen', function (e) {
+            e.preventDefault();
+            window.loadSafeReport();
+        });
+
+        window.updateTitle();
+    });
+
+    $(document).on('click', '#totalSafesModal', function (e) {
+        if (e.target.id === 'totalSafesModal') {
+            closeTotalSafesModal();
+        }
+    });
+</script>

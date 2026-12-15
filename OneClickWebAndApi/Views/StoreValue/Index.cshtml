@@ -1,0 +1,835 @@
+@model OneClickBusiness.VM.PagedResponse<OneClickBusiness.VM.StoreValueVM, OneClickBusiness.VM.StoreValueSummaryVM>
+@using OneClickBusiness.Resources;
+
+@{
+    ViewBag.Title = Messages.StoreValue;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+}
+
+<style>
+    .scrollable-table {
+        max-height: 660px;
+        overflow-y: auto;
+    }
+
+        .scrollable-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.4);
+        }
+
+    /* توحيد ارتفاع ومحاذة شريط عنوان الجداول */
+    .section-header-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-radius: 5px;
+        background: #3763b7e0;
+        padding: 6px 10px;
+        border: 1px solid #DDD;
+        margin-bottom: 6px;
+        min-height: 40px;
+    }
+
+        .section-header-bar .badge {
+            font-size: 13px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            color: #fff;
+        }
+
+        .section-header-bar .btn-print-sec {
+            background-color: #3763b7;
+            color: #fff;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+            .section-header-bar .btn-print-sec:hover {
+                background-color: #284b8f;
+                color: #fff;
+            }
+
+    /* محاذاة الجدولين جنباً إلى جنب بنفس الارتفاع */
+    .table-col-aligned {
+        display: flex;
+        flex-direction: column;
+    }
+
+        .table-col-aligned .table-responsive {
+            flex-grow: 1;
+            margin-top: 0 !important;
+            border-radius: 5px;
+        }
+
+        .table-col-aligned .table-layout {
+            margin-bottom: 0;
+        }
+
+    .summary-card {
+        border-radius: 5px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.08);
+    }
+
+    .bg-light-blue {
+        background-color: #f0f4f9 !important;
+    }
+
+    .custom-summary-table th {
+        font-weight: bold;
+        color: #1e3a8a !important;
+        font-size: 13px;
+        border-bottom-width: 2px;
+    }
+
+    .custom-summary-table td {
+        vertical-align: middle;
+    }
+
+    .summary-badge {
+        display: inline-block;
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: #1e3a8a !important;
+    }
+
+    .custom-summary-table tbody tr:hover {
+        background-color: #f8fafc;
+    }
+
+    .filter-cont input, select {
+        width: 190px !important;
+    }
+
+    .summary-card-container {
+        width: 50%;
+        padding: 0 12px;
+        margin-top: 12px !important;
+    }
+
+    .filter-cont {
+        margin-bottom: 10px;
+    }
+
+    @@media(max-width:768px) {
+        .filter-cont {
+            display: flex !important;
+            flex-direction: column !important;
+            padding: 5px 16px !important;
+        }
+
+            .filter-cont > div {
+                width: 100% !important;
+                padding: 0 !important;
+            }
+
+            .filter-cont .d-flex {
+                display: grid !important;
+                grid-template-columns: 50px 1fr !important;
+                align-items: center !important;
+                width: 100% !important;
+            }
+
+            .filter-cont label {
+                margin: 0 !important;
+                font-size: 12px !important;
+                text-align: start !important;
+                white-space: nowrap !important;
+            }
+
+            .filter-cont select,
+            .filter-cont input,
+            .filter-cont .fil-in,
+            .filter-cont div[style*="width: 180px"] {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+        .col-md-6 {
+            width: 100% !important;
+            margin-bottom: 10px !important;
+        }
+
+        .summary-card-container {
+            width: 100% !important;
+            padding: 0 12px !important;
+            margin-top: 4px !important;
+            margin-bottom: 25px !important;
+        }
+    }
+</style>
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Index", "StoreValue", FormMethod.Get))
+    {
+        <div class="col-sm-12 col-xl-12 table-customize">
+            <div class="PaddingFprmate">
+                <div class="head d-flex justify-content-between ">
+                    <h4 class="Calibiri title-print">@Messages.StoreValue</h4>
+                    <p class="no-print">
+                        <a href="@Url.Action("Index")" class="btn btn-add Calibiri">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </a>
+                        <a class="btn btn-Stoggle" onclick="searchToggle()">
+                            <i class="fa fa-filter"></i>
+                        </a>
+                    </p>
+                </div>
+                <form class="Calibiri text-center">
+                    <input id="pageIndex" name="page" type="hidden" value="" />
+                    <div class="container-fluid pt-0" style="display: none; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); box-shadow: 0 2px 10px rgba(0,0,0,0.05); color: #333; width: 100%; max-width: 100%; border-radius: 5px;" id="pnlSearch">
+                        <div class="row filter-cont Calibiri gy-1 gx-3 align-items-center">
+
+                            <div class="col-12 col-sm-6 col-md-auto">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="mb-0 text-nowrap" style="color: var(--secondary); font-weight: 700;">@Messages.BranchName</label>
+                                    @{
+                                        bool canUseAllBranches = ViewBag.UseAllBranches == true;
+                                        var selectedBranchId = ViewBag.BranchId?.ToString();
+                                    }
+                                    <div style="width: 180px; @(!canUseAllBranches ? "cursor: not-allowed;" : "")">
+                                        <select id="branchDropdown"
+                                                name="@(canUseAllBranches ? "BranchId" : "")"
+                                                class="fil-in form-select form-select-sm text-center Calibiri @(canUseAllBranches ? "bg-white" : "")"
+                                                style="width: 100%; @(!canUseAllBranches ? "background-color: #f8f9fa !important; color: #495057 !important; border: 1px solid #ced4da; pointer-events: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: none !important; padding: 0.25rem 0.5rem;" : "")"
+                                                tabindex="@(canUseAllBranches ? "0" : "-1")">
+                                            <option value="" disabled hidden>@Messages.SelectBranch</option>
+                                            @foreach (var item in (ViewBag.Branches as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                            {
+                                                <option value="@item.Value" selected="@(item.Value == selectedBranchId ? "selected" : null)">@item.Text</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    @if (!canUseAllBranches)
+                                    {
+                                        <input type="hidden" name="BranchId" value="@selectedBranchId" />
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6 col-md-auto">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="mb-0 text-nowrap" style="color: var(--secondary); font-weight: 700;">@Messages.StoreName</label>
+                                    <select name="StoreId" id="storesDropdown"
+                                            class="fil-in form-select form-select-sm text-center bg-white Calibiri"
+                                            style="width: 180px;">
+                                        <option value="" disabled hidden>@Messages.SelectStore</option>
+                                        @foreach (var item in (ViewBag.GetAllStores as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>())))
+                                        {
+                                            <option value="@item.Value"
+                                                    @(item.Value == ViewBag.StoreId?.ToString() ? "selected" : "")>
+                                                @item.Text
+                                            </option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6 col-md-auto">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="mb-0 text-nowrap" style="color: var(--secondary); font-weight: 700;">@Messages.BeforeDate</label>
+                                    <input type="datetime-local" class="fil-in form-control form-control-sm text-center bg-white Calibiri" style="width: 200px;"
+                                           id="DateFromInput" name="BeforeDate" value="@ViewBag.DateFrom" />
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row align-items-stretch">
+                        <!-- جدول الخامات (Components) -->
+                        <div class="col-md-6 order-1 order-md-1 table-col-aligned">
+                            <div class="section-header-bar">
+                                <span class="badge">
+                                    <i class="fa fa-boxes-stacked me-1"></i> @Messages.Components
+                                </span>
+                                <button type="button" onclick="goToStoreValuePrint(2)" class="btn btn-sm btn-print-sec no-print">
+                                    <i class="fa fa-print"></i> @Messages.Print
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered Calibiri text-center align-middle table-layout">
+                                    <thead>
+                                        <tr class="main-row">
+                                            <th>@Messages.Number</th>
+                                            <th>@Messages.ComponentName</th>
+                                            <th>@Messages.CurrentBalance</th>
+                                            <th>@Messages.LastPurchasePrice</th>
+                                            <th>@Messages.Total</th>
+                                            <th>@Messages.StoreName</th>
+                                            <th>@Messages.Type</th>
+                                            <th>@Messages.BranchName</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="componentsTableBody">
+                                        @if (Model.Data != null && Model.Data.Any(x => x.Type != null && x.Type.Contains("خام")))
+                                        {
+                                            foreach (var item in Model.Data.Where(x => x.Type != null && x.Type.Contains("خام")))
+                                            {
+                                                var displayType = currentLang.StartsWith("ar") ? item.Type : "Material";
+                                                <tr class="user-row">
+                                                    <td>@item.No</td>
+                                                    <td>@item.Name</td>
+                                                    <td>@item.Balance</td>
+                                                    <td>@(item.PurchasePrice.ToString("0.00"))</td>
+                                                    <td>@(item.Total.ToString("0.00"))</td>
+                                                    <td>@item.StoreName</td>
+                                                    <td style="color:#d63384;font-weight:bold;">@displayType</td>
+                                                    <td>@item.ComponentBranchName</td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="8">@Messages.NoData</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- إجماليات الخامات (أسفل جدول الخامات في الموبايل، وأسفل الصف في الديسكتوب) -->
+                        @if (ViewBag.Type == 2 || ViewBag.Type == 3)
+                        {
+                            <div class="col-12 col-md-6 order-2 order-md-3 Calibiri summary-card-container mx-auto">
+                                <div class="card summary-card shadow-sm border-0">
+                                    <div class="card-header text-white d-flex align-items-center justify-content-center" style="background-color: #3763b7; font-size: 16px; padding: 5px 0px;">
+                                        <h7 class="mb-0 fw-bold d-flex align-items-center justify-content-center gap-2 text-center w-100 text-white">
+                                            <i class="bi bi-box-seam"></i>
+                                            @Messages.NumberOfComponentsInStore
+                                        </h7>
+                                    </div>
+
+                                    <div class="card-body p-0">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover align-middle mb-0 text-center custom-summary-table">
+                                                <thead class="bg-light-blue text-dark border-bottom">
+                                                    <tr>
+                                                        <th class="border-0 text-dark font-weight-bold">@Messages.NumberOfComponentsInStore</th>
+                                                        <th class="border-0 text-dark font-weight-bold">@Messages.TotalInventoryValue</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <span class="summary-badge text-primary-emphasis" id="compCountDisplay" style="color: #1e3a8a;">
+                                                                @Model.Summary.ComponentCount
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span class="summary-badge text-primary-emphasis" id="compTotalDisplay" style="color: #1e3a8a;">
+                                                                @Model.Summary.CompenentsStoreTotal
+                                                            </span>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <!-- جدول الأصناف (Items) -->
+                        <div class="col-md-6 order-3 order-md-2 table-col-aligned">
+                            <div class="section-header-bar">
+                                <span class="badge">
+                                    <i class="fa fa-boxes me-1"></i> @Messages.Items
+                                </span>
+                                <button type="button" onclick="goToStoreValuePrint(1)" class="btn btn-sm btn-print-sec no-print">
+                                    <i class="fa fa-print"></i> @Messages.Print
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered Calibiri text-center align-middle table-layout">
+                                    <thead style="position: sticky; top: 0; z-index: 10;">
+                                        <tr class="main-row">
+                                            <th style="position: sticky; top: 0; z-index: 10;">@Messages.Number</th>
+                                            <th style="position: sticky; top: 0; z-index: 10;">@Messages.ItemName</th>
+                                            <th style="position: sticky; top: 0; z-index: 10;">@Messages.CurrentBalance</th>
+                                            <th style="position: sticky; top: 0; z-index: 10;">@Messages.LastPurchasePrice</th>
+                                            <th style="position: sticky; top: 0; z-index: 10;">@Messages.Total</th>
+                                            <th style="position: sticky; top: 0; z-index: 10;">@Messages.StoreName</th>
+                                            <th style="position: sticky; top: 0; z-index: 10;">@Messages.Type</th>
+                                            <th style="position: sticky; top: 0; z-index: 10;">@Messages.BranchName</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="itemsTableBody">
+                                        @if (Model.Data != null && Model.Data.Any(x => x.Type != null && x.Type.Contains("صنف")))
+                                        {
+                                            foreach (var item in Model.Data.Where(x => x.Type != null && x.Type.Contains("صنف")))
+                                            {
+                                                var displayType = currentLang.StartsWith("ar") ? item.Type : "Item";
+                                                <tr class="user-row">
+                                                    <td>@item.No</td>
+                                                    <td>@item.Name</td>
+                                                    <td>@item.Balance</td>
+                                                    <td>@(item.PurchasePrice.ToString("0.00"))</td>
+                                                    <td>@(item.Total.ToString("0.00"))</td>
+                                                    <td>@item.StoreName</td>
+                                                    <td style="color:#198754;font-weight:bold;">@displayType</td>
+                                                    <td>@item.ProductBranchName</td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="8">@Messages.NoData</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        @if (ViewBag.Type == 1 || ViewBag.Type == 3)
+                        {
+                            <div class="col-12 col-md-6 order-4 order-md-4 Calibiri summary-card-container mx-auto">
+                                <div class="card summary-card shadow-sm border-0">
+                                    <div class="card-header text-white d-flex align-items-center justify-content-center" style="background-color: #3763b7e0; font-size: 16px; padding: 5px 0px;">
+                                        <h7 class="mb-0 fw-bold d-flex align-items-center justify-content-center gap-2 text-center w-100 text-white">
+                                            <i class="bi bi-box-seam"></i>
+                                            @Messages.NumberOfItemsInStore
+                                        </h7>
+                                    </div>
+
+                                    <div class="card-body p-0">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover align-middle mb-0 text-center custom-summary-table">
+                                                <thead class="bg-light-blue text-dark border-bottom">
+                                                    <tr>
+                                                        <th class="border-0 text-dark font-weight-bold">@Messages.NumberOfItemsInStore</th>
+                                                        <th class="border-0 text-dark font-weight-bold">@Messages.TotalInventoryValue</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>
+                                                            <span class="summary-badge text-primary-emphasis" id="itemCountDisplay" style="color: #1e3a8a;">
+                                                                @Model.Summary.ItemCount
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span class="summary-badge text-primary-emphasis" id="itemTotalDisplay" style="color: #1e3a8a;">
+                                                                @Model.Summary.ItemsStoreTotal
+                                                            </span>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+<script src="~/Scripts/jquery-3.3.1.min.js"></script>
+<script>
+    var currentLang = $('html').attr('lang') || 'ar';
+    var isTotalVisible = false;
+
+    var storeValueMessages = {
+        ar: {
+            noData: 'لا توجد بيانات',
+            printError: 'حدث خطأ في جلب البيانات',
+            printDate: 'تاريخ الطباعة',
+            printedBy: 'تم الطباعة بواسطة',
+            totalComponents: 'إجمالي الخامات',
+            totalItems: 'إجمالي الأصناف',
+            component: 'خامة',
+            item: 'صنف',
+            Loading: ' جاري التحميل...'
+        },
+        en: {
+            noData: 'No data to print',
+            printError: 'Error fetching data',
+            printDate: 'Print Date',
+            printedBy: 'Printed by',
+            totalComponents: 'Total Components',
+            totalItems: 'Total Items',
+            component: 'Component',
+            item: 'Item',
+            Loading: 'Loading...'
+        }
+    };
+
+    function getStoreValueMessage(key) {
+        return storeValueMessages[currentLang][key] || storeValueMessages['ar'][key];
+    }
+
+    function search(pageindex) {
+        window.paginationSearch(pageindex);
+    }
+
+    window.totalToggle = function () {
+        isTotalVisible = !isTotalVisible;
+        const x1 = document.getElementById("pnlTotal1");
+        const x2 = document.getElementById("pnlTotal2");
+        if (x1) x1.style.display = isTotalVisible ? "table-row" : "none";
+        if (x2) x2.style.display = isTotalVisible ? "table-row" : "none";
+    };
+
+    function searchToggle() {
+        var x = document.getElementById("pnlSearch");
+        if (x) {
+            if (x.style.display === "none") {
+                x.style.display = "block";
+            } else {
+                x.style.display = "none";
+            }
+        }
+    }
+
+    $(document).ready(function () {
+        $('#pnlSearch').hide();
+
+        $('.table-responsive .table-layout').each(function () {
+            var $table = $(this);
+            var rowCount = $table.find('tbody tr.user-row').length;
+
+            if (rowCount > 10) {
+                $table.closest('.table-responsive').addClass('scrollable-table');
+            }
+        });
+    });
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function updateBrowserUrl(paramsObj) {
+        if (!window.history || !window.history.replaceState) return;
+
+        var searchParams = new URLSearchParams();
+
+        Object.keys(paramsObj).forEach(function (key) {
+            var val = paramsObj[key];
+            if (key === 'pageSize') return;
+
+            if (val !== '' && val !== null && val !== undefined) {
+                if (key === 'pageIndex' && parseInt(val, 10) === 1) return;
+                searchParams.set(key, val);
+            }
+        });
+
+        var queryString = searchParams.toString();
+        var newUrl = window.location.pathname + (queryString ? '?' + queryString : '');
+
+        window.history.replaceState({ path: newUrl }, '', newUrl);
+    }
+
+    function restoreFiltersFromUrl() {
+        var urlParams = new URLSearchParams(window.location.search);
+        var filterKeys = ['BranchId', 'StoreId', 'BeforeDate', 'search', 'pageIndex'];
+        var hasParams = filterKeys.some(function (key) {
+            return urlParams.has(key);
+        });
+
+        if (!hasParams) return false;
+
+        if (urlParams.has('BranchId')) {
+            $('#branchDropdown').val(urlParams.get('BranchId'));
+        }
+
+        if (urlParams.has('StoreId')) {
+            $('#storesDropdown').val(urlParams.get('StoreId'));
+        }
+
+        if (urlParams.has('BeforeDate')) {
+            $('#DateFromInput').val(urlParams.get('BeforeDate'));
+        }
+
+        if (urlParams.has('search')) {
+            window.currentSearch = urlParams.get('search') || '';
+            $('#searchInput, .navbar-custom input[type="search"], .navbar-custom input.form-control').val(window.currentSearch);
+        }
+
+        if (urlParams.has('pageIndex')) {
+            var page = parseInt(urlParams.get('pageIndex'), 10);
+            window.currentPage = Number.isNaN(page) || page < 1 ? 1 : page;
+        } else {
+            window.currentPage = 1;
+        }
+
+        return true;
+    }
+
+    $(document).ready(function () {
+        window.currentSearch = '';
+        window.customSearchUrl = '@Url.Action("Search", "StoreValue")';
+        window.currentPage = 1;
+
+        var hasParamsInUrl = restoreFiltersFromUrl();
+
+        window.currentStoreId = $('#storesDropdown').val() || '';
+        window.currentBranchId = $('#branchDropdown').val() || '';
+        window.currentBeforeDate = $('#DateFromInput').val() || '';
+
+        window.searchFilters = function (event) {
+            if (event) {
+                event.preventDefault();
+            }
+            window.currentSearch = $('#searchInput').val() || window.currentSearch || '';
+            window.currentBranchId = $('#branchDropdown').val() || '';
+            window.currentStoreId = $('#storesDropdown').val() || '';
+            window.currentBeforeDate = $('#DateFromInput').val() || '';
+            window.currentPage = 1;
+
+            if (document.getElementById("pageIndex")) {
+                document.getElementById("pageIndex").value = 1;
+            }
+
+            window.paginationSearch(1);
+        };
+
+        var storeValueDebounceTimer = null;
+        var storeValueAjaxReq = null;
+        window.paginationSearch = function (page) {
+            clearTimeout(storeValueDebounceTimer);
+            storeValueDebounceTimer = setTimeout(function () {
+                window.currentPage = page || window.currentPage || 1;
+
+                if (document.getElementById("pageIndex")) {
+                    document.getElementById("pageIndex").value = window.currentPage;
+                }
+
+                var requestData = {
+                    BranchId: window.currentBranchId || $('#branchDropdown').val() || '',
+                    StoreId: window.currentStoreId || $('#storesDropdown').val() || '',
+                    BeforeDate: window.currentBeforeDate || $('#DateFromInput').val() || '',
+                    search: window.currentSearch || '',
+                    pageIndex: window.currentPage,
+                    pageSize: 10
+                };
+
+                updateBrowserUrl(requestData);
+
+                if (storeValueAjaxReq && storeValueAjaxReq.readyState !== 4) {
+                    storeValueAjaxReq.abort();
+                }
+
+                storeValueAjaxReq = $.ajax({
+                    url: window.customSearchUrl,
+                    type: 'GET',
+                    data: requestData,
+                    beforeSend: function () {
+                        $('#componentsTableBody').html(`<tr><td colspan="8"><i class="fa-solid fa-spinner fa-spin"></i> ${getStoreValueMessage('Loading')}</td></tr>`);
+                        $('#itemsTableBody').html(`<tr><td colspan="8"><i class="fa-solid fa-spinner fa-spin"></i> ${getStoreValueMessage('Loading')}</td></tr>`);
+                    },
+                    success: function (response) {
+                        if (response && response.success) {
+                            renderStoreData(response.data || []);
+
+                            window.totalPages = response.totalPages || 1;
+                            if (typeof renderPaginationLikeRazor === 'function') {
+                                renderPaginationLikeRazor(window.currentPage, window.totalPages);
+                            }
+
+                            $('.count-rows-value b').text(response.totalCount || 0);
+                        } else {
+                            renderStoreData([]);
+                        }
+                    },
+                    error: function (xhr, status) {
+                        if (status === 'abort') return;
+                        Swal.fire('خطأ', 'حدث خطأ أثناء جلب البيانات', 'error');
+                    }
+                });
+            }, 60);
+        };
+
+        $('#storesDropdown, #DateFromInput')
+            .off('input.storeValue change.storeValue')
+            .on('input.storeValue change.storeValue', function () {
+                window.searchFilters();
+            });
+
+        $('#branchDropdown')
+            .off('change.storeValue')
+            .on('change.storeValue', function () {
+                const branchId = $(this).val();
+                const storesDropdown = $('#storesDropdown');
+
+                window.currentBranchId = branchId || '';
+                window.currentStoreId = '';
+
+                storesDropdown
+                    .prop('disabled', true)
+                    .empty()
+                    .append(new Option('@Messages.SelectStore', '', true, true));
+
+                storesDropdown.find('option:first')
+                    .prop('disabled', true)
+                    .prop('hidden', true);
+
+                if (!branchId) {
+                    storesDropdown.prop('disabled', false);
+                    window.searchFilters();
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("GetStoresByBranch", "StoreValue")',
+                    type: 'GET',
+                    data: { branchId: branchId },
+                    success: function (data) {
+                        if (Array.isArray(data)) {
+                            data.forEach(function (store) {
+                                storesDropdown.append(
+                                    new Option(store.Text, store.Value)
+                                );
+                            });
+                        }
+
+                        const firstStore = storesDropdown.find('option:not(:disabled)').not('[value=""]');
+
+                        if (firstStore.length) {
+                            storesDropdown.val(firstStore.first().val());
+                        }
+
+                        window.currentStoreId = storesDropdown.val() || '';
+                        window.searchFilters();
+                    },
+                    error: function () {
+                        storesDropdown.empty().append(
+                            new Option('@Messages.SelectStore', '', true, true)
+                        );
+
+                        window.currentStoreId = '';
+                        Swal.fire(
+                            'Error',
+                            'Error loading stores.',
+                            'error'
+                        );
+                    },
+                    complete: function () {
+                        storesDropdown.prop('disabled', false);
+                    }
+                });
+            });
+
+        if (hasParamsInUrl) {
+            window.paginationSearch(window.currentPage);
+        }
+    });
+
+    function renderStoreData(data) {
+        var componentsHtml = '';
+        var itemsHtml = '';
+        var compCount = 0;
+        var compTotal = 0;
+        var itemCount = 0;
+        var itemTotal = 0;
+
+        if (data.length === 0) {
+            var noDataHtml = `<tr><td colspan="8">${getStoreValueMessage('noData')}</td></tr>`;
+            $('#componentsTableBody').html(noDataHtml);
+            $('#itemsTableBody').html(noDataHtml);
+
+            $('#compCountDisplay').text('0');
+            $('#compTotalDisplay').text('0.00');
+            $('#itemCountDisplay').text('0');
+            $('#itemTotalDisplay').text('0.00');
+            return;
+        }
+
+        $.each(data, function (index, item) {
+            var purchasePrice = item.PurchasePrice ? item.PurchasePrice.toFixed(2) : "0.00";
+            var total = item.Total ? item.Total.toFixed(2) : "0.00";
+            var branchName = item.ComponentBranchName || item.ProductBranchName || item.BranchName || '';
+
+            if (item.Type && item.Type.includes("خام")) {
+                var displayType = currentLang.startsWith("ar") ? item.Type : "Material";
+
+                var row = `<tr class="user-row">
+                    <td>${item.No || ''}</td>
+                    <td>${item.Name || ''}</td>
+                    <td>${item.Balance || '0'}</td>
+                    <td>${purchasePrice}</td>
+                    <td>${total}</td>
+                    <td>${item.StoreName || ''}</td>
+                    <td style="color:#d63384;font-weight:bold;">${displayType}</td>
+                    <td>${branchName}</td>
+                </tr>`;
+
+                componentsHtml += row;
+                compCount++;
+                compTotal += (item.Total || 0);
+            }
+            else if (item.Type && item.Type.includes("صنف")) {
+                var displayType = currentLang.startsWith("ar") ? item.Type : "Item";
+
+                var row = `<tr class="user-row">
+                    <td>${item.No || ''}</td>
+                    <td>${item.Name || ''}</td>
+                    <td>${item.Balance || '0'}</td>
+                    <td>${purchasePrice}</td>
+                    <td>${total}</td>
+                    <td>${item.StoreName || ''}</td>
+                    <td style="color:#198754;font-weight:bold;">${displayType}</td>
+                    <td>${branchName}</td>
+                </tr>`;
+
+                itemsHtml += row;
+                itemCount++;
+                itemTotal += (item.Total || 0);
+            }
+        });
+
+        $('#componentsTableBody').html(componentsHtml || `<tr><td colspan="8">${getStoreValueMessage('noData')}</td></tr>`);
+        $('#itemsTableBody').html(itemsHtml || `<tr><td colspan="8">${getStoreValueMessage('noData')}</td></tr>`);
+
+        $('#compCountDisplay').text(compCount);
+        $('#compTotalDisplay').text(compTotal.toFixed(2));
+
+        $('#itemCountDisplay').text(itemCount);
+        $('#itemTotalDisplay').text(itemTotal.toFixed(2));
+
+        $('.table-responsive .table-layout').each(function () {
+            var $table = $(this);
+            var rowCount = $table.find('tbody tr.user-row').length;
+            if (rowCount > 10) {
+                $table.closest('.table-responsive').addClass('scrollable-table');
+            } else {
+                $table.closest('.table-responsive').removeClass('scrollable-table');
+            }
+        });
+    }
+
+    function goToStoreValuePrint(reportType) {
+        const params = new URLSearchParams();
+        const branchId = $('#branchDropdown').val();
+        const storeId = $('#storesDropdown').val();
+        const beforeDate = $('#DateFromInput').val();
+        const searchVal = window.currentSearch || $('#searchInput').val() || '';
+
+        params.set('Type', reportType); // 1 للأصناف | 2 للخامات
+        if (branchId) params.set('BranchId', branchId);
+        if (storeId) params.set('StoreId', storeId);
+        if (beforeDate) params.set('BeforeDate', beforeDate);
+        if (searchVal) params.set('search', searchVal);
+
+        const baseUrl = '@Url.Action("StoreValueReportView", "StoreValue")';
+        window.location.href = baseUrl + '?' + params.toString();
+    }
+</script>

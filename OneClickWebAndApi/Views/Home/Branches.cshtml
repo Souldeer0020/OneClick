@@ -1,0 +1,543 @@
+﻿@model IEnumerable<OneClickBusiness.DTOS.BranchDTO>
+@using OneClickBusiness.Resources;
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+    ViewData["Title"] = Messages.BranchesData;
+
+}
+
+<style>
+    :root {
+        --card-bg: #ffffff;
+        --text-main: #334155;
+        --text-muted: #64748b;
+        --border-color: #e2e8f0;
+        --input-bg: #f8fafc;
+        --primary-color: #2563eb;
+    }
+
+    .swal2-popup {
+        font-family: Calibri, sans-serif;
+    }
+    input[type=number] {
+        width: 100% !important;
+    }
+    .page-header-custom {
+        padding: 10px 0;
+        margin-bottom: 15px;
+        border-bottom: 1px solid var(--border-color);
+        font-family: Calibri, sans-serif;
+    }
+
+        .page-header-custom .header-decoration {
+            display: none;
+        }
+
+        .page-header-custom .page-title {
+            color: var(--text-main);
+            font-size: 26px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+    .company-card, .branches-table-card {
+        background: var(--card-bg);
+        padding: 20px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        box-shadow: 5px 5px 3px rgba(0, 0, 0, 0.04);
+        font-family: Calibri, sans-serif;
+    }
+
+    .branches-table-card {
+        margin-top: 15px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 15px;
+        margin-bottom: 20px;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 17px;
+        font-weight: bold;
+        color: var(--text-main);
+        margin-bottom: 5px;
+    }
+
+        .form-group label i {
+            color: var(--text-muted);
+        }
+
+    input.form-control, select.form-control, textarea.form-control {
+        background-color: #F7F7FF !important;
+    }
+
+    .form-control {
+        width: 100%;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        font-size: 15px;
+        color: var(--text-main);
+        transition: all 0.2s ease;
+        box-sizing: border-box;
+        padding: 8px 12px;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #93c5fd;
+            background-color: #ffffff !important;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+        }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 70px;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        border-top: 1px solid var(--border-color);
+        padding-top: 15px;
+    }
+
+    .btn-cancel, .btn-save, .btn-new {
+        padding: 8px 20px;
+        border-radius: 4px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        font-family: inherit;
+    }
+
+    .btn-cancel {
+        background-color: #f1f5f9;
+        color: #475569;
+        border: 1px solid #cbd5e1;
+    }
+
+        .btn-cancel:hover {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+
+    .btn-new, .btn-save {
+        background: #3763b7;
+        color: white;
+        border: 1px solid #3763b7;
+    }
+
+        .btn-new:hover, .btn-save:hover {
+            background-color: #2f559f;
+            border-color: #2f559f;
+            color: white;
+        }
+
+    /* تصميم الجدول */
+    .custom-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-bottom: 0;
+    }
+
+        .custom-table thead th {
+            background-color: #3763b7;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            padding: 10px 15px;
+            border: none;
+            text-align: center;
+        }
+
+            .custom-table thead th:first-child {
+                border-top-right-radius: 4px;
+                border-bottom-right-radius: 4px;
+            }
+
+            .custom-table thead th:last-child {
+                border-top-left-radius: 4px;
+                border-bottom-left-radius: 4px;
+            }
+
+        .custom-table tbody td {
+            padding: 10px 15px;
+            font-size: 17px;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .custom-table tbody tr {
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+            .custom-table tbody tr:hover {
+                background-color: #f8fafc;
+            }
+
+            .custom-table tbody tr.selected-row {
+                background-color: rgba(55, 99, 183, 0.08);
+            }
+
+    /* أزرار الجدول (Soft Buttons) */
+    .btn-action {
+        border: none;
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-size: 15px;
+        transition: all 0.2s ease-in-out;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 3px;
+    }
+
+    .btn-edit {
+        color: #3763b7;
+        background-color: #eef2fa;
+    }
+
+        .btn-edit:hover {
+            background-color: #3763b7;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(55, 99, 183, 0.2);
+        }
+
+    .btn-delete {
+        color: #ef4444;
+        background-color: #fee2e2;
+    }
+
+        .btn-delete:hover {
+            background-color: #ef4444;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(239, 68, 68, 0.2);
+        }
+
+    @@media (max-width: 768px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .form-actions {
+            flex-direction: column-reverse;
+        }
+
+        .btn-cancel, .btn-save, .btn-new {
+            width: 100%;
+            justify-content: center;
+            margin-bottom: 5px;
+        }
+    }
+</style>
+<div class="container-fluid" dir="@dir">
+    <div class="page-header-custom">
+        <div class="header-decoration"></div>
+
+        <div class="header-content">
+            <h2 class="text-center page-title" style="color: #3763b7;"> @Messages.BranchesData </h2>
+        </div>
+    </div>
+
+    <div class="company-card compact-card">
+        <form action="/Home/SaveBranch" method="post" id="branchForm">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="Id" id="Id" value="" />
+
+            <div class="form-grid compact-grid">
+                <div class="form-group">
+                    <label><i class="fa fa-briefcase me-1"></i> @Messages.BranchName</label>
+                    <input type="text" class="text-center form-control form-control-sm" id="Name" name="Name" value="" placeholder="@Messages.EnterBranch" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa fa-user-tie me-1"></i> @Messages.ManagerNameLabel</label>
+                    <input type="text" class="text-center form-control form-control-sm" id="Manager" name="Manager" value="" placeholder="@Messages.ManagerNamePlaceholder">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa fa-envelope me-1"></i> @Messages.TaxNumber</label>
+                    <input type="text" class="text-center form-control form-control-sm" id="Email" name="Email" value="" placeholder="@Messages.EnterTaxRegistrationNo" dir="ltr">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa fa-phone-alt me-1"></i> @Messages.LandlinePhoneLabel</label>
+                    <input type="number" class="text-center form-control form-control-sm" id="Phone" name="Phone" value="" placeholder="@Messages.LandlinePhonePlaceholder" dir="ltr">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa fa-mobile-alt me-1"></i> @Messages.Mobile1Label</label>
+                    <input type="number" class="text-center form-control form-control-sm" id="Mobile1" name="Mobile1" value="" placeholder="@Messages.MobilePlaceholder" required dir="ltr">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa fa-mobile-alt me-1"></i> @Messages.Mobile2Label</label>
+                    <input type="number" class="text-center form-control form-control-sm" id="Mobile2" name="Mobile2" value="" placeholder="@Messages.Mobile2Placeholder" dir="ltr">
+                </div>
+
+                <div class="form-group full-width">
+                    <label><i class="fa fa-map-marker-alt me-1"></i> @Messages.AddressLabel</label>
+                    <textarea class="text-center form-control form-control-sm" id="Address" name="Address" rows="2" placeholder="@Messages.AddressPlaceholder"></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions compact-actions">
+                <button type="submit" class="btn-new" id="btnNew">
+                    <i class="fa fa-plus me-1"></i> @Messages.New
+                </button>
+                <button type="submit" class="btn-save" id="btnSave" style="display: none;">
+                    <i class="fa fa-save me-1"></i> @Messages.SaveChanges
+                </button>
+                <a href="/Home/Index" class="btn-cancel">
+                    <i class="fa fa-times me-1"></i> @Messages.Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div class="branches-table-card mt-3">
+        <div class="table-responsive">
+            <table class="table table-hover custom-table" id="branchesTable">
+                <thead>
+                    <tr>
+                        <th>@Messages.BranchName</th>
+                        <th>@Messages.ResponsiblePerson</th>
+                        <th class="text-center">@Messages.Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var branch in Model)
+                        {
+                            <tr onclick="selectBranchRow(this, '@(branch.Id)', '@(branch.Name)', '@(branch.Manager)', '@(branch.Email)', '@(branch.Phone)', '@(branch.Mobile1)', '@(branch.Mobile2)', '@(branch.Address)', @(branch.UseEMenu.ToString().ToLower()))">
+                                <td>@branch.Name</td>
+                                <td>@branch.Manager</td>
+                                <td class="text-center">
+                                    <button type="button" class="btn-action btn-edit" title="@Messages.Edit"><i class="fa fa-edit"></i></button>
+                                    <button type="button" class="btn-action btn-delete" title="@Messages.Delete" onclick="event.stopPropagation(); deleteBranch('@(branch.Id)');"><i class="fa fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center text-muted">@Messages.NoBranchesRegistered</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        var currentLang = document.documentElement.getAttribute('lang') || 'ar';
+        var branchMessages = {
+            ar: {
+                saving: 'جاري الحفظ...',
+                successTitle: 'تم بنجاح',
+                errorTitle: 'عفواً',
+                errorTitleGeneric: 'خطأ',
+                serverError: 'حدث خطأ أثناء الاتصال بالسيرفر!',
+                ok: 'Ok',
+                deleteConfirmTitle: 'هل أنت متأكد؟',
+                deleteConfirmText: 'لن تتمكن من التراجع عن عملية الحذف!',
+                confirmDelete: 'نعم، احذف!',
+                cancel: 'إلغاء',
+                deleteSuccess: 'تم الحذف!',
+                deleteError: 'حدث خطأ أثناء الحذف'
+            },
+            en: {
+                saving: 'Saving...',
+                successTitle: 'Success',
+                errorTitle: 'Sorry',
+                errorTitleGeneric: 'Error',
+                serverError: 'An error occurred while connecting to the server!',
+                ok: 'Ok',
+                deleteConfirmTitle: 'Are you sure?',
+                deleteConfirmText: 'You will not be able to revert this action!',
+                confirmDelete: 'Yes, delete it!',
+                cancel: 'Cancel',
+                deleteSuccess: 'Deleted!',
+                deleteError: 'An error occurred while deleting'
+            }
+        };
+
+        function getBranchMessage(key) {
+            return branchMessages[currentLang] ? branchMessages[currentLang][key] : branchMessages['ar'][key];
+        }
+
+        function clearForm() {
+            $('#branchForm')[0].reset();
+            $('#Id').val('');
+            $('#IsMenuSystemActive').prop('checked', false);
+            $('#branchesTable tbody tr').removeClass('selected-row');
+            $('#Name').focus();
+
+            $('#btnNew').show();
+            $('#btnSave').hide();
+        }
+
+        function selectBranchRow(rowElement, id, name, manager, email, phone, mobile1, mobile2, address, isMenuActive) {
+            $('#branchesTable tbody tr').removeClass('selected-row');
+            $(rowElement).addClass('selected-row');
+
+            $('#Id').val(id);
+            $('#Name').val(name);
+            $('#Manager').val(manager);
+            $('#Email').val(email);
+            $('#Phone').val(phone);
+            $('#Mobile1').val(mobile1);
+            $('#Mobile2').val(mobile2);
+            $('#Address').val(address);
+
+            $('#IsMenuSystemActive').prop('checked', isMenuActive === true || isMenuActive === 'true');
+
+            $('#btnNew').hide();
+            $('#btnSave').show();
+        }
+
+        function deleteBranch(id) {
+            Swal.fire({
+                title: getBranchMessage('deleteConfirmTitle'),
+                text: getBranchMessage('deleteConfirmText'),
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3763b7',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: getBranchMessage('confirmDelete'),
+                cancelButtonText: getBranchMessage('cancel')
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '/Home/DeleteBranch',
+                        type: 'POST',
+                        data: { id: id },
+                        success: function (response) {
+                            if (response.success) {
+                                Swal.fire({
+                                    text: response.message || getBranchMessage('deleteSuccess'),
+                                    icon: 'success',
+                                    timer: 900,
+                                    timerProgressBar: true,
+                                    showConfirmButton: false,
+                                    iconColor: '#3763b7',
+                                    customClass: {
+                                        popup: 'swal-on-top'
+                                    }
+                                }).then(() => {
+                                    window.location.reload();
+                                });
+                            } else {
+                                Swal.fire({
+                                    title: getBranchMessage('errorTitle'),
+                                    text: response.message,
+                                    icon: 'error',
+                                    confirmButtonColor: '#d33'
+                                });
+                            }
+                        },
+                        error: function () {
+                            Swal.fire({
+                                title: getBranchMessage('errorTitleGeneric'),
+                                text: getBranchMessage('serverError'),
+                                icon: 'error',
+                                confirmButtonColor: '#d33'
+                            });
+                        }
+                    });
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            $("form").on("submit", function (e) {
+                e.preventDefault();
+
+                var form = $(this);
+                var btn = form.find('button[type="submit"]:visible');
+                var originalText = btn.html();
+
+                btn.html('<i class="fa fa-spinner fa-spin me-1"></i> ' + getBranchMessage('saving'));
+                btn.prop("disabled", true);
+
+                $.ajax({
+                    type: form.attr("method"),
+                    url: form.attr("action"),
+                    data: form.serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            Swal.fire({
+                                text: response.message || getBranchMessage('successTitle'),
+                                icon: 'success',
+                                timer: 900,
+                                timerProgressBar: true,
+                                showConfirmButton: false,
+                                iconColor: '#3763b7',
+                                customClass: {
+                                    popup: 'swal-on-top'
+                                }
+                            }).then(() => {
+                                window.location.reload();
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: getBranchMessage('errorTitle'),
+                                text: response.message,
+                                confirmButtonText: getBranchMessage('ok'),
+                                confirmButtonColor: '#d33'
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire({
+                            icon: 'error',
+                            title: getBranchMessage('errorTitleGeneric'),
+                            text: getBranchMessage('serverError'),
+                            confirmButtonText: getBranchMessage('ok'),
+                            confirmButtonColor: '#d33'
+                        });
+                    },
+                    complete: function () {
+                        btn.html(originalText);
+                        btn.prop("disabled", false);
+                    }
+                });
+            });
+        });
+    </script>
+}

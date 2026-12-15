@@ -1,0 +1,221 @@
+﻿@using OneClickBusiness.Resources;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var currentLang = System.Threading.Thread.CurrentThread.CurrentUICulture.Name;
+    var dir = currentLang == "ar" ? "rtl" : "ltr";
+    ViewData["Title"] = Messages.SessionsReport;
+}
+<!DOCTYPE html>
+<html lang="@currentLang" dir="@dir">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <style>
+        body {
+            background-color: #f0f4f8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .report-card {
+            background-color: #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+            margin-top: 50px;
+        }
+
+        .report-card-header {
+            border-bottom: 1px solid #e9ecef;
+            padding: 15px;
+            text-align: center;
+        }
+
+            .report-card-header h5 {
+                color: #3b5db3;
+                font-size: 18px;
+                font-weight: bold;
+                margin: 0;
+            }
+
+        .report-card-body {
+            padding: 30px;
+        }
+
+        .custom-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .form-check-label {
+            font-size: 14px;
+            color: #000000;
+            cursor: pointer;
+        }
+
+        .form-check-input {
+            cursor: pointer;
+        }
+
+            .form-check-input:checked {
+                background-color: #0d6efd;
+                border-color: #0d6efd;
+            }
+
+        .form-control, .form-select {
+            font-size: 14px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            color: #6c757d;
+        }
+
+            .form-control:focus, .form-select:focus {
+                border-color: #86b7fe;
+                box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+            }
+
+        .btn-print-custom {
+            background-color: #3b5db3;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            padding: 10px;
+            transition: background-color 0.2s;
+        }
+
+            .btn-print-custom:hover {
+                background-color: #2d4a94;
+                color: #ffffff;
+            }
+    </style>
+</head>
+<body>
+    <div class="container d-flex justify-content-center">
+
+        <div class="report-card w-100" style="max-width: 650px;">
+
+            <div class="report-card-header">
+                <h5>@Messages.SessionsReport</h5>
+            </div>
+
+            <div class="report-card-body">
+
+      
+                <div class="row mb-4 justify-content-center align-items-center text-center">
+                    <div class="col-auto">
+                        <label class="custom-label mb-0">@Messages.ReportLanguage</label>
+                    </div>
+                    <div class="col-auto d-flex gap-4">
+                        <div class="form-check mb-0 d-flex align-items-center">
+                            <input class="form-check-input m-0" type="radio" name="reportLang" id="langAr" value="ar" checked>
+                            <label class="form-check-label ms-2 me-2" for="langAr">@Messages.Arabic</label>
+                        </div>
+                        <div class="form-check mb-0 d-flex align-items-center">
+                            <input class="form-check-input m-0" type="radio" name="reportLang" id="langEn" value="en">
+                            <label class="form-check-label ms-2 me-2" for="langEn">@Messages.English</label>
+                        </div>
+                    </div>
+                </div>
+
+          
+                <div class="mb-4">
+                    <label for="ddlSession" class="custom-label mb-2 d-block">@Messages.Sessions</label>
+                      <select id="ddlSession" class="form-select text-center bg-white" style="border-color: var(--secondary, #6c757d);">
+
+                        <option value="" selected disabled hidden>@Messages.SelectSession</option>
+
+                        @if (ViewBag.Sessions != null)
+                        {
+                            var first = false;
+
+                            foreach (var sessionItem in ViewBag.Sessions)
+                            {
+                                <option value="@sessionItem.Id" @(first ? "selected" : "")>
+                                    @sessionItem.Name
+                                </option>
+
+                                first = false;
+                            }
+                        }
+                    </select>
+                </div>
+
+              
+                <div class="d-grid mt-4">
+                    <button class="btn btn-print-custom d-flex justify-content-center align-items-center gap-2" id="printBtn">
+                        <span class="btn-text">@Messages.Print</span>
+                        <div class="spinner-border spinner-border-sm d-none" id="printSpinner" role="status" aria-hidden="true"></div>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    @section Scripts
+    {
+        <script>
+            $(document).ready(function () {
+              
+                if ($('.select2').length) {
+                    $('.select2').select2({
+                        width: '100%',
+                        dir: $('html').attr('dir') 
+                    });
+                }
+
+                $('#printBtn').on('click', function (e) {
+                    e.preventDefault();
+
+                    let $btn = $(this);
+                    let $spinner = $('#printSpinner');
+
+                    let sessionId = $('#ddlSession').val();
+                    let langIndex = $('input[name="reportLang"]:checked').val() === 'ar' ? 0 : 1;
+
+                    if (!sessionId) {
+                        Swal.fire({
+                            title: 'تنبيه',
+                            text: 'برجاء اختيار الوردية أولاً',
+                            icon: 'warning',
+                            confirmButtonText: 'حسناً',
+                            confirmButtonColor: '#3b5db3'
+                        });
+                        return;
+                    }
+
+                    $btn.prop('disabled', true);
+                    $spinner.removeClass('d-none');
+
+                    $.ajax({
+                        url: '/Reports/GetSessionReport_Print',
+                        type: 'GET',
+                        data: {
+                            SessionId: sessionId,
+                            langIndex: langIndex
+                        },
+                        success: function (res) {
+                            if (res.error) {
+                                Swal.fire('تنبيه', res.error, 'warning');
+                            } else if (res.url) {
+                                window.open(res.url, '_blank');
+                            } else {
+                                Swal.fire('خطأ', 'فشل في إنشاء التقرير', 'error');
+                            }
+                        },
+                        error: function () {
+                            Swal.fire('خطأ', 'حدث خطأ في الخادم، يرجى المحاولة لاحقاً', 'error');
+                        },
+                        complete: function () {
+                            $btn.prop('disabled', false);
+                            $spinner.addClass('d-none');
+                        }
+                    });
+                });
+            });
+        </script>
+    }
+</body>
+</html>

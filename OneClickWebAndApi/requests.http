@@ -1,0 +1,105 @@
+﻿@baseUrl = http://192.168.1.150:959
+
+###
+GET {{baseUrl}}/api/Auth/LoadAllLoggedInMachines
+X-Data-Source: Local
+
+###
+POST {{baseUrl}}/api/auth/local-login
+Content-Type: application/json
+X-Data-Source: Local
+
+{
+  "username": "3",
+  "password": "1",
+  "posMachineId": 4
+}
+
+
+
+###
+GET {{baseUrl}}/api/CommonData/LoadAllHalls
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc2VySWQiOiJmYWRkYmE4My1lNjQ5LTQzNjQtYjcxNS1kODk4ZDNlZjgwYjAiLCJDb21wYW55SWQiOiIxIiwiTWFjaGluZUlkIjoiMSIsIlN5c3RlbURhdGUiOiIyMDI2LTA4LTEwIiwiVXNlckZ1bGxOYW1lIjoiYWhtZWQiLCJJc0FkbWluIjoiVHJ1ZSIsIlN5c0siOiIwNGY3ZTMyNi1lYTQ3LTQzNTgtODJkNC03ZTQ5ODY0MTQyMzUiLCJTZXNzaW9uSyI6IiIsIkJyYW5jaElkIjoiMSIsIm5iZiI6MTc4NjM3NTQ4MiwiZXhwIjoxNzg2OTE1NDgyLCJpYXQiOjE3ODYzNzU0ODJ9.ppc2_YyRwcRX76KKdEIjidcfxTuA1iq99jpxV8ZvaGI
+X-Data-Source: Local
+
+
+###
+GET {{baseUrl}}/api/CommonData/GetTablesDashboard?hallId=e882fc87-adc0-4704-be28-9a99f46a1d18
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc2VySWQiOiJmYWRkYmE4My1lNjQ5LTQzNjQtYjcxNS1kODk4ZDNlZjgwYjAiLCJDb21wYW55SWQiOiIxIiwiTWFjaGluZUlkIjoiMSIsIlN5c3RlbURhdGUiOiIyMDI2LTA4LTEwIiwiVXNlckZ1bGxOYW1lIjoiYWhtZWQiLCJJc0FkbWluIjoiVHJ1ZSIsIlN5c0siOiIwNGY3ZTMyNi1lYTQ3LTQzNTgtODJkNC03ZTQ5ODY0MTQyMzUiLCJTZXNzaW9uSyI6IiIsIkJyYW5jaElkIjoiMSIsIm5iZiI6MTc4NjM3NTQ4MiwiZXhwIjoxNzg2OTE1NDgyLCJpYXQiOjE3ODYzNzU0ODJ9.ppc2_YyRwcRX76KKdEIjidcfxTuA1iq99jpxV8ZvaGI
+X-Data-Source: Local
+
+
+
+###
+Post {{baseUrl}}/api//orders
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc2VySWQiOiJiMS1VVFFDWFIiLCJDb21wYW55SWQiOiIxIiwiTWFjaGluZUlkIjoiMSIsIlN5c3RlbURhdGUiOiIyMDI2LTA4LTAyIiwiVXNlckZ1bGxOYW1lIjoi2KfZhNit2Kwg2KfYqNix2KfZh9mK2YUiLCJJc0FkbWluIjoiVHJ1ZSIsIlN5c0siOiIwNGY3ZTMyNi1lYTQ3LTQzNTgtODJkNC03ZTQ5ODY0MTQyMzUiLCJTZXNzaW9uSyI6IiIsIkJyYW5jaElkIjoiMSIsIm5iZiI6MTc4NTY3MzQ2NSwiZXhwIjoxNzg2MjEzNDY1LCJpYXQiOjE3ODU2NzM0NjV9.D2FvBhRPoF1n2HOSikNUcwb6h-EhnGnIg6IlYOhUeXw
+X-Data-Source: Local
+
+{
+  "storeId": "b1-MTIHDA",
+  "tableId": "5edbea35-29b1-429b-848b-df2e5b50b9e3",
+  "captinId": "95f011b3-ba29-4fa2-87e1-5c705c94cba1",
+
+  "personCount": 3,
+
+  "items": [
+    {
+      "name": "جديد بطاطس",
+      "itemId": "749b569b-b260-416c-9bac-8fedbe09031b",
+      "quantity": 1,
+      "unitId": "4",
+      "unitPrice": 40.0,
+      "notes": "",
+
+      "additions": [
+        {
+          "name": "إضافة أندرويد",
+          "additionId": "97892ab8-15df-4275-9d1a-9967964fb430",
+          "quantity": 2,
+          "unitPrice": 50.0
+        }
+      ]
+    },
+    {
+      "name": "بيتزا رانش صغير",
+      "itemId": "d0594f22-122b-4068-95e9-0d49e3ad450c",
+      "quantity": 1,
+      "unitId": "4",
+      "unitPrice": 10.0,
+      "notes": "",
+
+      "additions": [
+        {
+          "name": "جبنة 🧀",
+          "additionId": "909378f5-d0a6-4566-a995-b266991d8722",
+          "quantity": 2,
+          "unitPrice": 43.0
+        },
+        {
+          "name": "باربكيو",
+          "additionId": "28f178db-c25e-41fe-9ef8-e7aae4848754",
+          "quantity": 1,
+          "unitPrice": 43.0
+        }
+      ]
+    },
+    {
+      "name": "برجر",
+      "itemId": "39d0172b-1ccc-4590-b861-556d681b890c",
+      "quantity": 1,
+      "unitId": "1",
+      "unitPrice": 70.0,
+      "notes": "",
+
+      "additions": [
+        {
+          "name": "جبنة 🧀",
+          "additionId": "909378f5-d0a6-4566-a995-b266991d8722",
+          "quantity": 1,
+          "unitPrice": 43.0
+        }
+      ]
+    }
+  ]
+}
